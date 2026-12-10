@@ -264,13 +264,36 @@
         roomCells.push(renderRoom(rooms.find(function (room) { return room.x === x && room.y === y; }), player, movableIds));
       }
     }
+    const mobileRooms = rooms.map(function (room) {
+      const isCurrent = player.roomId === room.id;
+      const isLocked = room.kind === "victory" && !state.bossDefeated;
+      const isAvailable = movableIds.indexOf(room.id) !== -1;
+      const visited = player.visitedRooms.indexOf(room.id) !== -1;
+      const occupiedBy = state.players.filter(function (candidate) { return candidate.roomId === room.id; });
+      const directions = { north: "↑", east: "→", south: "↓", west: "←" };
+      const status = isLocked ? "Verrouillée" : isCurrent ? "Ici" : isAvailable ? "Accessible" : visited ? "Visitée" : "Inexplorée";
+      const label = `${room.name}. ${status}. Portes ${room.doors.map(function (door) { return ({ north: "haut", east: "droite", south: "bas", west: "gauche" })[door]; }).join(", ")}.`;
+      return `
+        <button class="mobile-room ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""}"
+          type="button" data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
+          <span class="mobile-room-icon" aria-hidden="true">${room.icon}</span>
+          <span class="mobile-room-copy"><strong>${escapeHtml(room.name)}</strong><small>${escapeHtml(status)} · ${room.doors.map(function (door) { return directions[door]; }).join(" ")}</small></span>
+          <span class="mobile-room-pawns" aria-hidden="true">${occupiedBy.map(function () { return "🐱"; }).join("")}</span>
+        </button>`;
+    }).join("");
     return `
       <section class="board-card" aria-labelledby="board-title">
         <div class="board-heading">
           <div><p class="eyebrow">Donjon dans l'arbre à chat</p><h2 id="board-title">Carte de l'aventure</h2></div>
-          <p>${state.bossDefeated ? "La sortie est ouverte !" : "Trouve le Roi des Souris"}</p>
+          <p class="desktop-map-hint">${state.bossDefeated ? "La sortie est ouverte !" : "Trouve le Roi des Souris"}</p>
         </div>
         <div class="board-grid" aria-label="Plateau du donjon">${roomCells.join("")}</div>
+        <div class="mobile-route">
+          <p class="mobile-route-hint">${state.hasRolled && state.movementRemaining > 0
+            ? `Choisis une salle accessible · ${state.movementRemaining} déplacement${state.movementRemaining === 1 ? "" : "s"} restant${state.movementRemaining === 1 ? "" : "s"}`
+            : state.bossDefeated ? "Le Roi des Souris est vaincu : rejoins la sortie !" : "Salles du donjon · les destinations ouvertes s'activent après le lancer."}</p>
+          <div class="mobile-room-list">${mobileRooms}</div>
+        </div>
         <div class="map-legend" aria-label="Légende">
           <span class="legend-chip">📚 Défi</span><span class="legend-chip">⚔️ Combat</span>
           <span class="legend-chip">🛍️ Boutique</span><span class="legend-chip">📜 Quête</span>
@@ -296,9 +319,8 @@
       }).join("");
   }
 
-  function renderSidebar(player) {
-    const room = roomById(player.roomId);
-    const status = state.winner
+  function turnStatus(player) {
+    return state.winner
       ? "La partie est terminée."
       : state.challenge
         ? "Résous le défi affiché pour continuer."
@@ -309,6 +331,23 @@
           : player.turnsLost > 0
             ? "Ce tour est perdu après le combat. Termine-le pour passer au suivant."
             : "À toi de jouer : lance le dé pour avancer.";
+  }
+
+  function renderMobileDock(player) {
+    return `
+      <nav class="mobile-dock" aria-label="Actions du tour">
+        <p class="mobile-dock-message">${escapeHtml(turnStatus(player))}</p>
+        <div class="mobile-dock-actions">
+          <button class="btn btn-primary" type="button" data-action="roll" ${state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>🎲 Lancer</button>
+          <button class="btn btn-green" type="button" data-action="end-turn" ${!state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>Terminer le tour</button>
+        </div>
+        <div class="mobile-dock-items">${renderItemActions(player)}</div>
+      </nav>`;
+  }
+
+  function renderSidebar(player) {
+    const room = roomById(player.roomId);
+    const status = turnStatus(player);
     return `
       <aside class="sidebar">
         <section class="sidebar-card">
@@ -347,11 +386,12 @@
       <div class="game-header">
         <div><p class="eyebrow">La grande aventure commence</p><h1>Donjon dans l'Arbre à Chat</h1></div>
         <div class="game-actions">
-          <button class="btn btn-small" type="button" data-action="save">💾 Sauvegarder</button>
+          <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
           <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
         </div>
       </div>
       <div class="game-layout">${renderBoard(player)}${renderSidebar(player)}</div>
+      ${renderMobileDock(player)}
       ${state.challenge ? renderChallenge() : ""}
       ${state.winner ? renderWinner() : ""}`;
   }
