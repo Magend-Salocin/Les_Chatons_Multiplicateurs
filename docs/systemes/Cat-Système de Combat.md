@@ -1,0 +1,83 @@
+Système de Combat : Les Aventures des Chatons Multiplicateurs
+
+Système de Combat
+Un mélange de stratégie, de calcul mental et de chance pour des duels épiques entre chatons et ennemis !
+________________________________________
+1. Préparation au Combat
+•	Déclenchement : Un combat commence quand un joueur tombe sur une case "Défi" ou rencontre un ennemi (souris, chien, boss).
+•	Matériel nécessaire :
+o	3 dés d’attaque (d6).
+o	1 dé de critique (d6).
+o	1 minuteur (30 secondes).
+o	Fiche de chaton (PV, compétences).
+o	Fiche d’ennemi (PV, récompense).
+________________________________________
+2. Déroulement d’un Combat
+A. Phase d’Attaque
+1.	Lancer les dés d’attaque :
+o	Le joueur lance 3 dés d’attaque (d6) et additionne les résultats.
+o	Exemple : 2, 4, 5 → Total = 11.
+2.	Lancer le dé de critique :
+o	Le joueur lance 1 dé de critique (d6).
+o	Exemple : 3 → Multiplicateur = 3.
+3.	Calcul des dégâts :
+o	Dégâts = (Somme des dés d’attaque) × (Dé de critique).
+o	Exemple : 11 × 3 = 33 PV infligés.
+4.	Timer :
+o	Le joueur a 30 secondes pour calculer les dégâts.
+o	Réussite : Les dégâts sont appliqués normalement.
+o	Échec : Les dégâts sont divisés par 2 (arrondi à l’entier supérieur).
+________________________________________
+B. Phase de Défense (Ennemi)
+•	L’ennemi riposte automatiquement (sauf pour les boss, voir section 5).
+•	Dégâts de l’ennemi :
+o	L’ennemi a une valeur d’attaque fixe (ex : Souris = 2d6, Chien = 3d6).
+o	Exemple : Un chien lance 3d6 → 3, 5, 2 → Total = 10 PV infligés au chaton.
+________________________________________
+C. Fin du Combat
+•	Le combat se termine quand :
+o	L’ennemi est vaincu (PV ≤ 0) → Le joueur gagne la récompense (pièces, objet, badge).
+o	Le chaton est vaincu (PV ≤ 0) → Le joueur perd un tour et retourne à la case précédente.
+________________________________________
+
+
+3. Compétences Spéciales
+Chaque chaton peut avoir 1 ou 2 compétences qui modifient les règles du combat. En voici quelques exemples :
+Compétence	Effet
+Griffe rapide	Relancez 1 dé d’attaque une fois par combat.
+Ronron apaisant	Demandez de l’aide à un autre joueur pour relancer le dé de critique.
+Charme félin	Réduisez de 1 le résultat du dé de critique de l’ennemi.
+Pelote magique	Annulez les dégâts d’une attaque ennemie une fois par partie.
+Saut acrobatique	Évitez un tour de combat (1 fois par partie).
+________________________________________
+4. Types d’Ennemis et Leurs Stats
+
+Ennemi	PV	Attaque	Récompense
+Souris voleur	30	2d6	10 pièces + 1 poisson grillé
+Chien gardien	80	3d6	30 pièces + 1 collier basique
+Corbeau malin	50	1d6 + 10	20 pièces + 1 pelote de laine
+Boss final	150	4d6 + 5	100 pièces + couronne légendaire
+________________________________________
+5. Combats Spéciaux (Boss)
+•	Les boss ont des compétences uniques :
+o	Exemple : Le boss "Roi des Souris" peut voler 10 pièces au joueur à chaque tour.
+•	Stratégie :
+o	Les joueurs peuvent combiner leurs attaques (ex : 2 chatons attaquent ensemble).
+o	Certains boss nécessitent des objets spéciaux pour être vaincus (ex : "Collier magique").
+________________________________________
+6. Exemple Complet de Combat
+Scénario : Whiskers (100 PV) affronte un Chien Gardien (80 PV).
+1.	Tour 1 :
+o	Whiskers lance 3d6 → 2, 4, 5 → Total = 11.
+o	Lance 1d6 (critique) → 3 → Dégâts = 11 × 3 = 33 PV.
+o	Le chien passe à 80 - 33 = 47 PV.
+2.	Riposte du chien :
+o	Le chien lance 3d6 → 3, 5, 2 → Total = 10 PV.
+o	Whiskers passe à 100 - 10 = 90 PV.
+3.	Tour 2 :
+o	Whiskers utilise "Griffe rapide" pour relancer un dé d’attaque.
+o	Nouveau lancer : 6, 4, 5 → Total = 15.
+o	Lance 1d6 → 4 → Dégâts = 15 × 4 = 60 PV.
+o	Le chien est vaincu (47 - 60 = -13 PV) !
+o	Récompense : 30 pièces + 1 collier basique.
+

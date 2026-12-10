@@ -1,0 +1,49 @@
+Système de Personnage : Les Aventures des Chatons Multiplicateurs
+
+Mécanique de Quêtes
+Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
+________________________________________
+Sylphie "L’Écho des Cartes" Vaelthar
+(Sylphie : Évoque le vent et le mystère. Vaelthar : Un nom ancien, suggérant une lignée liée aux secrets et aux voyages.)
+________________________________________
+Titres & Métiers :
+•	Marchand-Cartographe des Ombres (spécialisée dans les terres interdites)
+•	Libraire des Murmures (grimoires et parchemins rares, souvent volés ou maudits)
+•	Bijoutière des Silences (crée des bijoux qui étouffent les rumeurs ou les sorts de divination)
+•	Ancienne Danseuse des Lames (un passé de mercenaire élégant et redouté)
+•	Informatrice des Tavernes (grâce à son réseau d’aubergistes et de pirates)
+________________________________________
+Background :
+Origines : Née dans les rues de Port-Léthar, une cité portuaire réputée pour ses pirates et ses marchands sans scrupules, Sylphie a grandi entre les criques des contrebandiers et les bibliothèques poussiéreuses des vieux érudits. Sa mère, une alchimiste excentrique, lui a appris l’art des poisons et des potions, tandis que son père, un pirate repenti, lui a légué une carte menant à des terres inconnues… et maudites.
+Jeunesse : À 16 ans, elle fut enrôlée de force par une guilde de danseurs des lames, où elle apprit à tuer avec grâce. Mais son esprit rebelle la poussa à fuir, emportant avec elle un grimoire interdit volé à son maître. Ce livre, Les Échos du Néant, lui révéla l’existence de zones blanches sur les cartes – des terres que personne ne pouvait localiser, comme effacées de la mémoire des voyageurs.
+Métiers Actuels : Aujourd’hui, Sylphie voyage à bord de sa charrette-caravane, L’Éclipse Roulante, une roulotte blindée et piégée, tirée par deux chevaux-squelettes (un cadeau douteux d’un nécromancien reconnaissant). Elle vend :
+•	Des cartes des terres oubliées (qu’elle met à jour après chaque expédition périlleuse).
+•	Des bijoux "sourds" : bagues et colliers qui créent une bulle de silence autour de leur porteur, ou qui brouillent les sorts de détection.
+•	Des grimoires "à la carte" : elle recopie des extraits de sorts rares (pour un prix exorbitant).
+•	Des potions de "discrétion" : des mixtures qui rendent invisible… ou qui effacent temporairement les souvenirs de ceux qui vous voient.
+Réseau : Elle est liée à :
+•	Une aubergiste de Port-Léthar, qui lui fournit des rumeurs en échange de potions d’oubli.
+•	Un forgeron nain, qui lui fabrique des armes silencieuses (lames sans tintement, flèches sans sifflement).
+•	Un pirate fantôme, qui lui apporte des cartes des mers du Sud… en échange de "services" (comme faire disparaître un capitaine rival).
+Secrets :
+•	Elle porte une dague en mithril, Lame-Souffle, qui peut voler les derniers mots d’un mourant.
+•	Son vrai nom est Sylphie Duskbane, et elle est recherchée par la Guilde des Cartographes Royaux pour avoir volé leur archive secrète.
+•	Elle collectionne les silences : elle a un coffre rempli d’objets qui ont "absorbé" des cris, des aveux ou des sorts (une cloche qui ne sonne jamais, un miroir qui ne reflète rien).
+Personnalité :
+•	Charismatique : Elle sait convaincre un client de payer trois fois le prix d’une carte… ou de garder le silence.
+•	Paranoïaque : Elle dort avec un couteau sous son oreiller et vérifie toujours les coins sombres.
+•	Poétique : Elle croit que chaque carte raconte une histoire, et que chaque silence en cache une autre.
+Citation : "Une carte, c’est comme un mensonge : ça ne montre que ce que quelqu’un a bien voulu y mettre. Moi, je vends la vérité… ou ce qui en reste quand on a enlevé les cris."
+________________________________________
+Idées d’Intrigues Liées à Sylphie :
+1.	Une carte maudite : Un client lui demande une carte menant à la Cité des Mille Échos, mais celle-ci "disparaît" chaque fois qu’on essaie de la suivre.
+2.	Un bijou trop silencieux : Un collier qu’elle a vendu commence à avaler les sons autour de son porteur… y compris sa voix.
+3.	Un passé qui la rattrape : La Guilde des Danseurs des Lames envoie un assassin pour récupérer Le Grimoire des Échos.
+4.	Un marché dangereux : Un noble lui propose une fortune pour une carte menant à la Tombe du Premier Cartographe… mais la tombe ne figure sur aucune carte.
+________________________________________
+Pourquoi ce personnage ?
+Sylphie est parfaite pour :
+•	Un PNJ mystérieux dans une campagne (elle peut être alliée, ennemie, ou les deux).
+•	Une héroïne ambiguë dans une histoire (entre mercenaire et gardienne de secrets).
+•	Une source de quêtes (ses cartes et ses silences mènent à des aventures uniques).
+

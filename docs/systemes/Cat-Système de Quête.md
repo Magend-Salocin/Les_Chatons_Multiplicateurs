@@ -1,0 +1,89 @@
+Système de Quête : Les Aventures des Chatons Multiplicateurs
+
+Mécanique de Quêtes
+Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
+________________________________________
+1. Introduction
+Les quêtes permettent aux joueurs de gagner des récompenses, de débloquer des zones et de faire évoluer leur chaton en maîtrisant les tables de multiplication. Chaque quête est associée à un niveau de difficulté, lié à la maîtrise d’une table spécifique (de 2 à 10).
+________________________________________
+2. Structure des Quêtes
+A. Niveaux de Quêtes
+Les quêtes sont classées en 4 niveaux de difficulté :
+Niveau	Tables à maîtriser	Type de quête	Récompense typique
+Débutant	Tables de 2 et 3	Quêtes simples	20-30 pièces + badge
+Intermédiaire	Tables de 4, 5 et 6	Quêtes d’exploration	40-60 pièces + objet basique
+Avancé	Tables de 7 et 8	Quêtes tactiques	70-90 pièces + objet rare
+Légendaire	Tables de 9 et 10	Quêtes épiques	100+ pièces + équipement unique
+________________________________________
+B. Test d’Accès aux Quêtes
+Pour débloquer un niveau de quête, le joueur doit réussir un test de table :
+1.	Le joueur pioche 5 multiplications aléatoires de la table concernée.
+2.	Il doit répondre correctement à au moins 4/5 pour débloquer le niveau.
+3.	Exemple :
+o	Test pour la table de 5 : 5×3, 5×7, 5×2, 5×9, 5×4 → 4/5 bonnes réponses → Niveau "Intermédiaire" débloqué.
+________________________________________
+3. Types de Quêtes
+A. Quêtes par Niveau
+Niveau	Exemple de Quête	Récompense
+Débutant	"Trouve 3 pelotes de laine dans la forêt."	20 pièces + badge "Apprenti Chat"
+Intermédiaire	"Bat 2 souris voleurs près du puits."	40 pièces + collier basique
+Avancé	"Résous l’énigme du vieux chat sage."	70 pièces + griffe acérée
+Légendaire	"Vaincs le boss final : le Roi des Souris."	150 pièces + couronne légendaire
+________________________________________
+B. Quêtes Spéciales
+•	Quêtes coopératives : Plusieurs joueurs doivent collaborer (ex : "Construisez un pont ensemble en 3 tours").
+•	Quêtes à étapes : Plusieurs objectifs à accomplir (ex : "Trouve la clé, ouvre le coffre, et rapporte le trésor").
+•	Quêtes aléatoires : Piochez une carte "Quête Surprise" (ex : "Un chaton perdu a besoin d’aide !").
+________________________________________
+4. Récompenses et Badges
+A. Badges
+Chaque niveau de quête débloqué donne un badge au joueur, visible sur sa fiche de chaton. Les badges peuvent offrir des bonus passifs :
+Badge	Bonus
+Apprenti Chat	+5 PV
+Griffe Affûtée	+1 au dé de critique
+Esprit Vif	Relance un dé d’attaque une fois/partie
+Maître des Tables	-10% sur les suppléments en boutique
+________________________________________
+B. Récompenses Matérielles
+•	Pièces d’or : Pour acheter des objets en boutique.
+•	Objets : Potions, colliers, griffes, etc.
+•	Accès à des zones secrètes : Ex : "Forêt Interdite", "Donjon des Souris".
+________________________________________
+5. Exemple Complet de Progression
+Scénario : Un joueur débute et veut accéder aux quêtes "Intermédiaire".
+1.	Test de la table de 4 :
+o	Multiplications : 4×3, 4×7, 4×5, 4×9, 4×2.
+o	Réponses : 12, 28, 20, 36, 8 → 4/5 bonnes réponses → Test réussi !
+2.	Quête débloquée : "Bat 2 souris voleurs près du puits."
+o	Le joueur accomplit la quête et gagne 40 pièces + un collier basique.
+3.	Badge obtenu : "Griffe Affûtée" → +1 au dé de critique.
+4.	Nouveau test : Le joueur tente la table de 7 pour accéder aux quêtes "Avancé".
+________________________________________
+6. Intégration au Gameplay
+•	Gagner des quêtes :
+o	En explorant le plateau (cases "Quête").
+o	En battant des ennemis (certains donnent des quêtes).
+o	En visitant des PNJ (ex : le "Vieux Chat Sage").
+•	Stratégie :
+o	Faut-il accomplir une quête facile maintenant ou économiser ses forces pour une quête plus rentable ?
+o	Les joueurs peuvent abandonner une quête (mais perdent un tour).
+________________________________________
+7. Conseils pour Équilibrer les Quêtes
+•	Adaptez la difficulté : Utilisez des tables simples (2-5) pour les débutants, et des tables complexes (6-10) pour les experts.
+•	Variez les objectifs : Mélangez quêtes de combat, d’exploration et d’énigmes.
+•	Encouragez la coopération : Ajoutez des quêtes nécessitant l’aide d’un autre joueur.
+________________________________________
+8. Exemple de Fiche de Quête
+**Quête : "Le Trésor du Vieux Chat"**
+- **Niveau** : Avancé (Table de 7)
+- **Objectif** : Résous l’énigme du vieux chat pour obtenir la clé du coffre.
+- **Récompense** : 80 pièces + une griffe acérée.
+- **Indice** : "Je suis un multiple de 7, entre 30 et 50. Qui suis-je ?" (Réponse : 35 ou 42).
+________________________________________
+9. Exemple de Fiche de Progression
+**Fiche de Whiskers**
+- **Badges** : Apprenti Chat, Griffe Affûtée
+- **Quêtes accomplies** : 3 (Débutant : 2, Intermédiaire : 1)
+- **Quête en cours** : "Vaincs le chien gardien du pont."
+- **Zones débloquées** : Forêt, Village, Rivière
+
