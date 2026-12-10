@@ -13,8 +13,8 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 ## Assets
 
 - [Visuels](assets/visuel/) : illustrations, cartes, concepts et ressources du donjon.
-- [Atlas des métiers des chatons](assets/visuel/Final/pnj/atlas-metiers/atlas-metiers-chatons.png) : 20 découpes et métiers provisoires.
-- [Index des découpes](assets/visuel/Final/pnj/atlas-metiers/README.md) : correspondance entre les métiers, positions et planches originales.
+- [Atlas des métiers des chatons](assets/visuel/game/atlas-metiers/atlas-metiers-chatons.png) : 20 découpes et métiers provisoires.
+- [Index des découpes](assets/visuel/game/atlas-metiers/README.md) : correspondance entre les métiers, positions et planches originales.
 
 ## Jeu HTML
 

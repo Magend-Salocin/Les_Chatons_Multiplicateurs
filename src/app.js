@@ -201,7 +201,7 @@
             <h1 id="welcome-title">Les Chatons<br>Multiplicateurs</h1>
             <p>Les souris ont dérobé les pelotes du royaume ! Explore l'Arbre à Chat, réponds aux défis et affronte le Roi des Souris.</p>
           </div>
-          <img class="hero-art" src="assets/visuel/Final/card_player_empty.png" alt="Illustration de carte de chaton" fetchpriority="high">
+          <img class="hero-art" src="assets/visuel/concept/Final/card_player_empty.png" alt="Illustration de carte de chaton" fetchpriority="high">
         </div>
         <section class="panel setup-panel" aria-labelledby="setup-title">
           <div>
@@ -225,9 +225,8 @@
       </section>`;
   }
 
-  function roomStyle(room) {
-    const imagePath = "assets/visuel/Donjon/Salle_ (" + room.image + ").png";
-    return `background-image:linear-gradient(180deg,rgba(255,250,240,.48),rgba(255,250,240,.64)),url('${imagePath}')`;
+  function roomStyle() {
+    return "background-image:url('assets/visuel/game/donjon/Salle_ (1).png')";
   }
 
   function renderRoom(room, player, movableIds) {
@@ -242,7 +241,7 @@
     const title = `${room.name}. ${room.description} Portes : ${room.doors.map(function (door) { return ({ north: "haut", east: "droite", south: "bas", west: "gauche" })[door]; }).join(", ")}.`;
     return `
       <button class="room ${isCurrent ? "current" : ""} ${visited ? "visited" : ""} ${isLocked ? "locked" : ""} ${isAvailable ? "available" : ""}"
-        type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};${roomStyle(room)}"
+        type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};${roomStyle()}"
         data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(title)}">
         ${status ? `<span class="room-status">${status}</span>` : ""}
         <span class="room-icon" aria-hidden="true">${room.icon}</span>
@@ -275,7 +274,7 @@
       const label = `${room.name}. ${status}. Portes ${room.doors.map(function (door) { return ({ north: "haut", east: "droite", south: "bas", west: "gauche" })[door]; }).join(", ")}.`;
       return `
         <button class="mobile-room ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""}"
-          type="button" data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
+          type="button" style="${roomStyle()}" data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
           <span class="mobile-room-icon" aria-hidden="true">${room.icon}</span>
           <span class="mobile-room-copy"><strong>${escapeHtml(room.name)}</strong><small>${escapeHtml(status)} · ${room.doors.map(function (door) { return directions[door]; }).join(" ")}</small></span>
           <span class="mobile-room-pawns" aria-hidden="true">${occupiedBy.map(function () { return "🐱"; }).join("")}</span>

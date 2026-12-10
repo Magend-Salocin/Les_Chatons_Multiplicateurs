@@ -5,7 +5,7 @@
 - `atlas-metiers-chatons.png` : planche contact légendée des 20 découpes.
 - `planche-NN-position-metier.png` : image individuelle d'un personnage et de son métier.
 
-Les découpes reprennent les quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite), en conservant leur fond et leur cadrage. Les sources n'ont pas été modifiées.
+Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables, tout en conservant le fond papier. Les sources n'ont pas été modifiées.
 
 ## Métiers proposés
 

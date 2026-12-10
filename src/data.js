@@ -6,19 +6,19 @@
     return {
       id: "cat-" + number,
       name: "Chaton " + (index + 1),
-      image: "assets/visuel/Final/card_player_" + number + ".jpg"
+      image: "assets/visuel/concept/Final/card_player_" + number + ".jpg"
     };
   });
 
   const rooms = [
-    { id: 0, name: "Entrée de l'Arbre", x: 0, y: 0, doors: ["east"], icon: "🌳", kind: "start", image: 1, description: "Des traces de pattes mènent dans l'arbre à chat." },
-    { id: 1, name: "Salle des Griffoirs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🪵", kind: "quiz", image: 2, description: "Réponds au défi de multiplication pour gagner des pièces." },
-    { id: 2, name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", image: 3, description: "Une souris voleuse garde les sacs de croquettes." },
-    { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east"], icon: "🧶", kind: "yarn", image: 4, description: "Des pelotes colorées sont éparpillées dans le passage." },
-    { id: 4, name: "Boutique à Poissons", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐟", kind: "shop", image: 8, description: "Marchande avec malice pour acheter un objet utile." },
-    { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north"], icon: "🗺️", kind: "quest", image: 10, description: "Prouve ta maîtrise d'une table et gagne un badge." },
-    { id: 6, name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", image: 16, description: "Le Roi des Souris protège la sortie du donjon." },
-    { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", image: 30, description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" }
+    { id: 0, name: "Entrée de l'Arbre", x: 0, y: 0, doors: ["east"], icon: "🌳", kind: "start", description: "Des traces de pattes mènent dans l'arbre à chat." },
+    { id: 1, name: "Salle des Griffoirs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🪵", kind: "quiz", description: "Réponds au défi de multiplication pour gagner des pièces." },
+    { id: 2, name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", description: "Une souris voleuse garde les sacs de croquettes." },
+    { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east"], icon: "🧶", kind: "yarn", description: "Des pelotes colorées sont éparpillées dans le passage." },
+    { id: 4, name: "Boutique à Poissons", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐟", kind: "shop", description: "Marchande avec malice pour acheter un objet utile." },
+    { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
+    { id: 6, name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", description: "Le Roi des Souris protège la sortie du donjon." },
+    { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" }
   ];
 
   const items = [

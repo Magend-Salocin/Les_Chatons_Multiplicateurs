@@ -26,8 +26,9 @@ Respecter ces contraintes :
 Sources principales du projet :
 - docs/donjon/ : cartes, salle et textures du donjon.
 - docs/style/Style Visuel.md : direction artistique.
-- assets/visuel/Final/ : cartes finales des chatons.
-- assets/visuel/Donjon/ : images des salles et objets.
+- assets/visuel/concept/Final/ : cartes des chatons utilisées dans le jeu.
+- assets/visuel/game/donjon/ : décor et objets du donjon.
+- assets/visuel/game/atlas-metiers/ : portraits des métiers des chatons.
 - assets/visuel/concept/ : concepts visuels.
 - Les fichiers docs/*.md restants sont des emplacements prets a etre remplis : ne pas inventer leur contenu a ta place.
 ```
@@ -88,7 +89,7 @@ Mission :
 Contraintes :
 - chaque salle doit avoir un identifiant unique,
 - chaque salle doit avoir : nom, niveau, portes, theme, decor, ambiance,
-- les images de assets/visuel/Donjon/Salle_ (n).png peuvent etre utilisées comme fond ou par defaut,
+- utiliser assets/visuel/game/donjon/Salle_ (1).png comme décor de salle et les planches item*.png pour les objets,
 - conserver une salle neutre si aucune image correspondante n'existe.
 
 Verification :
@@ -103,7 +104,7 @@ Verification :
 Utilise le contexte precedent.
 
 Mission :
-- Lire assets/visuel/Final/card_player_*.jpg comme fiches disponibles.
+- Lire assets/visuel/concept/Final/card_player_*.jpg comme fiches disponibles.
 - Lire les exemples du fichier docs/style/Style Visuel.md.
 - Creer 8 chatons jouables ou au moins un modele reutilisable pour 8 personnages.
 - Pour chaque personnage definir :
