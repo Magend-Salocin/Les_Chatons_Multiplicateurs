@@ -1,0 +1,54 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const data = require("../src/data.js");
+const rules = require("../src/game.js");
+
+test("the five-question test has matching factors and products", function () {
+  const questions = rules.createTableTest(7, function () { return 0.5; });
+  assert.equal(questions.length, 5);
+  questions.forEach(function (question) {
+    assert.equal(question.left, 7);
+    assert.equal(question.right, 6);
+    assert.equal(question.answer, question.left * question.right);
+  });
+});
+
+test("a single multiplication question uses one matching factor", function () {
+  const question = rules.createQuestion(8, function () { return 0.5; });
+  assert.deepEqual(question, { left: 8, right: 6, answer: 48 });
+});
+
+test("room doors connect only to reciprocal doors", function () {
+  data.rooms.forEach(function (room) {
+    rules.connectedRooms(room.id, data.rooms).forEach(function (neighborId) {
+      assert.ok(rules.connectedRooms(neighborId, data.rooms).includes(room.id));
+    });
+  });
+  assert.deepEqual(rules.connectedRooms(0, data.rooms), [1]);
+});
+
+test("the victory room stays locked until the mouse king is defeated", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  player.roomId = 6;
+  const state = { bossDefeated: false };
+  assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5]);
+  state.bossDefeated = true;
+  assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5, 7]);
+});
+
+test("attack rolls keep the configured number of dice", function () {
+  const attack = rules.rollAttack(function () { return 0.5; }, 1);
+  assert.equal(attack.dice.length, 4);
+  assert.equal(attack.total, 16);
+  assert.equal(attack.critical, 4);
+});
+
+test("player defaults match the project combat rules", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  assert.equal(player.hp, 100);
+  assert.equal(player.maxHp, 100);
+  assert.equal(player.roomId, 0);
+  assert.equal(player.gold, 50);
+});

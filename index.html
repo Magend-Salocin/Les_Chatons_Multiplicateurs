@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6c94b">
+  <meta name="description" content="Explorez le donjon de l'Arbre à Chat et sauvez le royaume des Chatons Multiplicateurs.">
+  <title>Les Chatons Multiplicateurs</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/data.js"></script>
+  <script defer src="src/game.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Les Chatons Multiplicateurs, accueil">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span>Les Chatons <strong>Multiplicateurs</strong></span>
+      </a>
+      <span class="header-note">Une aventure qui se calcule !</span>
+    </header>
+
+    <main id="app" class="app-main" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <span>Explore, calcule et récupère les pelotes volées !</span>
+      <span>Une aventure originale pour apprendre en jouant.</span>
+    </footer>
+  </div>
+  <div id="announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>
