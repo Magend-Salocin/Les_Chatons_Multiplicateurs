@@ -3,6 +3,7 @@
 
   const { characters, rooms, items, enemies, badges } = window.GameData;
   const rules = window.GameRules;
+  const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
   const SAVE_KEY = "chatons-multiplicateurs-save-v1";
@@ -11,12 +12,6 @@
   let timerInterval = null;
   let mobileView = "map";
   let mobileMenuOpen = false;
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
-    });
-  }
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -80,6 +75,8 @@
       if (!parsed.players.every(function (player) {
         return typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
       })) return null;
+      if (parsed.area !== undefined && parsed.area !== "village" && parsed.area !== "dungeon") return null;
+      if (!parsed.area) parsed.area = "dungeon";
       return parsed;
     } catch (error) {
       console.warn("La sauvegarde existante est illisible.", error);
@@ -93,6 +90,7 @@
     const selected = setup.characters.slice(0, setup.count);
     state = {
       version: 1,
+      area: "village",
       players: selected.map(function (character, index) {
         const label = names[index].value.trim().slice(0, 18);
         return rules.createPlayer(character, label || character.name);
@@ -105,7 +103,7 @@
       winner: null,
       combat: null,
       challenge: null,
-      log: ["L'aventure commence à l'entrée de l'Arbre à Chat."],
+      log: ["L'aventure commence au village des Chatons."],
       turnNumber: 1,
       timedMode: document.getElementById("timed-mode").checked
     };
@@ -167,367 +165,32 @@
     return player.badges.some(function (name) { return name === badges[10].name; }) ? 0.1 : 0;
   }
 
-  function renderSetup() {
-    const saved = loadSavedGame();
-    const slots = Array.from({ length: setup.count }, function (_, index) {
-      const selected = setup.characters[index] || characters[index];
-      return `
-        <div class="player-config">
-          <div class="form-row">
-            <div>
-              <label class="field-label" for="player-name-${index}">Nom du joueur ${index + 1}</label>
-              <input class="input" id="player-name-${index}" data-player-name maxlength="18" placeholder="${escapeHtml(selected.name)}">
-            </div>
-            <div>
-              <label class="field-label" for="character-${index}">Chaton</label>
-              <select class="select" id="character-${index}" data-character-slot="${index}">
-                ${characters.map(function (character) {
-                  const usedByOther = setup.characters.some(function (other, otherIndex) {
-                    return otherIndex !== index && other && other.id === character.id;
-                  });
-                  return `<option value="${character.id}" ${selected.id === character.id ? "selected" : ""} ${usedByOther ? "disabled" : ""}>${escapeHtml(character.name)}</option>`;
-                }).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="selected-character">
-            <img src="${selected.image}" alt="${escapeHtml(selected.name)}" loading="lazy">
-            <span>Choisi pour l'aventure</span>
-          </div>
-        </div>`;
-    }).join("");
-
-    app.innerHTML = `
-      <section class="setup-layout" aria-labelledby="welcome-title">
-        <div class="hero-card">
-          <div>
-            <p class="eyebrow">Une aventure éducative</p>
-            <h1 id="welcome-title">Les Chatons<br>Multiplicateurs</h1>
-            <p>Les souris ont dérobé les pelotes du royaume ! Explore l'Arbre à Chat, réponds aux défis et affronte le Roi des Souris.</p>
-          </div>
-          <img class="hero-art" src="assets/visuel/concept/Final/card_player_empty.png" alt="Illustration de carte de chaton" fetchpriority="high">
-        </div>
-        <section class="panel setup-panel" aria-labelledby="setup-title">
-          <div>
-            <p class="eyebrow">Prépare ton équipe</p>
-            <h2 id="setup-title">Nouvelle partie</h2>
-          </div>
-          <form id="setup-form">
-            <label class="field-label" for="player-count">Nombre de joueurs</label>
-            <select class="select" id="player-count" name="player-count">
-              ${[1, 2, 3, 4].map(function (count) { return `<option value="${count}" ${count === setup.count ? "selected" : ""}>${count} joueur${count > 1 ? "s" : ""}</option>`; }).join("")}
-            </select>
-            <div class="player-config-list">${slots}</div>
-            <label class="timer-option"><input id="timed-mode" type="checkbox"> <span>Défi chrono (facultatif) : 30 s en combat, 15 s au marchandage</span></label>
-            <div class="button-row">
-              <button class="btn btn-primary" type="submit">🐾 Commencer l'aventure</button>
-            </div>
-          </form>
-          <p class="hint">Chaque chaton commence avec 100 ❤️ et 50 pièces.</p>
-          ${saved ? `<div class="resume-row"><p>Une aventure sauvegardée est disponible.</p><button class="btn btn-green btn-small" type="button" data-action="resume">Reprendre</button></div>` : ""}
-        </section>
-      </section>`;
-  }
-
-  function roomStyle() {
-    return "background-image:url('assets/visuel/game/donjon/Salle_ (1).png')";
-  }
-
-  function renderRoom(room, player, movableIds) {
-    if (!room) return '<div class="room empty" aria-hidden="true"></div>';
-    const occupiedBy = state.players.filter(function (candidate) { return candidate.roomId === room.id; });
-    const isCurrent = player.roomId === room.id;
-    const isLocked = room.kind === "victory" && !state.bossDefeated;
-    const isAvailable = movableIds.indexOf(room.id) !== -1;
-    const visited = player.visitedRooms.indexOf(room.id) !== -1;
-    const doorSymbols = { north: "↑", east: "→", south: "↓", west: "←" };
-    const status = isLocked ? "🔒" : (isCurrent ? "Ici" : (visited ? "✓" : ""));
-    const title = `${room.name}. ${room.description} Portes : ${room.doors.map(function (door) { return ({ north: "haut", east: "droite", south: "bas", west: "gauche" })[door]; }).join(", ")}.`;
-    return `
-      <button class="room ${isCurrent ? "current" : ""} ${visited ? "visited" : ""} ${isLocked ? "locked" : ""} ${isAvailable ? "available" : ""}"
-        type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};${roomStyle()}"
-        data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(title)}">
-        ${status ? `<span class="room-status">${status}</span>` : ""}
-        <span class="room-decoration decor-${room.kind}" aria-hidden="true"></span>
-        <span class="room-icon" aria-hidden="true">${room.icon}</span>
-        <span class="room-title">${escapeHtml(room.name)}</span>
-        <span class="room-doors" aria-label="Portes">${room.doors.map(function (door) { return doorSymbols[door]; }).join(" ")}</span>
-        <span class="room-pawns" aria-label="${occupiedBy.length} chaton${occupiedBy.length > 1 ? "s" : ""} dans la salle">
-          ${occupiedBy.map(function (occupant) { return `<span title="${escapeHtml(occupant.name)}">🐱</span>`; }).join("")}
-        </span>
-      </button>`;
-  }
-
-  function renderBoard(player) {
-    const movableIds = state.hasRolled && state.movementRemaining > 0
-      ? rules.accessibleRooms(player, state, rooms)
-      : [];
-    const roomCells = [];
-    for (let y = 0; y < 3; y += 1) {
-      for (let x = 0; x < 5; x += 1) {
-        roomCells.push(renderRoom(rooms.find(function (room) { return room.x === x && room.y === y; }), player, movableIds));
-      }
-    }
-    const mobileRooms = rooms.map(function (room) {
-      const isCurrent = player.roomId === room.id;
-      const isAvailable = movableIds.indexOf(room.id) !== -1;
-      if (!isCurrent && !isAvailable) return "";
-      const status = isCurrent ? "📍 Tu es ici" : "✅ Tu peux entrer";
-      const label = `${room.name}. ${isCurrent ? "Tu es ici" : "Tu peux entrer dans cette salle"}.`;
-      return `
-        <button class="mobile-room ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""}"
-          type="button" style="${roomStyle()}" data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
-          <span class="mobile-room-art" style="${roomStyle()}" aria-hidden="true">
-            <span class="room-decoration decor-${room.kind}"></span>
-            <span class="mobile-room-icon">${room.icon}</span>
-          </span>
-          <span class="mobile-room-copy"><strong>${escapeHtml(room.name)}</strong><small>${status}</small></span>
-          <span class="mobile-room-action" aria-hidden="true">${isAvailable ? "➡️" : ""}</span>
-        </button>`;
-    }).join("");
-    return `
-      <section class="board-card" aria-labelledby="board-title">
-        <div class="board-heading">
-          <div><p class="eyebrow">Donjon dans l'arbre à chat</p><h2 id="board-title">Où aller ?</h2></div>
-          <p class="desktop-map-hint">${state.bossDefeated ? "La sortie est ouverte !" : "Trouve le Roi des Souris"}</p>
-        </div>
-        <div class="board-grid" aria-label="Plateau du donjon">${roomCells.join("")}</div>
-        <div class="mobile-route">
-          <p class="mobile-route-hint">${state.winner ? "Bravo ! Le royaume est sauvé."
-            : state.hasRolled && state.movementRemaining > 0
-            ? `Choisis une salle pour avancer (${state.movementRemaining} pas restant${state.movementRemaining === 1 ? "" : "s"}).`
-            : state.hasRolled ? "Tu as fini tes déplacements. Termine ton tour !"
-              : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
-                : "Lance le dé pour découvrir où tu peux aller."}</p>
-          <div class="mobile-room-list">${mobileRooms}</div>
-        </div>
-        <div class="map-legend" aria-label="Légende">
-          <span class="legend-chip">📚 Défi</span><span class="legend-chip">⚔️ Combat</span>
-          <span class="legend-chip">🛍️ Boutique</span><span class="legend-chip">📜 Quête</span>
-          <span class="legend-chip">🧶 Récompense</span><span class="legend-chip">🏆 Sortie</span>
-        </div>
-      </section>`;
-  }
-
-  function renderPlayerRow(player, index) {
-    return `
-      <div class="player-row ${index === state.currentPlayer ? "active" : ""}">
-        <img src="${player.image}" alt="" loading="lazy">
-        <strong>${escapeHtml(player.name)}</strong>
-        <span>Niv. ${player.level || 1} · ${player.hp}/${player.maxHp} PV · ${player.gold} 💰</span>
-      </div>`;
-  }
-
-  function renderItemActions(player) {
-    return items.filter(function (item) { return item.effect === "heal" && inventoryCount(player, item.id) > 0; })
-      .map(function (item) {
-        const canUse = player.hp < player.maxHp;
-        return `<button class="btn btn-small" type="button" data-action="use-item" data-item="${item.id}" ${canUse ? "" : "disabled"}>${item.icon} ${escapeHtml(item.name)} ×${inventoryCount(player, item.id)}</button>`;
-      }).join("");
-  }
-
-  function turnStatus(player) {
-    return state.winner
-      ? "La partie est terminée."
-      : state.challenge
-        ? "Résous le défi affiché pour continuer."
-        : state.hasRolled
-          ? state.movementRemaining > 0
-            ? `Dé ${state.lastRoll} : choisis une porte ouverte. Pas restants : ${state.movementRemaining}.`
-            : "Tes déplacements sont terminés. Termine ton tour."
-          : player.turnsLost > 0
-            ? "Ce tour est perdu après le combat. Termine-le pour passer au suivant."
-            : "À toi de jouer : lance le dé pour avancer.";
-  }
-
-  function renderMobileDock(player) {
-    return `
-      <nav class="mobile-dock" aria-label="Actions du tour">
-        <p class="mobile-dock-message">${escapeHtml(turnStatus(player))}</p>
-        <div class="mobile-dock-actions">
-          <button class="btn btn-primary" type="button" data-action="roll" ${state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>🎲 Lancer le dé</button>
-          <button class="btn btn-green" type="button" data-action="end-turn" ${!state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>Finir mon tour</button>
-        </div>
-        <div class="mobile-dock-items">${renderItemActions(player)}</div>
-      </nav>`;
-  }
-
-  function renderSidebar(player) {
-    const room = roomById(player.roomId);
-    const status = turnStatus(player);
-    return `
-      <aside class="sidebar">
-        <section class="sidebar-card" data-mobile-section="cat">
-          <div class="turn-bar"><strong>Tour ${state.turnNumber}</strong><span class="dice-display" aria-label="${state.lastRoll ? "Dernier lancer : " + state.lastRoll : "Dé"}">${state.lastRoll || "🎲"}</span></div>
-          <div class="active-player">
-            <img src="${player.image}" alt="Portrait de ${escapeHtml(player.name)}">
-            <div><h3>${escapeHtml(player.name)}</h3><p>${escapeHtml(room.name)}</p></div>
-          </div>
-          <div class="stat-line"><span>❤️ Points de vie</span><span>${player.hp} / ${player.maxHp}</span></div>
-          <div class="meter" role="progressbar" aria-label="Points de vie" aria-valuenow="${player.hp}" aria-valuemin="0" aria-valuemax="${player.maxHp}"><div class="meter-fill" style="width:${Math.max(0, player.hp / player.maxHp * 100)}%"></div></div>
-          <div class="stat-line"><span>💰 Pièces d'or</span><span>${player.gold}</span></div>
-          <div class="meter" role="progressbar" aria-label="Pièces d'or" aria-valuenow="${player.gold}" aria-valuemin="0" aria-valuemax="250"><div class="meter-fill gold-fill" style="width:${Math.min(100, player.gold / 250 * 100)}%"></div></div>
-          <p class="turn-message" id="turn-message">${status}</p>
-          <div class="turn-controls">
-            <button class="btn btn-primary" type="button" data-action="roll" ${state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>🎲 Lancer le dé</button>
-            <button class="btn btn-green" type="button" data-action="end-turn" ${!state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>Terminer le tour</button>
-            ${renderItemActions(player)}
-          </div>
-        </section>
-        <section class="sidebar-card" data-mobile-section="team"><h2>Équipe</h2><div class="player-list">${state.players.map(renderPlayerRow).join("")}</div></section>
-        <section class="sidebar-card" data-mobile-section="items">
-          <h2>Badges & objets</h2>
-          <div class="badge-list">${player.badges.length ? player.badges.map(function (name) { return `<span class="badge-chip">🏅 ${escapeHtml(name)}</span>`; }).join("") : '<span class="hint">Aucun badge pour le moment.</span>'}</div>
-          <div class="inventory-list">${Object.keys(player.inventory).filter(function (itemId) { return player.inventory[itemId] > 0; }).map(function (itemId) {
-            const item = items.find(function (candidate) { return candidate.id === itemId; });
-            return item ? `<span class="inventory-chip">${item.icon} ${escapeHtml(item.name)} ×${player.inventory[itemId]}</span>` : `<span class="inventory-chip">👑 Couronne légendaire</span>`;
-          }).join("")}</div>
-        </section>
-        <section class="sidebar-card log-card" data-mobile-section="journal"><h2>Journal d'aventure</h2><ul class="log-list">${state.log.slice(-12).reverse().map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul></section>
-      </aside>`;
-  }
-
-  function renderGame() {
-    const player = currentPlayer();
-    const mobileTabs = [
-      { id: "map", label: "Carte", icon: "🗺️" },
-      { id: "cat", label: "Chaton", icon: "🐱" },
-      { id: "team", label: "Équipe", icon: "👥" },
-      { id: "items", label: "Sac", icon: "🎒" },
-      { id: "journal", label: "Journal", icon: "📜" }
-    ];
-    app.innerHTML = `
-      <div class="game-header">
-        <div><p class="eyebrow">La grande aventure commence</p><h1><span class="desktop-game-title">Donjon dans l'Arbre à Chat</span><span class="mobile-game-title">L'Arbre à Chat</span></h1></div>
-        <div class="game-actions">
-          <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${mobileMenuOpen}">☰ Menu</button>
-          <div class="game-action-menu ${mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
-            <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
-            <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
-          </div>
-        </div>
-      </div>
-      <div class="game-layout" data-mobile-view="${mobileView}">${renderBoard(player)}${renderSidebar(player)}</div>
-      <div class="mobile-bottom-menu">
-        ${renderMobileDock(player)}
-        <nav class="mobile-nav" aria-label="Pages de la partie">
-          ${mobileTabs.map(function (tab) {
-            const active = mobileView === tab.id;
-            return `<button class="mobile-nav-button ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}">
-              <span aria-hidden="true">${tab.icon}</span><small>${tab.label}</small>
-            </button>`;
-          }).join("")}
-        </nav>
-      </div>
-      ${state.challenge ? renderChallenge() : ""}
-      ${state.winner ? renderWinner() : ""}`;
-  }
-
-  function modalFrame(title, description, body, wide, closeable) {
-    return `
-      <div class="modal-backdrop" role="presentation">
-        <section class="modal-card ${wide ? "wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <div class="modal-top">
-            <div><p class="eyebrow">À toi de jouer, ${escapeHtml(currentPlayer().name)}</p><h2 id="modal-title">${title}</h2><p>${description}</p></div>
-            ${closeable === false ? "" : '<button class="close-button" type="button" data-action="close-modal" aria-label="Fermer le défi">×</button>'}
-          </div>
-          ${body}
-        </section>
-      </div>`;
-  }
-
-  function renderAnswerForm(question, actionLabel) {
-    return `
-      <div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p><p class="question-label">Écris le résultat de la multiplication</p></div>
-      <form class="answer-form" data-answer-form>
-        <label class="sr-only" for="math-answer">Ta réponse</label>
-        <input class="input" id="math-answer" name="answer" type="number" inputmode="numeric" step="1" autocomplete="off" required autofocus>
-        <button class="btn btn-primary" type="submit">${actionLabel}</button>
-      </form>`;
-  }
-
-  function renderCountdown(challenge) {
-    if (!challenge.deadline || !challenge.duration) return "";
-    const remaining = Math.max(0, challenge.deadline - Date.now());
-    const percent = Math.max(0, Math.min(100, remaining / challenge.duration * 100));
-    const seconds = Math.ceil(remaining / 1000);
-    return `<div class="countdown" aria-label="${seconds} secondes restantes">
-      <div class="meter"><div class="meter-fill ${seconds <= 5 ? "urgent" : ""}" data-timer-fill style="width:${percent}%"></div></div>
-      <strong data-timer-text>${seconds}s</strong>
-    </div>`;
-  }
-
-  function renderChallenge() {
-    const challenge = state.challenge;
-    if (challenge.kind === "quiz") {
-      return modalFrame("Défi multiplication", "Réussis pour gagner 10 pièces. Si tu te trompes, tu retournes à la salle précédente.", renderAnswerForm(challenge.question, "Vérifier"), false);
-    }
-    if (challenge.kind === "quest-pick") {
-      const buttons = Array.from({ length: 9 }, function (_, index) {
-        const table = index + 2;
-        const completed = currentPlayer().unlockedTables.indexOf(table) !== -1;
-        return `<button type="button" data-table="${table}" ${completed ? "disabled" : ""}>${completed ? "✓ " : ""}Table de ${table}</button>`;
-      }).join("");
-      return modalFrame("Le test des tables", "Choisis une table. Il faut réussir au moins 4 calculs sur 5 pour gagner son badge et sa récompense.", `<div class="table-select-grid">${buttons}</div>`, true);
-    }
-    if (challenge.kind === "quest-test") {
-      const question = challenge.questions[challenge.index];
-      const body = `<p class="turn-message">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${renderAnswerForm(question, "Répondre")}`;
-      return modalFrame("Épreuve de la table de " + challenge.table, "Atteins 4 bonnes réponses sur 5 pour décrocher un badge.", body, false);
-    }
-    if (challenge.kind === "shop") {
-      if (!challenge.itemId) {
-        const player = currentPlayer();
-        return modalFrame("La Boutique à Poissons", "Réussis le marchandage pour payer le prix affiché. En cas d'erreur, un supplément de 1d6 × le prix est ajouté.", `
-          <div class="shop-grid">${items.map(function (item) {
-            const price = Math.floor(item.price * (1 - playerDiscount(player)));
-            return `<button class="shop-item" type="button" data-shop-item="${item.id}" ${player.gold < price ? "disabled" : ""}>
-              <span class="shop-icon">${item.icon}</span><strong>${escapeHtml(item.name)} · ${price} 💰</strong><span>${escapeHtml(item.description)}</span>
-            </button>`;
-          }).join("")}</div><p class="hint">Tu as ${player.gold} pièces. Les objets de soin s'utilisent depuis ta fiche de chaton.</p>`, true);
-      }
-      const item = items.find(function (entry) { return entry.id === challenge.itemId; });
-      return modalFrame("Marchandage : " + escapeHtml(item.name), `Prix fixe : ${challenge.price} pièces. Ta réponse détermine le prix final.`, renderCountdown(challenge) + renderAnswerForm(challenge.question, "Négocier"), false);
-    }
-    if (challenge.kind === "combat") {
-      const fight = state.combat;
-      if (!fight) return "";
-      const player = currentPlayer();
-      const enemy = fight.enemy;
-      const damage = fight.attack.total * fight.critical;
-      const rerollButton = hasBadge(player, 4) && !player.rerollUsed
-        ? `<button class="btn btn-small btn-blue" type="button" data-action="reroll-attack">🎲 Relancer un dé d'attaque</button>` : "";
-      const healButtons = renderItemActions(player);
-      return modalFrame("Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Calcule les dégâts de ton attaque.`, `
-        <div class="fight-stats">
-          <div class="fight-stat"><strong>${enemy.icon} ${escapeHtml(enemy.name)}</strong><span>${enemy.hp} / ${enemy.maxHp} PV</span><div class="meter"><div class="meter-fill" style="width:${Math.max(0, enemy.hp / enemy.maxHp * 100)}%"></div></div></div>
-          <div class="fight-stat"><strong>🐱 ${escapeHtml(player.name)}</strong><span>${player.hp} / ${player.maxHp} PV</span><div class="meter"><div class="meter-fill" style="width:${Math.max(0, player.hp / player.maxHp * 100)}%"></div></div></div>
-        </div>
-        ${renderCountdown(fight)}
-        <p class="turn-message">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ${fight.critical} · À calculer : ${fight.attack.total} × ${fight.critical}</p>
-        <div class="button-row" style="margin-top:10px">${rerollButton}${healButtons}</div>
-        ${renderAnswerForm({ left: fight.attack.total, right: fight.critical }, "Infliger les dégâts")}`, false, false);
-    }
-    return "";
-  }
-
-  function renderWinner() {
-    const winner = state.players.find(function (player) { return player.id === state.winner; });
-    return `
-      <div class="modal-backdrop">
-        <section class="modal-card winner-card" role="dialog" aria-modal="true" aria-labelledby="winner-title">
-          <div class="winner-icon" aria-hidden="true">🏆</div>
-          <p class="eyebrow">Le royaume est sauvé</p>
-          <h2 id="winner-title">${escapeHtml(winner.name)} a retrouvé la sortie !</h2>
-          <p>Le Roi des Souris est vaincu et les pelotes sont de retour. Bravo à toute l'équipe !</p>
-          <button class="btn btn-primary" type="button" data-action="new-game">Rejouer</button>
-        </section>
-      </div>`;
+  function createViewContext() {
+    return {
+      setup: setup,
+      state: state,
+      characters: characters,
+      rooms: rooms,
+      items: items,
+      enemies: enemies,
+      badges: badges,
+      rules: rules,
+      common: views.common,
+      mobileView: mobileView,
+      mobileMenuOpen: mobileMenuOpen,
+      hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
+      currentPlayer: currentPlayer,
+      roomById: roomById,
+      inventoryCount: inventoryCount,
+      equippedCount: equippedCount,
+      hasBadge: hasBadge,
+      playerDiscount: playerDiscount
+    };
   }
 
   function render() {
-    if (setup.view === "setup" || !state) renderSetup();
-    else renderGame();
+    app.innerHTML = views.game(createViewContext());
+    app.classList.toggle("village-mode", Boolean(state && state.area === "village"));
     persist();
     syncTimer();
     const focusTarget = app.querySelector('[autofocus]');
@@ -842,6 +505,32 @@
         mobileMenuOpen = false;
         render();
         window.scrollTo(0, 0);
+      } else if (action === "enter-dungeon") {
+        if (!state.challenge && !state.winner) {
+          state.area = "dungeon";
+          mobileView = "map";
+          logMessage(currentPlayer().name + " part explorer le donjon.");
+          render();
+          announce("Le donjon t'attend. Tu reprends ton aventure là où tu l'avais laissée.");
+        }
+      } else if (action === "return-village") {
+        if (state.area === "dungeon" && !state.challenge && !state.winner) {
+          state.area = "village";
+          mobileMenuOpen = false;
+          logMessage(currentPlayer().name + " retourne au village. Sa progression est conservée.");
+          render();
+          announce("De retour au village. Ta progression est conservée.");
+        }
+      } else if (action === "village-shop") {
+        if (state.area === "village" && !state.challenge && !state.winner) {
+          state.challenge = { kind: "shop", itemId: null, shopName: "La Boutique du village" };
+          render();
+        }
+      } else if (action === "village-quests") {
+        if (state.area === "village" && !state.challenge && !state.winner) {
+          state.challenge = { kind: "quest-pick" };
+          render();
+        }
       } else if (action === "roll") rollMovement();
       else if (action === "end-turn") finishTurn();
       else if (action === "close-modal") closeChallenge();
@@ -894,7 +583,7 @@
   function handleChange(event) {
     if (event.target.id === "player-count") {
       setup.count = Number(event.target.value);
-      renderSetup();
+      render();
       return;
     }
     if (event.target.matches("[data-character-slot]")) {

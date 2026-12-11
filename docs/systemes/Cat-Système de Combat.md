@@ -3,6 +3,8 @@ Système de Combat : Les Aventures des Chatons Multiplicateurs
 Système de Combat
 Un mélange de stratégie, de calcul mental et de chance pour des duels épiques entre chatons et ennemis !
 ________________________________________
+> **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu.
+
 1. Préparation au Combat
 •	Déclenchement : Un combat commence quand un joueur tombe sur une case "Défi" ou rencontre un ennemi (souris, chien, boss).
 •	Matériel nécessaire :
@@ -23,8 +25,8 @@ o	Exemple : 3 → Multiplicateur = 3.
 3.	Calcul des dégâts :
 o	Dégâts = (Somme des dés d’attaque) × (Dé de critique).
 o	Exemple : 11 × 3 = 33 PV infligés.
-4.	Timer :
-o	Le joueur a 30 secondes pour calculer les dégâts.
+4.	Timer (si le chrono facultatif est activé) :
+o	Le joueur a 30 secondes pour calculer les dégâts. Sans chrono, il n'y a pas de limite de temps.
 o	Réussite : Les dégâts sont appliqués normalement.
 o	Échec : Les dégâts sont divisés par 2 (arrondi à l’entier supérieur).
 ________________________________________
@@ -41,8 +43,8 @@ o	Le chaton est vaincu (PV ≤ 0) → Le joueur perd un tour et retourne à la c
 ________________________________________
 
 
-3. Compétences Spéciales
-Chaque chaton peut avoir 1 ou 2 compétences qui modifient les règles du combat. En voici quelques exemples :
+3. Compétences Spéciales (idées non intégrées)
+Les exemples ci-dessous ne sont pas des compétences attribuées aux chatons jouables :
 Compétence	Effet
 Griffe rapide	Relancez 1 dé d’attaque une fois par combat.
 Ronron apaisant	Demandez de l’aide à un autre joueur pour relancer le dé de critique.

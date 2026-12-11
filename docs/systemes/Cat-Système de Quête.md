@@ -3,6 +3,8 @@ Système de Quête : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
+> **État du prototype HTML :** le système de quêtes décrit ici est conceptuel et n'est pas encore implémenté. Le badge « Maître des Tables », lui, existe : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
+
 1. Introduction
 Les quêtes permettent aux joueurs de gagner des récompenses, de débloquer des zones et de faire évoluer leur chaton en maîtrisant les tables de multiplication. Chaque quête est associée à un niveau de difficulté, lié à la maîtrise d’une table spécifique (de 2 à 10).
 ________________________________________
@@ -42,7 +44,7 @@ Badge	Bonus
 Apprenti Chat	+5 PV
 Griffe Affûtée	+1 au dé de critique
 Esprit Vif	Relance un dé d’attaque une fois/partie
-Maître des Tables	-10% sur les suppléments en boutique
+Maître des Tables	-10% sur le prix affiché en boutique
 ________________________________________
 B. Récompenses Matérielles
 •	Pièces d’or : Pour acheter des objets en boutique.

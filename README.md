@@ -20,10 +20,22 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
-- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, plateau de salles, déplacements au dé, défis de multiplication, combat, quêtes, boutique et sauvegarde locale.
-- Interface optimisée pour téléphone : destinations en grandes cartes tactiles, commandes du tour fixées en bas de l'écran, fenêtres adaptées au clavier virtuel et prise en compte des zones de sécurité.
-- Les règles viennent des documents Markdown lisibles du dépôt. Le chronomètre de combat et de marchandage est activé par défaut et peut être désactivé avant la partie.
+- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combat, épreuves de tables, boutique et sauvegarde locale.
+- Depuis le village, l'équipe peut rejoindre le donjon, la boutique ou le tableau des défis. Les retours au village conservent la salle, le tour et les ressources de la partie.
+- Interface optimisée pour téléphone : menus en haut et en bas, vues séparées pour la carte, le chaton, l'équipe, le sac et le journal, commandes du tour toujours accessibles.
+- Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
+- Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/Cat-Système%20de%20Marchandage.md) et [le système de combat](docs/systemes/Cat-Système%20de%20Combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
 - Les tests de la logique de jeu s'exécutent avec `node --test tests/game.test.js`.
+
+### Organisation du code
+
+- [index.html](index.html) contient la page de base et charge les scripts dans leur ordre de dépendance.
+- [src/app.js](src/app.js) orchestre l'état de la partie, les sauvegardes, les déplacements et les actions.
+- [src/game.js](src/game.js) regroupe les règles réutilisables ; [src/data.js](src/data.js) contient les données des chatons, salles, objets et ennemis.
+- [src/views/](src/views/) contient les vues et leurs gabarits HTML : village, donjon, fiche du chaton, installation, quêtes, boutique et combat. `src/views/game.js` assemble les vues et `src/views/common.js` fournit les éléments partagés.
+- [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
+
+Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.
 
 ### Jouer sur un téléphone du même réseau
 
@@ -41,3 +53,4 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Le premier joueur qui atteint la salle de victoire après la défaite du Roi des Souris gagne la partie.
 - Après un K.-O., le chaton revient avec ses PV restaurés à la salle précédente et perd son prochain tour, afin qu'une partie solo reste jouable.
 - Les portraits existants n'étant pas accompagnés de fiches de personnages jouables, ils sont nommés « Chaton 1 » à « Chaton 8 » et ont les mêmes statistiques de départ.
+- Les chatons n'ont pas encore de compétence individuelle. Les bonus jouables proviennent actuellement des badges obtenus et des objets achetés.

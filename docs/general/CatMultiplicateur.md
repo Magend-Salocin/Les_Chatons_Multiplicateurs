@@ -1,9 +1,20 @@
+# Règles de référence du prototype HTML
+
+- Prix et marchandage : voir le [système de marchandage](../systemes/Cat-Système%20de%20Marchandage.md).
+- Le chrono est facultatif et désactivé par défaut ; s'il est activé, il dure 30 secondes en combat et 15 secondes en boutique.
+- Les chatons n'ont pas encore de compétence individuelle. Les bonus jouables viennent des badges et des objets.
+- Si le joueur ne peut pas payer le total après marchandage, l'achat est annulé sans frais.
+
+Le reste de ce document contient des idées et exemples de conception ; ils ne sont pas des règles actives s'ils ne correspondent pas aux règles de référence ci-dessus.
+
+---
+
 1. Concept de Base
 Thème : Un univers où les joueurs incarnent de jeunes chatons aventuriers. Leur mission ? Explorer un monde fantastique (une forêt, un château, une ville de chatons) en résolvant des énigmes et défis basés sur la multiplication pour avancer, gagner des récompenses (comme des poissons, des pelotes de laine, ou des accessoires pour leurs chatons), et sauver leur royaume des méchants (des chiens malicieux, des souris voleurs, etc.).
 Mécaniques principales :
 •	Déplacement : Les joueurs lancent un dé pour avancer sur un plateau illustré.
 •	Défis : À chaque case spéciale (ou après un certain nombre de tours), ils tirent une carte "défi multiplication". S’ils réussissent, ils gagnent une récompense ou évitent un piège.
-•	Rôle-playing : Chaque chaton a une compétence spéciale (ex : "Griffe rapide" pour relancer un dé, "Ronron apaisant" pour demander de l’aide à un autre joueur).
+•	Rôle-playing envisagé : chaque chaton pourrait avoir une compétence spéciale (ex : "Griffe rapide" ou "Ronron apaisant"). Les compétences individuelles ne sont pas encore intégrées au prototype.
 ________________________________________
 2. Matériel Nécessaire
 •	Plateau de jeu : Un parcours avec des cases "défi", "récompense", "piège", et "événement".
@@ -63,7 +74,7 @@ ________________________________________
 2. Gestion du Timer
 Pourquoi un timer ? Cela ajoute de la tension et encourage les joueurs à calculer rapidement, renforçant la maîtrise des tables de multiplication.
 Proposition :
-•	Durée : 30 secondes par tour de combat (ajustable selon l’âge des joueurs).
+•	Durée : 30 secondes par tour de combat lorsque le chrono facultatif est activé ; il est désactivé par défaut.
 •	Conséquences : 
 o	Si le joueur répond correctement dans le temps, les dégâts sont appliqués normalement.
 o	les dégâts des dées additionner s’appliqué.
@@ -106,7 +117,7 @@ ________________________________________
 •	Ludique : Reflète le caractère espiègle des chatons (et des marchands !).
 •	Stratégique : Le joueur peut choisir de tenter sa chance sur des objets chers ou jouer la sécurité.
 ________________________________________
-3. Variantes et Compétences
+3. Variantes et compétences envisagées (non intégrées)
 •	Compétences de chaton : 
 o	"Négociateur rusé" : Le joueur peut relancer le d6 une fois s’il échoue la multiplication.
 o	"Griffes généreuses" : Le supplément est divisé par 2 (arrondi à l’entier supérieur).
@@ -137,7 +148,7 @@ o	S’il répond 35 (échec) :
 	Prix total = 50 + 100 = 150 pièces (oups !).
 
 ________________________________________
-2. Négociation et Compétences
+2. Négociation et Compétences (variantes non intégrées)
 •	Bonus de négociation :
 o	Certains chatons peuvent avoir une compétence comme "Charme félin" : "-1 au résultat du d6" (ex : 4 → 3, donc 10 × 3 = 30 pièces).
 o	Ou "Marchand avisé" : "Relance le d6 une fois par visite en boutique".
@@ -145,7 +156,7 @@ o	Ou "Marchand avisé" : "Relance le d6 une fois par visite en boutique".
 o	Si le joueur lance un 1, le prix est doublé (ex : 10 × 2 = 20 pièces).
 o	S’il lance un 6, il obtient un rabais de 10% (arrondi à l’entier inférieur).
 ________________________________________
-3. Types de Boutiques et Objets
+3. Types de Boutiques et Objets (propositions non intégrées)
 Voici des exemples de boutiques et d’objets à vendre, avec leurs prix de base et effets :
 Boutiques et Objets
 Boutique	Objet	Prix de base	Effet
@@ -164,7 +175,7 @@ o	Pour accepter une quête, le joueur doit payer un prix symbolique (ex : lancer
 •	Quêtes aléatoires :
 o	Le joueur pioche une carte "Quête" en boutique et doit accomplir l’objectif avant de revenir pour obtenir sa récompense.
 ________________________________________
-5. Exemple de Tour en Boutique
+5. Exemple de Tour en Boutique (variante non intégrée)
 1.	Le joueur arrive à "La Boutique à Poissons" et voit une Potion de soin (prix de base : 10).
 2.	Il lance 1d6 → 3 → Prix final = 10 × 3 = 30 pièces.
 3.	S’il a la compétence "Charme félin", il soustrait 1 → Prix final = 10 × 2 = 20 pièces.
