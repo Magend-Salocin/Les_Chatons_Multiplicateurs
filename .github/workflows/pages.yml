@@ -1,13 +1,15 @@
-# Publie la partie web (moteur JavaScript, sans rien du jeu d'origine) sur GitHub Pages.
-# Ne se déclenche que si web/ ou la construction changent : notes, outils d'étude et doc n'y touchent pas.
+# Publie le jeu HTML/JavaScript statique à la racine du dépôt sur GitHub Pages.
 name: Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - 'web/**'
-      - 'outils/construire-site.mjs'
+      - 'index.html'
+      - 'styles.css'
+      - 'src/**'
+      - 'assets/**'
+      - 'tests/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,13 +30,9 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: node outils/construire-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: .
       - id: deploiement
         uses: actions/deploy-pages@v4
