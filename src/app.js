@@ -301,6 +301,7 @@
     player.previousRoomId = player.roomId;
     player.roomId = room.id;
     state.movementRemaining -= 1;
+    mobileView = "room";
     logMessage(player.name + " entre dans « " + room.name + " ».");
     const firstVisit = player.visitedRooms.indexOf(room.id) === -1;
     if (firstVisit) player.visitedRooms.push(room.id);
@@ -590,7 +591,7 @@
         const saved = loadSavedGame();
         if (saved) {
           state = saved;
-          mobileView = "map";
+          mobileView = state.area === "dungeon" ? "room" : "map";
           mobileMenuOpen = false;
           setup.view = "game";
           render();
@@ -608,7 +609,8 @@
         if (!state.challenge && !state.winner) {
           state.area = "dungeon";
           state.villageLocation = "square";
-          mobileView = "map";
+          mobileView = "room";
+          mobileMenuOpen = false;
           logMessage(currentPlayer().name + " part explorer le donjon.");
           render();
           window.scrollTo(0, 0);
@@ -749,6 +751,9 @@
   app.addEventListener("submit", handleSubmit);
   app.addEventListener("change", handleChange);
   state = loadSavedGame();
-  if (state) setup.view = "game";
+  if (state) {
+    setup.view = "game";
+    mobileView = state.area === "dungeon" ? "room" : "map";
+  }
   render();
 })();

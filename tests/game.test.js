@@ -31,6 +31,25 @@ test("room doors connect only to reciprocal doors", function () {
   assert.deepEqual(rules.connectedRooms(0, data.rooms), [1]);
 });
 
+test("each room door points to an adjacent room with a matching door", function () {
+  const directions = {
+    north: { x: 0, y: -1, opposite: "south" },
+    east: { x: 1, y: 0, opposite: "west" },
+    south: { x: 0, y: 1, opposite: "north" },
+    west: { x: -1, y: 0, opposite: "east" }
+  };
+  data.rooms.forEach(function (room) {
+    room.doors.forEach(function (direction) {
+      const offset = directions[direction];
+      const neighbor = data.rooms.find(function (candidate) {
+        return candidate.x === room.x + offset.x && candidate.y === room.y + offset.y;
+      });
+      assert.ok(neighbor, room.name + " has a " + direction + " door without an adjacent room.");
+      assert.ok(neighbor.doors.includes(offset.opposite), neighbor.name + " has no matching door.");
+    });
+  });
+});
+
 test("the victory room stays locked until the mouse king is defeated", function () {
   const player = rules.createPlayer(data.characters[0]);
   player.roomId = 6;
