@@ -2,6 +2,8 @@ Système de donjon : Les Aventures des Chatons Multiplicateurs
 Liste des 30 Cartes Modulaires : Donjon dans l'Arbre à Chat
 Chaque carte est un carré de 200x200 pixels (ou 10x10 cm), représentant une salle du donjon envahi par des souris. Les portes permettent de connecter les salles entre elles.
 ________________________________________
+> **Prototype HTML :** la carte jouable contient 11 salles en deux zones reliées. Le Jardin des Croquettes est une annexe intérieure de l'Arbre à Chat, accessible depuis le Couloir des Pelotes ; elle comprend le Sentier Moussu, le Pont de Ficelle et le Jardin des Croquettes, gardé par une Pie chapardeuse. Les décors de cette annexe sont provisoires et réutilisent l'illustration de salle existante.
+
 1. Cartes "Débutant" (Niveau 1)
 1. Concept du Plateau Modulaire
 •	Format : Chaque carte est un carré de 200x200 pixels (ou 10x10 cm si imprimé).

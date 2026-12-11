@@ -305,6 +305,8 @@
       state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rollTable()) };
     } else if (room.kind === "mouse" && player.defeatedRooms.indexOf(room.id) === -1) {
       startCombat("mouse", room.id);
+    } else if (room.kind === "magpie" && player.defeatedRooms.indexOf(room.id) === -1) {
+      startCombat("magpie", room.id);
     } else if (room.kind === "yarn" && firstVisit) {
       player.gold += 10;
       player.hp = Math.min(player.maxHp, player.hp + 10);
@@ -491,14 +493,16 @@
       state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon };
       player.gold += enemy.reward;
       gainXp(player, enemy.boss ? 50 : 10);
-      if (enemy.rewardItem === "fish") player.inventory.fish = inventoryCount(player, "fish") + 1;
+      const rewardItem = items.find(function (item) { return item.id === enemy.rewardItem; });
+      if (rewardItem) player.inventory[rewardItem.id] = inventoryCount(player, rewardItem.id) + 1;
       if (enemy.boss) {
         player.inventory.crown = 1;
         state.bossDefeated = true;
         progressQuests(player, "defeat-boss");
       }
       player.defeatedRooms.push(fight.roomId);
-      logMessage(enemy.name + " est vaincu ! " + player.name + " gagne " + enemy.reward + " pièces" + (enemy.rewardItem ? " et " + (enemy.boss ? "la couronne légendaire" : "un poisson grillé") : "") + ".");
+      const rewardDescription = enemy.boss ? "la couronne légendaire" : rewardItem ? rewardItem.name : "";
+      logMessage(enemy.name + " est vaincu ! " + player.name + " gagne " + enemy.reward + " pièces" + (rewardDescription ? " et " + rewardDescription : "") + ".");
       state.combat = null;
       state.challenge = null;
       announce(enemy.name + " est vaincu !");

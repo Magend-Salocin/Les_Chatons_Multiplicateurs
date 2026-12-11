@@ -4,7 +4,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 
 ## État actuel
 
-- Le jeu propose une aventure jouable dans un donjon de 8 salles, avec déplacements, défis de multiplication, combat, boutique, badges et sauvegarde locale.
+- Le jeu propose une aventure jouable dans 11 salles réparties entre le donjon de l'Arbre à Chat et son annexe, le Jardin des Croquettes, avec déplacements, défis de multiplication, combats, boutique, badges et sauvegarde locale.
 - L’interface mobile dispose d’un menu supérieur et d’onglets inférieurs pour afficher la carte, le chaton, l’équipe, le sac ou le journal.
 - Le village central permet d'accéder au donjon, à la boutique et au tableau des défis. Les déplacements, le tour et les ressources sont conservés lorsqu'on revient au village.
 - Le village propose trois marchands avec des inventaires séparés, en réutilisant le marchandage et les prix de référence.
@@ -12,6 +12,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 - L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
 - Le tableau du village propose trois quêtes suivies par joueur : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
 - Les combats contre la souris et le Roi des Souris incluent de courtes animations CSS d'attaque, de riposte, de soin et de victoire ; la réduction des animations est respectée.
+- Le Jardin des Croquettes ajoute trois salles connectées et une Pie chapardeuse ; ses statistiques et récompenses sont provisoires.
 
 ## Étapes à réaliser
 
@@ -23,13 +24,14 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection, la fiche et l'équipe. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
 | **P4 — terminé** | Ajouter des quêtes suivies | Tableau au village, trois missions suivies par joueur, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
 | **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
-| **P6** | Étendre les zones et le contenu | Ajouter progressivement de nouvelles zones, salles et ennemis, puis relier le village à une aventure plus vaste. | La structure et les tests peuvent être développés en autonomie. Les nouveaux visuels et l’équilibrage demanderont une validation. |
+| **P6 — terminé** | Étendre les zones et le contenu | Ajouter une zone annexe, ses salles et un nouvel ennemi sans modifier la victoire finale. | Terminé : le Jardin des Croquettes ajoute trois salles accessibles depuis le Couloir des Pelotes et une Pie chapardeuse. Les visuels restent des placeholders et les statistiques sont provisoires, à valider en jeu. |
 | **P7** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Les tests automatisés et vérifications techniques sont autonomes. Les essais avec des enfants et la validation de la difficulté nécessitent des testeurs humains. |
 
 ## Points à valider
 
 1. **Quêtes** : valider ou ajuster les récompenses provisoires et les objectifs après essais de jeu.
 2. **Direction artistique** : les ressources déjà présentes suffisent-elles pour le village, ou faut-il créer de nouvelles illustrations ?
+3. **Équilibrage** : vérifier en partie la difficulté et la récompense de la Pie chapardeuse.
 
 ## Ce qui peut être lancé en autonomie
 
@@ -45,7 +47,8 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 4. ✅ Donner une identité provisoire aux chatons, avec des métiers cosmétiques.
 5. ✅ Ajouter les quêtes suivies.
 6. ✅ Ajouter des animations de combat.
-7. Étendre les zones et le contenu, puis tester l’ensemble avant diffusion.
+7. ✅ Ajouter une zone annexe et un nouvel ennemi.
+8. Tester l’ensemble et corriger les problèmes avant diffusion.
 
 ## Références du projet
 

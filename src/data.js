@@ -20,11 +20,14 @@
     { id: 0, name: "Entrée de l'Arbre", x: 0, y: 0, doors: ["east"], icon: "🌳", kind: "start", description: "Des traces de pattes mènent dans l'arbre à chat." },
     { id: 1, name: "Salle des Griffoirs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🪵", kind: "quiz", description: "Réponds au défi de multiplication pour gagner des pièces." },
     { id: 2, name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", description: "Une souris voleuse garde les sacs de croquettes." },
-    { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east"], icon: "🧶", kind: "yarn", description: "Des pelotes colorées sont éparpillées dans le passage." },
-    { id: 4, name: "Boutique à Poissons", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐟", kind: "shop", description: "Marchande avec malice pour acheter un objet utile." },
-    { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
+    { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east", "south"], icon: "🧶", kind: "yarn", description: "Des pelotes colorées sont éparpillées dans le passage." },
+    { id: 4, name: "Boutique à Poissons", x: 2, y: 1, doors: ["north", "west", "east", "south"], icon: "🐟", kind: "shop", description: "Marchande avec malice pour acheter un objet utile." },
+    { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north", "south"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
     { id: 6, name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", description: "Le Roi des Souris protège la sortie du donjon." },
-    { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" }
+    { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" },
+    { id: 8, name: "Sentier Moussu", x: 1, y: 2, doors: ["north", "east"], icon: "🌿", kind: "clearing", zone: "Jardin des Croquettes", description: "Un petit sentier mène derrière les réserves de l'arbre." },
+    { id: 9, name: "Pont de Ficelle", x: 2, y: 2, doors: ["north", "west", "east"], icon: "🪢", kind: "bridge", zone: "Jardin des Croquettes", description: "Un pont de ficelle relie les deux coins du jardin." },
+    { id: 10, name: "Jardin des Croquettes", x: 3, y: 2, doors: ["north", "west"], icon: "🐦", kind: "magpie", zone: "Jardin des Croquettes", description: "Une pie chapardeuse garde son tas de croquettes." }
   ];
 
   const items = [
@@ -50,6 +53,7 @@
 
   const enemies = {
     mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", boss: false },
+    magpie: { name: "Pie chapardeuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 20, rewardItem: "yarn", icon: "🐦", boss: false },
     boss: { name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 100, rewardItem: "crown", icon: "👑", boss: true }
   };
 

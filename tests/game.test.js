@@ -40,6 +40,35 @@ test("the victory room stays locked until the mouse king is defeated", function 
   assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5, 7]);
 });
 
+test("the croquette garden is connected to the existing dungeon", function () {
+  const gardenRooms = data.rooms.filter(function (room) { return room.zone === "Jardin des Croquettes"; });
+  assert.deepEqual(gardenRooms.map(function (room) { return room.id; }), [8, 9, 10]);
+  assert.ok(rules.connectedRooms(3, data.rooms).includes(8));
+  assert.ok(rules.connectedRooms(8, data.rooms).includes(9));
+  assert.ok(rules.connectedRooms(9, data.rooms).includes(10));
+  assert.ok(rules.connectedRooms(10, data.rooms).includes(5));
+
+  const reachable = new Set([0]);
+  const queue = [0];
+  while (queue.length) {
+    rules.connectedRooms(queue.shift(), data.rooms).forEach(function (roomId) {
+      if (!reachable.has(roomId)) {
+        reachable.add(roomId);
+        queue.push(roomId);
+      }
+    });
+  }
+  assert.equal(reachable.size, data.rooms.length);
+});
+
+test("the garden magpie awards a valid healing item", function () {
+  const magpie = data.enemies.magpie;
+  assert.equal(magpie.hp, 50);
+  assert.equal(rules.rollEnemyAttack(magpie, function () { return 0; }), 11);
+  assert.equal(magpie.reward, 20);
+  assert.ok(data.items.some(function (item) { return item.id === magpie.rewardItem; }));
+});
+
 test("attack rolls keep the configured number of dice", function () {
   const attack = rules.rollAttack(function () { return 0.5; }, 1);
   assert.equal(attack.dice.length, 4);

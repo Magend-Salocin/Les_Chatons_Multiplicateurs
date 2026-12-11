@@ -37,6 +37,7 @@
 
   function renderBoard(ctx, player) {
     const state = ctx.state;
+    const currentRoom = ctx.roomById(player.roomId);
     const movableIds = state.hasRolled && state.movementRemaining > 0
       ? ctx.rules.accessibleRooms(player, state, ctx.rooms)
       : [];
@@ -66,7 +67,7 @@
     return `
       <section class="board-card" aria-labelledby="board-title">
         <div class="board-heading">
-          <div><p class="eyebrow">Donjon dans l'arbre à chat</p><h2 id="board-title">Où aller ?</h2></div>
+          <div><p class="eyebrow">${escapeHtml(currentRoom && currentRoom.zone ? currentRoom.zone : "Donjon dans l'arbre à chat")}</p><h2 id="board-title">Où aller ?</h2></div>
           <p class="desktop-map-hint">${state.bossDefeated ? "La sortie est ouverte !" : "Trouve le Roi des Souris"}</p>
         </div>
         <div class="board-grid" aria-label="Plateau du donjon">${roomCells.join("")}</div>

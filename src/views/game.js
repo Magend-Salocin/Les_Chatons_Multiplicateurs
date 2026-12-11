@@ -19,10 +19,12 @@
   views.game = function (ctx) {
     if (ctx.setup.view === "setup" || !ctx.state) return views.setup(ctx);
     const player = ctx.currentPlayer();
+    const currentRoom = ctx.roomById(player.roomId);
+    const currentZone = currentRoom && currentRoom.zone;
     const header = ctx.common.renderGameHeader(
       ctx,
-      ctx.state.area === "village" ? "Village des Chatons" : "Donjon dans l'Arbre à Chat",
-      ctx.state.area === "village" ? "Village" : "Donjon"
+      ctx.state.area === "village" ? "Village des Chatons" : currentZone || "Donjon dans l'Arbre à Chat",
+      ctx.state.area === "village" ? "Village" : currentZone ? "Jardin" : "Donjon"
     );
     const main = ctx.state.area === "village"
       ? views.village(ctx, player)
