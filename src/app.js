@@ -9,6 +9,8 @@
   const setup = { count: 1, characters: characters.slice(0, 4), view: "setup" };
   let state = null;
   let timerInterval = null;
+  let mobileView = "map";
+  let mobileMenuOpen = false;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function (character) {
@@ -107,6 +109,8 @@
       turnNumber: 1,
       timedMode: document.getElementById("timed-mode").checked
     };
+    mobileView = "map";
+    mobileMenuOpen = false;
     setup.view = "game";
     persist();
     render();
@@ -244,6 +248,7 @@
         type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};${roomStyle()}"
         data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(title)}">
         ${status ? `<span class="room-status">${status}</span>` : ""}
+        <span class="room-decoration decor-${room.kind}" aria-hidden="true"></span>
         <span class="room-icon" aria-hidden="true">${room.icon}</span>
         <span class="room-title">${escapeHtml(room.name)}</span>
         <span class="room-doors" aria-label="Portes">${room.doors.map(function (door) { return doorSymbols[door]; }).join(" ")}</span>
@@ -272,7 +277,10 @@
       return `
         <button class="mobile-room ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""}"
           type="button" style="${roomStyle()}" data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
-          <span class="mobile-room-icon" aria-hidden="true">${room.icon}</span>
+          <span class="mobile-room-art" style="${roomStyle()}" aria-hidden="true">
+            <span class="room-decoration decor-${room.kind}"></span>
+            <span class="mobile-room-icon">${room.icon}</span>
+          </span>
           <span class="mobile-room-copy"><strong>${escapeHtml(room.name)}</strong><small>${status}</small></span>
           <span class="mobile-room-action" aria-hidden="true">${isAvailable ? "➡️" : ""}</span>
         </button>`;
@@ -349,7 +357,7 @@
     const status = turnStatus(player);
     return `
       <aside class="sidebar">
-        <section class="sidebar-card">
+        <section class="sidebar-card" data-mobile-section="cat">
           <div class="turn-bar"><strong>Tour ${state.turnNumber}</strong><span class="dice-display" aria-label="${state.lastRoll ? "Dernier lancer : " + state.lastRoll : "Dé"}">${state.lastRoll || "🎲"}</span></div>
           <div class="active-player">
             <img src="${player.image}" alt="Portrait de ${escapeHtml(player.name)}">
@@ -366,8 +374,8 @@
             ${renderItemActions(player)}
           </div>
         </section>
-        <section class="sidebar-card"><h2>Équipe</h2><div class="player-list">${state.players.map(renderPlayerRow).join("")}</div></section>
-        <section class="sidebar-card">
+        <section class="sidebar-card" data-mobile-section="team"><h2>Équipe</h2><div class="player-list">${state.players.map(renderPlayerRow).join("")}</div></section>
+        <section class="sidebar-card" data-mobile-section="items">
           <h2>Badges & objets</h2>
           <div class="badge-list">${player.badges.length ? player.badges.map(function (name) { return `<span class="badge-chip">🏅 ${escapeHtml(name)}</span>`; }).join("") : '<span class="hint">Aucun badge pour le moment.</span>'}</div>
           <div class="inventory-list">${Object.keys(player.inventory).filter(function (itemId) { return player.inventory[itemId] > 0; }).map(function (itemId) {
@@ -375,22 +383,42 @@
             return item ? `<span class="inventory-chip">${item.icon} ${escapeHtml(item.name)} ×${player.inventory[itemId]}</span>` : `<span class="inventory-chip">👑 Couronne légendaire</span>`;
           }).join("")}</div>
         </section>
-        <section class="sidebar-card log-card"><h2>Journal d'aventure</h2><ul class="log-list">${state.log.slice(-12).reverse().map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul></section>
+        <section class="sidebar-card log-card" data-mobile-section="journal"><h2>Journal d'aventure</h2><ul class="log-list">${state.log.slice(-12).reverse().map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul></section>
       </aside>`;
   }
 
   function renderGame() {
     const player = currentPlayer();
+    const mobileTabs = [
+      { id: "map", label: "Carte", icon: "🗺️" },
+      { id: "cat", label: "Chaton", icon: "🐱" },
+      { id: "team", label: "Équipe", icon: "👥" },
+      { id: "items", label: "Sac", icon: "🎒" },
+      { id: "journal", label: "Journal", icon: "📜" }
+    ];
     app.innerHTML = `
       <div class="game-header">
-        <div><p class="eyebrow">La grande aventure commence</p><h1>Donjon dans l'Arbre à Chat</h1></div>
+        <div><p class="eyebrow">La grande aventure commence</p><h1><span class="desktop-game-title">Donjon dans l'Arbre à Chat</span><span class="mobile-game-title">L'Arbre à Chat</span></h1></div>
         <div class="game-actions">
-          <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
-          <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
+          <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${mobileMenuOpen}">☰ Menu</button>
+          <div class="game-action-menu ${mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
+            <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
+            <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
+          </div>
         </div>
       </div>
-      <div class="game-layout">${renderBoard(player)}${renderSidebar(player)}</div>
-      ${renderMobileDock(player)}
+      <div class="game-layout" data-mobile-view="${mobileView}">${renderBoard(player)}${renderSidebar(player)}</div>
+      <div class="mobile-bottom-menu">
+        ${renderMobileDock(player)}
+        <nav class="mobile-nav" aria-label="Pages de la partie">
+          ${mobileTabs.map(function (tab) {
+            const active = mobileView === tab.id;
+            return `<button class="mobile-nav-button ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}">
+              <span aria-hidden="true">${tab.icon}</span><small>${tab.label}</small>
+            </button>`;
+          }).join("")}
+        </nav>
+      </div>
       ${state.challenge ? renderChallenge() : ""}
       ${state.winner ? renderWinner() : ""}`;
   }
@@ -801,19 +829,35 @@
         const saved = loadSavedGame();
         if (saved) {
           state = saved;
+          mobileView = "map";
+          mobileMenuOpen = false;
           setup.view = "game";
           render();
         }
+      } else if (action === "mobile-menu") {
+        mobileMenuOpen = !mobileMenuOpen;
+        render();
+      } else if (action === "mobile-view") {
+        mobileView = actionButton.dataset.view;
+        mobileMenuOpen = false;
+        render();
+        window.scrollTo(0, 0);
       } else if (action === "roll") rollMovement();
       else if (action === "end-turn") finishTurn();
       else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
-      else if (action === "save") { persist(); exportSave(); }
+      else if (action === "save") {
+        mobileMenuOpen = false;
+        render();
+        exportSave();
+      }
       else if (action === "new-game") {
         if (window.confirm("Commencer une nouvelle partie ? La sauvegarde actuelle sera remplacée.")) {
           window.localStorage.removeItem(SAVE_KEY);
           state = null;
+          mobileView = "map";
+          mobileMenuOpen = false;
           setup.view = "setup";
           render();
         }
