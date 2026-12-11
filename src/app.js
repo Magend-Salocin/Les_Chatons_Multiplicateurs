@@ -118,26 +118,7 @@
       const saved = window.localStorage.getItem(SAVE_KEY);
       if (!saved) return null;
       const parsed = JSON.parse(saved);
-      if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.players) || !parsed.players.length) return null;
-      if (!parsed.players.every(function (player) {
-        return typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
-      })) return null;
-      parsed.players.forEach(function (player) {
-        if (!Array.isArray(player.activeQuests)) player.activeQuests = [];
-        if (!Array.isArray(player.completedQuests)) player.completedQuests = [];
-        const character = characters.find(function (entry) { return entry.id === player.id; });
-        if (character) {
-          player.jobName = character.jobName;
-          player.jobImage = character.jobImage;
-          player.jobDescription = character.jobDescription;
-        }
-      });
-      if (parsed.area !== undefined && parsed.area !== "village" && parsed.area !== "dungeon") return null;
-      if (!parsed.area) parsed.area = "dungeon";
-      if (parsed.challenge && parsed.challenge.kind === "shop" && !parsed.challenge.shopId) {
-        parsed.challenge.shopId = "fishmonger";
-      }
-      return parsed;
+      return rules.normalizeSavedGame(parsed, characters);
     } catch (error) {
       console.warn("La sauvegarde existante est illisible.", error);
       return null;

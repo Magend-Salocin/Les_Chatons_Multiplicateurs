@@ -27,7 +27,8 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
 - Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/Cat-Système%20de%20Marchandage.md) et [le système de combat](docs/systemes/Cat-Système%20de%20Combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
-- Les tests de la logique de jeu s'exécutent avec `node --test tests/game.test.js`.
+- Les tests de la logique de jeu s'exécutent avec `node --test tests/game.test.js` ; ils couvrent notamment les règles, la carte et la compatibilité des sauvegardes.
+- Avant diffusion, il reste à tester sur un téléphone réel et à valider la difficulté et l'expérience auprès de testeurs humains.
 
 ### Organisation du code
 

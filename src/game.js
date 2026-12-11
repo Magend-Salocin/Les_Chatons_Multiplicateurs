@@ -105,6 +105,33 @@
     return { activeQuests: updated, becameReady: becameReady };
   }
 
+  function normalizeSavedGame(saved, characters) {
+    if (!saved || saved.version !== 1 || !Array.isArray(saved.players) || !saved.players.length) return null;
+    if (!saved.players.every(function (player) {
+      return player && typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
+    })) return null;
+    if (saved.area !== undefined && saved.area !== "village" && saved.area !== "dungeon") return null;
+
+    const players = saved.players.map(function (player) {
+      const normalized = Object.assign({}, player);
+      if (!Array.isArray(normalized.activeQuests)) normalized.activeQuests = [];
+      if (!Array.isArray(normalized.completedQuests)) normalized.completedQuests = [];
+      const character = characters.find(function (entry) { return entry.id === normalized.id; });
+      if (character) {
+        normalized.jobName = character.jobName;
+        normalized.jobImage = character.jobImage;
+        normalized.jobDescription = character.jobDescription;
+      }
+      return normalized;
+    });
+    const normalized = Object.assign({}, saved, { players: players });
+    if (!normalized.area) normalized.area = "dungeon";
+    if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.shopId) {
+      normalized.challenge = Object.assign({}, normalized.challenge, { shopId: "fishmonger" });
+    }
+    return normalized;
+  }
+
   const api = {
     rollDie: rollDie,
     createQuestion: createQuestion,
@@ -114,7 +141,8 @@
     rollEnemyAttack: rollEnemyAttack,
     createPlayer: createPlayer,
     accessibleRooms: accessibleRooms,
-    advanceQuestProgress: advanceQuestProgress
+    advanceQuestProgress: advanceQuestProgress,
+    normalizeSavedGame: normalizeSavedGame
   };
 
   root.GameRules = api;

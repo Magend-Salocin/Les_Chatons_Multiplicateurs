@@ -40,6 +40,52 @@ test("the victory room stays locked until the mouse king is defeated", function 
   assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5, 7]);
 });
 
+test("the complete room map has unique in-bounds positions", function () {
+  const positions = new Set();
+  data.rooms.forEach(function (room) {
+    assert.ok(Number.isInteger(room.x) && room.x >= 0 && room.x < 5);
+    assert.ok(Number.isInteger(room.y) && room.y >= 0 && room.y < 3);
+    const position = room.x + "," + room.y;
+    assert.ok(!positions.has(position), "Two rooms share map position " + position + ".");
+    positions.add(position);
+  });
+  assert.equal(data.rooms.length, 11);
+});
+
+test("legacy saves receive defaults without losing saved game state", function () {
+  const legacy = {
+    version: 1,
+    players: [{ id: data.characters[0].id, hp: 80, roomId: 2 }],
+    currentPlayer: 0,
+    challenge: { kind: "shop" }
+  };
+  const normalized = rules.normalizeSavedGame(legacy, data.characters);
+  assert.equal(normalized.area, "dungeon");
+  assert.equal(normalized.players[0].hp, 80);
+  assert.equal(normalized.players[0].roomId, 2);
+  assert.equal(normalized.players[0].jobName, data.characters[0].jobName);
+  assert.deepEqual(normalized.players[0].activeQuests, []);
+  assert.deepEqual(normalized.players[0].completedQuests, []);
+  assert.equal(normalized.challenge.shopId, "fishmonger");
+  assert.equal(legacy.players[0].activeQuests, undefined);
+});
+
+test("invalid saved games are rejected without throwing", function () {
+  [
+    null,
+    {},
+    { version: 2, players: [] },
+    { version: 1, players: [] },
+    { version: 1, players: [null] },
+    { version: 1, players: [{ id: "cat-01", hp: "100", roomId: 0 }] },
+    { version: 1, players: [{ id: "cat-01", hp: 100, roomId: 1.5 }] },
+    { version: 1, area: "forest", players: [{ id: "cat-01", hp: 100, roomId: 0 }] }
+  ].forEach(function (saved) {
+    assert.doesNotThrow(function () { rules.normalizeSavedGame(saved, data.characters); });
+    assert.equal(rules.normalizeSavedGame(saved, data.characters), null);
+  });
+});
+
 test("the croquette garden is connected to the existing dungeon", function () {
   const gardenRooms = data.rooms.filter(function (room) { return room.zone === "Jardin des Croquettes"; });
   assert.deepEqual(gardenRooms.map(function (room) { return room.id; }), [8, 9, 10]);

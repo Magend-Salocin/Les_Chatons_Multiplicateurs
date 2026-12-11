@@ -25,7 +25,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P4 — terminé** | Ajouter des quêtes suivies | Tableau au village, trois missions suivies par joueur, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
 | **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
 | **P6 — terminé** | Étendre les zones et le contenu | Ajouter une zone annexe, ses salles et un nouvel ennemi sans modifier la victoire finale. | Terminé : le Jardin des Croquettes ajoute trois salles accessibles depuis le Couloir des Pelotes et une Pie chapardeuse. Les visuels restent des placeholders et les statistiques sont provisoires, à valider en jeu. |
-| **P7** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Les tests automatisés et vérifications techniques sont autonomes. Les essais avec des enfants et la validation de la difficulté nécessitent des testeurs humains. |
+| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 15 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
 
 ## Points à valider
 
@@ -48,7 +48,7 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 5. ✅ Ajouter les quêtes suivies.
 6. ✅ Ajouter des animations de combat.
 7. ✅ Ajouter une zone annexe et un nouvel ennemi.
-8. Tester l’ensemble et corriger les problèmes avant diffusion.
+8. 🧪 Vérifications techniques automatisées et parcours navigateur effectués ; faire les essais sur téléphone réel et avec des testeurs humains avant diffusion.
 
 ## Références du projet
 
