@@ -27,6 +27,7 @@
     const main = ctx.state.area === "village"
       ? views.village(ctx, player)
       : views.dungeon(ctx);
-    return `${header}${main}${renderChallenge(ctx)}${ctx.state.winner ? ctx.common.renderWinner(ctx) : ""}`;
+    const combatResult = ctx.combatAnimation === "victory" ? views.combat.renderVictory(ctx) : "";
+    return `${header}${main}${renderChallenge(ctx)}${combatResult}${ctx.state.winner ? ctx.common.renderWinner(ctx) : ""}`;
   };
 })(window);

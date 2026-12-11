@@ -11,7 +11,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 - Les 8 portraits ont chacun un métier/costume provisoire visible pendant le choix et sur la fiche du chaton ; les métiers sont cosmétiques et sans pouvoir individuel.
 - L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
 - Le tableau du village propose trois quêtes suivies par joueur : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
-- Les combats fonctionnent contre une souris et le Roi des Souris, sans animation dédiée.
+- Les combats contre la souris et le Roi des Souris incluent de courtes animations CSS d'attaque, de riposte, de soin et de victoire ; la réduction des animations est respectée.
 
 ## Étapes à réaliser
 
@@ -22,7 +22,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P2 — terminé** | Ajouter plusieurs marchands | Boutique à Poissons, Atelier de Pelotes et Armurerie des Griffes, avec inventaires distincts. Réutiliser le marchandage et les prix déjà validés. | Terminé : chaque marchand vend ses objets dédiés sans modifier les règles ni les prix retenus. |
 | **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection, la fiche et l'équipe. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
 | **P4 — terminé** | Ajouter des quêtes suivies | Tableau au village, trois missions suivies par joueur, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
-| **P5** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Les animations CSS sont autonomes avec les visuels disponibles. Des animations plus riches nécessiteraient de nouvelles poses ou illustrations. |
+| **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
 | **P6** | Étendre les zones et le contenu | Ajouter progressivement de nouvelles zones, salles et ennemis, puis relier le village à une aventure plus vaste. | La structure et les tests peuvent être développés en autonomie. Les nouveaux visuels et l’équilibrage demanderont une validation. |
 | **P7** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Les tests automatisés et vérifications techniques sont autonomes. Les essais avec des enfants et la validation de la difficulté nécessitent des testeurs humains. |
 
@@ -44,8 +44,8 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 3. ✅ Ajouter les trois marchands en réutilisant le marchandage actuel.
 4. ✅ Donner une identité provisoire aux chatons, avec des métiers cosmétiques.
 5. ✅ Ajouter les quêtes suivies.
-6. Animer les combats, puis étendre les zones et le contenu.
-7. Tester l’ensemble et corriger les problèmes avant diffusion.
+6. ✅ Ajouter des animations de combat.
+7. Étendre les zones et le contenu, puis tester l’ensemble avant diffusion.
 
 ## Références du projet
 

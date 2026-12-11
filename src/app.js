@@ -238,6 +238,8 @@
       badges: badges,
       rules: rules,
       common: views.common,
+      combatAnimation: state && state.combatAnimation,
+      combatResult: state && state.combatResult,
       mobileView: mobileView,
       mobileMenuOpen: mobileMenuOpen,
       hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
@@ -252,6 +254,10 @@
 
   function render() {
     app.innerHTML = views.game(createViewContext());
+    if (state && state.combatAnimation) {
+      state.combatAnimation = null;
+      state.combatResult = null;
+    }
     app.classList.toggle("village-mode", Boolean(state && state.area === "village"));
     persist();
     syncTimer();
@@ -335,6 +341,7 @@
       deadline: state.timedMode ? Date.now() + 30000 : null
     };
     state.challenge = { kind: "combat" };
+    state.combatAnimation = "start";
     prepareAttack();
     logMessage(enemy.name + " attaque " + currentPlayer().name + " !");
   }
@@ -480,6 +487,8 @@
     enemy.hp = Math.max(0, enemy.hp - appliedDamage);
     logMessage((answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + " : " + appliedDamage + " PV infligés à " + enemy.name + ".");
     if (enemy.hp === 0) {
+      state.combatAnimation = "victory";
+      state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon };
       player.gold += enemy.reward;
       gainXp(player, enemy.boss ? 50 : 10);
       if (enemy.rewardItem === "fish") player.inventory.fish = inventoryCount(player, "fish") + 1;
@@ -496,6 +505,8 @@
       return;
     }
     const enemyCounters = !enemy.boss || !answerCorrect;
+    state.combatAnimation = enemyCounters ? "counter" : "impact";
+    state.combatResult = { damage: appliedDamage };
     if (enemyCounters) {
       let received = rules.rollEnemyAttack(enemy);
       received = Math.max(0, received - equippedCount(player, "shield") * 5);
@@ -526,6 +537,10 @@
     const healed = Math.min(item.amount, player.maxHp - player.hp);
     player.hp += healed;
     logMessage(player.name + " utilise " + item.name + " et récupère " + healed + " PV.");
+    if (state.combat) {
+      state.combatAnimation = "healing";
+      state.combatResult = { healed: healed };
+    }
     render();
   }
 

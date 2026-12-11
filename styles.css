@@ -286,6 +286,36 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .fight-stat { border: 2px solid #bba78c; border-radius: 13px; background: #fff; padding: 10px; }
 .fight-stat strong { display: block; margin-bottom: 4px; font-size: .83rem; }
 .fight-stat span { font-size: .76rem; font-weight: 800; }
+.combat-arena { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; gap: 5px; margin: 3px 0 12px; }
+.combat-figure { position: relative; display: grid; min-width: 0; justify-items: center; gap: 4px; margin: 0; }
+.combat-avatar, .combat-enemy-avatar { display: grid; width: 68px; height: 72px; place-items: center; overflow: hidden; border: 2px solid #69553e; border-radius: 18px; background: #fff0ce; box-shadow: 0 4px 0 rgba(50,42,37,.16); }
+.combat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.combat-enemy-avatar { width: 72px; height: 72px; border-radius: 50%; background: #f7e3cf; font-size: 2.6rem; }
+.combat-figure figcaption { max-width: 100%; overflow: hidden; color: #594d40; font-size: .72rem; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.combat-clash { color: #bf6435; font-size: 1.65rem; text-align: center; }
+.combat-effect { position: absolute; z-index: 1; top: 3px; border: 2px solid #514435; border-radius: 999px; background: #fff; padding: 3px 8px; font-size: .75rem; font-weight: 1000; white-space: nowrap; }
+.combat-effect--damage { color: #a93d36; animation: combat-damage-float .8s ease-out both; }
+.combat-effect--heal { color: #26734e; animation: combat-heal-float .9s ease-out both; }
+.combat-figure--enter-player { animation: combat-enter-player .42s ease-out both; }
+.combat-figure--enter-enemy { animation: combat-enter-enemy .42s ease-out both; }
+.combat-figure--attack { animation: combat-player-attack .38s ease-in-out; }
+.combat-figure--counter { animation: combat-player-counter .55s ease-in-out; }
+.combat-figure--heal { animation: combat-player-heal .65s ease-in-out; }
+.combat-figure--hit { animation: combat-enemy-hit .42s ease-in-out; }
+.combat-victory-toast { position: fixed; z-index: 12; top: calc(12px + env(safe-area-inset-top)); left: 50%; display: grid; max-width: calc(100% - 24px); justify-items: center; gap: 2px; border: 3px solid #514435; border-radius: 18px; background: #fff0b5; padding: 10px 20px; box-shadow: 0 6px 0 rgba(50,42,37,.2); text-align: center; pointer-events: none; animation: combat-victory-pop 1.25s ease-out both; }
+.combat-victory-toast > span { font-size: 1.7rem; animation: combat-victory-icon .65s ease-out both; }
+.combat-victory-toast strong { font: 900 1.15rem/1.1 "Baloo 2", sans-serif; }
+.combat-victory-toast small { color: #594d40; font-size: .76rem; font-weight: 800; }
+@keyframes combat-enter-player { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes combat-enter-enemy { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes combat-player-attack { 35% { transform: translateX(15px) scale(1.07); } 100% { transform: translateX(0) scale(1); } }
+@keyframes combat-player-counter { 22% { transform: translateX(12px) scale(1.04); } 48% { transform: translateX(-8px) rotate(-5deg); } 72% { transform: translateX(4px) rotate(3deg); } 100% { transform: translateX(0) rotate(0); } }
+@keyframes combat-player-heal { 45% { filter: drop-shadow(0 0 12px #63b978); transform: translateY(-5px) scale(1.06); } 100% { filter: none; transform: none; } }
+@keyframes combat-enemy-hit { 20%, 60% { transform: translateX(-6px) rotate(-5deg); } 40%, 80% { transform: translateX(6px) rotate(5deg); } 100% { transform: none; } }
+@keyframes combat-victory-icon { 35% { transform: translateY(-8px) rotate(-8deg) scale(1.15); } 70% { transform: translateY(0) rotate(7deg) scale(.95); } 100% { transform: none; } }
+@keyframes combat-damage-float { from { opacity: 0; transform: translateY(12px) scale(.75); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-30px) scale(1.05); } }
+@keyframes combat-heal-float { from { opacity: 0; transform: translateY(12px) scale(.75); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-30px) scale(1.05); } }
+@keyframes combat-victory-pop { 0% { opacity: 0; transform: translate(-50%, -12px) scale(.8); } 18%, 72% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -8px) scale(.96); } }
 .table-select-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .table-select-grid button { min-height: 42px; border: 2px solid #8e7d6a; border-radius: 11px; background: white; font-weight: 900; cursor: pointer; }
 .table-select-grid button:hover { background: #ffe6a5; }
