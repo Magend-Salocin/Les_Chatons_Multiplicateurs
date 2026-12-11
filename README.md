@@ -36,6 +36,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
 
 Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.
+La place du village utilise actuellement un décor CSS et des emplacements `data-art-slot` pour le fond, le guide, le donjon, la boutique et le tableau des défis. Ces illustrations temporaires pourront être remplacées par les images finales sans refaire la navigation ; le guide flotte légèrement et respecte le réglage de réduction des animations.
 
 ### Jouer sur un téléphone du même réseau
 
