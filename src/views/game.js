@@ -9,6 +9,7 @@
     if (challenge.kind === "quiz") return views.quests.renderRoomQuiz(ctx, challenge);
     if (challenge.kind === "quest-pick") return views.quests.renderTablePicker(ctx);
     if (challenge.kind === "quest-test") return views.quests.renderTableTest(ctx, challenge);
+    if (challenge.kind === "quest-board") return views.quests.renderQuestBoard(ctx);
     if (challenge.kind === "shop-select") return views.shop.renderShopPicker(ctx);
     if (challenge.kind === "shop") return views.shop(ctx, challenge);
     if (challenge.kind === "combat") return views.combat(ctx);

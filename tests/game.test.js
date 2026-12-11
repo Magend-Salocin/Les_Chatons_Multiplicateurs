@@ -54,6 +54,37 @@ test("player defaults match the project combat rules", function () {
   assert.equal(player.roomId, 0);
   assert.equal(player.gold, 50);
   assert.equal(player.jobName, data.characters[0].jobName);
+  assert.deepEqual(player.activeQuests, []);
+  assert.deepEqual(player.completedQuests, []);
+});
+
+test("tracked quests advance only on their matching objective and stop at the target", function () {
+  const active = [
+    { id: "find-yarn", progress: 0, readyToClaim: false },
+    { id: "master-table", progress: 0, readyToClaim: false }
+  ];
+  const first = rules.advanceQuestProgress(active, "find-yarn", data.quests);
+  assert.deepEqual(first.becameReady, ["find-yarn"]);
+  assert.deepEqual(first.activeQuests, [
+    { id: "find-yarn", progress: 1, readyToClaim: true },
+    { id: "master-table", progress: 0, readyToClaim: false }
+  ]);
+  const repeated = rules.advanceQuestProgress(first.activeQuests, "find-yarn", data.quests);
+  assert.deepEqual(repeated.becameReady, []);
+  assert.deepEqual(repeated.activeQuests, first.activeQuests);
+  assert.deepEqual(active[0], { id: "find-yarn", progress: 0, readyToClaim: false });
+});
+
+test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {
+  assert.equal(new Set(data.quests.map(function (quest) { return quest.id; })).size, data.quests.length);
+  data.quests.forEach(function (quest) {
+    assert.ok(quest.name);
+    assert.ok(quest.description);
+    assert.ok(quest.target > 0);
+    assert.ok(quest.reward > 0);
+    assert.ok(quest.trigger);
+  });
+  assert.deepEqual(data.quests.map(function (quest) { return quest.trigger; }), ["find-yarn", "pass-table-test", "defeat-boss"]);
 });
 
 test("each playable kitten has a provisional cosmetic job cutout", function () {

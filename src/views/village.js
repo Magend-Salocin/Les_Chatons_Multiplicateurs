@@ -7,7 +7,6 @@
 
   views.village = function (ctx, player) {
     const currentRoom = ctx.roomById(player.roomId);
-    const allTablesCompleted = player.unlockedTables.length >= 9;
     return `
       <section class="village-view" aria-labelledby="village-title">
         <section class="village-square" aria-labelledby="village-title">
@@ -55,13 +54,14 @@
             <small>Poissons, pelotes et équipement.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
-          <button class="village-place village-quests" type="button" data-action="village-quests" ${allTablesCompleted ? "disabled" : ""}>
+          <button class="village-place village-quests" type="button" data-action="village-quests">
             <span class="village-place-art village-quest-art" data-art-slot="village-quest-board" aria-hidden="true"><span>📋</span><i>⭐</i></span>
-            <span class="village-place-copy"><strong>Voir les défis</strong>
-            <small>${allTablesCompleted ? "Bravo ! Toutes les tables sont réussies." : "Réussis une table pour gagner des pièces."}</small></span>
+            <span class="village-place-copy"><strong>Tableau des quêtes</strong>
+            <small>Des missions à suivre et des pièces à gagner.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
         </nav>
+        ${views.quests.renderTrackedQuests(ctx, player)}
         <details class="village-team">
           <summary>🐾 Voir mon équipe (${ctx.state.players.length})</summary>
           <div class="village-team-list">${ctx.state.players.map(function (teamPlayer, index) {

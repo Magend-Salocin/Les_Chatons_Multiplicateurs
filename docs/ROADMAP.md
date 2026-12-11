@@ -10,7 +10,7 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 - Le village propose trois marchands avec des inventaires séparés, en réutilisant le marchandage et les prix de référence.
 - Les 8 portraits ont chacun un métier/costume provisoire visible pendant le choix et sur la fiche du chaton ; les métiers sont cosmétiques et sans pouvoir individuel.
 - L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
-- Le donjon permet un test de tables et l’obtention de badges, mais ne comporte pas encore de missions avec objectifs suivis.
+- Le tableau du village propose trois quêtes suivies par joueur : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
 - Les combats fonctionnent contre une souris et le Roi des Souris, sans animation dédiée.
 
 ## Étapes à réaliser
@@ -21,14 +21,14 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P1 — terminé** | Créer le village | Lieu central avec accès au donjon, à la boutique et au tableau des défis ; retour au village sans perdre la salle, le tour ni les ressources. | Terminé : le hub réutilise la boutique et l'épreuve de tables existantes. Les marchands séparés et les quêtes suivies restent en P2/P4. |
 | **P2 — terminé** | Ajouter plusieurs marchands | Boutique à Poissons, Atelier de Pelotes et Armurerie des Griffes, avec inventaires distincts. Réutiliser le marchandage et les prix déjà validés. | Terminé : chaque marchand vend ses objets dédiés sans modifier les règles ni les prix retenus. |
 | **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection, la fiche et l'équipe. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
-| **P4** | Ajouter des quêtes suivies | Accepter une quête au village, afficher son objectif et sa progression, puis récupérer sa récompense. Commencer par quelques missions simples : rapporter des pelotes, battre des souris ou réussir une épreuve. | Un premier ensemble de quêtes peut être créé à partir des idées existantes, avec des récompenses provisoires. |
+| **P4 — terminé** | Ajouter des quêtes suivies | Tableau au village, trois missions suivies par joueur, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
 | **P5** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Les animations CSS sont autonomes avec les visuels disponibles. Des animations plus riches nécessiteraient de nouvelles poses ou illustrations. |
 | **P6** | Étendre les zones et le contenu | Ajouter progressivement de nouvelles zones, salles et ennemis, puis relier le village à une aventure plus vaste. | La structure et les tests peuvent être développés en autonomie. Les nouveaux visuels et l’équilibrage demanderont une validation. |
 | **P7** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Les tests automatisés et vérifications techniques sont autonomes. Les essais avec des enfants et la validation de la difficulté nécessitent des testeurs humains. |
 
 ## Points à valider
 
-1. **Quêtes** : quelles récompenses et quelle progression souhaite-t-on conserver ?
+1. **Quêtes** : valider ou ajuster les récompenses provisoires et les objectifs après essais de jeu.
 2. **Direction artistique** : les ressources déjà présentes suffisent-elles pour le village, ou faut-il créer de nouvelles illustrations ?
 
 ## Ce qui peut être lancé en autonomie
@@ -43,7 +43,7 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 2. ✅ Construire le village et ses accès.
 3. ✅ Ajouter les trois marchands en réutilisant le marchandage actuel.
 4. ✅ Donner une identité provisoire aux chatons, avec des métiers cosmétiques.
-5. Ajouter les quêtes suivies.
+5. ✅ Ajouter les quêtes suivies.
 6. Animer les combats, puis étendre les zones et le contenu.
 7. Tester l’ensemble et corriger les problèmes avant diffusion.
 

@@ -42,6 +42,12 @@
     { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", itemIds: ["claw", "shield"] }
   ];
 
+  const quests = [
+    { id: "find-yarn", name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 25 },
+    { id: "master-table", name: "Petit champion des tables", description: "Réussis une épreuve de table au Trésor Royal.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
+    { id: "mouse-king", name: "Sauveur du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 }
+  ];
+
   const enemies = {
     mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", boss: false },
     boss: { name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 100, rewardItem: "crown", icon: "👑", boss: true }
@@ -54,6 +60,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, quests: quests, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

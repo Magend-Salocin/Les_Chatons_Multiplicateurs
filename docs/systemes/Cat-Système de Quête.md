@@ -3,7 +3,17 @@ Système de Quête : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
-> **État du prototype HTML :** le système de quêtes décrit ici est conceptuel et n'est pas encore implémenté. Le badge « Maître des Tables », lui, existe : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
+> **État du prototype HTML :** un premier tableau de quêtes suivies est disponible au village. Chaque joueur peut accepter les missions ci-dessous, suivre leur progression et réclamer une récompense en pièces. Les montants sont provisoires. Les niveaux de difficulté, badges de quête, objets bonus, zones secrètes et autres exemples de ce document restent des pistes de conception, pas des fonctions implémentées. Le badge « Maître des Tables » existe séparément : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
+
+### Quêtes actuellement jouables
+
+| Quête | Objectif suivi | Récompense provisoire |
+|---|---|---:|
+| La pelote porte-bonheur | Découvrir le Couloir des Pelotes | 25 pièces |
+| Petit champion des tables | Réussir une épreuve de table | 30 pièces |
+| Sauveur du village | Vaincre le Roi des Souris | 50 pièces |
+
+La progression est propre à chaque joueur et conservée dans la sauvegarde. Un objectif atteint reste à réclamer au tableau du village ; les mêmes quêtes ne peuvent pas être réclamées deux fois. Si l'objectif a déjà été atteint avant l'acceptation, la quête est immédiatement prête à être réclamée.
 
 1. Introduction
 Les quêtes permettent aux joueurs de gagner des récompenses, de débloquer des zones et de faire évoluer leur chaton en maîtrisant les tables de multiplication. Chaque quête est associée à un niveau de difficulté, lié à la maîtrise d’une table spécifique (de 2 à 10).

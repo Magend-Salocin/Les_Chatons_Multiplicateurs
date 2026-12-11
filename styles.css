@@ -290,6 +290,28 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .table-select-grid button { min-height: 42px; border: 2px solid #8e7d6a; border-radius: 11px; background: white; font-weight: 900; cursor: pointer; }
 .table-select-grid button:hover { background: #ffe6a5; }
 .table-select-grid button:disabled { background: #e2e1d8; color: #676159; cursor: not-allowed; text-decoration: line-through; }
+.quest-board-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.quest-card { display: flex; min-width: 0; flex-direction: column; gap: 8px; border: 2px solid #c9b99f; border-radius: 16px; background: #fff7e8; padding: 12px; }
+.quest-card.quest-complete { background: #e5f2df; }
+.quest-card-top, .quest-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quest-icon { font-size: 1.65rem; line-height: 1; }
+.quest-status { border-radius: 999px; background: #fff; padding: 4px 8px; color: #514638; font-size: .72rem; font-weight: 900; }
+.quest-card h3 { margin: 0; font-size: 1.06rem; line-height: 1.15; }
+.quest-card > p { margin: 0; color: #594d40; font-size: .82rem; font-weight: 700; line-height: 1.35; }
+.quest-card-bottom { flex-wrap: wrap; margin-top: auto; }
+.quest-card-bottom strong { font-size: .78rem; }
+.quest-progress-wrap { display: grid; min-width: 0; gap: 4px; }
+.quest-progress-label { margin: 0; color: #594d40; font-size: .75rem; font-weight: 900; }
+.quest-progress { height: 10px; overflow: hidden; border: 1px solid #88775f; border-radius: 99px; background: #fff; }
+.quest-progress span { display: block; height: 100%; border-radius: inherit; background: #78b96a; }
+.tracked-quests { border: 2px solid #c9b99f; border-radius: 18px; background: #fffaf0; padding: 12px; }
+.tracked-quests h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.tracked-quest-list { display: grid; gap: 8px; }
+.tracked-quest { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(90px, 150px) auto; align-items: center; gap: 9px; border-radius: 12px; background: #fff4dc; padding: 9px; }
+.tracked-quest > div:first-child { display: grid; gap: 2px; }
+.tracked-quest strong { font-size: .84rem; }
+.tracked-quest small { color: #594d40; font-size: .72rem; font-weight: 700; line-height: 1.3; }
+.tracked-quest .btn { white-space: nowrap; }
 .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .merchant-grid { display: grid; gap: 9px; }
 .merchant-card { display: grid; min-height: 83px; grid-template-columns: 58px minmax(0, 1fr) 18px; align-items: center; gap: 10px; border: 2px solid #8e7d6a; border-radius: 15px; background: #fff; padding: 8px 10px; text-align: left; cursor: pointer; touch-action: manipulation; }
@@ -327,6 +349,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 
 @media (max-width: 860px) {
   .setup-layout, .game-layout { grid-template-columns: 1fr; }
+  .quest-board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-card { min-height: 330px; }
   .hero-art { width: min(70%, 330px); max-height: 210px; }
   .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -445,6 +468,12 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .village-place-arrow { position: static; display: block; font-size: 1.45rem; }
   .village-team { padding: 0 10px; }
   .village-team summary { min-height: 40px; font-size: .8rem; }
+  .quest-board-grid { grid-template-columns: 1fr; gap: 8px; }
+  .quest-card { padding: 10px; }
+  .quest-card-bottom .btn { flex: 1 1 110px; }
+  .tracked-quest { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .tracked-quest .quest-progress-wrap { grid-column: 1 / -1; grid-row: 2; }
+  .tracked-quest .btn { grid-column: 1 / -1; width: 100%; }
   .desktop-game-title { display: none; }
   .mobile-game-title { display: inline; }
   .game-actions { position: relative; width: auto; flex: 0 0 auto; }

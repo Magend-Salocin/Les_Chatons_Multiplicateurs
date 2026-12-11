@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, items, shops, enemies, badges } = window.GameData;
+  const { characters, rooms, items, shops, quests, enemies, badges } = window.GameData;
   const rules = window.GameRules;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -37,6 +37,53 @@
         expireTimedChallenge();
       }
     }, 200);
+  }
+
+  function progressQuests(player, trigger) {
+    const result = rules.advanceQuestProgress(player.activeQuests, trigger, quests);
+    player.activeQuests = result.activeQuests;
+    result.becameReady.forEach(function (questId) {
+      const quest = quests.find(function (entry) { return entry.id === questId; });
+      if (quest) {
+        logMessage("Quête terminée : « " + quest.name + " ». Reviens au village réclamer ta récompense !");
+        announce("Bravo ! La quête « " + quest.name + " » est terminée. Reviens au village pour ta récompense.");
+      }
+    });
+  }
+
+  function acceptQuest(questId) {
+    const player = currentPlayer();
+    const quest = quests.find(function (entry) { return entry.id === questId; });
+    if (!quest || player.completedQuests.indexOf(questId) !== -1 ||
+        player.activeQuests.some(function (activeQuest) { return activeQuest.id === questId; })) return;
+    const yarnRoom = rooms.find(function (room) { return room.kind === "yarn"; });
+    const objectiveAlreadyDone =
+      (quest.trigger === "find-yarn" && yarnRoom && player.visitedRooms.indexOf(yarnRoom.id) !== -1) ||
+      (quest.trigger === "pass-table-test" && player.unlockedTables.length > 0) ||
+      (quest.trigger === "defeat-boss" && state.bossDefeated);
+    player.activeQuests.push({
+      id: questId,
+      progress: objectiveAlreadyDone ? quest.target : 0,
+      readyToClaim: Boolean(objectiveAlreadyDone)
+    });
+    logMessage(player.name + " accepte la quête « " + quest.name + " ».");
+    announce(objectiveAlreadyDone
+      ? "Objectif déjà atteint ! Tu peux réclamer la récompense de " + quest.name + "."
+      : "Nouvelle quête : " + quest.name + ".");
+    render();
+  }
+
+  function claimQuest(questId) {
+    const player = currentPlayer();
+    const activeQuest = player.activeQuests.find(function (entry) { return entry.id === questId; });
+    const quest = quests.find(function (entry) { return entry.id === questId; });
+    if (!activeQuest || !activeQuest.readyToClaim || !quest) return;
+    player.gold += quest.reward;
+    player.activeQuests = player.activeQuests.filter(function (entry) { return entry.id !== questId; });
+    player.completedQuests.push(questId);
+    logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces.");
+    announce("Récompense récupérée : " + quest.reward + " pièces !");
+    render();
   }
 
   function expireTimedChallenge() {
@@ -76,6 +123,8 @@
         return typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
       })) return null;
       parsed.players.forEach(function (player) {
+        if (!Array.isArray(player.activeQuests)) player.activeQuests = [];
+        if (!Array.isArray(player.completedQuests)) player.completedQuests = [];
         const character = characters.find(function (entry) { return entry.id === player.id; });
         if (character) {
           player.jobName = character.jobName;
@@ -184,6 +233,7 @@
       rooms: rooms,
       items: items,
       shops: shops,
+      quests: quests,
       enemies: enemies,
       badges: badges,
       rules: rules,
@@ -253,6 +303,7 @@
       player.gold += 10;
       player.hp = Math.min(player.maxHp, player.hp + 10);
       logMessage(player.name + " trouve une pelote chanceuse : +10 pièces et +10 PV.");
+      progressQuests(player, "find-yarn");
     } else if (room.kind === "shop") {
       state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
     } else if (room.kind === "quest" && player.unlockedTables.length < 9) {
@@ -372,6 +423,7 @@
     }
     logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badge ? " et badge « " + badge.name + " »" : "") + ".");
     announce("Épreuve réussie ! Tu gagnes " + reward + " pièces.");
+    progressQuests(player, "pass-table-test");
   }
 
   function selectQuestTable(table) {
@@ -434,6 +486,7 @@
       if (enemy.boss) {
         player.inventory.crown = 1;
         state.bossDefeated = true;
+        progressQuests(player, "defeat-boss");
       }
       player.defeatedRooms.push(fight.roomId);
       logMessage(enemy.name + " est vaincu ! " + player.name + " gagne " + enemy.reward + " pièces" + (enemy.rewardItem ? " et " + (enemy.boss ? "la couronne légendaire" : "un poisson grillé") : "") + ".");
@@ -547,9 +600,15 @@
         }
       } else if (action === "village-quests") {
         if (state.area === "village" && !state.challenge && !state.winner) {
-          state.challenge = { kind: "quest-pick" };
+          state.challenge = { kind: "quest-board" };
           render();
         }
+      } else if (action === "accept-quest") {
+        if (state.area === "village" && state.challenge && state.challenge.kind === "quest-board") {
+          acceptQuest(actionButton.dataset.questId);
+        }
+      } else if (action === "claim-quest") {
+        if (state.area === "village" && !state.winner) claimQuest(actionButton.dataset.questId);
       } else if (action === "roll") rollMovement();
       else if (action === "end-turn") finishTurn();
       else if (action === "close-modal") closeChallenge();
