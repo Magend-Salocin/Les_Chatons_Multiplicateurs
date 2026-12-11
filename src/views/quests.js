@@ -26,7 +26,7 @@
       const body = `<p class="turn-message">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${common.renderAnswerForm(question, "Répondre")}`;
       return common.modalFrame(ctx, "Épreuve de la table de " + challenge.table, "Atteins 4 bonnes réponses sur 5 pour décrocher un badge.", body, false);
     },
-    renderQuestBoard: function (ctx) {
+    renderQuestCards: function (ctx) {
       const player = ctx.currentPlayer();
       const questCards = ctx.quests.map(function (quest) {
         const activeQuest = player.activeQuests.find(function (entry) { return entry.id === quest.id; });
@@ -51,7 +51,17 @@
           <div class="quest-card-bottom"><strong>Récompense : ${quest.reward} 💰</strong>${button}</div>
         </article>`;
       }).join("");
-      return common.modalFrame(ctx, "Tableau des quêtes", "Accepte des missions et reviens réclamer tes pièces quand l'objectif est atteint.", `<div class="quest-board-grid">${questCards}</div>`, true);
+      return `<div class="quest-board-grid">${questCards}</div>`;
+    },
+    renderQuestBoard: function (ctx) {
+      return common.modalFrame(ctx, "Tableau des quêtes", "Accepte des missions et reviens réclamer tes pièces quand l'objectif est atteint.", views.quests.renderQuestCards(ctx), true);
+    },
+    renderVillageQuestBoard: function (ctx) {
+      return `<section class="village-quest-board" aria-labelledby="village-quest-title">
+        <div class="village-section-heading"><div><p class="eyebrow">Des missions pour les aventuriers</p><h2 id="village-quest-title">Le tableau des quêtes</h2></div></div>
+        <p class="hint">Accepte une mission, puis reviens ici réclamer tes pièces quand l'objectif est atteint.</p>
+        ${views.quests.renderQuestCards(ctx)}
+      </section>`;
     },
     renderTrackedQuests: function (ctx, player) {
       if (!player.activeQuests.length) return "";

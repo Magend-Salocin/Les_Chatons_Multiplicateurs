@@ -9,8 +9,8 @@
   --green: #398665;
   --blue: #4b85b6;
   --red: #c94d4d;
-  --line: #453b33;
-  --shadow: 0 7px 0 rgba(50, 42, 37, .16);
+  --line: #5d4b3b;
+  --shadow: 0 4px 0 rgba(50,42,37,.11), 0 12px 24px rgba(50,42,37,.07);
   font-family: "Nunito", "Trebuchet MS", sans-serif;
   color: var(--ink);
   background: #e8f4e9;
@@ -659,6 +659,140 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .mobile-dock .btn { font-size: .78rem; }
   .mobile-room { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 7px; }
   .mobile-room-art { width: 52px; }
+}
+
+.brand-mark { border-width: 2px; background: linear-gradient(145deg, #ffe58d, var(--gold)); box-shadow: 0 3px 0 rgba(50,42,37,.16), 0 5px 12px rgba(50,42,37,.09); }
+.btn { border-color: #8e7d6a; touch-action: manipulation; transition: transform .12s, box-shadow .12s, filter .12s, background-color .12s; }
+.btn:hover:not(:disabled) { box-shadow: 0 4px 0 rgba(50,42,37,.12), 0 7px 14px rgba(50,42,37,.08); }
+.btn-primary { border-color: #b7831d; background: linear-gradient(180deg, #ffdf73, #f3bf37); }
+.btn-green { border-color: #6d9c5b; background: linear-gradient(180deg, #c0e4a5, #a9d68b); }
+.btn-blue { border-color: #7199ad; background: linear-gradient(180deg, #c4e6ed, #a7d3e2); }
+.btn-red { border-color: #b77c6d; background: linear-gradient(180deg, #ffd0bd, #f2aaa0); }
+.village-square { border: 2px solid #70815b; border-radius: 27px; box-shadow: var(--shadow); }
+.village-guide-dialogue { border: 2px solid #8d795f; background: linear-gradient(145deg, #fffdf7, #fff4dc); box-shadow: 0 4px 0 rgba(50,42,37,.11), 0 8px 18px rgba(50,42,37,.08); }
+.village-place { border: 2px solid rgba(93,75,59,.55); border-radius: 22px; box-shadow: 0 4px 0 rgba(50,42,37,.1), 0 9px 18px rgba(50,42,37,.06); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.village-place:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--orange); box-shadow: 0 6px 0 rgba(50,42,37,.1), 0 12px 22px rgba(50,42,37,.1); }
+.village-place-art { border: 1px solid rgba(93,75,59,.12); border-radius: 15px; }
+.board-card { border: 2px solid #9a8569; border-radius: 23px; background: linear-gradient(145deg, #fbf0d7, #f5e8c9); }
+.room.available { border-color: #258257; box-shadow: 0 0 0 2px rgba(47,135,91,.25), 0 4px 10px rgba(47,135,91,.16); }
+.room.current { outline-width: 3px; }
+.mobile-room.available { border-color: #258257; box-shadow: inset 0 0 0 1px #258257, 0 3px 10px rgba(47,135,91,.16); }
+.modal-backdrop { background: rgba(35,40,35,.55); backdrop-filter: blur(3px); }
+.quest-card { border-color: #d5c4a8; border-radius: 18px; background: linear-gradient(145deg, #fffaf0, #fff4df); box-shadow: 0 3px 9px rgba(50,42,37,.05); }
+.tracked-quests { border-color: #d2c2a8; border-radius: 20px; background: linear-gradient(145deg, #fffdf8, #fff7e9); box-shadow: 0 5px 16px rgba(50,42,37,.06); }
+.tracked-quest { border: 1px solid #f0dfc0; border-radius: 14px; background: #fff5e0; }
+.merchant-card { border-color: #c8b89f; border-radius: 17px; background: linear-gradient(145deg, #fff, #fffaf0); transition: transform .14s, border-color .14s, box-shadow .14s; }
+.merchant-card:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 4px 10px rgba(50,42,37,.09); }
+@media (max-width: 700px) {
+  .mobile-nav-button { min-height: 54px; }
+  .mobile-nav-button small { font-size: .75rem; }
+  .village-place small { font-size: .76rem; }
+  .game-header { border: 1px solid rgba(93,75,59,.32); box-shadow: 0 4px 14px rgba(50,42,37,.1); }
+  .village-square { border-width: 1px; border-radius: 22px; }
+  .village-guide-dialogue { border-width: 1px; border-radius: 16px 16px 16px 5px; }
+  .village-place { min-height: 84px; border-width: 1px; border-radius: 17px; padding: 8px 10px; }
+  .mobile-room.available { border-color: #258257; box-shadow: inset 0 0 0 1px #258257, 0 3px 10px rgba(47,135,91,.16); }
+  .mobile-bottom-menu { border-top: 1px solid rgba(93,75,59,.24); background: rgba(255,253,248,.97); box-shadow: 0 -5px 20px rgba(50,42,37,.12); }
+}
+
+.village-destination-content { display: grid; gap: 14px; }
+.village-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.village-section-heading .eyebrow { margin-bottom: 2px; font-size: .7rem; }
+.village-section-heading h2 { margin: 0; font-size: 1.35rem; }
+.village-back { justify-self: start; }
+.village-scene-landmark { display: none; }
+.village-guide-portrait--cutout .village-guide-sprite {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.village-market, .village-shop-items, .village-quest-board { display: grid; gap: 12px; }
+.village-market .merchant-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.village-market .merchant-card { min-height: 96px; padding: 12px; }
+.village-shop-items .shop-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; }
+.village-shop-items .shop-item { min-height: 88px; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; padding: 12px; }
+.village-shop-items .shop-icon { font-size: 1.8rem; }
+.village-quest-board > .hint { margin-bottom: 0; }
+
+.village-square--market .village-scene-placeholder {
+  background: linear-gradient(180deg, #9bddec 0%, #d8f1de 65%, #9bce79 65%, #77b65f 100%);
+}
+.village-square--shop .village-scene-placeholder {
+  background: linear-gradient(180deg, #a9dfed 0%, #e6f0dc 65%, #b4cf7a 65%, #83b75e 100%);
+}
+.village-square--shop[data-shop-id="fishmonger"] .village-scene-placeholder {
+  background: linear-gradient(180deg, #9bddeb 0%, #e1f3df 65%, #8ecb9e 65%, #5da787 100%);
+}
+.village-square--shop[data-shop-id="yarnshop"] .village-scene-placeholder {
+  background: linear-gradient(180deg, #c0dcf1 0%, #f1e5f0 65%, #b4d38b 65%, #89b96a 100%);
+}
+.village-square--shop[data-shop-id="clawsmith"] .village-scene-placeholder {
+  background: linear-gradient(180deg, #b9d1da 0%, #e4e6d9 65%, #a9c280 65%, #7fa660 100%);
+}
+.village-square--tavern .village-scene-placeholder {
+  background: linear-gradient(180deg, #efc6a0 0%, #f6e1bb 65%, #a8c978 65%, #79a75d 100%);
+}
+.village-square--market .village-scene-house,
+.village-square--shop .village-scene-house,
+.village-square--tavern .village-scene-house { display: none; }
+.village-square--market .village-scene-landmark,
+.village-square--shop .village-scene-landmark,
+.village-square--tavern .village-scene-landmark {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  display: grid;
+  width: clamp(180px, 38%, 310px);
+  min-height: 126px;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  border: 3px solid #76553b;
+  border-radius: 17px 17px 5px 5px;
+  background: linear-gradient(180deg, #fff5d8, #eacb87);
+  box-shadow: 0 7px 0 rgba(50,42,37,.16);
+  transform: translateX(-50%);
+}
+.village-square--market .village-scene-landmark,
+.village-square--shop .village-scene-landmark { background: linear-gradient(180deg, #fff6d8 0 72%, #d8ae68 72%); }
+.village-square--tavern .village-scene-landmark { background: linear-gradient(180deg, #f8d7a2 0 72%, #bd8054 72%); }
+.village-square--market .village-scene-landmark:before,
+.village-square--shop .village-scene-landmark:before,
+.village-square--tavern .village-scene-landmark:before {
+  position: absolute;
+  top: -21px;
+  right: -3px;
+  left: -3px;
+  height: 25px;
+  border: 3px solid #76553b;
+  border-radius: 15px 15px 4px 4px;
+  background: repeating-linear-gradient(90deg, #d46d52 0 22px, #fff0cb 22px 40px);
+  content: "";
+}
+.village-square--tavern .village-scene-landmark:before { background: repeating-linear-gradient(90deg, #9d5a48 0 22px, #f6cf91 22px 40px); }
+.village-scene-landmark > span { font-size: 3.8rem; line-height: 1; filter: drop-shadow(0 3px 1px rgba(50,42,37,.15)); }
+.village-scene-landmark > .village-market-stalls { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 1rem; filter: none; }
+.village-market-stalls i { display: grid; width: 43px; height: 40px; place-items: center; border: 2px solid #76553b; border-radius: 10px 10px 5px 5px; background: #fffaf0; font-size: 1.65rem; font-style: normal; box-shadow: 0 3px 0 rgba(50,42,37,.12); }
+.village-market-stalls i:nth-child(2) { background: #fff0cf; }
+.village-market-stalls i:nth-child(3) { background: #e7efff; }
+.village-scene-landmark > strong { max-width: 100%; padding: 2px 6px; border-radius: 7px; background: rgba(255,250,240,.9); font: 800 .78rem/1.1 "Baloo 2", sans-serif; text-align: center; }
+
+@media (max-width: 700px) {
+  .village-destination-content { gap: 11px; }
+  .village-section-heading h2 { font-size: 1.18rem; }
+  .village-market .merchant-grid,
+  .village-shop-items .shop-grid { grid-template-columns: 1fr; }
+  .village-market .merchant-card { min-height: 82px; }
+  .village-shop-items .shop-item { min-height: 76px; }
+  .village-square--market .village-scene-landmark,
+  .village-square--shop .village-scene-landmark,
+  .village-square--tavern .village-scene-landmark { bottom: 40%; left: 67%; width: 42%; min-height: 96px; }
+  .village-scene-landmark > span { font-size: 3rem; }
+  .village-market-stalls i { width: 31px; height: 32px; border-radius: 8px; font-size: 1.22rem; }
+  .village-scene-landmark > strong { font-size: .66rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,10 +40,18 @@
   ];
 
   const shops = [
-    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", itemIds: ["potion", "fish"] },
-    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", itemIds: ["yarn", "collar"] },
-    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", itemIds: ["claw", "shield"] }
+    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png", itemIds: ["potion", "fish"] },
+    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png", itemIds: ["yarn", "collar"] },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, petit héros ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["claw", "shield"] }
   ];
+
+  const tavern = {
+    name: "La Taverne des Pelotes",
+    keeper: "Tavernier Moustache",
+    greeting: "Bienvenue à la taverne ! Les voyageurs y racontent leurs aventures et affichent des quêtes.",
+    icon: "🍵",
+    portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-droite-tavernier.png"
+  };
 
   const quests = [
     { id: "find-yarn", name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 25 },
@@ -64,6 +72,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, quests: quests, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, tavern: tavern, quests: quests, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

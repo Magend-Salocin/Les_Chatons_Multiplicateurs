@@ -177,6 +177,8 @@ test("village merchants have distinct inventories referencing existing items", f
   const itemIds = new Set(data.items.map(function (item) { return item.id; }));
   const assignedItems = [];
   data.shops.forEach(function (shop) {
+    assert.ok(shop.greeting);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", shop.portrait)), shop.portrait + " is missing.");
     assert.ok(shop.itemIds.length > 0);
     shop.itemIds.forEach(function (itemId) {
       assert.ok(itemIds.has(itemId), shop.name + " references an unknown item: " + itemId);
@@ -185,4 +187,6 @@ test("village merchants have distinct inventories referencing existing items", f
     });
   });
   assert.deepEqual(assignedItems.slice().sort(), Array.from(itemIds).sort());
+  assert.ok(data.tavern.greeting);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", data.tavern.portrait)), data.tavern.portrait + " is missing.");
 });

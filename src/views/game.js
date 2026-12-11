@@ -21,10 +21,19 @@
     const player = ctx.currentPlayer();
     const currentRoom = ctx.roomById(player.roomId);
     const currentZone = currentRoom && currentRoom.zone;
+    const villageLocation = ctx.state.villageLocation || "square";
+    const currentShop = ctx.shops.find(function (shop) { return shop.id === ctx.state.villageShopId; });
+    const villageTitles = {
+      square: ["Village des Chatons", "Village"],
+      market: ["Le marché du village", "Marchands"],
+      shop: [currentShop ? currentShop.name : "Boutique du village", "Boutique"],
+      tavern: [ctx.tavern.name, "Taverne"]
+    };
+    const villageTitle = villageTitles[villageLocation] || villageTitles.square;
     const header = ctx.common.renderGameHeader(
       ctx,
-      ctx.state.area === "village" ? "Village des Chatons" : currentZone || "Donjon dans l'Arbre à Chat",
-      ctx.state.area === "village" ? "Village" : currentZone ? "Jardin" : "Donjon"
+      ctx.state.area === "village" ? villageTitle[0] : currentZone || "Donjon dans l'Arbre à Chat",
+      ctx.state.area === "village" ? villageTitle[1] : currentZone ? "Jardin" : "Donjon"
     );
     const main = ctx.state.area === "village"
       ? views.village(ctx, player)

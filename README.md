@@ -22,7 +22,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 
 - Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combats animés, épreuves de tables, trois marchands, quêtes suivies et sauvegarde locale.
 - Le donjon comprend 11 salles réparties entre l'Arbre à Chat et son annexe, le Jardin des Croquettes.
-- Depuis le village, l'équipe peut rejoindre le donjon, les marchands ou le tableau des quêtes. Les quêtes suivies proposent trois objectifs, affichent leur progression et donnent des pièces à réclamer une fois terminées ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles et prix de marchandage de référence.
+- Depuis le village, le donjon se rejoint par le menu supérieur ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. Les quêtes suivies proposent trois objectifs et des pièces à réclamer ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
 - Interface optimisée pour téléphone : menus en haut et en bas, vues séparées pour la carte, le chaton, l'équipe, le sac et le journal, commandes du tour toujours accessibles.
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
@@ -39,7 +39,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
 
 Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.
-La place du village utilise actuellement un décor CSS et des emplacements `data-art-slot` pour le fond, le guide, le donjon, la boutique et le tableau des défis. Ces illustrations temporaires pourront être remplacées par les images finales sans refaire la navigation ; le guide flotte légèrement et respecte le réglage de réduction des animations.
+Les lieux du village utilisent un décor CSS et des emplacements `data-art-slot` pour la place, le marché, les boutiques et la taverne. Les personnages commerçants et le tavernier utilisent des découpes temporaires de l'atlas ; ces illustrations pourront être remplacées par les images finales sans refaire la navigation. Les personnages flottent légèrement et respectent le réglage de réduction des animations.
 
 ### Jouer sur un téléphone du même réseau
 

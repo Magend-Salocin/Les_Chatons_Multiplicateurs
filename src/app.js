@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, items, shops, quests, enemies, badges } = window.GameData;
+  const { characters, rooms, items, shops, tavern, quests, enemies, badges } = window.GameData;
   const rules = window.GameRules;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -118,7 +118,29 @@
       const saved = window.localStorage.getItem(SAVE_KEY);
       if (!saved) return null;
       const parsed = JSON.parse(saved);
-      return rules.normalizeSavedGame(parsed, characters);
+      const normalized = rules.normalizeSavedGame(parsed, characters);
+      if (!normalized) return null;
+      if (normalized.area === "village") {
+        if (normalized.challenge && normalized.challenge.kind === "shop-select") {
+          normalized.villageLocation = "market";
+          normalized.challenge = null;
+        } else if (normalized.challenge && normalized.challenge.kind === "quest-board") {
+          normalized.villageLocation = "tavern";
+          normalized.challenge = null;
+        } else if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.itemId) {
+          normalized.villageLocation = "shop";
+          normalized.villageShopId = normalized.challenge.shopId || "fishmonger";
+          normalized.challenge = null;
+        }
+        if (["square", "market", "shop", "tavern"].indexOf(normalized.villageLocation) === -1) {
+          normalized.villageLocation = "square";
+        }
+        if (normalized.villageLocation === "shop" &&
+            !shops.some(function (shop) { return shop.id === normalized.villageShopId; })) {
+          normalized.villageLocation = "market";
+        }
+      }
+      return normalized;
     } catch (error) {
       console.warn("La sauvegarde existante est illisible.", error);
       return null;
@@ -132,6 +154,8 @@
     state = {
       version: 1,
       area: "village",
+      villageLocation: "square",
+      villageShopId: null,
       players: selected.map(function (character, index) {
         const label = names[index].value.trim().slice(0, 18);
         return rules.createPlayer(character, label || character.name);
@@ -153,6 +177,7 @@
     setup.view = "game";
     persist();
     render();
+    window.scrollTo(0, 0);
     announce("La partie commence au village avec " + state.players[0].name + ".");
   }
 
@@ -214,6 +239,7 @@
       rooms: rooms,
       items: items,
       shops: shops,
+      tavern: tavern,
       quests: quests,
       enemies: enemies,
       badges: badges,
@@ -426,7 +452,12 @@
   function chooseShopItem(itemId) {
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === itemId; });
-    const shop = shops.find(function (entry) { return entry.id === state.challenge.shopId; });
+    const shopId = state.challenge && state.challenge.kind === "shop"
+      ? state.challenge.shopId
+      : state.area === "village" && state.villageLocation === "shop"
+        ? state.villageShopId
+        : null;
+    const shop = shops.find(function (entry) { return entry.id === shopId; });
     if (!item || !shop || shop.itemIds.indexOf(item.id) === -1) return;
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
     if (player.gold < price) return;
@@ -563,6 +594,7 @@
           mobileMenuOpen = false;
           setup.view = "game";
           render();
+          window.scrollTo(0, 0);
         }
       } else if (action === "mobile-menu") {
         mobileMenuOpen = !mobileMenuOpen;
@@ -575,36 +607,50 @@
       } else if (action === "enter-dungeon") {
         if (!state.challenge && !state.winner) {
           state.area = "dungeon";
+          state.villageLocation = "square";
           mobileView = "map";
           logMessage(currentPlayer().name + " part explorer le donjon.");
           render();
+          window.scrollTo(0, 0);
           announce("Le donjon t'attend. Tu reprends ton aventure là où tu l'avais laissée.");
         }
       } else if (action === "return-village") {
         if (state.area === "dungeon" && !state.challenge && !state.winner) {
           state.area = "village";
+          state.villageLocation = "square";
           mobileMenuOpen = false;
           logMessage(currentPlayer().name + " retourne au village. Sa progression est conservée.");
           render();
+          window.scrollTo(0, 0);
           announce("De retour au village. Ta progression est conservée.");
         }
-      } else if (action === "village-shop") {
+      } else if (action === "village-market") {
         if (state.area === "village" && !state.challenge && !state.winner) {
-          state.challenge = { kind: "shop-select" };
+          state.villageLocation = "market";
+          state.villageShopId = null;
           render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "village-tavern") {
+        if (state.area === "village" && !state.challenge && !state.winner) {
+          state.villageLocation = "tavern";
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "village-home") {
+        if (state.area === "village" && !state.challenge && !state.winner) {
+          state.villageLocation = "square";
+          state.villageShopId = null;
+          render();
+          window.scrollTo(0, 0);
         }
       } else if (action === "shop-back") {
-        if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId) {
-          state.challenge = state.area === "village" ? { kind: "shop-select" } : { kind: "shop", itemId: null, shopId: "fishmonger" };
-          render();
-        }
-      } else if (action === "village-quests") {
-        if (state.area === "village" && !state.challenge && !state.winner) {
-          state.challenge = { kind: "quest-board" };
+        if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId && state.area === "dungeon") {
+          state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
           render();
         }
       } else if (action === "accept-quest") {
-        if (state.area === "village" && state.challenge && state.challenge.kind === "quest-board") {
+        if (state.area === "village" && state.villageLocation === "tavern" && !state.challenge) {
           acceptQuest(actionButton.dataset.questId);
         }
       } else if (action === "claim-quest") {
@@ -627,6 +673,7 @@
           mobileMenuOpen = false;
           setup.view = "setup";
           render();
+          window.scrollTo(0, 0);
         }
       }
       return;
@@ -642,13 +689,19 @@
       return;
     }
     const shopButton = event.target.closest("[data-shop-id]");
-    if (shopButton && state.challenge && state.challenge.kind === "shop-select") {
-      state.challenge = { kind: "shop", itemId: null, shopId: shopButton.dataset.shopId };
+    if (shopButton && state.area === "village" && state.villageLocation === "market" && !state.challenge) {
+      if (!shops.some(function (shop) { return shop.id === shopButton.dataset.shopId; })) return;
+      state.villageShopId = shopButton.dataset.shopId;
+      state.villageLocation = "shop";
       render();
+      window.scrollTo(0, 0);
       return;
     }
     const itemButton = event.target.closest("[data-shop-item]");
-    if (itemButton && state.challenge && state.challenge.kind === "shop") chooseShopItem(itemButton.dataset.shopItem);
+    if (itemButton && (state.challenge && state.challenge.kind === "shop" ||
+        state.area === "village" && state.villageLocation === "shop" && !state.challenge)) {
+      chooseShopItem(itemButton.dataset.shopItem);
+    }
   }
 
   function handleSubmit(event) {

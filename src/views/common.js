@@ -10,16 +10,16 @@
   }
 
   function renderGameHeader(ctx, title, mobileTitle) {
-    const villageButton = ctx.state.area === "dungeon"
-      ? `<button class="btn btn-small" type="button" data-action="return-village" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🏡 Village</button>`
-      : "";
+    const navigationButton = ctx.state.area === "dungeon"
+      ? `<button class="btn btn-small" type="button" data-action="return-village" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🏡 Retour au village</button>`
+      : `<button class="btn btn-small btn-primary" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🗺️ Partir au donjon</button>`;
     return `
       <div class="game-header">
         <div><p class="eyebrow">Une aventure éducative</p><h1><span class="desktop-game-title">${title}</span><span class="mobile-game-title">${mobileTitle}</span></h1></div>
         <div class="game-actions">
           <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}">☰ Menu</button>
           <div class="game-action-menu ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
-            ${villageButton}
+            ${navigationButton}
             <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
             <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
           </div>
