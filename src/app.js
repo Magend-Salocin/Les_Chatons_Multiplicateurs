@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, items, enemies, badges } = window.GameData;
+  const { characters, rooms, items, shops, enemies, badges } = window.GameData;
   const rules = window.GameRules;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -77,6 +77,9 @@
       })) return null;
       if (parsed.area !== undefined && parsed.area !== "village" && parsed.area !== "dungeon") return null;
       if (!parsed.area) parsed.area = "dungeon";
+      if (parsed.challenge && parsed.challenge.kind === "shop" && !parsed.challenge.shopId) {
+        parsed.challenge.shopId = "fishmonger";
+      }
       return parsed;
     } catch (error) {
       console.warn("La sauvegarde existante est illisible.", error);
@@ -172,6 +175,7 @@
       characters: characters,
       rooms: rooms,
       items: items,
+      shops: shops,
       enemies: enemies,
       badges: badges,
       rules: rules,
@@ -242,7 +246,7 @@
       player.hp = Math.min(player.maxHp, player.hp + 10);
       logMessage(player.name + " trouve une pelote chanceuse : +10 pièces et +10 PV.");
     } else if (room.kind === "shop") {
-      state.challenge = { kind: "shop", itemId: null };
+      state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
     } else if (room.kind === "quest" && player.unlockedTables.length < 9) {
       state.challenge = { kind: "quest-pick" };
     } else if (room.kind === "boss" && !state.bossDefeated) {
@@ -372,11 +376,13 @@
   function chooseShopItem(itemId) {
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === itemId; });
-    if (!item) return;
+    const shop = shops.find(function (entry) { return entry.id === state.challenge.shopId; });
+    if (!item || !shop || shop.itemIds.indexOf(item.id) === -1) return;
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
     if (player.gold < price) return;
     state.challenge = {
       kind: "shop",
+      shopId: shop.id,
       itemId: item.id,
       price: price,
       question: rules.createQuestion(rollTable()),
@@ -523,7 +529,12 @@
         }
       } else if (action === "village-shop") {
         if (state.area === "village" && !state.challenge && !state.winner) {
-          state.challenge = { kind: "shop", itemId: null, shopName: "La Boutique du village" };
+          state.challenge = { kind: "shop-select" };
+          render();
+        }
+      } else if (action === "shop-back") {
+        if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId) {
+          state.challenge = state.area === "village" ? { kind: "shop-select" } : { kind: "shop", itemId: null, shopId: "fishmonger" };
           render();
         }
       } else if (action === "village-quests") {
@@ -563,8 +574,14 @@
       selectQuestTable(Number(tableButton.dataset.table));
       return;
     }
-    const shopButton = event.target.closest("[data-shop-item]");
-    if (shopButton) chooseShopItem(shopButton.dataset.shopItem);
+    const shopButton = event.target.closest("[data-shop-id]");
+    if (shopButton && state.challenge && state.challenge.kind === "shop-select") {
+      state.challenge = { kind: "shop", itemId: null, shopId: shopButton.dataset.shopId };
+      render();
+      return;
+    }
+    const itemButton = event.target.closest("[data-shop-item]");
+    if (itemButton && state.challenge && state.challenge.kind === "shop") chooseShopItem(itemButton.dataset.shopItem);
   }
 
   function handleSubmit(event) {

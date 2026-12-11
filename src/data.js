@@ -30,6 +30,12 @@
     { id: "shield", name: "Bouclier en carton", price: 25, icon: "🛡️", description: "Réduit les dégâts subis de 5 PV.", effect: "defense", amount: 5 }
   ];
 
+  const shops = [
+    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", itemIds: ["potion", "fish"] },
+    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", itemIds: ["yarn", "collar"] },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", itemIds: ["claw", "shield"] }
+  ];
+
   const enemies = {
     mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", boss: false },
     boss: { name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 100, rewardItem: "crown", icon: "👑", boss: true }
@@ -42,6 +48,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, items: items, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

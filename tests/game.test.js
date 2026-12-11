@@ -52,3 +52,18 @@ test("player defaults match the project combat rules", function () {
   assert.equal(player.roomId, 0);
   assert.equal(player.gold, 50);
 });
+
+test("village merchants have distinct inventories referencing existing items", function () {
+  assert.deepEqual(data.shops.map(function (shop) { return shop.id; }), ["fishmonger", "yarnshop", "clawsmith"]);
+  const itemIds = new Set(data.items.map(function (item) { return item.id; }));
+  const assignedItems = [];
+  data.shops.forEach(function (shop) {
+    assert.ok(shop.itemIds.length > 0);
+    shop.itemIds.forEach(function (itemId) {
+      assert.ok(itemIds.has(itemId), shop.name + " references an unknown item: " + itemId);
+      assert.ok(!assignedItems.includes(itemId), itemId + " is assigned to multiple merchants.");
+      assignedItems.push(itemId);
+    });
+  });
+  assert.deepEqual(assignedItems.slice().sort(), Array.from(itemIds).sort());
+});

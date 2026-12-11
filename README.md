@@ -20,8 +20,8 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
-- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combat, épreuves de tables, boutique et sauvegarde locale.
-- Depuis le village, l'équipe peut rejoindre le donjon, la boutique ou le tableau des défis. Les retours au village conservent la salle, le tour et les ressources de la partie.
+- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combat, épreuves de tables, trois marchands et sauvegarde locale.
+- Depuis le village, l'équipe peut rejoindre le donjon, la boutique d'un marchand ou le tableau des défis. Les marchands ont des inventaires séparés et partagent les mêmes règles et prix de marchandage de référence.
 - Interface optimisée pour téléphone : menus en haut et en bas, vues séparées pour la carte, le chaton, l'équipe, le sac et le journal, commandes du tour toujours accessibles.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
 - Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/Cat-Système%20de%20Marchandage.md) et [le système de combat](docs/systemes/Cat-Système%20de%20Combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.

@@ -280,6 +280,18 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .table-select-grid button:hover { background: #ffe6a5; }
 .table-select-grid button:disabled { background: #e2e1d8; color: #676159; cursor: not-allowed; text-decoration: line-through; }
 .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.merchant-grid { display: grid; gap: 9px; }
+.merchant-card { display: grid; min-height: 83px; grid-template-columns: 58px minmax(0, 1fr) 18px; align-items: center; gap: 10px; border: 2px solid #8e7d6a; border-radius: 15px; background: #fff; padding: 8px 10px; text-align: left; cursor: pointer; touch-action: manipulation; }
+.merchant-card:hover { border-color: var(--orange); background: #fff7e7; }
+.merchant-card-art { display: grid; width: 56px; height: 56px; place-items: center; border: 2px solid rgba(69,59,51,.55); border-radius: 14px; background: #e6f4df; font-size: 1.8rem; }
+.merchant-yarnshop .merchant-card-art { background: #fff0c8; }
+.merchant-clawsmith .merchant-card-art { background: #e3eaff; }
+.merchant-card-copy { display: grid; gap: 3px; }
+.merchant-card-copy strong { font: 800 1rem/1.15 "Baloo 2", sans-serif; }
+.merchant-card-copy small { color: #594d40; font-size: .76rem; font-weight: 800; line-height: 1.3; }
+.merchant-arrow { font-size: 1.6rem; font-weight: 900; }
+.shop-back { margin-bottom: 10px; }
+.shop-merchant-name { margin: 0 0 10px; color: #594d40; font-size: .86rem; font-weight: 900; }
 .shop-item { display: grid; grid-template-columns: 35px 1fr; gap: 2px 8px; align-items: center; border: 2px solid #c6b398; border-radius: 12px; background: #fff; padding: 8px; text-align: left; cursor: pointer; }
 .shop-item:hover:not(:disabled) { border-color: var(--orange); background: #fff5df; }
 .shop-item:disabled { opacity: .5; cursor: not-allowed; }

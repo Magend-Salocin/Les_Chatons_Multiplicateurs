@@ -50,9 +50,9 @@
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
           <button class="village-place village-shop" type="button" data-action="village-shop">
-            <span class="village-place-art village-shop-art" data-art-slot="village-shop" aria-hidden="true"><span>🏠</span><i>🐟</i></span>
-            <span class="village-place-copy"><strong>Aller à la boutique</strong>
-            <small>Potions, poissons et objets utiles.</small></span>
+            <span class="village-place-art village-shop-art" data-art-slot="village-merchants" aria-hidden="true"><span>🏘️</span><i>🐟</i></span>
+            <span class="village-place-copy"><strong>Visiter les marchands</strong>
+            <small>Poissons, pelotes et équipement.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
           <button class="village-place village-quests" type="button" data-action="village-quests" ${allTablesCompleted ? "disabled" : ""}>

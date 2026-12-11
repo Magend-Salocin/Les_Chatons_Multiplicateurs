@@ -5,7 +5,7 @@ Un système où les chatons négocient avec malice, où les multiplications réu
 
 > **Règles de référence de la version HTML :** les prix du tableau de la section 4 sont ceux du jeu. Une bonne réponse coûte le prix affiché ; une mauvaise réponse ajoute `prix affiché × 1d6`. Si le joueur ne peut pas payer le total, l'achat est annulé et aucune pièce n'est retirée. Le chrono de 15 secondes est facultatif et désactivé par défaut.
 >
-> Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
+> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
 
 ________________________________________
 1. Préparation et Matériel
@@ -57,7 +57,7 @@ Griffe acérée	40	+1d6 d’attaque
 Bouclier en carton	25	Réduit les dégâts subis de 5 PV
 ________________________________________
 5. Exemple Complet de Marchandage
-Scénario : Whiskers entre dans "La Boutique à Poissons" et veut acheter un Collier magique (prix fixe = 50 pièces).
+Scénario : Whiskers entre dans "L'Atelier de Pelotes" et veut acheter un Collier magique (prix fixe = 50 pièces).
 1.	Le marchand propose : "Combien font 7 × 7 ?"
 o	Whiskers répond 49 (correct) → Prix = 50 pièces.
 o	Si Whiskers répond 35 (échec) :
@@ -79,11 +79,18 @@ o	En accomplissant des quêtes (ex : 50 pièces pour "Rapporter 3 pelotes").
 o	Faut-il acheter une potion maintenant (au risque de payer cher) ou attendre d’avoir plus de pièces ?
 o	Le vol d'objets avec un risque de punition est une idée optionnelle, non implémentée.
 ________________________________________
-8. Exemple de Fiche de Boutique
+8. Inventaires des boutiques du village
 **La Boutique à Poissons**
 - Potion de soin : 30 pièces
 - Poisson grillé : 15 pièces
+
+**L'Atelier de Pelotes**
+- Pelote de laine : 20 pièces
 - Collier magique : 50 pièces
+
+**L'Armurerie des Griffes**
+- Griffe acérée : 40 pièces
+- Bouclier en carton : 25 pièces
 
 **Événement du jour proposé, non implémenté** : "Marchand radin" (supplément doublé !)
 
