@@ -54,4 +54,4 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Le premier joueur qui atteint la salle de victoire après la défaite du Roi des Souris gagne la partie.
 - Après un K.-O., le chaton revient avec ses PV restaurés à la salle précédente et perd son prochain tour, afin qu'une partie solo reste jouable.
 - Les portraits existants n'étant pas accompagnés de fiches de personnages jouables, ils sont nommés « Chaton 1 » à « Chaton 8 » et ont les mêmes statistiques de départ.
-- Les chatons n'ont pas encore de compétence individuelle. Les bonus jouables proviennent actuellement des badges obtenus et des objets achetés.
+- Chaque chaton affiche maintenant un métier/costume provisoire issu de l'atlas. Cette association est visuelle uniquement : les chatons n'ont pas encore de compétence individuelle ; les bonus jouables viennent des badges et objets.

@@ -3,7 +3,7 @@ Système de Personnage : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
-> Ce document décrit Sylphie comme personnage conceptuel/PNJ. Elle n'est pas l'un des chatons jouables du prototype HTML ; les chatons jouables n'ont pas encore de compétences individuelles.
+> Ce document décrit Sylphie comme personnage conceptuel/PNJ. Elle n'est pas l'un des chatons jouables du prototype HTML. Les 8 chatons jouables ont des métiers/costumes provisoires à titre décoratif ; ils n'ont pas de compétences individuelles.
 
 Sylphie "L’Écho des Cartes" Vaelthar
 (Sylphie : Évoque le vent et le mystère. Vaelthar : Un nom ancien, suggérant une lignée liée aux secrets et aux voyages.)

@@ -8,8 +8,11 @@
     return `
       <div class="player-row ${index === ctx.state.currentPlayer ? "active" : ""}">
         <img src="${player.image}" alt="" loading="lazy">
-        <strong>${escapeHtml(player.name)}</strong>
-        <span>Niv. ${player.level || 1} · ${player.hp}/${player.maxHp} PV · ${player.gold} 💰</span>
+        <div class="player-row-copy">
+          <strong>${escapeHtml(player.name)}</strong>
+          <small>${escapeHtml(player.jobName || "Aventurier")}</small>
+          <span>Niv. ${player.level || 1} · ${player.hp}/${player.maxHp} PV · ${player.gold} 💰</span>
+        </div>
       </div>`;
   }
 
@@ -57,7 +60,11 @@
         <div class="turn-bar"><strong>Tour ${ctx.state.turnNumber}</strong><span class="dice-display" aria-label="${ctx.state.lastRoll ? "Dernier lancer : " + ctx.state.lastRoll : "Dé"}">${ctx.state.lastRoll || "🎲"}</span></div>
         <div class="active-player">
           <img src="${player.image}" alt="Portrait de ${escapeHtml(player.name)}">
-          <div><h3>${escapeHtml(player.name)}</h3><p>${escapeHtml(room.name)}</p></div>
+          <div><h3>${escapeHtml(player.name)}</h3><p class="character-job">${escapeHtml(player.jobName || "Aventurier")}</p><p>${escapeHtml(room.name)}</p></div>
+        </div>
+        <div class="character-flavor">
+          <img src="${player.jobImage || ""}" alt="" loading="lazy">
+          <div><strong>${escapeHtml(player.jobName || "Aventurier")}</strong><span>${escapeHtml(player.jobDescription || "Un chaton prêt à explorer.")} Ce costume est décoratif : pas de pouvoir spécial pour le moment.</span></div>
         </div>
         <div class="stat-line"><span>❤️ Points de vie</span><span>${player.hp} / ${player.maxHp}</span></div>
         <div class="meter" role="progressbar" aria-label="Points de vie" aria-valuenow="${player.hp}" aria-valuemin="0" aria-valuemax="${player.maxHp}"><div class="meter-fill" style="width:${Math.max(0, player.hp / player.maxHp * 100)}%"></div></div>

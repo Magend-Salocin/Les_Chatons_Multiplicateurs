@@ -16,20 +16,24 @@
               <input class="input" id="player-name-${index}" data-player-name maxlength="18" placeholder="${escapeHtml(selected.name)}">
             </div>
             <div>
-              <label class="field-label" for="character-${index}">Chaton</label>
+              <label class="field-label" for="character-${index}">Choisis ton chaton</label>
               <select class="select" id="character-${index}" data-character-slot="${index}">
                 ${ctx.characters.map(function (character) {
                   const usedByOther = setup.characters.some(function (other, otherIndex) {
                     return otherIndex !== index && other && other.id === character.id;
                   });
-                  return `<option value="${character.id}" ${selected.id === character.id ? "selected" : ""} ${usedByOther ? "disabled" : ""}>${escapeHtml(character.name)}</option>`;
+                  return `<option value="${character.id}" ${selected.id === character.id ? "selected" : ""} ${usedByOther ? "disabled" : ""}>${escapeHtml(character.name)} · ${escapeHtml(character.jobName)}</option>`;
                 }).join("")}
               </select>
             </div>
           </div>
           <div class="selected-character">
-            <img src="${selected.image}" alt="${escapeHtml(selected.name)}" loading="lazy">
-            <span>Choisi pour l'aventure</span>
+            <img src="${selected.jobImage}" alt="Costume de ${escapeHtml(selected.jobName)}" data-job-image loading="lazy">
+            <div class="selected-character-copy">
+              <strong data-job-name>${escapeHtml(selected.jobName)}</strong>
+              <span data-job-description>${escapeHtml(selected.jobDescription)}</span>
+              <small>Costume provisoire · pas de pouvoir spécial</small>
+            </div>
           </div>
         </div>`;
     }).join("");

@@ -75,6 +75,14 @@
       if (!parsed.players.every(function (player) {
         return typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
       })) return null;
+      parsed.players.forEach(function (player) {
+        const character = characters.find(function (entry) { return entry.id === player.id; });
+        if (character) {
+          player.jobName = character.jobName;
+          player.jobImage = character.jobImage;
+          player.jobDescription = character.jobDescription;
+        }
+      });
       if (parsed.area !== undefined && parsed.area !== "village" && parsed.area !== "dungeon") return null;
       if (!parsed.area) parsed.area = "dungeon";
       if (parsed.challenge && parsed.challenge.kind === "shop" && !parsed.challenge.shopId) {
@@ -115,7 +123,7 @@
     setup.view = "game";
     persist();
     render();
-    announce("La partie commence. " + state.players[0].name + ", lance le dé pour avancer.");
+    announce("La partie commence au village avec " + state.players[0].name + ".");
   }
 
   function currentPlayer() {
@@ -613,6 +621,15 @@
       const image = event.target.closest(".player-config").querySelector("img");
       image.src = character.image;
       image.alt = character.name;
+      const jobImage = event.target.closest(".player-config").querySelector("[data-job-image]");
+      if (jobImage) {
+        jobImage.src = character.jobImage;
+        jobImage.alt = "Costume de " + character.jobName;
+      }
+      const jobName = event.target.closest(".player-config").querySelector("[data-job-name]");
+      if (jobName) jobName.textContent = character.jobName;
+      const jobDescription = event.target.closest(".player-config").querySelector("[data-job-description]");
+      if (jobDescription) jobDescription.textContent = character.jobDescription;
     }
   }
 

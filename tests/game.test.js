@@ -2,6 +2,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
 
@@ -51,6 +53,17 @@ test("player defaults match the project combat rules", function () {
   assert.equal(player.maxHp, 100);
   assert.equal(player.roomId, 0);
   assert.equal(player.gold, 50);
+  assert.equal(player.jobName, data.characters[0].jobName);
+});
+
+test("each playable kitten has a provisional cosmetic job cutout", function () {
+  assert.equal(data.characters.length, 8);
+  data.characters.forEach(function (character) {
+    assert.ok(character.jobName);
+    assert.ok(character.jobDescription);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", character.jobImage)), character.jobImage + " is missing.");
+  });
+  assert.equal(new Set(data.characters.map(function (character) { return character.jobImage; })).size, 8);
 });
 
 test("village merchants have distinct inventories referencing existing items", function () {

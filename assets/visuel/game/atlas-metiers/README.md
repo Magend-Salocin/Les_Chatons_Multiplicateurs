@@ -20,3 +20,18 @@ Les noms ci-dessous décrivent les costumes et accessoires visibles. Ils servent
 | `ChatGPT Image 13 oct. 2025, 12_44_15.png` | Cartographe | Cuisinier | Forgeron | Apothicaire aventurier |
 
 `Chat_001.png` est une copie exacte de la planche `ChatGPT Image 7 oct. 2025, 13_30_54.png`; elle n'est donc pas répétée.
+
+## Utilisation provisoire dans le prototype
+
+Les huit portraits jouables utilisent pour l'instant les huit premières découpes ci-dessous, dans l'ordre. Cette correspondance est un choix de présentation temporaire ; elle n'établit pas l'identité canonique des personnages. Les métiers servent uniquement de costumes et de descriptions, sans effet ni compétence en jeu.
+
+| Portrait | Découpe provisoire |
+| --- | --- |
+| Chaton 1 | Épéiste |
+| Chaton 2 | Mage |
+| Chaton 3 | Archer |
+| Chaton 4 | Guerrier à la hache |
+| Chaton 5 | Alchimiste |
+| Chaton 6 | Clerc |
+| Chaton 7 | Voleur éclaireur |
+| Chaton 8 | Chevalier |
