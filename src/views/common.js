@@ -50,6 +50,14 @@
       </form>`;
   }
 
+  function renderCharacterDialogue(player, message, modifier) {
+    const characterImage = player.jobImage || player.image;
+    return `<aside class="dungeon-dialogue${modifier ? " " + modifier : ""}" aria-label="Dialogue de ${escapeHtml(player.name)}">
+      <img class="dungeon-dialogue-avatar" src="${escapeHtml(characterImage)}" alt="">
+      <p class="dungeon-dialogue-bubble"><strong>${escapeHtml(player.name)}</strong><span>${escapeHtml(message)}</span></p>
+    </aside>`;
+  }
+
   function renderCountdown(challenge) {
     if (!challenge.deadline || !challenge.duration) return "";
     const remaining = Math.max(0, challenge.deadline - Date.now());
@@ -70,7 +78,7 @@
           <p class="eyebrow">Le royaume est sauvé</p>
           <h2 id="winner-title">${escapeHtml(winner.name)} a retrouvé la sortie !</h2>
           <p>Le Roi des Souris est vaincu et les pelotes sont de retour. Bravo à toute l'équipe !</p>
-          <button class="btn btn-primary" type="button" data-action="new-game">Rejouer</button>
+          <button class="btn btn-primary" type="button" data-action="continue-adventure">Continuer l'aventure</button>
         </section>
       </div>`;
   }
@@ -80,6 +88,7 @@
     renderGameHeader: renderGameHeader,
     modalFrame: modalFrame,
     renderAnswerForm: renderAnswerForm,
+    renderCharacterDialogue: renderCharacterDialogue,
     renderCountdown: renderCountdown,
     renderWinner: renderWinner
   };

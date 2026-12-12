@@ -14,8 +14,8 @@
       return common.modalFrame(ctx, "Défi multiplication", "Réussis pour gagner 10 pièces. Si tu te trompes, tu retournes à la salle précédente.", common.renderAnswerForm(challenge.question, "Vérifier"), false);
     },
     renderTablePicker: function (ctx) {
-      const buttons = Array.from({ length: 9 }, function (_, index) {
-        const table = index + 2;
+      const buttons = Array.from({ length: 10 }, function (_, index) {
+        const table = index + 1;
         const completed = ctx.currentPlayer().unlockedTables.indexOf(table) !== -1;
         return `<button type="button" data-table="${table}" ${completed ? "disabled" : ""}>${completed ? "✓ " : ""}Table de ${table}</button>`;
       }).join("");

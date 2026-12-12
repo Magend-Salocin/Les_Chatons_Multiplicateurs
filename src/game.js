@@ -14,13 +14,13 @@
   }
 
   function createQuestion(table, random) {
-    const factor = rollDie(9, random) + 1;
+    const factor = rollDie(10, random);
     return { left: table, right: factor, answer: table * factor };
   }
 
   function createTableTest(table, random) {
     return Array.from({ length: 5 }, function () {
-      const factor = rollDie(9, random) + 1;
+      const factor = rollDie(10, random);
       return { left: table, right: factor, answer: table * factor };
     });
   }

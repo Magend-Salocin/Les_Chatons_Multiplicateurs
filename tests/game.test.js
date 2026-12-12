@@ -22,6 +22,18 @@ test("a single multiplication question uses one matching factor", function () {
   assert.deepEqual(question, { left: 8, right: 6, answer: 48 });
 });
 
+test("multiplication factors range from 1 to 10", function () {
+  assert.equal(rules.createQuestion(7, function () { return 0; }).right, 1);
+  assert.equal(rules.createQuestion(7, function () { return 0.999; }).right, 10);
+  [0, 0.999].forEach(function (value, index) {
+    const expectedFactor = index === 0 ? 1 : 10;
+    rules.createTableTest(1, function () { return value; }).forEach(function (question) {
+      assert.equal(question.right, expectedFactor);
+      assert.equal(question.answer, expectedFactor);
+    });
+  });
+});
+
 test("room doors connect only to reciprocal doors", function () {
   data.rooms.forEach(function (room) {
     rules.connectedRooms(room.id, data.rooms).forEach(function (neighborId) {

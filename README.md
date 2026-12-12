@@ -54,7 +54,7 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Chaque joueur commence avec 100 PV et 50 pièces.
 - Une bonne réponse au défi de salle rapporte 10 pièces ; une mauvaise réponse renvoie dans la salle précédente et consomme les déplacements restants.
 - L'expérience gagnée permet de monter de niveau tous les 50 XP, avec +10 PV maximum à chaque niveau.
-- Le premier joueur qui atteint la salle de victoire après la défaite du Roi des Souris gagne la partie.
+- Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le bouton « Continuer l'aventure » ramène l'équipe au village sans effacer la progression, pour accepter d'autres quêtes ou repartir explorer.
 - Après un K.-O., le chaton revient avec ses PV restaurés à la salle précédente et perd son prochain tour, afin qu'une partie solo reste jouable.
 - Les portraits existants n'étant pas accompagnés de fiches de personnages jouables, ils sont nommés « Chaton 1 » à « Chaton 8 » et ont les mêmes statistiques de départ.
 - Chaque chaton affiche maintenant un métier/costume provisoire issu de l'atlas. Cette association est visuelle uniquement : les chatons n'ont pas encore de compétence individuelle ; les bonus jouables viennent des badges et objets.

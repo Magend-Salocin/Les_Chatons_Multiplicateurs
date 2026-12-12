@@ -247,6 +247,7 @@
       common: views.common,
       combatAnimation: state && state.combatAnimation,
       combatResult: state && state.combatResult,
+      roomAnimation: state && state.roomAnimation,
       mobileView: mobileView,
       mobileMenuOpen: mobileMenuOpen,
       hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
@@ -265,6 +266,7 @@
       state.combatAnimation = null;
       state.combatResult = null;
     }
+    if (state && state.roomAnimation) state.roomAnimation = null;
     app.classList.toggle("village-mode", Boolean(state && state.area === "village"));
     persist();
     syncTimer();
@@ -298,6 +300,7 @@
     const room = roomById(roomId);
     const possible = rules.accessibleRooms(player, state, rooms);
     if (!room || possible.indexOf(roomId) === -1 || state.movementRemaining < 1 || state.challenge) return;
+    state.roomAnimation = "enter";
     player.previousRoomId = player.roomId;
     player.roomId = room.id;
     state.movementRemaining -= 1;
@@ -322,7 +325,7 @@
       progressQuests(player, "find-yarn");
     } else if (room.kind === "shop") {
       state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
-    } else if (room.kind === "quest" && player.unlockedTables.length < 9) {
+    } else if (room.kind === "quest" && player.unlockedTables.length < 10) {
       state.challenge = { kind: "quest-pick" };
     } else if (room.kind === "boss" && !state.bossDefeated) {
       startCombat("boss", room.id);
@@ -334,7 +337,7 @@
   }
 
   function rollTable() {
-    return rules.rollDie(9) + 1;
+    return rules.rollDie(10);
   }
 
   function startCombat(enemyKey, roomId) {
@@ -376,6 +379,21 @@
     logMessage("C'est au tour de " + currentPlayer().name + ".");
     render();
     announce("Au tour de " + currentPlayer().name + ".");
+  }
+
+  function continueAdventure() {
+    if (!state || !state.winner) return;
+    state.winner = null;
+    state.area = "village";
+    state.villageLocation = "square";
+    state.villageShopId = null;
+    mobileView = "map";
+    mobileMenuOpen = false;
+    logMessage("Le donjon est terminé. L'équipe retourne au village pour la suite de l'aventure.");
+    persist();
+    render();
+    window.scrollTo(0, 0);
+    announce("Bravo ! La progression est conservée. Tu peux choisir une nouvelle quête.");
   }
 
   function closeChallenge() {
@@ -657,6 +675,8 @@
         }
       } else if (action === "claim-quest") {
         if (state.area === "village" && !state.winner) claimQuest(actionButton.dataset.questId);
+      } else if (action === "continue-adventure") {
+        continueAdventure();
       } else if (action === "roll") rollMovement();
       else if (action === "end-turn") finishTurn();
       else if (action === "close-modal") closeChallenge();

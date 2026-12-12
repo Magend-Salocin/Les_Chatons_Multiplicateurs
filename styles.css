@@ -171,6 +171,18 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   50% { transform: translateY(-7px); }
 }
 .game-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); gap: 18px; align-items: start; }
+.dungeon-dialogue { display: flex; min-width: 0; min-height: 88px; grid-column: 1 / -1; align-items: center; gap: 12px; overflow: hidden; border: 2px solid #6f563b; border-radius: 20px; background: linear-gradient(110deg, #f8e9c9, #fffaf0 48%, #f5e7cc); padding: 7px 15px; box-shadow: 0 4px 0 rgba(50,42,37,.13); }
+.dungeon-dialogue-avatar { width: 72px; height: 74px; flex: 0 0 72px; align-self: flex-end; object-fit: contain; object-position: center bottom; animation: dungeon-guide-bob 1.8s ease-in-out infinite; }
+.dungeon-dialogue-bubble { position: relative; display: grid; min-width: 0; gap: 2px; margin: 0; border: 2px solid #9a815f; border-radius: 15px; background: #fff; padding: 8px 12px; box-shadow: 0 2px 0 rgba(50,42,37,.1); }
+.dungeon-dialogue-bubble:before { position: absolute; top: 50%; left: -8px; width: 12px; height: 12px; border-bottom: 2px solid #9a815f; border-left: 2px solid #9a815f; background: #fff; content: ""; transform: translateY(-50%) rotate(45deg); }
+.dungeon-dialogue-bubble strong { font: 800 .85rem/1.1 "Baloo 2", sans-serif; }
+.dungeon-dialogue-bubble span { color: #594d40; font-size: .88rem; font-weight: 800; line-height: 1.35; }
+.dungeon-dialogue--enter .dungeon-dialogue-avatar { animation: dungeon-guide-enter .55s ease-out, dungeon-guide-bob 1.8s .55s ease-in-out infinite; }
+.dungeon-dialogue--combat { min-height: 68px; grid-column: auto; margin-bottom: 10px; padding: 4px 10px; }
+.dungeon-dialogue--combat .dungeon-dialogue-avatar { width: 54px; height: 56px; flex-basis: 54px; }
+.dungeon-dialogue--combat .dungeon-dialogue-bubble span { font-size: .78rem; }
+@keyframes dungeon-guide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes dungeon-guide-enter { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
 .board-card { overflow: hidden; padding: 18px; border: 3px solid var(--line); border-radius: 22px; background: #f5e8c9; box-shadow: var(--shadow); }
 .board-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .board-heading h2 { margin: 0; font-size: 1.45rem; }
@@ -604,6 +616,10 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .player-row small { font-size: .66rem; }
   .player-row span { font-size: .68rem; }
   .log-list { max-height: 125px; }
+  .game-layout[data-mobile-view="journal"] { min-height: calc(100dvh - 260px); }
+  .game-layout[data-mobile-view="journal"] .sidebar { flex: 1; min-height: 0; }
+  .game-layout[data-mobile-view="journal"] .log-card { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+  .game-layout[data-mobile-view="journal"] .log-list { max-height: none; min-height: 0; flex: 1; }
   .mobile-bottom-menu {
     position: fixed;
     z-index: 5;
@@ -830,6 +846,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .game-layout[data-mobile-view="team"] .room-screen,
   .game-layout[data-mobile-view="items"] .room-screen,
   .game-layout[data-mobile-view="journal"] .room-screen { display: none; }
+  .game-layout:not([data-mobile-view="room"]):not([data-mobile-view="map"]) .dungeon-dialogue { display: none; }
   .game-layout[data-mobile-view="room"] .room-screen { display: grid; }
   .game-layout[data-mobile-view="cat"] .board-card,
   .game-layout[data-mobile-view="team"] .board-card,

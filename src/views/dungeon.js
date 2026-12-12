@@ -58,7 +58,7 @@
       : { icon: "🐭", title: "Une souris garde la salle", text: "Prépare-toi : le combat démarre dès que tu entres." };
     if (room.kind === "yarn") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : "🧶", title: "La pelote porte-bonheur", text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé la pelote et récupéré son cadeau." : room.description };
     if (room.kind === "shop") return { icon: "🐟", title: "La boutique à Poissons", text: "Choisis un objet et réussis le calcul pour marchander." };
-    if (room.kind === "quest") return { icon: "📜", title: "L'épreuve des tables", text: player.unlockedTables.length >= 9 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs." };
+    if (room.kind === "quest") return { icon: "📜", title: "L'épreuve des tables", text: player.unlockedTables.length >= 10 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs." };
     if (room.kind === "boss") return ctx.state.bossDefeated
       ? { icon: "✅", title: "Le Roi des Souris est vaincu", text: "Le chemin vers la sortie est ouvert." }
       : { icon: "👑", title: "Le Roi des Souris t'attend", text: "Prépare ton équipe avant d'entrer dans son antre." };
@@ -67,6 +67,103 @@
       ? { icon: "✅", title: "Le jardin est tranquille", text: "La Pie chapardeuse est partie. Tu as sécurisé les croquettes." }
       : { icon: "🐦", title: "Une pie chapardeuse !", text: "Entre dans le jardin pour protéger les croquettes." };
     return { icon: room.icon, title: room.name, text: room.description };
+  }
+
+  function chooseDialogue(options, seed) {
+    const index = Number.isFinite(seed) ? Math.abs(Math.floor(seed)) % options.length : 0;
+    return options[index];
+  }
+
+  function dungeonDialogue(ctx, player, room) {
+    const state = ctx.state;
+    const roomSeed = (state.turnNumber || 1) + room.id + (state.log ? state.log.length : 0);
+    if (state.challenge && state.challenge.kind === "combat" && state.combat) {
+      return chooseDialogue([
+        "Attention, " + state.combat.enemy.name + " ! Calcule les dégâts pour riposter.",
+        "Vite, " + state.combat.enemy.name + " approche ! À toi de calculer.",
+        "Concentre-toi : une bonne multiplication peut nous sauver !"
+      ], state.turnNumber + state.combat.roomId + state.combat.round);
+    }
+    if (state.challenge && state.challenge.kind === "quiz") {
+      return chooseDialogue([
+        "Réponds au calcul de multiplication pour continuer !",
+        "À nous de jouer : combien font ces deux nombres multipliés ?",
+        "Un petit calcul nous ouvrira le passage."
+      ], roomSeed);
+    }
+    if (state.challenge && state.challenge.kind === "quest-pick") {
+      return chooseDialogue([
+        "Choisissons une table à maîtriser.",
+        "Quelle table veux-tu réviser aujourd'hui ?",
+        "Prêt pour une épreuve de multiplication ?"
+      ], roomSeed);
+    }
+    if (state.challenge && state.challenge.kind === "quest-test") {
+      return chooseDialogue([
+        "Une question à la fois : tu peux y arriver !",
+        "Bien joué, continuons l'épreuve !",
+        "Concentre-toi, tu connais cette table."
+      ], state.turnNumber + state.challenge.index);
+    }
+    if (state.challenge && state.challenge.kind === "shop") {
+      return chooseDialogue([
+        "Réponds au calcul pour réussir ton marchandage.",
+        "Un calcul exact nous fera faire une bonne affaire !",
+        "À toi de jouer pour convaincre le marchand."
+      ], roomSeed);
+    }
+    if (state.winner) return "Nous avons sauvé le royaume ! Bravo à toute l'équipe.";
+    if (state.hasRolled && state.movementRemaining > 0) {
+      return chooseDialogue([
+        "J'ai obtenu " + state.lastRoll + " ! Il me reste " + state.movementRemaining + " pas pour explorer.",
+        state.movementRemaining + " pas devant nous. Quelle salle allons-nous visiter ?",
+        "Le dé nous accorde " + state.movementRemaining + " pas : en route !"
+      ], (state.turnNumber || 1) + Number(state.lastRoll || 0) + room.id);
+    }
+    if (room.kind === "start") {
+      return chooseDialogue([
+        "Prêts à explorer ? Chaque salle nous réserve une surprise !",
+        "En route, l'aventure nous attend derrière cette porte.",
+        "Ouvre l'œil, les souris ont peut-être laissé des indices."
+      ], roomSeed);
+    }
+    if (room.kind === "quiz") return chooseDialogue([
+      "Un défi de multiplication ! À nous de jouer.",
+      "Ce calcul ne nous résistera pas longtemps.",
+      "Réfléchissons bien pour gagner quelques pièces."
+    ], roomSeed);
+    if (room.kind === "yarn") return chooseDialogue(player.visitedRooms.indexOf(room.id) !== -1
+      ? ["La pelote porte-bonheur est à nous ! Continuons l'exploration.", "Notre trouvaille nous portera chance pour la suite !"]
+      : ["Regarde, une pelote porte-bonheur !", "J'ai trouvé une pelote ! Quelle chance !"], roomSeed);
+    if (room.kind === "quest") return chooseDialogue([
+      "Choisissons une table et montrons ce que nous savons.",
+      "C'est le moment de devenir un champion des multiplications.",
+      "Prêt à relever une nouvelle épreuve des tables ?"
+    ], roomSeed);
+    if (room.kind === "shop") return chooseDialogue([
+      "Faisons une pause à la boutique pour nous équiper.",
+      "Voyons si le marchand a quelque chose d'utile.",
+      "Quelques provisions nous aideraient bien pour la suite."
+    ], roomSeed);
+    if (room.kind === "boss") return state.bossDefeated
+      ? chooseDialogue(["Le Roi des Souris est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
+      : chooseDialogue(["Le Roi des Souris est là ! Aidons le royaume.", "C'est le grand méchant ! Restons courageux.", "À nous deux, Roi des Souris !"], roomSeed);
+    if (room.kind === "victory") return chooseDialogue([
+      "Nous avons retrouvé la sortie ! Le royaume est sauvé.",
+      "Quelle aventure ! Les pelotes sont de retour.",
+      "Bravo à l'équipe, nous avons sauvé le royaume !"
+    ], roomSeed);
+    if (room.kind === "mouse") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
+      ? ["La salle est sûre, nous pouvons continuer.", "Plus de souris ici. En avant !"]
+      : ["Une souris garde cette salle. Restons sur nos gardes !", "Je crois que cette souris cache quelque chose...", "Attention, une souris voleuse nous barre le chemin !"], roomSeed);
+    if (room.kind === "magpie") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
+      ? ["La pie est partie. Les croquettes sont en sécurité !", "Le jardin est tranquille maintenant."]
+      : ["Une pie chapardeuse ! Protégeons les croquettes.", "Cette pie ne nous prendra pas les provisions !", "À nous de protéger le jardin !"], roomSeed);
+    return chooseDialogue([
+      "Nous sommes dans « " + room.name + " ». Explorons les alentours !",
+      "Que peut-on découvrir dans « " + room.name + " » ?",
+      "Cette salle a peut-être un secret à nous révéler."
+    ], roomSeed);
   }
 
   function roomExits(ctx, room, movableIds) {
@@ -161,6 +258,7 @@
       : [];
     return `
       <div class="game-layout" data-mobile-view="${ctx.mobileView}">
+        ${ctx.common.renderCharacterDialogue(player, dungeonDialogue(ctx, player, ctx.roomById(player.roomId)), ctx.roomAnimation === "enter" ? "dungeon-dialogue--enter" : "")}
         ${renderBoard(ctx, player, movableIds)}
         ${renderRoomScene(ctx, player, movableIds)}
         <aside class="sidebar">

@@ -10,6 +10,14 @@
     const player = ctx.currentPlayer();
     const enemy = fight.enemy;
     const damage = fight.attack.total * fight.critical;
+    const combatLines = [
+      "Vite, calcule " + fight.attack.total + " × " + fight.critical + " pour attaquer " + enemy.name + " !",
+      "À toi de jouer : combien de dégâts fera " + fight.attack.total + " × " + fight.critical + " ?",
+      "Concentre-toi, une bonne réponse fera reculer " + enemy.name + " !"
+    ];
+    const dialogueIndex = ((ctx.state.turnNumber || 1) + fight.roomId + fight.round) % combatLines.length;
+    const combatDialogue = combatLines[dialogueIndex];
+    const playerImage = player.jobImage || player.image;
     const rerollButton = ctx.hasBadge(player, 4) && !player.rerollUsed
       ? `<button class="btn btn-small btn-blue" type="button" data-action="reroll-attack">🎲 Relancer un dé d'attaque</button>` : "";
     const healButtons = views.character.renderItemActions(ctx, player);
@@ -25,9 +33,10 @@
         ? `<span class="combat-effect combat-effect--damage" aria-hidden="true">−${ctx.combatResult.damage} PV</span>`
         : "";
     const body = `
+      ${views.common.renderCharacterDialogue(player, combatDialogue, "dungeon-dialogue--combat")}
       <div class="combat-arena" aria-hidden="true">
         <figure class="combat-figure ${playerAnimation}">
-          <div class="combat-avatar"><img src="${escapeHtml(player.image)}" alt=""></div>
+          <div class="combat-avatar"><img src="${escapeHtml(playerImage)}" alt=""></div>
           <figcaption>${escapeHtml(player.name)}</figcaption>
           ${ctx.combatAnimation === "healing" ? combatEffect : ""}
         </figure>
