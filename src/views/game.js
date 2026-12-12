@@ -8,6 +8,8 @@
     const challenge = ctx.state.challenge;
     if (challenge.kind === "quiz") return views.quests.renderRoomQuiz(ctx, challenge);
     if (challenge.kind === "quest-pick") return views.quests.renderTablePicker(ctx);
+    if (challenge.kind === "classroom-picker") return views.quests.renderClassroomPicker(ctx);
+    if (challenge.kind === "quest-lesson") return views.quests.renderTableLesson(ctx, challenge);
     if (challenge.kind === "quest-test") return views.quests.renderTableTest(ctx, challenge);
     if (challenge.kind === "quest-board") return views.quests.renderQuestBoard(ctx);
     if (challenge.kind === "shop-select") return views.shop.renderShopPicker(ctx);
@@ -27,7 +29,8 @@
       square: ["Village des Chatons", "Village"],
       market: ["Le marché du village", "Marchands"],
       shop: [currentShop ? currentShop.name : "Boutique du village", "Boutique"],
-      tavern: [ctx.tavern.name, "Taverne"]
+      tavern: [ctx.tavern.name, "Taverne"],
+      classroom: [ctx.classroom.name, "Classe"]
     };
     const villageTitle = villageTitles[villageLocation] || villageTitles.square;
     const header = ctx.common.renderGameHeader(

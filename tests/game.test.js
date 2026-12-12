@@ -101,6 +101,17 @@ test("legacy saves receive defaults without losing saved game state", function (
   assert.equal(legacy.players[0].activeQuests, undefined);
 });
 
+test("saved games preserve the village classroom location", function () {
+  const saved = {
+    version: 1,
+    area: "village",
+    villageLocation: "classroom",
+    players: [{ id: data.characters[0].id, hp: 100, roomId: 0 }]
+  };
+  const normalized = rules.normalizeSavedGame(saved, data.characters);
+  assert.equal(normalized.villageLocation, "classroom");
+});
+
 test("invalid saved games are rejected without throwing", function () {
   [
     null,
@@ -220,4 +231,25 @@ test("village merchants have distinct inventories referencing existing items", f
   assert.deepEqual(assignedItems.slice().sort(), Array.from(itemIds).sort());
   assert.ok(data.tavern.greeting);
   assert.ok(fs.existsSync(path.join(__dirname, "..", data.tavern.portrait)), data.tavern.portrait + " is missing.");
+});
+
+test("the village classroom has a named teacher and an existing portrait", function () {
+  const treasureRoom = data.rooms.find(function (room) { return room.kind === "quest"; });
+  assert.equal(treasureRoom.name, "Trésor Royal");
+  assert.equal(data.classroom.name, "Salle de classe");
+  assert.equal(data.classroom.teacher, "Professeure Miaouline");
+  assert.ok(fs.existsSync(path.join(__dirname, "..", data.classroom.portrait)));
+});
+
+test("the about page shows the current version and supplied legal contact details", function () {
+  const projectRoot = path.join(__dirname, "..");
+  const aboutPage = fs.readFileSync(path.join(projectRoot, "a-propos.html"), "utf8");
+  const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
+  assert.match(aboutPage, /Version :<\/strong> 0\.1\.0/);
+  assert.match(aboutPage, /Berger Nicolas/);
+  assert.match(aboutPage, /mailto:berger\.n@hotmail\.fr/);
+  assert.match(aboutPage, /Adresse postale/);
+  assert.match(aboutPage, /Utilisation locale/);
+  assert.match(aboutPage, /localStorage/);
+  assert.match(homePage, /href="a-propos\.html"/);
 });

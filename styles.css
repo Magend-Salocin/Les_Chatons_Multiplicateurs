@@ -41,9 +41,22 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 1.15rem/1 "Baloo 2", sans-serif; }
 .brand strong { color: #b74b37; }
 .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 3px solid var(--line); border-radius: 15px; background: var(--gold); font-size: 1.5rem; box-shadow: 0 3px 0 var(--line); }
+.header-meta { display: flex; align-items: center; gap: 16px; }
+.header-about-link { color: #514638; font-size: .85rem; font-weight: 900; }
 .header-note { color: #5d725e; font-weight: 800; }
 .app-main { min-height: calc(100vh - 130px); }
 .site-footer { display: flex; justify-content: space-between; gap: 12px; padding: 18px 4px 24px; color: #665c50; font-size: .82rem; font-weight: 700; }
+.about-main { display: grid; max-width: 860px; align-content: start; margin: 0 auto; padding: 18px 0 36px; }
+.about-card h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 5vw, 3.8rem); }
+.about-card h2 { margin: 28px 0 10px; font-size: 1.55rem; }
+.about-card > p { line-height: 1.6; }
+.about-version { display: inline-block; border-radius: 999px; background: #fff0c1; padding: 8px 13px; }
+.about-details { display: grid; gap: 12px; margin: 0; }
+.about-details > div { border-left: 4px solid var(--gold); padding-left: 12px; }
+.about-details dt { font-weight: 900; }
+.about-details dd { margin: 3px 0 0; color: #594d40; line-height: 1.5; }
+.about-details a { color: #285d78; font-weight: 800; }
+.about-back-link { margin: 28px 0 0; }
 
 .panel, .hero-card, .sidebar-card, .modal-card {
   border: 3px solid var(--line);
@@ -155,9 +168,12 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .village-dungeon { background: #e6f4df; }
 .village-shop { background: #fff1cd; }
 .village-quests { background: #e8edff; }
+.village-classroom { background: #f3edff; }
 .village-dungeon-art { background: #c5e1bd; }
 .village-shop-art { background: #f5d894; }
 .village-quest-art { background: #cdd8f6; }
+.village-classroom-art { background: #e2d9f4; }
+.village-classroom-art i { background: #fff1bd; }
 .village-place-copy { display: grid; min-width: 0; gap: 4px; }
 .village-place strong { font: 800 1.04rem/1.15 "Baloo 2", sans-serif; }
 .village-place small { color: #514638; font-size: .77rem; font-weight: 800; line-height: 1.35; }
@@ -335,6 +351,14 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .table-select-grid button { min-height: 42px; border: 2px solid #8e7d6a; border-radius: 11px; background: white; font-weight: 900; cursor: pointer; }
 .table-select-grid button:hover { background: #ffe6a5; }
 .table-select-grid button:disabled { background: #e2e1d8; color: #676159; cursor: not-allowed; text-decoration: line-through; }
+.classroom-teacher { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 12px; border: 2px solid #9a815f; border-radius: 16px; background: #fff8e6; padding: 8px 11px; }
+.classroom-teacher img { width: 62px; height: 72px; object-fit: contain; object-position: center bottom; }
+.classroom-teacher strong { display: block; margin-bottom: 3px; font: 800 .95rem/1.1 "Baloo 2", sans-serif; }
+.classroom-teacher p { margin: 0; color: #594d40; font-size: .85rem; font-weight: 800; line-height: 1.35; }
+.classroom-table { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.classroom-fact { border: 1px solid #bba78c; border-radius: 10px; background: #fff; padding: 8px 5px; font-size: .9rem; font-weight: 800; text-align: center; }
+.classroom-fact strong { display: block; color: #26734e; font-size: 1.05rem; }
+.classroom-actions { justify-content: space-between; }
 .quest-board-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .quest-card { display: flex; min-width: 0; flex-direction: column; gap: 8px; border: 2px solid #c9b99f; border-radius: 16px; background: #fff7e8; padding: 12px; }
 .quest-card.quest-complete { background: #e5f2df; }
@@ -439,10 +463,15 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .page-shell { width: min(100% - 20px, 1240px); }
   .site-header { padding: 10px 0; }
   .header-note, .site-footer { display: none; }
+  .header-meta { gap: 0; }
+  .header-about-link { font-size: .78rem; }
   .brand { font-size: .98rem; }
   .brand-mark { width: 35px; height: 35px; border-radius: 12px; font-size: 1.25rem; }
   .app-main { min-height: 0; padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
   .app-main.village-mode { padding-bottom: 0; }
+  .about-main { padding: 8px 0 24px; }
+  .about-card { padding: 20px; }
+  .about-card h2 { margin-top: 22px; font-size: 1.35rem; }
 
   .setup-layout { gap: 12px; }
   .hero-card { min-height: 0; justify-content: flex-start; padding: 17px 18px; border-radius: 19px; }
@@ -725,7 +754,9 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   object-fit: contain;
   object-position: center bottom;
 }
-.village-market, .village-shop-items, .village-quest-board { display: grid; gap: 12px; }
+.village-market, .village-shop-items, .village-quest-board, .village-classroom-card { display: grid; gap: 12px; }
+.village-classroom-card { border: 2px solid #c8b89f; border-radius: 20px; background: linear-gradient(145deg, #fffdf8, #f8f0ff); padding: 18px; box-shadow: 0 5px 16px rgba(50,42,37,.06); }
+.village-classroom-card > p { margin: 0; color: #594d40; font-weight: 800; }
 .village-market .merchant-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .village-market .merchant-card { min-height: 96px; padding: 12px; }
 .village-shop-items .shop-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; }
@@ -751,12 +782,17 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .village-square--tavern .village-scene-placeholder {
   background: linear-gradient(180deg, #efc6a0 0%, #f6e1bb 65%, #a8c978 65%, #79a75d 100%);
 }
+.village-square--classroom .village-scene-placeholder {
+  background: linear-gradient(180deg, #b9d8ee 0%, #e8e5f5 65%, #96bd83 65%, #77a967 100%);
+}
 .village-square--market .village-scene-house,
 .village-square--shop .village-scene-house,
-.village-square--tavern .village-scene-house { display: none; }
+.village-square--tavern .village-scene-house,
+.village-square--classroom .village-scene-house { display: none; }
 .village-square--market .village-scene-landmark,
 .village-square--shop .village-scene-landmark,
-.village-square--tavern .village-scene-landmark {
+.village-square--tavern .village-scene-landmark,
+.village-square--classroom .village-scene-landmark {
   position: absolute;
   bottom: 17%;
   left: 50%;
@@ -775,9 +811,11 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .village-square--market .village-scene-landmark,
 .village-square--shop .village-scene-landmark { background: linear-gradient(180deg, #fff6d8 0 72%, #d8ae68 72%); }
 .village-square--tavern .village-scene-landmark { background: linear-gradient(180deg, #f8d7a2 0 72%, #bd8054 72%); }
+.village-square--classroom .village-scene-landmark { background: linear-gradient(180deg, #faf5ff 0 72%, #b8a4d5 72%); }
 .village-square--market .village-scene-landmark:before,
 .village-square--shop .village-scene-landmark:before,
-.village-square--tavern .village-scene-landmark:before {
+.village-square--tavern .village-scene-landmark:before,
+.village-square--classroom .village-scene-landmark:before {
   position: absolute;
   top: -21px;
   right: -3px;
@@ -789,6 +827,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   content: "";
 }
 .village-square--tavern .village-scene-landmark:before { background: repeating-linear-gradient(90deg, #9d5a48 0 22px, #f6cf91 22px 40px); }
+.village-square--classroom .village-scene-landmark:before { background: repeating-linear-gradient(90deg, #6e6c9e 0 22px, #faf5ff 22px 40px); }
 .village-scene-landmark > span { font-size: 3.8rem; line-height: 1; filter: drop-shadow(0 3px 1px rgba(50,42,37,.15)); }
 .village-scene-landmark > .village-market-stalls { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 1rem; filter: none; }
 .village-market-stalls i { display: grid; width: 43px; height: 40px; place-items: center; border: 2px solid #76553b; border-radius: 10px 10px 5px 5px; background: #fffaf0; font-size: 1.65rem; font-style: normal; box-shadow: 0 3px 0 rgba(50,42,37,.12); }
@@ -805,7 +844,8 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .village-shop-items .shop-item { min-height: 76px; }
   .village-square--market .village-scene-landmark,
   .village-square--shop .village-scene-landmark,
-  .village-square--tavern .village-scene-landmark { bottom: 40%; left: 67%; width: 42%; min-height: 96px; }
+  .village-square--tavern .village-scene-landmark,
+  .village-square--classroom .village-scene-landmark { bottom: 40%; left: 67%; width: 42%; min-height: 96px; }
   .village-scene-landmark > span { font-size: 3rem; }
   .village-market-stalls i { width: 31px; height: 32px; border-radius: 8px; font-size: 1.22rem; }
   .village-scene-landmark > strong { font-size: .66rem; }

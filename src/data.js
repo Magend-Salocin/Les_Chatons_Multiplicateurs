@@ -53,6 +53,12 @@
     portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-droite-tavernier.png"
   };
 
+  const classroom = {
+    name: "Salle de classe",
+    teacher: "Professeure Miaouline",
+    portrait: "assets/visuel/game/atlas-metiers/planche-01-haut-droite-mage.png"
+  };
+
   const quests = [
     { id: "find-yarn", name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 25 },
     { id: "master-table", name: "Petit champion des tables", description: "Réussis une épreuve de table au Trésor Royal.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
@@ -72,6 +78,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, tavern: tavern, quests: quests, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, tavern: tavern, classroom: classroom, quests: quests, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

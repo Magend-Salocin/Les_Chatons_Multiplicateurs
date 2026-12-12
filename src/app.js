@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, items, shops, tavern, quests, enemies, badges } = window.GameData;
+  const { characters, rooms, items, shops, tavern, classroom, quests, enemies, badges } = window.GameData;
   const rules = window.GameRules;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -132,7 +132,7 @@
           normalized.villageShopId = normalized.challenge.shopId || "fishmonger";
           normalized.challenge = null;
         }
-        if (["square", "market", "shop", "tavern"].indexOf(normalized.villageLocation) === -1) {
+        if (["square", "market", "shop", "tavern", "classroom"].indexOf(normalized.villageLocation) === -1) {
           normalized.villageLocation = "square";
         }
         if (normalized.villageLocation === "shop" &&
@@ -240,6 +240,7 @@
       items: items,
       shops: shops,
       tavern: tavern,
+      classroom: classroom,
       quests: quests,
       enemies: enemies,
       badges: badges,
@@ -444,6 +445,11 @@
       announce("Épreuve terminée : " + challenge.correctCount + " bonnes réponses sur 5.");
       return;
     }
+    if (player.unlockedTables.indexOf(challenge.table) !== -1) {
+      logMessage("Révision réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5. Bravo !");
+      announce("Bravo ! Tu as réussi cette révision.");
+      return;
+    }
     player.unlockedTables.push(challenge.table);
     gainXp(player, 20);
     const reward = challenge.table <= 3 ? 20 : challenge.table <= 6 ? 50 : challenge.table <= 8 ? 80 : 100;
@@ -462,9 +468,33 @@
   }
 
   function selectQuestTable(table) {
-    if (currentPlayer().unlockedTables.indexOf(table) !== -1) return;
+    if (!state.challenge || !Number.isInteger(table) || table < 1 || table > 10) return;
+    if (state.challenge.kind === "classroom-picker" &&
+        state.area === "village" && state.villageLocation === "classroom") {
+      state.challenge = { kind: "quest-lesson", table: table };
+      render();
+    } else if (state.challenge.kind === "quest-pick" && state.area === "dungeon" &&
+        currentPlayer().unlockedTables.indexOf(table) === -1) {
+      const questions = rules.createTableTest(table);
+      state.challenge = { kind: "quest-test", table: table, questions: questions, index: 0, correctCount: 0 };
+      render();
+    }
+  }
+
+  function startTableTest() {
+    const lesson = state.challenge;
+    if (!lesson || lesson.kind !== "quest-lesson" ||
+        state.area !== "village" || state.villageLocation !== "classroom") return;
+    const table = lesson.table;
     const questions = rules.createTableTest(table);
     state.challenge = { kind: "quest-test", table: table, questions: questions, index: 0, correctCount: 0 };
+    render();
+  }
+
+  function returnToTablePicker() {
+    if (!state.challenge || state.challenge.kind !== "quest-lesson" ||
+        state.area !== "village" || state.villageLocation !== "classroom") return;
+    state.challenge = { kind: "classroom-picker" };
     render();
   }
 
@@ -657,12 +687,23 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "village-classroom") {
+        if (state.area === "village" && !state.challenge && !state.winner) {
+          state.villageLocation = "classroom";
+          render();
+          window.scrollTo(0, 0);
+        }
       } else if (action === "village-home") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "square";
           state.villageShopId = null;
           render();
           window.scrollTo(0, 0);
+        }
+      } else if (action === "classroom-open") {
+        if (state.area === "village" && state.villageLocation === "classroom" && !state.challenge && !state.winner) {
+          state.challenge = { kind: "classroom-picker" };
+          render();
         }
       } else if (action === "shop-back") {
         if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId && state.area === "dungeon") {
@@ -677,6 +718,10 @@
         if (state.area === "village" && !state.winner) claimQuest(actionButton.dataset.questId);
       } else if (action === "continue-adventure") {
         continueAdventure();
+      } else if (action === "start-table-test") {
+        startTableTest();
+      } else if (action === "back-table-picker") {
+        returnToTablePicker();
       } else if (action === "roll") rollMovement();
       else if (action === "end-turn") finishTurn();
       else if (action === "close-modal") closeChallenge();

@@ -20,7 +20,8 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
-- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combats animés, épreuves de tables, trois marchands, quêtes suivies et sauvegarde locale.
+- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combats animés, salle de classe au village pour apprendre et réviser les tables de 1 à 10 avec une professeure pleine d'humour, trois marchands, quêtes suivies et sauvegarde locale.
+- La page [À propos et mentions légales](a-propos.html) indique la version 0.1.0, les coordonnées de contact, l’usage local et le stockage des sauvegardes.
 - Le donjon comprend 11 salles réparties entre l'Arbre à Chat et son annexe, le Jardin des Croquettes.
 - Depuis le village, le donjon se rejoint par le menu supérieur ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. Les quêtes suivies proposent trois objectifs et des pièces à réclamer ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
 - Interface optimisée pour téléphone : menus en haut et en bas, vues séparées pour la carte, le chaton, l'équipe, le sac et le journal, commandes du tour toujours accessibles.

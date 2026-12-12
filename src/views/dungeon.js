@@ -58,7 +58,7 @@
       : { icon: "🐭", title: "Une souris garde la salle", text: "Prépare-toi : le combat démarre dès que tu entres." };
     if (room.kind === "yarn") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : "🧶", title: "La pelote porte-bonheur", text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé la pelote et récupéré son cadeau." : room.description };
     if (room.kind === "shop") return { icon: "🐟", title: "La boutique à Poissons", text: "Choisis un objet et réussis le calcul pour marchander." };
-    if (room.kind === "quest") return { icon: "📜", title: "L'épreuve des tables", text: player.unlockedTables.length >= 10 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs." };
+    if (room.kind === "quest") return { icon: "🗺️", title: "Le Trésor Royal", text: player.unlockedTables.length >= 10 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs pour gagner un badge." };
     if (room.kind === "boss") return ctx.state.bossDefeated
       ? { icon: "✅", title: "Le Roi des Souris est vaincu", text: "Le chemin vers la sortie est ouvert." }
       : { icon: "👑", title: "Le Roi des Souris t'attend", text: "Prépare ton équipe avant d'entrer dans son antre." };
@@ -136,9 +136,9 @@
       ? ["La pelote porte-bonheur est à nous ! Continuons l'exploration.", "Notre trouvaille nous portera chance pour la suite !"]
       : ["Regarde, une pelote porte-bonheur !", "J'ai trouvé une pelote ! Quelle chance !"], roomSeed);
     if (room.kind === "quest") return chooseDialogue([
-      "Choisissons une table et montrons ce que nous savons.",
-      "C'est le moment de devenir un champion des multiplications.",
-      "Prêt à relever une nouvelle épreuve des tables ?"
+      "Le trésor est peut-être caché derrière cette épreuve.",
+      "Réussissons le défi pour gagner un badge.",
+      "Une table maîtrisée nous rapproche du trésor."
     ], roomSeed);
     if (room.kind === "shop") return chooseDialogue([
       "Faisons une pause à la boutique pour nous équiper.",

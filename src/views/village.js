@@ -12,16 +12,19 @@
     const isShop = location === "shop";
     const isMarket = location === "market";
     const isTavern = location === "tavern";
+    const isClassroom = location === "classroom";
     const scene = isShop
       ? { title: shop.name, landmark: shop.icon, name: shop.merchant, greeting: shop.greeting, portrait: shop.portrait }
       : isTavern
         ? { title: ctx.tavern.name, landmark: ctx.tavern.icon, name: ctx.tavern.keeper, greeting: ctx.tavern.greeting, portrait: ctx.tavern.portrait }
+        : isClassroom
+          ? { title: ctx.classroom.name, landmark: "🏫", name: ctx.classroom.teacher, greeting: "Bienvenue ! La multiplication, c'est l'addition qui a pris un raccourci.", portrait: ctx.classroom.portrait }
         : isMarket
           ? { title: "Le marché du village", landmark: "🏘️", name: "Capitaine Miaou", greeting: "Les boutiques sont ouvertes ! Choisis le marchand que tu veux rencontrer.", portrait: "assets/pnj/Chat_001.png" }
           : { title: "Place du village", landmark: "🌤️", name: "Capitaine Miaou", greeting: "Miaou, bienvenue ! Que veux-tu faire aujourd'hui ?", portrait: "assets/pnj/Chat_001.png" };
     const backButton = isShop
       ? '<button class="btn btn-small village-back" type="button" data-action="village-market">← Retour aux marchands</button>'
-      : isMarket || isTavern
+      : isMarket || isTavern || isClassroom
         ? '<button class="btn btn-small village-back" type="button" data-action="village-home">← Retour à la place</button>'
         : "";
     let destinationContent = "";
@@ -42,6 +45,11 @@
             <span class="village-place-copy"><strong>Entrer à la taverne</strong><small>Écoute les histoires et choisis une quête.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
+          <button class="village-place village-classroom" type="button" data-action="village-classroom">
+            <span class="village-place-art village-classroom-art" data-art-slot="village-classroom" aria-hidden="true"><span>🏫</span><i>✖️</i></span>
+            <span class="village-place-copy"><strong>Aller en salle de classe</strong><small>Apprends et révise les tables de 1 à 10.</small></span>
+            <span class="village-place-arrow" aria-hidden="true">›</span>
+          </button>
         </nav>
         ${views.quests.renderTrackedQuests(ctx, player)}
         <details class="village-team">
@@ -59,6 +67,8 @@
     } else if (isTavern) {
       destinationContent = `${backButton}
         ${views.quests.renderVillageQuestBoard(ctx)}`;
+    } else if (isClassroom) {
+      destinationContent = `${backButton}${views.quests.renderClassroomWelcome(ctx)}`;
     } else {
       destinationContent = backButton;
     }
@@ -85,7 +95,7 @@
               <span class="village-wallet" aria-label="${player.gold} pièces d'or">💰 ${player.gold}</span>
             </div>
             <div class="village-guide">
-              <div class="village-guide-portrait ${isShop || isTavern ? "village-guide-portrait--cutout" : ""}" data-art-slot="village-guide-character">
+              <div class="village-guide-portrait ${isShop || isTavern || isClassroom ? "village-guide-portrait--cutout" : ""}" data-art-slot="village-guide-character">
                 <img class="village-guide-sprite" src="${escapeHtml(scene.portrait)}" alt="${escapeHtml(scene.name)} t'accueille" fetchpriority="high">
               </div>
               <div class="village-guide-dialogue">
