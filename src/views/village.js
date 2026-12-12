@@ -13,6 +13,13 @@
     const isMarket = location === "market";
     const isTavern = location === "tavern";
     const isClassroom = location === "classroom";
+    const claimableQuestCount = ctx.rules.countClaimableQuests(player.activeQuests);
+    const claimableQuestLabel = claimableQuestCount === 1
+      ? "1 récompense à réclamer"
+      : claimableQuestCount + " récompenses à réclamer";
+    const tavernQuestLabel = claimableQuestCount > 0
+      ? `aria-label="Entrer à la taverne. ${claimableQuestLabel}."`
+      : "";
     const scene = isShop
       ? { title: shop.name, landmark: shop.icon, name: shop.merchant, greeting: shop.greeting, portrait: shop.portrait }
       : isTavern
@@ -28,11 +35,14 @@
         ? '<button class="btn btn-small village-back" type="button" data-action="village-home">← Retour à la place</button>'
         : "";
     let destinationContent = "";
-    if (location === "square") {
+    if (ctx.mobileView === "team") {
+      destinationContent = characterView.renderTeam(ctx);
+    } else if (ctx.mobileView === "items") {
+      destinationContent = characterView.renderInventory(ctx, player);
+    } else if (location === "square") {
       destinationContent = `
         <div class="village-destination-heading">
           <div><p class="eyebrow">À toi de choisir</p><h2>Où veux-tu aller ?</h2></div>
-          <div class="village-health" aria-label="${player.hp} points de vie sur ${player.maxHp}">❤️ ${player.hp}/${player.maxHp}</div>
         </div>
         <nav class="village-places" aria-label="Lieux du village">
           <button class="village-place village-shop" type="button" data-action="village-market">
@@ -40,8 +50,8 @@
             <span class="village-place-copy"><strong>Visiter les marchands</strong><small>Poissons, pelotes et équipement.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
-          <button class="village-place village-quests" type="button" data-action="village-tavern">
-            <span class="village-place-art village-quest-art" data-art-slot="village-tavern" aria-hidden="true"><span>🍵</span><i>📜</i></span>
+          <button class="village-place village-quests" type="button" data-action="village-tavern" ${tavernQuestLabel}>
+            <span class="village-place-art village-quest-art" data-art-slot="village-tavern" aria-hidden="true"><span>🍵</span><i>📜</i>${claimableQuestCount > 0 ? `<span class="village-place-badge" aria-hidden="true">${claimableQuestCount}</span>` : ""}</span>
             <span class="village-place-copy"><strong>Entrer à la taverne</strong><small>Écoute les histoires et choisis une quête.</small></span>
             <span class="village-place-arrow" aria-hidden="true">›</span>
           </button>
@@ -74,7 +84,7 @@
     }
 
     return `
-      <section class="village-view village-view--${isShop ? "shop" : location}" aria-labelledby="village-title">
+      <section class="village-view village-view--${isShop ? "shop" : location}" data-mobile-view="${ctx.mobileView}" aria-labelledby="village-title">
         <section class="village-square village-square--${isShop ? "shop" : location}" data-shop-id="${isShop ? shop.id : ""}" aria-labelledby="village-title">
           <div class="village-scene-placeholder" data-art-slot="village-${isShop ? "shop-" + shop.id : location}" role="img" aria-label="Illustration temporaire : ${escapeHtml(scene.title)}">
             <span class="village-scene-sun"></span>
@@ -92,7 +102,6 @@
           <div class="village-square-content">
             <div class="village-status">
               <span class="village-day">${escapeHtml(scene.title)}</span>
-              <span class="village-wallet" aria-label="${player.gold} pièces d'or">💰 ${player.gold}</span>
             </div>
             <div class="village-guide">
               <div class="village-guide-portrait ${isShop || isTavern || isClassroom ? "village-guide-portrait--cutout" : ""}" data-art-slot="village-guide-character">
@@ -107,6 +116,27 @@
           </div>
         </section>
         <div class="village-destination-content">${destinationContent}</div>
-      </section>`;
+      </section>
+      <div class="mobile-bottom-menu mobile-village-menu">
+        <nav class="mobile-nav mobile-village-nav" aria-label="Navigation du village">
+          ${[
+            { id: "map", label: "Village", icon: "🏡" },
+            { id: "quests", label: "Quêtes", icon: "📜" },
+            { id: "team", label: "Équipe", icon: "🐱" },
+            { id: "items", label: "Sac", icon: "🎒" }
+          ].map(function (tab) {
+            const active = ctx.mobileView === tab.id;
+            const questAriaLabel = tab.id === "quests" && claimableQuestCount > 0
+              ? `aria-label="Quêtes : ${claimableQuestLabel}"`
+              : "";
+            const questBadge = tab.id === "quests" && claimableQuestCount > 0
+              ? `<i class="mobile-nav-badge" aria-hidden="true">${claimableQuestCount}</i>`
+              : "";
+            return `<button class="mobile-nav-button ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}" ${questAriaLabel}>
+              <span class="mobile-village-nav-icon" aria-hidden="true">${tab.icon}${questBadge}</span><small>${tab.label}</small>
+            </button>`;
+          }).join("")}
+        </nav>
+      </div>`;
   };
 })(window);

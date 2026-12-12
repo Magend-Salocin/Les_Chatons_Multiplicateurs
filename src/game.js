@@ -105,6 +105,10 @@
     return { activeQuests: updated, becameReady: becameReady };
   }
 
+  function countClaimableQuests(activeQuests) {
+    return activeQuests.filter(function (activeQuest) { return activeQuest.readyToClaim; }).length;
+  }
+
   function normalizeSavedGame(saved, characters) {
     if (!saved || saved.version !== 1 || !Array.isArray(saved.players) || !saved.players.length) return null;
     if (!saved.players.every(function (player) {
@@ -142,6 +146,7 @@
     createPlayer: createPlayer,
     accessibleRooms: accessibleRooms,
     advanceQuestProgress: advanceQuestProgress,
+    countClaimableQuests: countClaimableQuests,
     normalizeSavedGame: normalizeSavedGame
   };
 

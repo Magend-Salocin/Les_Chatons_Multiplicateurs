@@ -639,7 +639,7 @@
         const saved = loadSavedGame();
         if (saved) {
           state = saved;
-          mobileView = state.area === "dungeon" ? "room" : "map";
+          mobileView = state.area === "dungeon" ? "room" : state.villageLocation === "tavern" ? "quests" : "map";
           mobileMenuOpen = false;
           setup.view = "game";
           render();
@@ -650,6 +650,10 @@
         render();
       } else if (action === "mobile-view") {
         mobileView = actionButton.dataset.view;
+        if (state && state.area === "village") {
+          state.villageLocation = mobileView === "quests" ? "tavern" : "square";
+          state.villageShopId = null;
+        }
         mobileMenuOpen = false;
         render();
         window.scrollTo(0, 0);
@@ -668,6 +672,7 @@
         if (state.area === "dungeon" && !state.challenge && !state.winner) {
           state.area = "village";
           state.villageLocation = "square";
+          mobileView = "map";
           mobileMenuOpen = false;
           logMessage(currentPlayer().name + " retourne au village. Sa progression est conservée.");
           render();
@@ -678,18 +683,21 @@
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "market";
           state.villageShopId = null;
+          mobileView = "map";
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-tavern") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "tavern";
+          mobileView = "quests";
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-classroom") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "classroom";
+          mobileView = "map";
           render();
           window.scrollTo(0, 0);
         }
@@ -697,6 +705,7 @@
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "square";
           state.villageShopId = null;
+          mobileView = "map";
           render();
           window.scrollTo(0, 0);
         }
@@ -818,7 +827,7 @@
   state = loadSavedGame();
   if (state) {
     setup.view = "game";
-    mobileView = state.area === "dungeon" ? "room" : "map";
+    mobileView = state.area === "dungeon" ? "room" : state.villageLocation === "tavern" ? "quests" : "map";
   }
   render();
 })();

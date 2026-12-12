@@ -10,12 +10,20 @@
   }
 
   function renderGameHeader(ctx, title, mobileTitle) {
+    const player = ctx.currentPlayer();
     const navigationButton = ctx.state.area === "dungeon"
       ? `<button class="btn btn-small" type="button" data-action="return-village" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🏡 Retour au village</button>`
       : `<button class="btn btn-small btn-primary" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🗺️ Partir au donjon</button>`;
     return `
       <div class="game-header">
-        <div><p class="eyebrow">Une aventure éducative</p><h1><span class="desktop-game-title">${title}</span><span class="mobile-game-title">${mobileTitle}</span></h1></div>
+        <div class="game-header-copy">
+          <p class="eyebrow">Une aventure éducative</p>
+          <h1><span class="desktop-game-title">${title}</span><span class="mobile-game-title">${mobileTitle}</span></h1>
+          <div class="game-status-strip" aria-label="Statistiques du joueur">
+            <span class="game-stat" aria-label="${player.gold} pièces d'or">💰 ${player.gold}</span>
+            <span class="game-stat" aria-label="${player.hp} points de vie sur ${player.maxHp}">❤️ ${player.hp}/${player.maxHp}</span>
+          </div>
+        </div>
         <div class="game-actions">
           <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}">☰ Menu</button>
           <div class="game-action-menu ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">

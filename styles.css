@@ -121,6 +121,8 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 
 .game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .game-header h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.game-status-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.game-stat { display: inline-flex; min-height: 27px; align-items: center; border: 1px solid #d5c4aa; border-radius: 999px; background: rgba(255,250,240,.9); padding: 3px 9px; color: #514638; font-size: .78rem; font-weight: 900; line-height: 1; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .village-view { display: grid; max-width: 850px; gap: 17px; margin: 0 auto; }
 .village-square { position: relative; min-height: 325px; overflow: hidden; border: 3px solid #554632; border-radius: 25px; background: linear-gradient(180deg, #9dd9eb 0%, #d7f0dd 64%, #92c978 64%, #75b962 100%); box-shadow: var(--shadow); }
@@ -143,7 +145,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .village-house-three { right: 38%; bottom: 28%; transform: scale(.58); transform-origin: bottom; }
 .village-square-content { position: relative; z-index: 2; display: flex; min-height: 325px; flex-direction: column; justify-content: space-between; padding: 13px; }
 .village-status { display: flex; justify-content: space-between; gap: 8px; }
-.village-day, .village-wallet, .village-health { display: inline-flex; min-height: 35px; align-items: center; border: 2px solid rgba(69,59,51,.7); border-radius: 999px; background: rgba(255,250,240,.93); padding: 5px 11px; font-size: .83rem; font-weight: 900; }
+.village-day { display: inline-flex; min-height: 35px; align-items: center; border: 2px solid rgba(69,59,51,.7); border-radius: 999px; background: rgba(255,250,240,.93); padding: 5px 11px; font-size: .83rem; font-weight: 900; }
 .village-guide { display: flex; align-items: flex-end; gap: 11px; }
 .village-guide-portrait { position: relative; display: grid; width: 138px; height: 177px; flex: 0 0 138px; place-items: end center; overflow: hidden; border-radius: 0 0 22px 22px; background: radial-gradient(ellipse at 50% 80%, rgba(255,250,240,.95) 0 45%, transparent 46%); }
 .village-guide-sprite { position: absolute; bottom: -1px; left: 0; width: 200%; height: 200%; max-width: none; object-fit: fill; object-position: left top; animation: village-guide-bob 1.8s ease-in-out infinite; }
@@ -165,6 +167,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
 .village-place-art:before { left: -20px; }
 .village-place-art:after { right: -25px; bottom: -55%; width: 120px; height: 120px; }
 .village-place-art i { position: absolute; z-index: 2; right: calc(50% - 33px); bottom: 7px; display: grid; width: 30px; height: 30px; place-items: center; border: 2px solid rgba(69,59,51,.7); border-radius: 50%; background: #fffaf0; font-size: 1rem; font-style: normal; }
+.village-place-art > .village-place-badge { position: absolute; z-index: 3; top: 4px; right: 4px; display: grid; width: 25px; height: 25px; place-items: center; border: 2px solid #fffaf0; border-radius: 50%; background: var(--red); color: #fff; font-size: .75rem; font-weight: 900; line-height: 1; box-shadow: 0 2px 4px rgba(50,42,37,.25); filter: none; }
 .village-dungeon { background: #e6f4df; }
 .village-shop { background: #fff1cd; }
 .village-quests { background: #e8edff; }
@@ -468,7 +471,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .brand { font-size: .98rem; }
   .brand-mark { width: 35px; height: 35px; border-radius: 12px; font-size: 1.25rem; }
   .app-main { min-height: 0; padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
-  .app-main.village-mode { padding-bottom: 0; }
+  .app-main.village-mode { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .about-main { padding: 8px 0 24px; }
   .about-card { padding: 20px; }
   .about-card h2 { margin-top: 22px; font-size: 1.35rem; }
@@ -512,6 +515,8 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .game-header > div:first-child { min-width: 0; flex: 1; }
   .game-header .eyebrow { display: none; }
   .game-header h1 { max-width: 100%; margin: 0; font-size: 1.08rem; line-height: 1.1; }
+  .game-status-strip { gap: 4px; margin-top: 4px; }
+  .game-stat { min-height: 22px; padding: 2px 7px; font-size: .68rem; }
   .village-view { gap: 12px; }
   .village-square { min-height: 250px; border-width: 2px; border-radius: 19px; }
   .village-scene-sun { top: 21px; width: 40px; }
@@ -522,7 +527,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .village-house-two { right: -3%; bottom: 23%; }
   .village-house-three { display: none; }
   .village-square-content { min-height: 250px; padding: 9px; }
-  .village-day, .village-wallet, .village-health { min-height: 31px; padding: 4px 9px; font-size: .74rem; }
+  .village-day { min-height: 31px; padding: 4px 9px; font-size: .74rem; }
   .village-guide { gap: 6px; }
   .village-guide-portrait { width: 93px; height: 130px; flex-basis: 93px; }
   .village-guide-dialogue { margin-bottom: 9px; border-width: 2px; border-radius: 15px 15px 15px 5px; padding: 9px 10px; }
@@ -671,6 +676,9 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .mobile-dock-items:empty { display: none; }
   .mobile-dock-items .btn { min-height: 40px; flex: 0 0 auto; padding: 5px 9px; font-size: .72rem; white-space: nowrap; }
   .mobile-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; border-top: 1px solid #d6c6ad; padding-top: 5px; }
+  .mobile-village-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; padding-top: 0; }
+  .mobile-village-nav-icon { position: relative; display: inline-block; }
+  .mobile-nav-badge { position: absolute; top: -7px; right: -11px; display: grid; width: 17px; height: 17px; place-items: center; border: 1px solid #fffaf0; border-radius: 50%; background: var(--red); color: #fff; font-size: .58rem; font-style: normal; font-weight: 900; line-height: 1; }
   .mobile-nav-button { display: grid; min-width: 0; min-height: 50px; place-content: center; gap: 2px; border: 1px solid transparent; border-radius: 12px; background: transparent; padding: 3px 1px; color: #5d5145; cursor: pointer; touch-action: manipulation; }
   .mobile-nav-button span { font-size: 1.1rem; line-height: 1; }
   .mobile-nav-button small { overflow: hidden; font-size: .63rem; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
@@ -896,6 +904,8 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .game-layout[data-mobile-view="team"] [data-mobile-section]:not([data-mobile-section="team"]),
   .game-layout[data-mobile-view="items"] [data-mobile-section]:not([data-mobile-section="items"]),
   .game-layout[data-mobile-view="journal"] [data-mobile-section]:not([data-mobile-section="journal"]) { display: none; }
+  .village-view[data-mobile-view="team"] .village-square,
+  .village-view[data-mobile-view="items"] .village-square { display: none; }
   .game-layout[data-mobile-view="map"] .board-card { display: block; }
 
   .board-card { padding: 11px; }
@@ -967,6 +977,7 @@ h1 { max-width: 670px; margin-bottom: 16px; font-size: clamp(2.5rem, 5vw, 4.7rem
   .room-movement-hint { margin: 0; color: #514638; font-size: .76rem; font-weight: 900; text-align: center; }
 
   .mobile-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+  .mobile-nav.mobile-village-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mobile-nav-button { min-height: 50px; border-radius: 10px; }
   .mobile-nav-button span { font-size: 1.05rem; }
   .mobile-nav-button small { font-size: .62rem; }
