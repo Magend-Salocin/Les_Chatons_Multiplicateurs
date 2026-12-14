@@ -328,7 +328,7 @@ test("the about page shows the current version and supplied legal contact detail
 });
 
 test("the four music tracks compile with full-length parts", function () {
-  const sound = require("../src/son.js");
+  const sound = require("../src/sound/index.js");
   assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique"]);
   Object.keys(sound.TRACKS).forEach(function (id) {
     const track = sound.compileTrack(id, sound.TRACKS[id]);
@@ -338,7 +338,7 @@ test("the four music tracks compile with full-length parts", function () {
 });
 
 test("every sound effect used by the game exists", function () {
-  const sound = require("../src/son.js");
+  const sound = require("../src/sound/index.js");
   const source = fs.readFileSync(path.join(__dirname, "../src/app.js"), "utf8");
   const used = Array.from(source.matchAll(/playEffect\((?:[^"]*\? )?"([^"]+)"(?: : "([^"]+)")?/g))
     .flatMap(function (match) { return match.slice(1).filter(Boolean); });

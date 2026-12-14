@@ -38,7 +38,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - [src/app.js](src/app.js) orchestre l'état de la partie, les sauvegardes, les déplacements et les actions.
 - [src/game.js](src/game.js) regroupe les règles réutilisables ; [src/data.js](src/data.js) contient les données des chatons, salles, objets et ennemis.
 - [src/views/](src/views/) contient les vues et leurs gabarits HTML : village, donjon, fiche du chaton, installation, quêtes, boutique et combat. `src/views/game.js` assemble les vues et `src/views/common.js` fournit les éléments partagés.
-- [src/son.js](src/son.js) est le moteur de musique ; chaque morceau s'écrit sous forme de partition texte en tête du fichier.
+- [src/sound/](src/sound/) contient le moteur audio : [core.js](src/sound/core.js) (synthèse), [sequencer.js](src/sound/sequencer.js) (lecture des partitions), un fichier par morceau dans [soundtracks/](src/sound/soundtracks/), les effets sonores dans [effects/](src/sound/effects/) et l'API `GameSound` dans [index.js](src/sound/index.js).
 - [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
 
 Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.
