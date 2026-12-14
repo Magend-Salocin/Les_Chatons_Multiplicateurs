@@ -258,8 +258,13 @@
       equippedCount: equippedCount,
       hasBadge: hasBadge,
       playerDiscount: playerDiscount,
-      musicEnabled: Boolean(window.GameSound && window.GameSound.isMusicEnabled())
+      musicEnabled: Boolean(window.GameSound && window.GameSound.isMusicEnabled()),
+      effectsEnabled: Boolean(window.GameSound && window.GameSound.areEffectsEnabled())
     };
+  }
+
+  function playEffect(name, delay) {
+    if (window.GameSound) window.GameSound.effect(name, delay);
   }
 
   function currentMusicTrack() {
@@ -368,6 +373,7 @@
     };
     state.challenge = { kind: "combat" };
     state.combatAnimation = "start";
+    playEffect("combat-debut");
     prepareAttack();
     logMessage(enemy.name + " attaque " + currentPlayer().name + " !");
   }
@@ -521,7 +527,11 @@
     const shop = shops.find(function (entry) { return entry.id === shopId; });
     if (!item || !shop || shop.itemIds.indexOf(item.id) === -1) return;
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
-    if (player.gold < price) return;
+    if (player.gold < price) {
+      playEffect("achat-refuse");
+      return;
+    }
+    playEffect("marchandage");
     state.challenge = {
       kind: "shop",
       shopId: shop.id,
@@ -543,12 +553,14 @@
     if (!answerCorrect) total += challenge.price * rules.rollDie(6);
     state.challenge = null;
     if (player.gold < total) {
+      playEffect("achat-refuse");
       logMessage((answerCorrect ? "Bonne réponse, mais" : "Mauvaise réponse et") + " les " + total + " pièces nécessaires sont hors de portée. Aucun objet acheté.");
       announce("Tu n'as pas assez de pièces pour cet achat.");
       return;
     }
     player.gold -= total;
     player.inventory[item.id] = inventoryCount(player, item.id) + 1;
+    playEffect(answerCorrect ? "achat" : "achat-supplement");
     logMessage((answerCorrect ? "Bon marchandage" : "Supplément du marchand") + " : " + item.name + " acheté pour " + total + " pièces.");
     announce(item.name + " acheté pour " + total + " pièces.");
   }
@@ -560,8 +572,10 @@
     const damage = fight.attack.total * fight.critical;
     const appliedDamage = answerCorrect ? damage : Math.ceil(damage / 2);
     enemy.hp = Math.max(0, enemy.hp - appliedDamage);
+    playEffect(answerCorrect ? "coup" : "coup-faible");
     logMessage((answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + " : " + appliedDamage + " PV infligés à " + enemy.name + ".");
     if (enemy.hp === 0) {
+      playEffect(enemy.boss ? "victoire-boss" : "victoire", 0.25);
       state.combatAnimation = "victory";
       state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon };
       player.gold += enemy.reward;
@@ -588,9 +602,11 @@
       let received = rules.rollEnemyAttack(enemy);
       received = Math.max(0, received - equippedCount(player, "shield") * 5);
       player.hp = Math.max(0, player.hp - received);
+      playEffect("riposte", 0.35);
       logMessage(enemy.name + " riposte : " + received + " PV perdus.");
     }
     if (player.hp === 0) {
+      playEffect("defaite", 0.75);
       player.hp = player.maxHp;
       player.roomId = fight.originRoomId;
       player.turnsLost = 1;
@@ -613,6 +629,7 @@
     player.inventory[itemId] -= 1;
     const healed = Math.min(item.amount, player.maxHp - player.hp);
     player.hp += healed;
+    playEffect("soin");
     logMessage(player.name + " utilise " + item.name + " et récupère " + healed + " PV.");
     if (state.combat) {
       state.combatAnimation = "healing";
@@ -627,6 +644,7 @@
     attack.dice[0] = rules.rollDie(6);
     attack.total = attack.dice.reduce(function (sum, die) { return sum + die; }, 0);
     currentPlayer().rerollUsed = true;
+    playEffect("relance");
     logMessage(currentPlayer().name + " utilise le badge Esprit Vif pour relancer un dé.");
     render();
   }
@@ -659,6 +677,9 @@
         }
       } else if (action === "toggle-music") {
         if (window.GameSound) window.GameSound.toggleMusic();
+        render();
+      } else if (action === "toggle-effects") {
+        if (window.GameSound) window.GameSound.toggleEffects();
         render();
       } else if (action === "mobile-menu") {
         mobileMenuOpen = !mobileMenuOpen;

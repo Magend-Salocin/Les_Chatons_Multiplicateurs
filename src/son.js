@@ -10,6 +10,8 @@
   // - comp : "x" joue l'accord de la mesure ;
   // - drums : "x" coup fort, "o" coup doux.
   // bass, comp et drums peuvent tenir en une seule mesure, répétée sur tout le morceau.
+  //
+  // Les effets sonores (combat, achats) passent par un bus séparé et ont leur propre interrupteur.
 
   const PREF_KEY = "chatons-multiplicateurs-son-v1";
   const LOOKAHEAD_SECONDS = 0.15;
@@ -215,6 +217,27 @@
     return buffer;
   }
 
+  // Bus de sortie : entrée vers le maître, envoi de réverbération et ligne d'écho ({ input, echo }).
+  function createBus(target, reverbAmount, echoTime) {
+    const ctx = target.ctx;
+    const input = ctx.createGain();
+    input.connect(target.master);
+    const reverbSend = ctx.createGain();
+    reverbSend.gain.value = reverbAmount;
+    input.connect(reverbSend).connect(target.reverb);
+    const echo = ctx.createGain();
+    const delay = ctx.createDelay(1);
+    delay.delayTime.value = echoTime;
+    const echoFilter = ctx.createBiquadFilter();
+    echoFilter.type = "lowpass";
+    echoFilter.frequency.value = 2500;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.35;
+    echo.connect(delay).connect(echoFilter).connect(feedback).connect(delay);
+    echoFilter.connect(input);
+    return { input: input, echo: echo };
+  }
+
   function createEngine(ctx) {
     const compressor = ctx.createDynamicsCompressor();
     compressor.threshold.value = -18;
@@ -228,7 +251,10 @@
     const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const noiseData = noise.getChannelData(0);
     for (let i = 0; i < noiseData.length; i++) noiseData[i] = Math.random() * 2 - 1;
-    return { ctx: ctx, master: master, reverb: reverb, noise: noise };
+    const created = { ctx: ctx, master: master, reverb: reverb, noise: noise };
+    created.effects = createBus(created, 0.2, 0.18);
+    created.effects.input.gain.value = pref.effets ? 1 : 0;
+    return created;
   }
 
   function playVoice(destination, voice, midi, time, duration) {
@@ -316,9 +342,117 @@
     });
   }
 
+  // ───────────────────────────────────────────── effets sonores
+
+  const FX_VOICES = {
+    coin: { oscillators: [{ wave: "square" }], gain: 0.06, attack: 0.002, decay: 0.15, sustain: 0, release: 0.1, cutoff: 5000 },
+    brass: { oscillators: [{ wave: "sawtooth", detune: -6 }, { wave: "sawtooth", detune: 6 }], gain: 0.05, attack: 0.02, decay: 0.3, sustain: 0.5, release: 0.15, cutoff: 1800, cutoffEnvelope: 2 },
+    bell: { oscillators: [{ wave: "sine" }, { wave: "sine", ratio: 2, level: 0.3 }, { wave: "sine", ratio: 3.01, level: 0.12 }], gain: 0.12, attack: 0.003, decay: 0.4, sustain: 0, release: 0.4, cutoff: 8000, echo: 0.3 },
+    pluck: { oscillators: [{ wave: "triangle" }], gain: 0.14, attack: 0.002, decay: 0.15, sustain: 0, release: 0.1, cutoff: 6000 },
+    sad: { oscillators: [{ wave: "triangle" }, { wave: "square", level: 0.2 }], gain: 0.12, attack: 0.02, decay: 0.3, sustain: 0.6, release: 0.2, cutoff: 1400 },
+    buzz: { oscillators: [{ wave: "square" }], gain: 0.05, attack: 0.005, decay: 0.1, sustain: 0.8, release: 0.05, cutoff: 900 }
+  };
+
+  // Bruit filtré dont la fréquence balaie de `from` à `to` : le « whoosh » d'un coup de griffe.
+  function playSweep(destination, time, length, from, to, gain) {
+    const ctx = engine.ctx;
+    const source = ctx.createBufferSource();
+    source.buffer = engine.noise;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 1.5;
+    filter.frequency.setValueAtTime(from, time);
+    filter.frequency.exponentialRampToValueAtTime(to, time + length);
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0.0001, time);
+    envelope.gain.exponentialRampToValueAtTime(gain, time + length * 0.7);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    source.connect(filter).connect(envelope).connect(destination.input);
+    source.start(time, Math.random() * 0.5);
+    source.stop(time + length + 0.02);
+  }
+
+  // Note qui glisse d'une hauteur à l'autre : le grognement de la riposte ennemie.
+  function playSlide(destination, time, length, fromMidi, toMidi, gain) {
+    const ctx = engine.ctx;
+    const oscillator = ctx.createOscillator();
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(midiToFrequency(fromMidi), time);
+    oscillator.frequency.exponentialRampToValueAtTime(midiToFrequency(toMidi), time + length);
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 900;
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0.0001, time);
+    envelope.gain.linearRampToValueAtTime(gain, time + 0.02);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    oscillator.connect(filter).connect(envelope).connect(destination.input);
+    oscillator.start(time);
+    oscillator.stop(time + length + 0.02);
+  }
+
+  // notes : [nom, début en secondes, durée en secondes]
+  function playNotes(destination, voice, time, notes) {
+    notes.forEach(function (note) { playVoice(destination, voice, noteToMidi(note[0]), time + note[1], note[2]); });
+  }
+
+  const EFFECTS = {
+    "combat-debut": function (bus, t) {
+      DRUMS.kick(bus, t, 1);
+      DRUMS.kick(bus, t + 0.15, 0.8);
+      playNotes(bus, FX_VOICES.brass, t + 0.3, [["A3", 0, 0.45], ["E4", 0, 0.45], ["A4", 0, 0.45]]);
+    },
+    coup: function (bus, t) {
+      playSweep(bus, t, 0.18, 800, 6000, 0.3);
+      DRUMS.kick(bus, t + 0.12, 1);
+      playNotes(bus, FX_VOICES.pluck, t + 0.13, [["E6", 0, 0.1]]);
+    },
+    "coup-faible": function (bus, t) {
+      playSweep(bus, t, 0.18, 600, 2500, 0.15);
+      DRUMS.kick(bus, t + 0.12, 0.5);
+    },
+    riposte: function (bus, t) {
+      playSlide(bus, t, 0.3, 62, 38, 0.14);
+      playNoise(bus, t, 0.2, "lowpass", 400, 0.5);
+    },
+    soin: function (bus, t) {
+      playNotes(bus, FX_VOICES.bell, t, [["C6", 0, 0.3], ["E6", 0.07, 0.3], ["G6", 0.14, 0.3], ["C7", 0.21, 0.5]]);
+    },
+    relance: function (bus, t) {
+      for (let i = 0; i < 5; i++) playNoise(bus, t + i * 0.045 + Math.random() * 0.015, 0.03, "bandpass", 3000, 0.25);
+      playNotes(bus, FX_VOICES.pluck, t + 0.27, [["A5", 0, 0.1]]);
+    },
+    victoire: function (bus, t) {
+      playNotes(bus, FX_VOICES.coin, t, [["G4", 0, 0.09], ["C5", 0.1, 0.09], ["E5", 0.2, 0.09], ["G5", 0.3, 0.09]]);
+      playNotes(bus, FX_VOICES.brass, t + 0.45, [["C4", 0, 0.8], ["E4", 0, 0.8], ["G4", 0, 0.8], ["C5", 0, 0.8]]);
+    },
+    "victoire-boss": function (bus, t) {
+      EFFECTS.victoire(bus, t);
+      EFFECTS.soin(bus, t + 1);
+      playNotes(bus, FX_VOICES.brass, t + 1.3, [["F4", 0, 0.25], ["A4", 0, 0.25], ["G4", 0.3, 1], ["B4", 0.3, 1], ["D5", 0.3, 1], ["G5", 0.3, 1]]);
+    },
+    defaite: function (bus, t) {
+      playNotes(bus, FX_VOICES.sad, t, [["G4", 0, 0.25], ["F#4", 0.3, 0.25], ["F4", 0.6, 0.25], ["E4", 0.9, 0.8]]);
+    },
+    marchandage: function (bus, t) {
+      playNotes(bus, FX_VOICES.bell, t, [["E6", 0, 0.3], ["C6", 0.18, 0.5]]);
+    },
+    achat: function (bus, t) {
+      DRUMS.hat(bus, t, 1);
+      playNotes(bus, FX_VOICES.coin, t, [["B5", 0, 0.08], ["E6", 0.08, 0.4]]);
+    },
+    "achat-supplement": function (bus, t) {
+      EFFECTS.achat(bus, t);
+      playNotes(bus, FX_VOICES.sad, t + 0.3, [["G3", 0, 0.2], ["F#3", 0.25, 0.2], ["F3", 0.5, 0.5]]);
+    },
+    "achat-refuse": function (bus, t) {
+      playNotes(bus, FX_VOICES.buzz, t, [["C3", 0, 0.14], ["C3", 0.18, 0.22]]);
+    }
+  };
+
   // ───────────────────────────────────────────── lecture
 
-  const pref = { musique: true, volume: 0.5 };
+  const pref = { musique: true, effets: true, volume: 0.5 };
   try { Object.assign(pref, JSON.parse(root.localStorage.getItem(PREF_KEY) || "{}")); } catch (error) { /* préférences absentes ou illisibles */ }
 
   let engine = null;
@@ -330,28 +464,11 @@
   }
 
   function createSession(track) {
-    const ctx = engine.ctx;
-    const startTime = ctx.currentTime + 0.05;
-    const input = ctx.createGain();
-    input.gain.setValueAtTime(0.0001, startTime);
-    input.gain.exponentialRampToValueAtTime(1, startTime + FADE_IN_SECONDS);
-    input.connect(engine.master);
-    const reverbSend = ctx.createGain();
-    reverbSend.gain.value = track.reverb;
-    input.connect(reverbSend).connect(engine.reverb);
-
-    const echo = ctx.createGain();
-    const delay = ctx.createDelay(1);
-    delay.delayTime.value = track.echoTime;
-    const echoFilter = ctx.createBiquadFilter();
-    echoFilter.type = "lowpass";
-    echoFilter.frequency.value = 2500;
-    const feedback = ctx.createGain();
-    feedback.gain.value = 0.35;
-    echo.connect(delay).connect(echoFilter).connect(feedback).connect(delay);
-    echoFilter.connect(input);
-
-    return { track: track, input: input, echo: echo, step: 0, nextTime: startTime, timer: null };
+    const startTime = engine.ctx.currentTime + 0.05;
+    const bus = createBus(engine, track.reverb, track.echoTime);
+    bus.input.gain.setValueAtTime(0.0001, startTime);
+    bus.input.gain.exponentialRampToValueAtTime(1, startTime + FADE_IN_SECONDS);
+    return { track: track, input: bus.input, echo: bus.echo, step: 0, nextTime: startTime, timer: null };
   }
 
   function schedule(current) {
@@ -429,6 +546,20 @@
       else if (requestedTrackId) play(requestedTrackId);
       return pref.musique;
     },
+    effects: Object.keys(EFFECTS),
+    // Joue un effet sonore, éventuellement après un délai (en secondes) pour l'enchaîner à un autre.
+    effect: function (name, delay) {
+      if (!EFFECTS[name]) throw new Error("Effet inconnu : " + name);
+      if (!engine || !pref.effets) return;
+      EFFECTS[name](engine.effects, engine.ctx.currentTime + 0.02 + (delay || 0));
+    },
+    areEffectsEnabled: function () { return pref.effets; },
+    toggleEffects: function () {
+      pref.effets = !pref.effets;
+      savePrefs();
+      if (engine) engine.effects.input.gain.setTargetAtTime(pref.effets ? 1 : 0, engine.ctx.currentTime, 0.03);
+      return pref.effets;
+    },
     setVolume: function (volume) {
       pref.volume = Math.max(0, Math.min(1, volume));
       savePrefs();
@@ -438,6 +569,6 @@
 
   root.GameSound = api;
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { tracks: api.tracks, compileTrack: compileTrack, TRACKS: TRACKS };
+    module.exports = { tracks: api.tracks, effects: api.effects, compileTrack: compileTrack, TRACKS: TRACKS };
   }
 })(typeof window !== "undefined" ? window : globalThis);

@@ -336,3 +336,12 @@ test("the four music tracks compile with full-length parts", function () {
     assert.ok(track.melody.some(Boolean), id + " has melody notes");
   });
 });
+
+test("every sound effect used by the game exists", function () {
+  const sound = require("../src/son.js");
+  const source = fs.readFileSync(path.join(__dirname, "../src/app.js"), "utf8");
+  const used = Array.from(source.matchAll(/playEffect\((?:[^"]*\? )?"([^"]+)"(?: : "([^"]+)")?/g))
+    .flatMap(function (match) { return match.slice(1).filter(Boolean); });
+  assert.ok(used.length >= 10);
+  used.forEach(function (name) { assert.ok(sound.effects.indexOf(name) !== -1, name + " is a known effect"); });
+});
