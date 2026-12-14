@@ -28,12 +28,36 @@
           <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}">☰ Menu</button>
           <div class="game-action-menu ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
             ${navigationButton}
-            <button class="btn btn-small" type="button" data-action="toggle-music" aria-pressed="${ctx.musicEnabled}">${ctx.musicEnabled ? "🎵" : "🔇"} Musique</button>
-            <button class="btn btn-small" type="button" data-action="toggle-effects" aria-pressed="${ctx.effectsEnabled}">${ctx.effectsEnabled ? "🔊" : "🔈"} Effets</button>
-            <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
+            <button class="btn btn-small" type="button" data-action="open-settings" aria-haspopup="dialog">⚙️ Paramètres</button>
             <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
           </div>
         </div>
+      </div>`;
+  }
+
+  function renderSettingToggle(icon, label, action, enabled) {
+    return `<div class="settings-row">
+      <span class="settings-icon" aria-hidden="true">${icon}</span>
+      <span class="settings-label" id="setting-${action}">${label}</span>
+      <button class="switch" type="button" role="switch" data-action="${action}" aria-checked="${enabled}" aria-labelledby="setting-${action}"><span class="switch-thumb"></span></button>
+    </div>`;
+  }
+
+  function renderSettings(ctx) {
+    return `
+      <div class="modal-backdrop" role="presentation">
+        <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <button class="settings-gear" type="button" data-action="close-settings" aria-label="Fermer les paramètres">⚙️</button>
+          <h2 class="settings-title" id="settings-title">Paramètres</h2>
+          <div class="settings-list">
+            ${renderSettingToggle("🎵", "Musique", "toggle-music", ctx.musicEnabled)}
+            ${renderSettingToggle("🔊", "Sons", "toggle-effects", ctx.effectsEnabled)}
+          </div>
+          <div class="settings-actions">
+            <button class="btn btn-blue" type="button" data-action="save">💾 Exporter</button>
+            <button class="btn btn-danger" type="button" data-action="close-settings" autofocus>↩ Fermer</button>
+          </div>
+        </section>
       </div>`;
   }
 
@@ -97,6 +121,7 @@
     escapeHtml: escapeHtml,
     renderGameHeader: renderGameHeader,
     modalFrame: modalFrame,
+    renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,
     renderCharacterDialogue: renderCharacterDialogue,
     renderCountdown: renderCountdown,

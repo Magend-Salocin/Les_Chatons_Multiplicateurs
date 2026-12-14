@@ -42,6 +42,6 @@
       ? views.village(ctx, player)
       : views.dungeon(ctx);
     const combatResult = ctx.combatAnimation === "victory" ? views.combat.renderVictory(ctx) : "";
-    return `${header}${main}${renderChallenge(ctx)}${combatResult}${ctx.state.winner ? ctx.common.renderWinner(ctx) : ""}`;
+    return `${header}${main}${renderChallenge(ctx)}${combatResult}${ctx.state.winner ? ctx.common.renderWinner(ctx) : ""}${ctx.settingsOpen ? ctx.common.renderSettings(ctx) : ""}`;
   };
 })(window);

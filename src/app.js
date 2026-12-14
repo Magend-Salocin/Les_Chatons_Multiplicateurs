@@ -12,6 +12,7 @@
   let timerInterval = null;
   let mobileView = "map";
   let mobileMenuOpen = false;
+  let settingsOpen = false;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -251,6 +252,7 @@
       roomAnimation: state && state.roomAnimation,
       mobileView: mobileView,
       mobileMenuOpen: mobileMenuOpen,
+      settingsOpen: settingsOpen,
       hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
       currentPlayer: currentPlayer,
       roomById: roomById,
@@ -681,6 +683,13 @@
       } else if (action === "toggle-effects") {
         if (window.GameSound) window.GameSound.toggleEffects();
         render();
+      } else if (action === "open-settings") {
+        mobileMenuOpen = false;
+        settingsOpen = true;
+        render();
+      } else if (action === "close-settings") {
+        settingsOpen = false;
+        render();
       } else if (action === "mobile-menu") {
         mobileMenuOpen = !mobileMenuOpen;
         render();
@@ -772,17 +781,14 @@
       else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
-      else if (action === "save") {
-        mobileMenuOpen = false;
-        render();
-        exportSave();
-      }
+      else if (action === "save") exportSave();
       else if (action === "new-game") {
         if (window.confirm("Commencer une nouvelle partie ? La sauvegarde actuelle sera remplacée.")) {
           window.localStorage.removeItem(SAVE_KEY);
           state = null;
           mobileView = "map";
           mobileMenuOpen = false;
+          settingsOpen = false;
           setup.view = "setup";
           render();
           window.scrollTo(0, 0);
@@ -860,6 +866,12 @@
   app.addEventListener("click", handleClick);
   app.addEventListener("submit", handleSubmit);
   app.addEventListener("change", handleChange);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && settingsOpen) {
+      settingsOpen = false;
+      render();
+    }
+  });
   state = loadSavedGame();
   if (state) {
     setup.view = "game";
