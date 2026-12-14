@@ -46,7 +46,7 @@
             <h1 id="welcome-title">Les Chatons<br>Multiplicateurs</h1>
             <p>Les souris ont dérobé les pelotes du royaume ! Explore le village, pars dans le donjon, réponds aux défis et affronte le Roi des Souris.</p>
           </div>
-          <img class="hero-art" src="assets/visuel/concept/Final/card_player_empty.png" alt="Illustration de carte de chaton" fetchpriority="high">
+          <img class="hero-art" src="assets/visuel/concept/card/card_player_empty.png" alt="Illustration de carte de chaton" fetchpriority="high">
         </div>
         <section class="panel setup-panel" aria-labelledby="setup-title">
           <div>

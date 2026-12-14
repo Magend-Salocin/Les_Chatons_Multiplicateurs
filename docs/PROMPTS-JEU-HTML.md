@@ -26,7 +26,7 @@ Respecter ces contraintes :
 Sources principales du projet :
 - docs/donjon/ : cartes, salle et textures du donjon.
 - docs/style/Style Visuel.md : direction artistique.
-- assets/visuel/concept/Final/ : cartes des chatons utilisées dans le jeu.
+- assets/visuel/concept/card/ : cartes des chatons utilisées dans le jeu.
 - assets/visuel/game/donjon/ : décor et objets du donjon.
 - assets/visuel/game/atlas-metiers/ : portraits des métiers des chatons.
 - assets/visuel/concept/ : concepts visuels.
@@ -104,7 +104,7 @@ Verification :
 Utilise le contexte precedent.
 
 Mission :
-- Lire assets/visuel/concept/Final/card_player_*.jpg comme fiches disponibles.
+- Lire assets/visuel/concept/card/card_player_*.jpg comme fiches disponibles.
 - Lire les exemples du fichier docs/style/Style Visuel.md.
 - Creer 8 chatons jouables ou au moins un modele reutilisable pour 8 personnages.
 - Pour chaque personnage definir :

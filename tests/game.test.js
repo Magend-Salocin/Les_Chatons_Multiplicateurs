@@ -326,3 +326,13 @@ test("the about page shows the current version and supplied legal contact detail
   assert.match(aboutPage, /localStorage/);
   assert.match(homePage, /href="a-propos\.html"/);
 });
+
+test("the four music tracks compile with full-length parts", function () {
+  const sound = require("../src/son.js");
+  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique"]);
+  Object.keys(sound.TRACKS).forEach(function (id) {
+    const track = sound.compileTrack(id, sound.TRACKS[id]);
+    assert.equal(track.melody.length, track.length);
+    assert.ok(track.melody.some(Boolean), id + " has melody notes");
+  });
+});

@@ -26,6 +26,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - Depuis le village, le donjon se rejoint par le menu supérieur ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. Les quêtes suivies proposent trois objectifs et des pièces à réclamer ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
 - Interface optimisée pour téléphone : bandeau de PV et de pièces toujours visible, navigation en bas dans le village et le donjon, vues séparées pour l'équipe et le sac, journal et commandes du tour accessibles.
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
+- Musique synthétisée en Web Audio, sans fichier audio : quatre morceaux (village, donjon, combat, boutique) qui changent selon le lieu, démarrent au premier clic et se coupent avec le bouton 🎵 Musique du menu. Le choix est mémorisé.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
 - Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/Cat-Système%20de%20Marchandage.md) et [le système de combat](docs/systemes/Cat-Système%20de%20Combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
 - Les tests de la logique de jeu s'exécutent avec `node --test tests/game.test.js` ; ils couvrent notamment les règles, la carte et la compatibilité des sauvegardes.
@@ -37,6 +38,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - [src/app.js](src/app.js) orchestre l'état de la partie, les sauvegardes, les déplacements et les actions.
 - [src/game.js](src/game.js) regroupe les règles réutilisables ; [src/data.js](src/data.js) contient les données des chatons, salles, objets et ennemis.
 - [src/views/](src/views/) contient les vues et leurs gabarits HTML : village, donjon, fiche du chaton, installation, quêtes, boutique et combat. `src/views/game.js` assemble les vues et `src/views/common.js` fournit les éléments partagés.
+- [src/son.js](src/son.js) est le moteur de musique ; chaque morceau s'écrit sous forme de partition texte en tête du fichier.
 - [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
 
 Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.

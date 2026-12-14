@@ -11,7 +11,7 @@
     { id: "cat-07", name: "Chaton 7", jobName: "Voleur éclaireur", jobImage: "planche-02-bas-gauche-voleur-eclaireur.png", jobDescription: "Repère les passages cachés." },
     { id: "cat-08", name: "Chaton 8", jobName: "Chevalier", jobImage: "planche-02-bas-droite-chevalier.png", jobDescription: "Protège les pelotes du royaume." }
   ].map(function (character, index) {
-    character.image = "assets/visuel/concept/Final/card_player_" + String(index + 1).padStart(2, "0") + ".jpg";
+    character.image = "assets/visuel/concept/card/card_player_" + String(index + 1).padStart(2, "0") + ".jpg";
     character.jobImage = "assets/visuel/game/atlas-metiers/" + character.jobImage;
     return character;
   });

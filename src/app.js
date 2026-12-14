@@ -257,12 +257,24 @@
       inventoryCount: inventoryCount,
       equippedCount: equippedCount,
       hasBadge: hasBadge,
-      playerDiscount: playerDiscount
+      playerDiscount: playerDiscount,
+      musicEnabled: Boolean(window.GameSound && window.GameSound.isMusicEnabled())
     };
+  }
+
+  function currentMusicTrack() {
+    if (!state || setup.view === "setup") return "village";
+    const challengeKind = state.challenge && state.challenge.kind;
+    if (challengeKind === "combat") return "combat";
+    if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
+    if (state.area === "dungeon") return "donjon";
+    if (state.villageLocation === "market" || state.villageLocation === "shop") return "boutique";
+    return "village";
   }
 
   function render() {
     app.innerHTML = views.game(createViewContext());
+    if (window.GameSound) window.GameSound.play(currentMusicTrack());
     if (state && state.combatAnimation) {
       state.combatAnimation = null;
       state.combatResult = null;
@@ -645,6 +657,9 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "toggle-music") {
+        if (window.GameSound) window.GameSound.toggleMusic();
+        render();
       } else if (action === "mobile-menu") {
         mobileMenuOpen = !mobileMenuOpen;
         render();

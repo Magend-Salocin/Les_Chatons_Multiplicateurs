@@ -28,6 +28,7 @@
           <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}">☰ Menu</button>
           <div class="game-action-menu ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
             ${navigationButton}
+            <button class="btn btn-small" type="button" data-action="toggle-music" aria-pressed="${ctx.musicEnabled}">${ctx.musicEnabled ? "🎵" : "🔇"} Musique</button>
             <button class="btn btn-small" type="button" data-action="save" aria-label="Exporter la sauvegarde">💾 <span class="export-label">Exporter</span></button>
             <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
           </div>

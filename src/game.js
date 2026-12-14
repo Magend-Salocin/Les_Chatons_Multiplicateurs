@@ -122,6 +122,7 @@
       if (!Array.isArray(normalized.completedQuests)) normalized.completedQuests = [];
       const character = characters.find(function (entry) { return entry.id === normalized.id; });
       if (character) {
+        normalized.image = character.image;
         normalized.jobName = character.jobName;
         normalized.jobImage = character.jobImage;
         normalized.jobDescription = character.jobDescription;
