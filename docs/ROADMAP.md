@@ -57,6 +57,7 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 - [Données du jeu](../src/data.js)
 - [Index des découpes de métiers](../assets/visuel/game/atlas-metiers/README.md)
 - [Système de donjon](./donjon/Cat-Système%20de%20donjon.md)
+- [Affichage d'une salle du donjon](./donjon/affichage-salle.md)
 - [Système de marchandage](./systemes/Cat-Système%20de%20Marchandage.md)
 - [Système de quêtes](./systemes/Cat-Système%20de%20Quête.md)
 - [Système de combat](./systemes/Cat-Système%20de%20Combat.md)

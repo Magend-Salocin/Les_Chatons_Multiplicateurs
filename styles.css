@@ -881,7 +881,7 @@ p { margin: 0; }
 .room-stage { position: relative; display: grid; justify-items: center; padding-top: 18px; }
 .ribbon--room { position: absolute; z-index: 3; top: 0; left: 50%; max-width: 92%; font-size: 1.25rem; padding: 4px 18px; transform: translateX(-50%); white-space: nowrap; }
 .ribbon--room:before, .ribbon--room:after { display: none; }
-.room-frame-wrap { position: relative; width: min(100%, 360px); aspect-ratio: 1; }
+.room-frame-wrap { position: relative; width: min(100%, 360px); aspect-ratio: 1; container-type: inline-size; }
 .room-frame {
   position: absolute;
   inset: 0;
@@ -904,8 +904,17 @@ p { margin: 0; }
   filter: drop-shadow(0 6px 3px rgba(60,35,15,.35));
 }
 .room-emoji { line-height: 1; filter: drop-shadow(0 6px 3px rgba(60,35,15,.3)); }
-.room-frame-object.room-sprite { width: 34%; }
-.room-frame-object.room-emoji { font-size: clamp(3rem, 16vw, 4.6rem); }
+.room-frame-object.room-sprite { width: var(--object-size, 26%); }
+.room-frame-object.room-emoji { font-size: 15cqw; }
+/* Tailles relatives à la salle : une porte mesure environ 16 % de sa largeur. */
+.room-frame-object.decor-start { --object-size: 20%; }
+.room-frame-object.decor-quiz { --object-size: 24%; }
+.room-frame-object.decor-mouse { --object-size: 26%; }
+.room-frame-object.decor-yarn { --object-size: 15%; }
+.room-frame-object.decor-shop { --object-size: 32%; }
+.room-frame-object.decor-quest { --object-size: 26%; }
+.room-frame-object.decor-boss { --object-size: 30%; }
+.room-frame-object.decor-victory { --object-size: 40%; }
 .decor-start { background-position: 0 0; }
 .decor-quiz { background-position: 66.6667% 0; }
 .decor-mouse { background-position: 33.3333% 66.6667%; }
@@ -918,29 +927,30 @@ p { margin: 0; }
 .room-exit {
   position: absolute;
   display: grid;
-  width: 56px;
-  height: 56px;
+  width: clamp(44px, 13cqw, 50px);
+  height: clamp(44px, 13cqw, 50px);
   place-items: center;
   border: 3px solid #e8d2a8;
   border-radius: 16px;
   background: rgba(255,253,246,.92);
   color: var(--wood-dark);
-  font: 900 1.7rem/1 var(--font-title);
+  font: 900 1.5rem/1 var(--font-title);
   box-shadow: 0 3px 0 rgba(110,63,25,.35);
   pointer-events: auto;
   cursor: pointer;
   touch-action: manipulation;
 }
-.room-exit--north { top: 13%; left: 50%; transform: translateX(-50%); }
-.room-exit--south { bottom: 13%; left: 50%; transform: translateX(-50%); }
-.room-exit--east { top: 50%; right: 13%; transform: translateY(-50%); }
-.room-exit--west { top: 50%; left: 13%; transform: translateY(-50%); }
+/* Centrées sur les portes dessinées dans Salle_ (1).png. */
+.room-exit--north { top: 11%; left: 50%; transform: translate(-50%, -50%); }
+.room-exit--south { top: 91%; left: 50%; transform: translate(-50%, -50%); }
+.room-exit--east { top: 50%; left: 91%; transform: translate(-50%, -50%); }
+.room-exit--west { top: 50%; left: 9%; transform: translate(-50%, -50%); }
 .room-exit.available { border-color: #fff; background: linear-gradient(180deg, #8ae063, var(--green)); color: #fff; box-shadow: 0 4px 0 var(--green-dark), 0 0 0 4px rgba(92,188,57,.3); animation: exit-pulse 1.4s ease-in-out infinite; }
 .room-exit.locked { background: #e9e2d6; font-size: 1.3rem; }
 .room-exit:disabled { cursor: not-allowed; }
 .room-exit:disabled:not(.locked) { opacity: .75; }
 @keyframes exit-pulse { 50% { box-shadow: 0 4px 0 var(--green-dark), 0 0 0 8px rgba(92,188,57,.18); } }
-.room-plan-button { position: relative; z-index: 3; margin-top: -20px; }
+.room-plan-button { position: relative; z-index: 3; margin-top: 10px; }
 .activity-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 10px; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px 12px; }
 .activity-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: #e6f6db; font-size: 1.6rem; }
 .activity-card strong { font: 800 1.08rem/1.15 var(--font-title); }
@@ -1275,7 +1285,6 @@ p { margin: 0; }
   .place-copy strong { font-size: 1.15rem; }
   .ribbon { font-size: 1.3rem; }
   .plan-grid { gap: 9px; }
-  .room-exit { width: 48px; height: 48px; }
   .form-row { grid-template-columns: 1fr; }
 }
 

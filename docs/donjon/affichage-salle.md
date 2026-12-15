@@ -1,0 +1,63 @@
+# Affichage d'une salle du donjon
+
+Réglages de la vue « Salle » (onglet Salle du donjon), validés le 15 décembre 2026. Les règles sont dans [styles.css](../../styles.css), section « Donjon : salle ».
+
+## Principe
+
+La salle utilise l'image `assets/visuel/game/donjon/Salle_ (1).png` (512 × 512). Toutes les tailles sont exprimées par rapport à la largeur de la salle, grâce à `container-type: inline-size` sur `.room-frame-wrap`. Le rendu reste donc proportionné sur toutes les largeurs d'écran.
+
+L'échelle de référence est la porte dessinée dans l'image : elle mesure environ 16 % de la largeur de la salle. Un objet plus petit qu'un chaton (une pelote) doit être plus petit qu'une porte ; un meuble (une table, un trône) peut être environ deux fois plus large.
+
+## Taille des objets
+
+Chaque type de salle a sa taille dans la variable `--object-size`. Sans réglage spécifique, un objet prend 26 %.
+
+| Salle (`kind`) | Objet de l'atlas | `--object-size` |
+| --- | --- | --- |
+| `yarn` | Pelote | 15 % |
+| `start` | Bannière | 20 % |
+| `quiz` | Livre | 24 % |
+| `mouse` | Nid de souris | 26 % |
+| `quest` | Coffre | 26 % |
+| `boss` | Trône en fromage | 30 % |
+| `shop` | Table | 32 % |
+| `victory` | Tapis | 40 % |
+| Autres (emoji) | `room.icon` | police à `15cqw` |
+
+Exemple pour ajouter un objet de l'atlas à un nouveau type de salle `library` :
+
+1. Ajouter `"library"` à `SPRITE_KINDS` dans [src/views/dungeon.js](../../src/views/dungeon.js).
+2. Définir sa case de l'atlas : `.decor-library { background-position: 0 33.3333%; }` (l'atlas fait 4 × 4 cases ; positions 0, 33.3333 %, 66.6667 %, 100 %).
+3. Définir sa taille : `.room-frame-object.decor-library { --object-size: 30%; }`.
+
+Ces tailles ne concernent que la salle. Sur le plan, les objets restent à 62 % de la case (`.map-tile-object`).
+
+## Boutons de sortie
+
+- Les flèches sont centrées sur les portes de l'image : 11 % depuis le haut, 91 % pour le bas, 9 % depuis la gauche et 91 % pour la droite (`translate(-50%, -50%)`).
+- Taille : `clamp(44px, 13cqw, 50px)`. Le minimum de 44 px garde une cible tactile suffisante sur téléphone.
+- Une flèche n'apparaît que pour les portes réelles de la salle (`room.doors`).
+- Le bouton « Voir le plan » est placé sous la salle (`margin-top: 10px`) pour ne pas recouvrir la flèche du bas.
+
+Si l'image de salle change, il faut remesurer le centre des portes et ajuster ces quatre positions.
+
+## Limites connues
+
+- L'image montre toujours quatre portes, même quand la salle n'a qu'une ou deux sorties (par exemple l'Entrée de l'Arbre). Masquer les portes inutiles reste à décider.
+- La taille relative des objets a été vérifiée dans Chrome sur ordinateur. Elle doit encore être confirmée sur un téléphone réel.
+
+## Vérifier le rendu d'une salle
+
+Le jeu reprend la partie enregistrée dans `localStorage` sous la clé `chatons-multiplicateurs-save-v1`. Pour ouvrir directement une salle, servir le projet en local, puis exécuter dans la console du navigateur :
+
+```js
+const player = GameRules.createPlayer(GameData.characters[0], "Test");
+player.roomId = 4; // identifiant de la salle, voir rooms dans src/data.js
+localStorage.setItem("chatons-multiplicateurs-save-v1", JSON.stringify({
+  version: 1, area: "dungeon", villageLocation: "square", villageShopId: null,
+  players: [player], currentPlayer: 0,
+  movementRemaining: 0, hasRolled: false, lastRoll: null, bossDefeated: false,
+  winner: null, combat: null, challenge: null, log: [], turnNumber: 1, timedMode: false
+}));
+location.reload();
+```
