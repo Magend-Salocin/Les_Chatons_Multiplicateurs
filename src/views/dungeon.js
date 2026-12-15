@@ -171,6 +171,15 @@
     }).join("");
   }
 
+  // The room image always shows four doors: cover the ones this room does not have.
+  function renderWallPatches(room) {
+    return Object.keys(doorDirections).filter(function (direction) {
+      return room.doors.indexOf(direction) === -1;
+    }).map(function (direction) {
+      return `<span class="room-wall room-wall--${direction}" aria-hidden="true"></span>`;
+    }).join("");
+  }
+
   function renderRoomScreen(ctx, player, movableIds) {
     const room = ctx.roomById(player.roomId);
     if (!room) return "";
@@ -181,6 +190,7 @@
         <h2 class="ribbon ribbon--room" id="room-title">${escapeHtml(room.name)}</h2>
         <div class="room-frame-wrap">
           <div class="room-frame ${ctx.roomAnimation === "enter" ? "room-frame--enter" : ""}" style="background-image:url('${ROOM_IMAGE}')" role="img" aria-label="Salle : ${escapeHtml(room.name)}">
+            ${renderWallPatches(room)}
             ${renderRoomObject(room, "room-frame-object")}
           </div>
           <div class="room-exits" aria-label="Portes de la salle">${roomExits(ctx, room, movableIds)}</div>

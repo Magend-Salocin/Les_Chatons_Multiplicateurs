@@ -371,7 +371,6 @@ p { margin: 0; }
 /* La bannière reste au premier plan : un chaton qui saute passe derrière elle, jamais à travers. */
 .scene > .ribbon-bar { position: relative; z-index: 2; }
 /* Les découpes de l'atlas ont un fond blanc : le mode « produit » le fond sur les décors clairs. */
-.speech-character, .team-hero-cat, .combat-figure img, .cat-sheet-portrait img, .team-member img, .setup-cats img, .selected-character img, .classroom-teacher img { mix-blend-mode: multiply; }
 
 /* Village : soleil, nuages, collines et maisons. */
 .scene--village .scene-decor i:nth-child(1) { top: 16px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: #ffe68a; box-shadow: 0 0 0 10px rgba(255,230,138,.3); }
@@ -894,6 +893,12 @@ p { margin: 0; }
   box-shadow: 0 6px 0 rgba(110,63,25,.35);
 }
 .room-frame--enter { animation: room-enter .45s ease-out; }
+/* Cache une porte inutile en recopiant un pan de mur voisin, décalé de 24 % le long du même mur. */
+.room-wall { position: absolute; inset: 0; background-image: inherit; background-repeat: no-repeat; background-size: cover; pointer-events: none; }
+.room-wall--north { clip-path: inset(0 37% 79% 37%); background-position: -24cqw 0; }
+.room-wall--south { clip-path: inset(79% 37% 0 37%); background-position: -24cqw 0; }
+.room-wall--west { clip-path: inset(37% 79% 37% 0); background-position: 0 -24cqw; }
+.room-wall--east { clip-path: inset(37% 0 37% 79%); background-position: 0 -24cqw; }
 @keyframes room-enter { from { opacity: .4; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .room-sprite {
   display: block;

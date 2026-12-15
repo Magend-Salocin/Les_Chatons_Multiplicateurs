@@ -42,7 +42,7 @@ Une première version jouable du jeu est disponible dans [index.html](index.html
 - [styles.css](styles.css) porte les styles communs et l'adaptation mobile.
 
 Les gabarits HTML sont placés avec leur vue JavaScript afin de garder le jeu lançable directement depuis `index.html`, sans compilation ni chargement de fragments externes.
-Les lieux du village utilisent un décor CSS et des emplacements `data-art-slot` pour la place, le marché, les boutiques et la taverne. Les personnages commerçants et le tavernier utilisent des découpes temporaires de l'atlas. Ces découpes ont un fond blanc : elles sont fondues dans le décor avec `mix-blend-mode: multiply`, ce qui suppose des décors clairs derrière elles. Des images détourées (PNG transparents) donneraient un meilleur résultat. Ces illustrations pourront être remplacées par les images finales sans refaire la navigation. Les personnages flottent légèrement et respectent le réglage de réduction des animations.
+Les lieux du village utilisent un décor CSS et des emplacements `data-art-slot` pour la place, le marché, les boutiques et la taverne. Les personnages commerçants et le tavernier utilisent des découpes temporaires de l'atlas, détourées sur fond transparent. Ces illustrations pourront être remplacées par les images finales sans refaire la navigation. Les personnages flottent légèrement et respectent le réglage de réduction des animations.
 
 ### Jouer sur un téléphone du même réseau
 

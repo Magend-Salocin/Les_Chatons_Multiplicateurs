@@ -41,9 +41,27 @@ Ces tailles ne concernent que la salle. Sur le plan, les objets restent à 62 % 
 
 Si l'image de salle change, il faut remesurer le centre des portes et ajuster ces quatre positions.
 
+## Portes inutiles
+
+L'image montre toujours quatre portes. Pour chaque direction absente de `room.doors`, `renderWallPatches` ajoute un `<span class="room-wall room-wall--{direction}">` dans `.room-frame`. Ce calque reprend la même image, décalée de 24 % le long du mur (`background-position: -24cqw 0` en haut et en bas, `0 -24cqw` à gauche et à droite), et ne l'affiche que sur la zone de la porte grâce à `clip-path` :
+
+| Mur | `clip-path` |
+| --- | --- |
+| Haut | `inset(0 37% 79% 37%)` |
+| Bas | `inset(79% 37% 0 37%)` |
+| Gauche | `inset(37% 79% 37% 0)` |
+| Droite | `inset(37% 0 37% 79%)` |
+
+Réglages à respecter si on les modifie :
+
+- la zone masquée doit couvrir tout le cadre de porte, qui dépasse un peu de la porte (avec 39 %, un trait du cadre restait visible) ;
+- le décalage doit être assez grand pour que le pan de mur recopié ne contienne pas le bord de la porte (avec 20 %, le cadre réapparaissait dans la copie) ;
+- il doit rester assez petit pour ne pas atteindre l'angle de la salle, vers 88 %.
+
+Le plan n'est pas concerné : ses cases montrent encore les quatre portes, et les liaisons sont indiquées par `.map-link`.
+
 ## Limites connues
 
-- L'image montre toujours quatre portes, même quand la salle n'a qu'une ou deux sorties (par exemple l'Entrée de l'Arbre). Masquer les portes inutiles reste à décider.
 - La taille relative des objets a été vérifiée dans Chrome sur ordinateur. Elle doit encore être confirmée sur un téléphone réel.
 
 ## Vérifier le rendu d'une salle

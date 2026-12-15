@@ -5,7 +5,15 @@
 - `atlas-metiers-chatons.png` : planche contact légendée des 20 découpes.
 - `planche-NN-position-metier.png` : image individuelle d'un personnage et de son métier.
 
-Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables, tout en conservant le fond papier. Les sources n'ont pas été modifiées.
+Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables. Les sources n'ont pas été modifiées.
+
+Les découpes `planche-*.png` ont un fond transparent, obtenu avec [tools/detour_cutouts.py](../../../../tools/detour_cutouts.py) : le blanc relié aux bords devient transparent, les grains de papier isolés sont retirés et les blancs intérieurs du dessin (yeux, reflets) sont conservés. Les zones crème peintes dans le dessin, comme l'intérieur de l'arc de l'archer, restent visibles. Pour une nouvelle découpe sur fond blanc :
+
+```sh
+python tools/detour_cutouts.py dossier/source assets/visuel/game/atlas-metiers
+```
+
+`atlas-metiers-chatons.png` garde son fond papier.
 
 ## Métiers proposés
 

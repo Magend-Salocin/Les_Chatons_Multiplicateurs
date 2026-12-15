@@ -61,3 +61,29 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 - [Système de marchandage](./systemes/Cat-Système%20de%20Marchandage.md)
 - [Système de quêtes](./systemes/Cat-Système%20de%20Quête.md)
 - [Système de combat](./systemes/Cat-Système%20de%20Combat.md)
+
+
+## NOte
+D'après la feuille de route, le README et l'état du dépôt, le code est prêt : les 25 tests passent (node --test tests/game.test.js) et aucun TODO ne traîne dans src/. Pour finaliser, il reste surtout de la validation et des visuels.
+
+Bloquant avant de déclarer une version stable (étape P7)
+
+Tester sur un vrai téléphone. Jusqu'ici, le rendu mobile n'a été vérifié que dans un navigateur.
+Faire jouer des enfants pour valider la difficulté des tables et la lisibilité.
+Revoir les proportions des objets dans le donjon. Le compte-rendu du 11/12 indique que ce point n'est pas résolu.
+Points de règles encore provisoires (ROADMAP.md, section « Points à valider »)
+4. Les récompenses des quêtes (25, 30 et 50 pièces) et leurs objectifs.
+5. L'équilibrage de la Pie chapardeuse (statistiques et récompense).
+
+Visuels
+6. Les illustrations détaillées de la maquette v1 n'existent pas encore. Les décors sont faits en CSS et les personnages sont les découpes provisoires de l'atlas, sur fond blanc fondu avec mix-blend-mode. Des PNG détourés amélioreraient nettement le rendu.
+7. Les métiers des chatons sont aussi des costumes provisoires, affichés comme tels dans l'écran de choix.
+
+Ménage dans le dépôt
+8. Tout le passage à la maquette v1 n'est pas commité : environ 2 000 lignes réparties sur 19 fichiers, dont le déplacement des images vers docs/maquette/v1/.
+9. ROADMAP.md indique « 15 tests automatisés » alors qu'il y en a 25 aujourd'hui.
+10. Il faut choisir un hébergement si vous voulez diffuser le jeu au-delà du réseau local.
+
+Les points 1 à 7 demandent des décisions ou des essais de votre côté. Je peux m'occuper tout de suite des points 8 et 9.
+
+Voulez-vous que je corrige le nombre de tests dans ROADMAP.md et que je commite le travail de la maquette v1 sur main ?
