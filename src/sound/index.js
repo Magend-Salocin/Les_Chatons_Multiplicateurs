@@ -17,7 +17,8 @@
       "./soundtracks/combat.js",
       "./soundtracks/boutique.js",
       "./effects/combat.js",
-      "./effects/boutique.js"
+      "./effects/boutique.js",
+      "./effects/voix.js"
     ].forEach(function (file) { require(file); });
   }
 
@@ -176,6 +177,11 @@
       if (!audio.engine || !pref.effets) return;
       EFFECTS[name](audio.engine.effects, audio.engine.ctx.currentTime + 0.02 + (delay || 0));
     },
+    // Fait babiller une phrase (une note par syllabe) ; suit l'interrupteur des effets sonores.
+    speak: function (text, voice) {
+      if (!audio.engine || !pref.effets) return;
+      parts.voice.babble(audio.engine.effects, audio.engine.ctx.currentTime + 0.02, text, voice);
+    },
     areEffectsEnabled: function () { return pref.effets; },
     // Active ou coupe les effets sonores (fondu court sur leur bus) et renvoie le nouvel état.
     toggleEffects: function () {
@@ -195,6 +201,6 @@
   root.GameSound = api;
   // Sous Node, expose aussi les partitions et le compilateur pour les tests.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { tracks: api.tracks, effects: api.effects, compileTrack: sequencer.compileTrack, TRACKS: TRACKS };
+    module.exports = { tracks: api.tracks, effects: api.effects, compileTrack: sequencer.compileTrack, TRACKS: TRACKS, babbleNotes: parts.voice.babbleNotes };
   }
 })(typeof window !== "undefined" ? window : globalThis);

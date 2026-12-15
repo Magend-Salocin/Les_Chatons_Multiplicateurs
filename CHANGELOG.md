@@ -10,7 +10,9 @@ Un test automatisé vérifie que la version de la page À propos correspond à l
 ## 0.3.0 — 15 décembre 2026
 
 - Taverne : onglet « Écouter » avec des conversations qui racontent l'histoire du royaume et se débloquent au fil de la progression. Une histoire en cinq chapitres, révélés par les conversations, et trois quêtes du jour renouvelées chaque jour.
-- Donjon : le chaton apparaît dans la salle. Il arrive par la porte empruntée, saute de joie dans les salles gagnées, montre sa fatigue quand ses PV sont bas et commente l'exploration dans une bulle sous la salle. Le toucher le fait réagir.
+- Donjon : le chaton apparaît dans la salle. Il arrive par la porte empruntée, saute de joie dans les salles gagnées, montre sa fatigue quand ses PV sont bas et commente l'exploration dans une bulle sous la salle. Cette bulle regroupe aussi la description de la salle. Le toucher le fait réagir.
+- Voix du chaton : chaque nouvelle phrase est accompagnée d'un petit babillage synthétisé (une note par syllabe). Il suit l'interrupteur des effets sonores.
+- « Partir au donjon » passe du menu ☰ à un grand bouton en haut de l'onglet Quêtes. Le menu ne garde que Journal, Paramètres, Changer de chaton et À propos (plus « Retour au village » dans le donjon), et ses entrées tiennent sur une ligne.
 - Lore du royaume proposé dans [docs/general/Lore.md](docs/general/Lore.md), à valider.
 - Les tables se gagnent dans l'ordre, de 2 à 10 ; le Trésor Royal ne propose que la table suivante.
 - Le marchandage pose un calcul dans une table déjà gagnée.

@@ -44,7 +44,9 @@ Ces tailles ne concernent que la salle. Sur le plan, les objets restent à 62 % 
 - Le chaton est dans la salle, centré à 30 % de la largeur et 68 % de la hauteur, sur 22 % de la largeur (`.room-cat`). Ce quart bas-gauche ne cache ni l'objet central ni les flèches des portes.
 - En entrant, il arrive depuis la porte empruntée (`--from-x` et `--from-y`, calculés avec les positions des portes ci-dessus).
 - Il saute de joie en entrant dans une salle sûre ou gagnée (pelote, ennemi vaincu, sortie). Sous 35 % de ses PV, il se balance, fatigué.
-- Ce qu'il dit s'affiche dans la bulle sous la salle (`.room-speech`) et dépend de la salle, du défi en cours et de ses PV. Le toucher le fait réagir et changer de phrase.
+- Ce qu'il dit s'affiche dans la bulle sous la salle (`.room-speech`) et dépend de la salle, du défi en cours et de ses PV. La même bulle présente l'activité de la salle (icône, titre, texte) sous un trait pointillé.
+- Le toucher le fait réagir et changer de phrase. Cette phrase reste affichée jusqu'au prochain événement (changement de salle ou nouvelle ligne du journal).
+- Chaque nouvelle phrase joue un babillage (`GameSound.speak`, [src/sound/effects/voix.js](../../src/sound/effects/voix.js)) : une note par groupe de voyelles, 14 au plus, dont la hauteur dépend de la voyelle. Une phrase identique ne rejoue pas le son.
 
 Si l'image de salle change, il faut remesurer le centre des portes et ajuster ces quatre positions.
 

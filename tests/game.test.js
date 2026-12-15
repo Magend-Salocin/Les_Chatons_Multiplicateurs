@@ -260,10 +260,8 @@ test("the shared game header shows gold and health", function () {
 
   assert.match(header, /aria-label="37 pièces d'or">.*<b>37<\/b>/);
   assert.match(header, /aria-label="72 points de vie sur 100">.*<b>72\/100<\/b>/);
-  assert.match(header, /data-action="enter-dungeon"/);
+  assert.doesNotMatch(header, /data-action="enter-dungeon"/);
   assert.match(header, /data-action="switch-profile"/);
-  assert.doesNotMatch(renderHeader(false), /data-action="enter-dungeon"/);
-  assert.match(renderHeader(false), /reviens demain/);
 });
 
 test("the village shows its tabs, places and claimable reward badges", function () {
@@ -300,6 +298,8 @@ test("the village shows its tabs, places and claimable reward badges", function 
   }
 
   const villagePage = renderVillage([]);
+  assert.match(renderVillage([], "quests"), /quest-log-dungeon" type="button" data-action="enter-dungeon"/);
+  assert.match(renderVillage([], "quests", "square", false), /disabled>🌙 Donjon terminé, reviens demain/);
   assert.doesNotMatch(villagePage, /village-place-badge/);
   assert.match(villagePage, /data-view="village" aria-current="page"/);
   ["village", "carte", "quests", "cat", "items"].forEach(function (tab) {

@@ -78,7 +78,7 @@
         "Prudence : encore un combat et je risque le K.-O. !"
       ], roomSeed);
     }
-    if (ctx.catTalk) return chooseDialogue(POKE_LINES, roomSeed);
+    if (ctx.catPoked) return chooseDialogue(POKE_LINES, roomSeed);
     if (state.challenge && state.challenge.kind === "combat" && state.combat) {
       return chooseDialogue([
         "Attention, " + state.combat.enemy.name + " ! Calcule les dégâts pour riposter.",
@@ -236,10 +236,13 @@
           <div class="room-exits" aria-label="Portes de la salle">${roomExits(ctx, room, movableIds)}</div>
         </div>
       </div>
-      <p class="room-speech" aria-live="polite"><strong>${escapeHtml(player.name)}</strong>${escapeHtml(dungeonDialogue(ctx, player, room))}</p>
-      <article class="activity-card">
-        <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
-        <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
+      <article class="room-speech" aria-live="polite">
+        <strong class="room-speech__name">${escapeHtml(player.name)}</strong>
+        <p class="room-speech__line">${escapeHtml(dungeonDialogue(ctx, player, room))}</p>
+        <div class="room-speech__activity">
+          <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
+          <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
+        </div>
       </article>
       ${characterView.renderExploreHint(ctx)}
     </section>`;

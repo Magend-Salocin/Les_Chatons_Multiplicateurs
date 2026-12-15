@@ -137,8 +137,13 @@
           : `<button class="chevron-button" type="button" data-action="quest-detail" data-quest-id="${quest.id}" aria-label="Voir la quête ${escapeHtml(quest.name)}">›</button>`}</div>
       </article>`;
     }).join("");
+    const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
+    const dungeonButton = ctx.canEnterDungeon
+      ? `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`
+      : '<button class="btn btn-cream btn-large quest-log-dungeon" type="button" disabled>🌙 Donjon terminé, reviens demain</button>';
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
+      ${dungeonButton}
       <div class="panel-card">
         <h2 class="panel-tab">Mes quêtes</h2>
         ${rows ? `<div class="quest-list">${rows}</div>` : '<p class="empty-state">Aucune quête en cours pour le moment.</p>'}

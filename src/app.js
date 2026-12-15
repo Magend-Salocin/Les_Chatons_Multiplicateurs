@@ -22,6 +22,10 @@
   let conversationId = null;
   let catChatter = 0;
   let catTalk = false;
+  // Moment de la dernière caresse (salle + longueur du journal) : la réplique tient jusqu'au prochain événement.
+  let catPokedAt = "";
+  // Dernière phrase du chaton déjà babillée : il ne répète pas sa voix à chaque rendu.
+  let lastCatLine = "";
   let selectedItemId = null;
   let selectedShopItemId = null;
 
@@ -347,6 +351,7 @@
       conversationId: conversationId,
       catChatter: catChatter,
       catTalk: catTalk,
+      catPoked: Boolean(state) && catPokedAt === catMomentKey(),
       questReward: questReward,
       selectedItemId: selectedItemId,
       selectedShopItemId: selectedShopItemId,
@@ -366,6 +371,17 @@
 
   function playEffect(name, delay) {
     if (window.GameSound) window.GameSound.effect(name, delay);
+  }
+
+  function catMomentKey() {
+    return state.player.roomId + ":" + state.log.length;
+  }
+
+  function babbleNewCatLine() {
+    const line = app.querySelector(".room-speech__line");
+    const text = line ? line.textContent : "";
+    if (text && text !== lastCatLine && window.GameSound) window.GameSound.speak(text, "cat");
+    lastCatLine = text;
   }
 
   function currentMusicTrack() {
@@ -388,6 +404,7 @@
     }
     if (state && state.roomAnimation) state.roomAnimation = null;
     catTalk = false;
+    babbleNewCatLine();
     persist();
     syncTimer();
     const focusTarget = app.querySelector('[autofocus]');
@@ -804,6 +821,7 @@
         if (state.area === "dungeon" && !state.challenge) {
           catChatter += 1;
           catTalk = true;
+          catPokedAt = catMomentKey();
           render();
         }
       } else if (action === "tavern-tab") {

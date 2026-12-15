@@ -27,11 +27,10 @@
     const player = ctx.currentPlayer();
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
     const inDungeon = ctx.state.area === "dungeon";
+    // Le départ au donjon se fait depuis l'onglet Quêtes ; le menu garde seulement le retour.
     const travelButton = inDungeon
       ? `<button class="menu-item" type="button" data-action="return-village" ${locked}>🏡 Retour au village</button>`
-      : ctx.canEnterDungeon
-        ? `<button class="menu-item" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`
-        : '<button class="menu-item" type="button" disabled>🌙 Donjon terminé, reviens demain</button>';
+      : "";
     const journalButton = inDungeon
       ? ""
       : '<button class="menu-item" type="button" data-action="mobile-view" data-view="journal">📖 Journal</button>';
