@@ -13,6 +13,8 @@
 - **Finir mon tour** réinitialise le déplacement. En solo, le même personnage commence un nouveau tour et peut relancer ; en multijoueur, la main passe au joueur suivant.
 - Il a été relevé que cette conséquence n’est pas assez claire dans le jeu. Aucun changement de comportement ou de libellé n’a été demandé ensuite.
 
+> **Mise à jour du 15 décembre 2026 :** le jeu est passé en solo. Le dé de déplacement et « Finir mon tour » ont été supprimés : le chaton se déplace librement de salle en salle.
+
 ## État à la fin de la séance
 
 - L’utilisateur a demandé d’arrêter le travail pour aujourd’hui. Aucune autre modification ne doit être entreprise sans nouvelle demande.

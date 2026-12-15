@@ -3,7 +3,7 @@ Système de Quête : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
-> **État du prototype HTML :** un premier tableau de quêtes suivies est disponible au village. Chaque joueur peut accepter les missions ci-dessous, suivre leur progression et réclamer une récompense en pièces. Les montants sont provisoires. Les niveaux de difficulté, badges de quête, objets bonus, zones secrètes et autres exemples de ce document restent des pistes de conception, pas des fonctions implémentées. Le badge « Maître des Tables » existe séparément : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
+> **État du prototype HTML :** un premier tableau de quêtes suivies est disponible au village. Le chaton peut accepter les missions ci-dessous, suivre leur progression et réclamer une récompense en pièces. Les montants sont provisoires. Les niveaux de difficulté, badges de quête, objets bonus, zones secrètes et autres exemples de ce document restent des pistes de conception, pas des fonctions implémentées. Le badge « Maître des Tables » existe séparément : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
 
 ### Quêtes actuellement jouables
 
@@ -13,7 +13,7 @@ ________________________________________
 | Petit champion des tables | Réussir une épreuve de table | 30 pièces |
 | Sauveur du village | Vaincre le Roi des Souris | 50 pièces |
 
-La progression est propre à chaque joueur et conservée dans la sauvegarde. Un objectif atteint reste à réclamer au tableau du village ; les mêmes quêtes ne peuvent pas être réclamées deux fois. Si l'objectif a déjà été atteint avant l'acceptation, la quête est immédiatement prête à être réclamée.
+La progression est propre à chaque profil de chaton et conservée dans sa sauvegarde. Un objectif atteint reste à réclamer au tableau du village ; les mêmes quêtes ne peuvent pas être réclamées deux fois. Si l'objectif a déjà été atteint avant l'acceptation, la quête est immédiatement prête à être réclamée.
 
 1. Introduction
 Les quêtes permettent aux joueurs de gagner des récompenses, de débloquer des zones et de faire évoluer leur chaton en maîtrisant les tables de multiplication. Chaque quête est associée à un niveau de difficulté, lié à la maîtrise d’une table spécifique (de 2 à 10).
@@ -43,7 +43,7 @@ Avancé	"Résous l’énigme du vieux chat sage."	70 pièces + griffe acérée
 Légendaire	"Vaincs le boss final : le Roi des Souris."	150 pièces + couronne légendaire
 ________________________________________
 B. Quêtes Spéciales
-•	Quêtes coopératives : Plusieurs joueurs doivent collaborer (ex : "Construisez un pont ensemble en 3 tours").
+•	Quêtes avec allié : Un PNJ temporaire accompagne le chaton pour une mission scénarisée (ex : "Aide le castor à réparer le pont").
 •	Quêtes à étapes : Plusieurs objectifs à accomplir (ex : "Trouve la clé, ouvre le coffre, et rapporte le trésor").
 •	Quêtes aléatoires : Piochez une carte "Quête Surprise" (ex : "Un chaton perdu a besoin d’aide !").
 ________________________________________
@@ -78,12 +78,12 @@ o	En battant des ennemis (certains donnent des quêtes).
 o	En visitant des PNJ (ex : le "Vieux Chat Sage").
 •	Stratégie :
 o	Faut-il accomplir une quête facile maintenant ou économiser ses forces pour une quête plus rentable ?
-o	Les joueurs peuvent abandonner une quête (mais perdent un tour).
+o	Le joueur peut abandonner une quête en cours.
 ________________________________________
 7. Conseils pour Équilibrer les Quêtes
 •	Adaptez la difficulté : Utilisez des tables simples (2-5) pour les débutants, et des tables complexes (6-10) pour les experts.
 •	Variez les objectifs : Mélangez quêtes de combat, d’exploration et d’énigmes.
-•	Encouragez la coopération : Ajoutez des quêtes nécessitant l’aide d’un autre joueur.
+•	Ajoutez des alliés : Certaines quêtes font intervenir un PNJ qui aide le chaton dans un passage difficile.
 ________________________________________
 8. Exemple de Fiche de Quête
 **Quête : "Le Trésor du Vieux Chat"**

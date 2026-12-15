@@ -162,7 +162,7 @@
       const description = mastered
         ? "Cette table est déjà maîtrisée. Une nouvelle épreuve servira d'entraînement, sans récompense supplémentaire."
         : "Lis la table, puis lance une courte épreuve pour vérifier ce que tu as retenu.";
-      const body = `${renderTeacher(ctx, teacherLines[(table + (ctx.state.turnNumber || 1)) % teacherLines.length])}
+      const body = `${renderTeacher(ctx, teacherLines[(table + ctx.state.log.length) % teacherLines.length])}
         <div class="classroom-table" aria-label="Table de multiplication par ${table}">${facts}</div>
         <div class="button-row classroom-actions">
           <button class="btn btn-cream" type="button" data-action="back-table-picker">Autre table</button>

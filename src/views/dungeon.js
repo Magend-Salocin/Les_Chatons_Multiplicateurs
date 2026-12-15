@@ -38,7 +38,7 @@
   }
 
   function roomActivity(ctx, room, player) {
-    if (room.kind === "start") return { icon: "🎲", title: "L'entrée du donjon", text: "Lance le dé pour ouvrir les passages et choisir ton chemin." };
+    if (room.kind === "start") return { icon: "🚪", title: "L'entrée du donjon", text: "Choisis une porte pour commencer ton exploration." };
     if (room.kind === "quiz") return { icon: "✖️", title: "Défi de multiplication", text: room.description };
     if (room.kind === "mouse") return player.defeatedRooms.indexOf(room.id) !== -1
       ? { icon: "✅", title: "Salle sécurisée", text: "La souris a été vaincue. Tu peux continuer ton exploration." }
@@ -48,7 +48,7 @@
     if (room.kind === "quest") return { icon: "🗺️", title: "Le Trésor Royal", text: player.unlockedTables.length >= 10 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs pour gagner un badge." };
     if (room.kind === "boss") return ctx.state.bossDefeated
       ? { icon: "✅", title: "Le Roi des Souris est vaincu", text: "Le chemin vers la sortie est ouvert." }
-      : { icon: "👑", title: "Le Roi des Souris t'attend", text: "Prépare ton équipe avant d'entrer dans son antre." };
+      : { icon: "👑", title: "Le Roi des Souris t'attend", text: "Soigne-toi et prépare tes objets avant d'entrer dans son antre." };
     if (room.kind === "victory") return { icon: "🏆", title: "La sortie du donjon", text: ctx.state.bossDefeated ? "Le royaume est sauvé : entre pour terminer l'aventure !" : "La sortie reste fermée tant que le Roi des Souris n'est pas vaincu." };
     if (room.kind === "magpie") return player.defeatedRooms.indexOf(room.id) !== -1
       ? { icon: "✅", title: "Le jardin est tranquille", text: "La Pie chapardeuse est partie. Tu as sécurisé les croquettes." }
@@ -63,13 +63,13 @@
 
   function dungeonDialogue(ctx, player, room) {
     const state = ctx.state;
-    const roomSeed = (state.turnNumber || 1) + room.id + (state.log ? state.log.length : 0);
+    const roomSeed = room.id + state.log.length;
     if (state.challenge && state.challenge.kind === "combat" && state.combat) {
       return chooseDialogue([
         "Attention, " + state.combat.enemy.name + " ! Calcule les dégâts pour riposter.",
         "Vite, " + state.combat.enemy.name + " approche ! À toi de calculer.",
         "Concentre-toi : une bonne multiplication peut nous sauver !"
-      ], state.turnNumber + state.combat.roomId + state.combat.round);
+      ], state.combat.roomId + state.combat.round);
     }
     if (state.challenge && state.challenge.kind === "quiz") {
       return chooseDialogue([
@@ -90,7 +90,7 @@
         "Une question à la fois : tu peux y arriver !",
         "Bien joué, continuons l'épreuve !",
         "Concentre-toi, tu connais cette table."
-      ], state.turnNumber + state.challenge.index);
+      ], state.challenge.index);
     }
     if (state.challenge && state.challenge.kind === "shop") {
       return chooseDialogue([
@@ -99,14 +99,7 @@
         "À toi de jouer pour convaincre le marchand."
       ], roomSeed);
     }
-    if (state.winner) return "Nous avons sauvé le royaume ! Bravo à toute l'équipe.";
-    if (state.hasRolled && state.movementRemaining > 0) {
-      return chooseDialogue([
-        "J'ai obtenu " + state.lastRoll + " ! Il me reste " + state.movementRemaining + " pas pour explorer.",
-        state.movementRemaining + " pas devant nous. Quelle salle allons-nous visiter ?",
-        "Le dé nous accorde " + state.movementRemaining + " pas : en route !"
-      ], (state.turnNumber || 1) + Number(state.lastRoll || 0) + room.id);
-    }
+    if (state.winner) return "Nous avons sauvé le royaume ! Quelle aventure !";
     if (room.kind === "start") {
       return chooseDialogue([
         "Prêts à explorer ? Chaque salle nous réserve une surprise !",
@@ -138,7 +131,7 @@
     if (room.kind === "victory") return chooseDialogue([
       "Nous avons retrouvé la sortie ! Le royaume est sauvé.",
       "Quelle aventure ! Les pelotes sont de retour.",
-      "Bravo à l'équipe, nous avons sauvé le royaume !"
+      "Bravo, nous avons sauvé le royaume !"
     ], roomSeed);
     if (room.kind === "mouse") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
       ? ["La salle est sûre, nous pouvons continuer.", "Plus de souris ici. En avant !"]
@@ -164,7 +157,7 @@
       if (!target || connected.indexOf(target.id) === -1) return "";
       const available = movableIds.indexOf(target.id) !== -1;
       const locked = target.kind === "victory" && !ctx.state.bossDefeated;
-      const helper = available ? "Tu peux y aller." : locked ? "La sortie est verrouillée." : ctx.state.hasRolled ? "Pas accessible pour ce déplacement." : "Lance le dé pour ouvrir ce passage.";
+      const helper = available ? "Tu peux y aller." : locked ? "La sortie est verrouillée." : "Termine le défi en cours avant de sortir.";
       return `<button class="room-exit room-exit--${direction} ${available ? "available" : ""} ${locked ? "locked" : ""}" type="button" data-room-id="${target.id}" ${available ? "" : "disabled"} aria-label="Porte vers ${escapeHtml(target.name)}. ${helper}">
         <span aria-hidden="true">${locked ? "🔒" : door.arrow}</span>
       </button>`;
@@ -201,7 +194,7 @@
         <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
         <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
       </article>
-      ${characterView.renderTurnActions(ctx, player)}
+      ${characterView.renderExploreHint(ctx)}
     </section>`;
   }
 
@@ -211,7 +204,6 @@
     const isLocked = room.kind === "victory" && !ctx.state.bossDefeated;
     const isAvailable = movableIds.indexOf(room.id) !== -1;
     const visited = player.visitedRooms.indexOf(room.id) !== -1;
-    const others = ctx.state.players.filter(function (candidate) { return candidate.roomId === room.id && candidate.id !== player.id; }).length;
     const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
     const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " : visited ? "Déjà visitée. " : "";
     const label = `${room.name}. ${state}${room.description} Portes : ${directions.join(", ")}.`;
@@ -221,7 +213,7 @@
       ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
       ${renderRoomObject(room, "map-tile-object")}
       <span class="map-dot" aria-hidden="true"></span>
-      ${isCurrent ? '<span class="map-pawn" aria-hidden="true">🐱</span>' : others ? `<span class="map-others" aria-hidden="true">🐾${others > 1 ? others : ""}</span>` : ""}
+      ${isCurrent ? '<span class="map-pawn" aria-hidden="true">🐱</span>' : ""}
       ${isLocked ? '<span class="map-lock" aria-hidden="true">🔒</span>' : ""}
     </button>`;
   }
@@ -236,11 +228,8 @@
     }
     const hint = state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
       : state.winner ? "Bravo ! Le royaume est sauvé."
-        : state.hasRolled && state.movementRemaining > 0
-          ? `Touche une salle verte pour avancer (${state.movementRemaining} pas restant${state.movementRemaining === 1 ? "" : "s"}).`
-          : state.hasRolled ? "Tes déplacements sont terminés. Termine ton tour !"
-            : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
-              : "Lance le dé depuis la salle pour ouvrir des passages.";
+        : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
+          : "Touche une salle verte voisine pour t'y rendre.";
     return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
       <div class="plan-heading">
         <h2 id="plan-title">Plan du donjon</h2>
@@ -256,9 +245,8 @@
 
   function renderDungeonContent(ctx, player, movableIds) {
     if (ctx.mobileView === "map") return renderPlan(ctx, player, movableIds);
-    if (ctx.mobileView === "cat") return `${characterView.renderCatSheet(ctx, player)}<div class="panel-card">${characterView.renderTurnActions(ctx, player)}</div>`;
-    if (ctx.mobileView === "team") return characterView.renderTeam(ctx);
-    if (ctx.mobileView === "items") return `${characterView.renderBag(ctx, player)}<div class="panel-card">${characterView.renderTurnActions(ctx, player)}</div>`;
+    if (ctx.mobileView === "cat") return characterView.renderCat(ctx, player);
+    if (ctx.mobileView === "items") return characterView.renderBag(ctx, player);
     if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
     return renderRoomScreen(ctx, player, movableIds);
   }
@@ -266,7 +254,7 @@
   views.dungeon = function (ctx) {
     const player = ctx.currentPlayer();
     const room = ctx.roomById(player.roomId);
-    const movableIds = !ctx.state.challenge && !ctx.state.winner && ctx.state.hasRolled && ctx.state.movementRemaining > 0
+    const movableIds = !ctx.state.challenge && !ctx.state.winner
       ? ctx.rules.accessibleRooms(player, ctx.state, ctx.rooms)
       : [];
     const showGuide = ctx.mobileView === "room" || ctx.mobileView === "map";
@@ -280,7 +268,6 @@
       { id: "room", label: "Salle", icon: "🚪" },
       { id: "map", label: "Plan", icon: "🗺️" },
       { id: "cat", label: "Chaton", icon: "🐱" },
-      { id: "team", label: "Équipe", icon: "👥" },
       { id: "items", label: "Sac", icon: "🎒" },
       { id: "journal", label: "Journal", icon: "📖" }
     ];

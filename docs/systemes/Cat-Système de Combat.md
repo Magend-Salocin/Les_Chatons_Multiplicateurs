@@ -3,7 +3,7 @@ Système de Combat : Les Aventures des Chatons Multiplicateurs
 Système de Combat
 Un mélange de stratégie, de calcul mental et de chance pour des duels épiques entre chatons et ennemis !
 ________________________________________
-> **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les combats ont de courtes animations CSS d'entrée, d'attaque, de riposte, de soin et de victoire ; elles n'affectent pas les règles et respectent `prefers-reduced-motion`. La Pie chapardeuse du Jardin des Croquettes a 50 PV, attaque avec 1d6 + 10 et rapporte 20 pièces ainsi qu'une pelote de laine ; ces valeurs sont provisoires. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu.
+> **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les combats ont de courtes animations CSS d'entrée, d'attaque, de riposte, de soin et de victoire ; elles n'affectent pas les règles et respectent `prefers-reduced-motion`. La Pie chapardeuse du Jardin des Croquettes a 50 PV, attaque avec 1d6 + 10 et rapporte 20 pièces ainsi qu'une pelote de laine ; ces valeurs sont provisoires. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu. Le jeu est solo : un K.-O. renvoie le chaton au village avec ses PV restaurés, et la mission recommence depuis l'entrée du donjon.
 
 1. Préparation au Combat
 •	Déclenchement : Un combat commence quand un joueur tombe sur une case "Défi" ou rencontre un ennemi (souris, chien, boss).
@@ -39,7 +39,7 @@ ________________________________________
 C. Fin du Combat
 •	Le combat se termine quand :
 o	L’ennemi est vaincu (PV ≤ 0) → Le joueur gagne la récompense (pièces, objet, badge).
-o	Le chaton est vaincu (PV ≤ 0) → Le joueur perd un tour et retourne à la case précédente.
+o	Le chaton est vaincu (PV ≤ 0) → Il rentre au village avec ses PV restaurés et la mission recommence depuis l'entrée du donjon.
 ________________________________________
 
 
@@ -47,7 +47,7 @@ ________________________________________
 Les exemples ci-dessous ne sont pas des compétences attribuées aux chatons jouables :
 Compétence	Effet
 Griffe rapide	Relancez 1 dé d’attaque une fois par combat.
-Ronron apaisant	Demandez de l’aide à un autre joueur pour relancer le dé de critique.
+Ronron apaisant	Demandez de l’aide à un allié PNJ présent pour relancer le dé de critique.
 Charme félin	Réduisez de 1 le résultat du dé de critique de l’ennemi.
 Pelote magique	Annulez les dégâts d’une attaque ennemie une fois par partie.
 Saut acrobatique	Évitez un tour de combat (1 fois par partie).
@@ -64,7 +64,7 @@ ________________________________________
 •	Les boss ont des compétences uniques :
 o	Exemple : Le boss "Roi des Souris" peut voler 10 pièces au joueur à chaque tour.
 •	Stratégie :
-o	Les joueurs peuvent combiner leurs attaques (ex : 2 chatons attaquent ensemble).
+o	Un allié PNJ temporaire peut rejoindre le chaton dans un combat scénarisé (ex : il ajoute un dé d’attaque pendant le combat contre le boss).
 o	Certains boss nécessitent des objets spéciaux pour être vaincus (ex : "Collier magique").
 ________________________________________
 6. Exemple Complet de Combat

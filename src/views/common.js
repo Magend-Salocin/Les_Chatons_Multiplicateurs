@@ -29,7 +29,9 @@
     const inDungeon = ctx.state.area === "dungeon";
     const travelButton = inDungeon
       ? `<button class="menu-item" type="button" data-action="return-village" ${locked}>🏡 Retour au village</button>`
-      : `<button class="menu-item" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`;
+      : ctx.canEnterDungeon
+        ? `<button class="menu-item" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`
+        : '<button class="menu-item" type="button" disabled>🌙 Donjon terminé, reviens demain</button>';
     const journalButton = inDungeon
       ? ""
       : '<button class="menu-item" type="button" data-action="mobile-view" data-view="journal">📖 Journal</button>';
@@ -46,7 +48,7 @@
             ${travelButton}
             ${journalButton}
             <button class="menu-item" type="button" data-action="open-settings" aria-haspopup="dialog">⚙️ Paramètres</button>
-            <button class="menu-item menu-item--danger" type="button" data-action="new-game">✨ Nouvelle partie</button>
+            <button class="menu-item" type="button" data-action="switch-profile">🐾 Changer de chaton</button>
             <a class="menu-item" href="a-propos.html">ℹ️ À propos</a>
           </div>
         </div>
@@ -159,14 +161,24 @@
   }
 
   function renderWinner(ctx) {
-    const winner = ctx.state.players.find(function (player) { return player.id === ctx.state.winner; });
     return renderCelebration({
       titleId: "winner-title",
       title: "Le royaume est sauvé !",
       icon: "🏆",
-      text: winner.name + " a retrouvé la sortie. Le Roi des Souris est vaincu et les pelotes sont de retour !",
-      buttonLabel: "Continuer l'aventure",
+      text: ctx.currentPlayer().name + " a retrouvé la sortie. Le Roi des Souris est vaincu ! Le prochain donjon t'attend demain.",
+      buttonLabel: "Rentrer au village",
       action: "continue-adventure"
+    });
+  }
+
+  function renderKnockout(ctx) {
+    return renderCelebration({
+      titleId: "knockout-title",
+      title: "K.-O. !",
+      icon: "💫",
+      text: ctx.currentPlayer().name + " rentre au village pour se soigner. La mission recommencera depuis l'entrée du donjon.",
+      buttonLabel: "D'accord",
+      action: "close-knockout"
     });
   }
 
@@ -195,6 +207,7 @@
     renderAnswerForm: renderAnswerForm,
     renderCountdown: renderCountdown,
     renderWinner: renderWinner,
+    renderKnockout: renderKnockout,
     renderQuestReward: renderQuestReward
   };
 })(window);

@@ -1,5 +1,19 @@
 # Règles de référence du prototype HTML
 
+Ce document est issu de la conception d'un jeu de société à plusieurs joueurs. L'application mobile est un jeu solo : les règles ci-dessous priment sur le reste du document.
+
+## Jeu solo
+
+- Le joueur incarne un seul chaton, qui évolue au fil des missions (XP, niveaux, badges, objets, quêtes). Il n'y a pas d'équipe de chatons.
+- Chaque chaton a son profil de sauvegarde. Plusieurs enfants peuvent jouer sur le même appareil avec des profils différents.
+- Dans le donjon, le chaton se déplace librement d'une salle à une salle voisine. Il n'y a pas de dé de déplacement ni de tour de jeu.
+- Un seul donjon peut être terminé par jour. Une exploration interrompue reprend là où elle s'était arrêtée.
+- K.-O. : le chaton rentre au village, ses PV sont restaurés et la mission recommence depuis l'entrée du donjon. Ce qu'il a gagné est conservé.
+- Les mécaniques collectives (quêtes coopératives, attaques combinées) sont remplacées par des alliés PNJ temporaires, scénarisés dans les futurs donjons : par exemple un PNJ qui arrive pendant un combat difficile.
+- Les métiers des chatons restent décoratifs ; leurs effets seront définis plus tard.
+
+## Autres règles
+
 - Prix et marchandage : voir le [système de marchandage](../systemes/Cat-Système%20de%20Marchandage.md).
 - Le chrono est facultatif et désactivé par défaut ; s'il est activé, il dure 30 secondes en combat et 15 secondes en boutique.
 - Les chatons n'ont pas encore de compétence individuelle. Les bonus jouables viennent des badges et des objets.

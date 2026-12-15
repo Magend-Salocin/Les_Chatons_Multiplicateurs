@@ -84,7 +84,7 @@
       { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 },
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 },
-      { id: "dungeon", action: "enter-dungeon", icon: "🌳", label: "L'Arbre à Chat", x: 58, y: 86 }
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.canEnterDungeon ? "🌳" : "🌙", label: "L'Arbre à Chat", x: 58, y: 86 }
     ];
     return `<section class="village-map-view" aria-labelledby="map-title">
       ${common.renderRibbon("Carte", { id: "map-title" })}
@@ -95,14 +95,16 @@
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
           const here = place.id === location;
-          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}" style="left:${place.x}%;top:${place.y}%" ${place.id === "dungeon" ? locked : ""} aria-label="${escapeHtml(place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
+          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}" style="left:${place.x}%;top:${place.y}%" ${place.id === "dungeon" ? (ctx.canEnterDungeon ? locked : "disabled") : ""} aria-label="${escapeHtml(place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
             <span class="map-node-icon" aria-hidden="true">${place.icon}${place.badge ? `<i class="nav-badge">${place.badge}</i>` : ""}</span>
             <span class="map-node-label" aria-hidden="true">${escapeHtml(place.label)}</span>
             ${here ? '<span class="map-node-here" aria-hidden="true">🐱</span>' : ""}
           </button>`;
         }).join("")}
       </div>
-      <p class="map-caption">Touche un lieu pour t'y rendre. L'Arbre à Chat mène au donjon.</p>
+      <p class="map-caption">${ctx.canEnterDungeon
+        ? "Touche un lieu pour t'y rendre. L'Arbre à Chat mène au donjon."
+        : "Tu as terminé le donjon aujourd'hui. L'Arbre à Chat rouvre demain."}</p>
     </section>`;
   }
 
@@ -113,7 +115,7 @@
     }
     if (ctx.mobileView === "carte") return renderVillageMap(ctx, claimableCount);
     if (ctx.mobileView === "quests") return views.quests.renderQuestLog(ctx, player);
-    if (ctx.mobileView === "team") return characterView.renderTeam(ctx);
+    if (ctx.mobileView === "cat") return characterView.renderCat(ctx, player);
     if (ctx.mobileView === "items") return characterView.renderBag(ctx, player);
     if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
     const location = ctx.state.villageLocation || "square";
@@ -138,7 +140,7 @@
         badge: claimableCount,
         ariaLabel: claimableCount > 0 ? "Quêtes : " + claimableLabel(claimableCount) : ""
       },
-      { id: "team", label: "Équipe", icon: "🐱" },
+      { id: "cat", label: "Chaton", icon: "🐱" },
       { id: "items", label: "Sac", icon: "🎒" }
     ];
     return `<div class="screen village-view" data-mobile-view="${ctx.mobileView}">${renderVillageContent(ctx, player, claimableCount)}</div>

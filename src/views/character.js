@@ -6,8 +6,7 @@
   const escapeHtml = common.escapeHtml;
   const XP_PER_LEVEL = 50;
   const logIcons = [
-    [/est vaincu, revient|perd son tour/, "💫"],
-    [/lance le dé/, "🎲"],
+    [/K\.-O\./, "💫"],
     [/est vaincu !/, "🏆"],
     [/Mauvaise réponse|Calcul incorrect|Temps écoulé/, "❌"],
     [/Bonne réponse|réussie|Révision/, "✅"],
@@ -17,7 +16,7 @@
     [/pelote/, "🧶"],
     [/utilise/, "💚"],
     [/niveau/, "⭐"],
-    [/entre dans|explorer|village|portes|tour de/, "🚪"]
+    [/entre dans|explor|village|portes/, "🚪"]
   ];
 
   function levelProgress(player) {
@@ -40,64 +39,24 @@
       }).join("");
   }
 
-  function turnStatus(ctx, player) {
+  function renderExploreHint(ctx) {
     const state = ctx.state;
-    return state.winner
-      ? "La partie est terminée."
+    const hint = state.winner
+      ? "Le donjon est terminé."
       : state.challenge
         ? "Résous le défi affiché pour continuer."
-        : state.hasRolled
-          ? state.movementRemaining > 0
-            ? `Dé ${state.lastRoll} : il te reste ${state.movementRemaining} pas. Choisis une flèche verte.`
-            : "Tes déplacements sont terminés. Termine ton tour."
-          : player.turnsLost > 0
-            ? "Ce tour est perdu après le combat. Termine-le pour passer au suivant."
-            : "À toi de jouer : lance le dé pour avancer.";
+        : "Touche une flèche verte pour changer de salle.";
+    return `<p class="turn-hint">${hint}</p>`;
   }
 
-  function renderTurnActions(ctx, player) {
-    const state = ctx.state;
-    return `<div class="turn-actions">
-      <p class="turn-hint">${escapeHtml(turnStatus(ctx, player))}</p>
-      <div class="turn-buttons">
-        <button class="btn btn-orange" type="button" data-action="roll" ${state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>🎲 Lancer le dé</button>
-        <button class="btn btn-green" type="button" data-action="end-turn" ${!state.hasRolled || state.challenge || state.winner ? "disabled" : ""}>Finir mon tour</button>
-      </div>
-    </div>`;
-  }
-
-  function renderCatSheet(ctx, player) {
-    const room = ctx.roomById(player.roomId);
+  function renderCat(ctx, player) {
+    const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
     const healButtons = renderItemActions(ctx, player);
-    return `<section class="panel-card cat-sheet" aria-labelledby="cat-sheet-title">
-      <h2 class="panel-tab" id="cat-sheet-title">Tour ${ctx.state.turnNumber}</h2>
-      <div class="cat-sheet-identity">
-        <span class="cat-sheet-portrait"><img src="${escapeHtml(player.jobImage || player.image)}" alt="Portrait de ${escapeHtml(player.name)}"></span>
-        <div>
-          <strong class="cat-sheet-name">${escapeHtml(player.name)}</strong>
-          <span class="cat-sheet-line">🎖️ ${escapeHtml(player.jobName || "Aventurier")}</span>
-          <span class="cat-sheet-line">📍 ${escapeHtml(room ? room.name : "Village")}</span>
-        </div>
-      </div>
-      ${renderXpBar(player)}
-      <ul class="cat-sheet-stats">
-        <li><span aria-hidden="true">❤️</span>${player.hp} / ${player.maxHp} PV</li>
-        <li>${common.coin()}${player.gold} pièces</li>
-        <li><span aria-hidden="true">⭐</span>Niveau ${player.level || 1}</li>
-        <li><span aria-hidden="true">🏅</span>${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</li>
-      </ul>
-      <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "Un chaton prêt à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
-      ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
-    </section>`;
-  }
-
-  function renderTeam(ctx) {
-    const player = ctx.currentPlayer();
-    return `<section class="team-view" aria-labelledby="team-title">
-      ${common.renderRibbon("Mon Équipe", { id: "team-title" })}
-      <div class="team-hero">
+    return `<section class="cat-view" aria-labelledby="cat-title">
+      ${common.renderRibbon("Mon Chaton", { id: "cat-title" })}
+      <div class="cat-hero">
         <div class="sunburst" aria-hidden="true"></div>
-        <img class="team-hero-cat" src="${escapeHtml(player.jobImage || player.image)}" alt="${escapeHtml(player.name)}, ${escapeHtml(player.jobName || "aventurier")}">
+        <img class="cat-hero-img" src="${escapeHtml(player.jobImage || player.image)}" alt="${escapeHtml(player.name)}, ${escapeHtml(player.jobName || "aventurier")}">
         <span class="level-badge"><small>Niveau</small>${player.level || 1}</span>
       </div>
       <div class="name-plate">
@@ -105,16 +64,16 @@
         <small>${escapeHtml(player.jobName || "Aventurier")}</small>
         ${renderXpBar(player)}
       </div>
-      <ul class="team-roster" aria-label="Chatons de l'équipe">
-        ${ctx.state.players.map(function (teamPlayer, index) {
-          const active = index === ctx.state.currentPlayer;
-          return `<li class="team-member ${active ? "active" : ""}"${active ? ' aria-current="true"' : ""}>
-            <img src="${escapeHtml(teamPlayer.jobImage || teamPlayer.image)}" alt="">
-            <span>${escapeHtml(teamPlayer.name)}</span>
-            <small>❤️ ${teamPlayer.hp}/${teamPlayer.maxHp}</small>
-          </li>`;
-        }).join("")}
-      </ul>
+      <div class="panel-card cat-sheet">
+        <ul class="cat-sheet-stats">
+          <li><span aria-hidden="true">❤️</span>${player.hp} / ${player.maxHp} PV</li>
+          <li>${common.coin()}${player.gold} pièces</li>
+          <li><span aria-hidden="true">📍</span>${escapeHtml(room ? room.name : "Village")}</li>
+          <li><span aria-hidden="true">🏅</span>${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</li>
+        </ul>
+        <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "Un chaton prêt à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
+        ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
+      </div>
     </section>`;
   }
 
@@ -174,9 +133,8 @@
 
   views.character = {
     renderItemActions: renderItemActions,
-    renderTurnActions: renderTurnActions,
-    renderCatSheet: renderCatSheet,
-    renderTeam: renderTeam,
+    renderExploreHint: renderExploreHint,
+    renderCat: renderCat,
     renderBag: renderBag,
     renderJournal: renderJournal,
     logIcon: logIcon

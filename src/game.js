@@ -8,6 +8,8 @@
     west: { x: -1, y: 0, opposite: "east" }
   };
 
+  const SAVE_VERSION = 2;
+
   function rollDie(sides, random) {
     const source = random || Math.random;
     return Math.floor(source() * sides) + 1;
@@ -75,9 +77,52 @@
       unlockedTables: [],
       xp: 0,
       level: 1,
-      rerollUsed: false,
-      turnsLost: 0
+      rerollUsed: false
     };
+  }
+
+  function createProfile(profileId, character, label, timedMode) {
+    return {
+      version: SAVE_VERSION,
+      profileId: profileId,
+      area: "village",
+      villageLocation: "square",
+      villageShopId: null,
+      player: createPlayer(character, label),
+      dungeonInProgress: false,
+      lastDungeonCompletedOn: null,
+      bossDefeated: false,
+      winner: false,
+      combat: null,
+      challenge: null,
+      log: ["L'aventure commence au village des Chatons."],
+      timedMode: Boolean(timedMode)
+    };
+  }
+
+  // A run always restarts from the entrance with every room and enemy reset.
+  function startDungeonRun(state) {
+    const player = state.player;
+    player.roomId = 0;
+    player.previousRoomId = 0;
+    player.visitedRooms = [];
+    player.defeatedRooms = [];
+    player.rerollUsed = false;
+    state.bossDefeated = false;
+    state.winner = false;
+    state.combat = null;
+    state.challenge = null;
+    state.dungeonInProgress = true;
+  }
+
+  function localDateKey(date) {
+    const pad = function (value) { return String(value).padStart(2, "0"); };
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+  }
+
+  // One completed dungeon per calendar day; a run in progress can always be resumed.
+  function canEnterDungeon(state, today) {
+    return state.dungeonInProgress || state.lastDungeonCompletedOn !== today;
   }
 
   function canEnter(room, state) {
@@ -109,32 +154,61 @@
     return activeQuests.filter(function (activeQuest) { return activeQuest.readyToClaim; }).length;
   }
 
-  function normalizeSavedGame(saved, characters) {
-    if (!saved || saved.version !== 1 || !Array.isArray(saved.players) || !saved.players.length) return null;
-    if (!saved.players.every(function (player) {
-      return player && typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
-    })) return null;
-    if (saved.area !== undefined && saved.area !== "village" && saved.area !== "dungeon") return null;
+  function isValidPlayer(player) {
+    return Boolean(player) && typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
+  }
 
-    const players = saved.players.map(function (player) {
-      const normalized = Object.assign({}, player);
-      if (!Array.isArray(normalized.activeQuests)) normalized.activeQuests = [];
-      if (!Array.isArray(normalized.completedQuests)) normalized.completedQuests = [];
-      const character = characters.find(function (entry) { return entry.id === normalized.id; });
-      if (character) {
-        normalized.image = character.image;
-        normalized.jobName = character.jobName;
-        normalized.jobImage = character.jobImage;
-        normalized.jobDescription = character.jobDescription;
-      }
-      return normalized;
+  function normalizePlayer(player, characters) {
+    const normalized = Object.assign({}, player);
+    delete normalized.turnsLost;
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges"].forEach(function (key) {
+      if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
-    const normalized = Object.assign({}, saved, { players: players });
-    if (!normalized.area) normalized.area = "dungeon";
+    if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
+    const character = characters.find(function (entry) { return entry.id === normalized.id; });
+    if (character) {
+      normalized.image = character.image;
+      normalized.jobName = character.jobName;
+      normalized.jobImage = character.jobImage;
+      normalized.jobDescription = character.jobDescription;
+    }
+    return normalized;
+  }
+
+  function normalizeSavedGame(saved, characters) {
+    if (!saved || saved.version !== SAVE_VERSION || typeof saved.profileId !== "string" || !isValidPlayer(saved.player)) return null;
+    if (saved.area !== "village" && saved.area !== "dungeon") return null;
+    const normalized = Object.assign({}, saved, { player: normalizePlayer(saved.player, characters) });
+    normalized.winner = Boolean(normalized.winner);
+    normalized.dungeonInProgress = Boolean(normalized.dungeonInProgress);
+    if (!Array.isArray(normalized.log)) normalized.log = [];
     if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.shopId) {
       normalized.challenge = Object.assign({}, normalized.challenge, { shopId: "fishmonger" });
     }
     return normalized;
+  }
+
+  // Turns a former multiplayer save into one profile per kitten, back at the village.
+  function profilesFromLegacySave(saved, characters) {
+    if (!saved || saved.version !== 1 || !Array.isArray(saved.players)) return [];
+    return saved.players.filter(isValidPlayer).map(function (player, index) {
+      return normalizeSavedGame({
+        version: SAVE_VERSION,
+        profileId: "legacy-" + index,
+        area: "village",
+        villageLocation: "square",
+        villageShopId: null,
+        player: Object.assign({}, player, { roomId: 0, previousRoomId: 0 }),
+        dungeonInProgress: false,
+        lastDungeonCompletedOn: null,
+        bossDefeated: false,
+        winner: false,
+        combat: null,
+        challenge: null,
+        log: ["Ta sauvegarde a été convertie en profil de chaton."],
+        timedMode: Boolean(saved.timedMode)
+      }, characters);
+    });
   }
 
   const api = {
@@ -145,10 +219,15 @@
     rollAttack: rollAttack,
     rollEnemyAttack: rollEnemyAttack,
     createPlayer: createPlayer,
+    createProfile: createProfile,
+    startDungeonRun: startDungeonRun,
+    localDateKey: localDateKey,
+    canEnterDungeon: canEnterDungeon,
     accessibleRooms: accessibleRooms,
     advanceQuestProgress: advanceQuestProgress,
     countClaimableQuests: countClaimableQuests,
-    normalizeSavedGame: normalizeSavedGame
+    normalizeSavedGame: normalizeSavedGame,
+    profilesFromLegacySave: profilesFromLegacySave
   };
 
   root.GameRules = api;

@@ -5,13 +5,14 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 ## État actuel
 
 - Le jeu propose une aventure jouable dans 11 salles réparties entre le donjon de l'Arbre à Chat et son annexe, le Jardin des Croquettes, avec déplacements, défis de multiplication, combats, boutique, badges et sauvegarde locale.
-- L’interface suit la maquette v1 (`docs/maquette/v1/`) : en-tête avec pièces et PV, menu ☰, onglets inférieurs Village, Carte, Quêtes, Équipe et Sac au village, et Salle, Plan, Chaton, Équipe, Sac et Journal au donjon. Les illustrations détaillées de la maquette restent à produire : les décors sont en CSS et les personnages sont les découpes provisoires de l’atlas.
+- L’interface suit la maquette v1 (`docs/maquette/v1/`) : en-tête avec pièces et PV, menu ☰, onglets inférieurs Village, Carte, Quêtes, Chaton et Sac au village, et Salle, Plan, Chaton, Sac et Journal au donjon. Les illustrations détaillées de la maquette restent à produire : les décors sont en CSS et les personnages sont les découpes provisoires de l’atlas.
 - La carte du village et le menu ☰ permettent de partir au donjon ; le menu permet d’en revenir. Depuis la place, le marché mène à trois boutiques illustrées avec leurs marchands ; les objets restent visibles dans la boutique, et seul le calcul de marchandage ouvre une fenêtre de défi.
 - La taverne accueille le tavernier et affiche directement les trois quêtes, leur progression et les boutons pour les accepter ou réclamer les récompenses, sans fenêtre modale.
-- Les déplacements, le tour et les ressources sont conservés lorsqu'on revient au village ; l'endroit visité est également sauvegardé.
+- Le jeu est solo : un profil par chaton, plusieurs profils possibles sur un même appareil. Le déplacement dans le donjon est libre, un seul donjon peut être terminé par jour et un K.-O. fait recommencer la mission depuis le village.
+- Quitter le donjon met l'exploration en pause ; les ressources et l'endroit visité sont sauvegardés.
 - Les 8 portraits ont chacun un métier/costume provisoire visible pendant le choix et sur la fiche du chaton ; les métiers sont cosmétiques et sans pouvoir individuel.
 - L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
-- Le tableau du village propose trois quêtes suivies par joueur : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
+- Le tableau du village propose trois quêtes suivies par chaton : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
 - Les combats contre la souris et le Roi des Souris incluent de courtes animations CSS d'attaque, de riposte, de soin et de victoire ; la réduction des animations est respectée.
 - Le Jardin des Croquettes ajoute trois salles connectées et une Pie chapardeuse ; ses statistiques et récompenses sont provisoires.
 
@@ -22,17 +23,21 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P0 — terminé** | Harmoniser les règles et la documentation | Référence alignée sur le prototype : prix actuels, supplément de marchandage, achat annulé sans frais si le total est inabordable, chrono facultatif désactivé par défaut, bonus de badge et absence de compétences individuelles. Les règles retenues ont été confirmées. | Terminé : code et documentation harmonisés. |
 | **P1 — terminé** | Créer le village | Place centrale, menu supérieur vers le donjon et lieux secondaires pour les activités du village ; retour sans perdre la progression. | Terminé : le marché, les boutiques et la taverne sont des scènes dédiées et leur emplacement est sauvegardé. |
 | **P2 — terminé** | Ajouter plusieurs marchands | Marché du village, trois personnages commerçants, boutique à Poissons, Atelier de Pelotes et Armurerie des Griffes avec inventaires distincts. | Terminé : chaque boutique a sa scène d'accueil, son personnage temporaire et ses objets dédiés ; le marchandage existant est conservé. |
-| **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection, la fiche et l'équipe. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
+| **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection et la fiche du chaton. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
 | **P4 — terminé** | Ajouter des quêtes suivies | Taverne du village avec trois missions, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
 | **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
 | **P6 — terminé** | Étendre les zones et le contenu | Ajouter une zone annexe, ses salles et un nouvel ennemi sans modifier la victoire finale. | Terminé : le Jardin des Croquettes ajoute trois salles accessibles depuis le Couloir des Pelotes et une Pie chapardeuse. Les visuels restent des placeholders et les statistiques sont provisoires, à valider en jeu. |
-| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 25 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
+| **P8 — terminé** | Passer en jeu solo | Suppression du multijoueur local, du dé de déplacement et des tours ; profils de sauvegarde par chaton ; un donjon terminé par jour ; K.-O. avec retour au village et mission recommencée. | Terminé : règles, code, tests et documents alignés. Les alliés PNJ temporaires restent à scénariser dans les futurs donjons. |
+| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 27 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
 
 ## Points à valider
 
 1. **Quêtes** : valider ou ajuster les récompenses provisoires et les objectifs après essais de jeu.
 2. **Direction artistique** : les ressources déjà présentes suffisent-elles pour le village, ou faut-il créer de nouvelles illustrations ?
 3. **Équilibrage** : vérifier en partie la difficulté et la récompense de la Pie chapardeuse.
+4. **K.-O.** : le chaton garde ce qu'il a gagné avant un K.-O. et peut retenter le donjon le jour même. À surveiller : un enfant pourrait enchaîner les tentatives pour accumuler des pièces. Si c'est le cas, faire compter un K.-O. comme le donjon du jour.
+5. **Alliés PNJ** : définir quand un PNJ temporaire vient aider le chaton (combat difficile, énigme) et ce qu'il apporte.
+6. **Métiers** : définir plus tard les effets des métiers sur le chaton.
 
 ## Ce qui peut être lancé en autonomie
 

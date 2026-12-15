@@ -6,9 +6,11 @@
   const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
-  const SAVE_KEY = "chatons-multiplicateurs-save-v1";
-  const setup = { count: 1, characters: characters.slice(0, 4), view: "setup" };
+  const LEGACY_SAVE_KEY = "chatons-multiplicateurs-save-v1";
+  const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
+  const setup = { character: characters[0], view: "setup" };
   let state = null;
+  let knockoutNotice = false;
   let timerInterval = null;
   let mobileView = "village";
   let mobileMenuOpen = false;
@@ -109,81 +111,111 @@
     window.setTimeout(function () { announcer.textContent = message; }, 20);
   }
 
+  function readProfiles() {
+    const saved = window.localStorage.getItem(PROFILES_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    const legacy = window.localStorage.getItem(LEGACY_SAVE_KEY);
+    if (!legacy) return [];
+    const migrated = rules.profilesFromLegacySave(JSON.parse(legacy), characters);
+    writeProfiles(migrated);
+    window.localStorage.removeItem(LEGACY_SAVE_KEY);
+    return migrated;
+  }
+
+  function writeProfiles(profiles) {
+    window.localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+  }
+
   function persist() {
     if (!state) return;
     try {
-      window.localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      const profiles = readProfiles().filter(function (profile) { return profile && profile.profileId !== state.profileId; });
+      profiles.push(state);
+      writeProfiles(profiles);
     } catch (error) {
       console.error("Impossible de sauvegarder la partie.", error);
       announce("La sauvegarde locale a échoué.");
     }
   }
 
-  function loadSavedGame() {
+  function restoreVillageLocation(profile) {
+    if (profile.area !== "village") return profile;
+    if (profile.challenge && profile.challenge.kind === "shop-select") {
+      profile.villageLocation = "market";
+      profile.challenge = null;
+    } else if (profile.challenge && profile.challenge.kind === "quest-board") {
+      profile.villageLocation = "tavern";
+      profile.challenge = null;
+    } else if (profile.challenge && profile.challenge.kind === "shop" && !profile.challenge.itemId) {
+      profile.villageLocation = "shop";
+      profile.villageShopId = profile.challenge.shopId || "fishmonger";
+      profile.challenge = null;
+    }
+    if (["square", "market", "shop", "tavern", "classroom"].indexOf(profile.villageLocation) === -1) {
+      profile.villageLocation = "square";
+    }
+    if (profile.villageLocation === "shop" &&
+        !shops.some(function (shop) { return shop.id === profile.villageShopId; })) {
+      profile.villageLocation = "market";
+    }
+    return profile;
+  }
+
+  function loadProfiles() {
     try {
-      const saved = window.localStorage.getItem(SAVE_KEY);
-      if (!saved) return null;
-      const parsed = JSON.parse(saved);
-      const normalized = rules.normalizeSavedGame(parsed, characters);
-      if (!normalized) return null;
-      if (normalized.area === "village") {
-        if (normalized.challenge && normalized.challenge.kind === "shop-select") {
-          normalized.villageLocation = "market";
-          normalized.challenge = null;
-        } else if (normalized.challenge && normalized.challenge.kind === "quest-board") {
-          normalized.villageLocation = "tavern";
-          normalized.challenge = null;
-        } else if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.itemId) {
-          normalized.villageLocation = "shop";
-          normalized.villageShopId = normalized.challenge.shopId || "fishmonger";
-          normalized.challenge = null;
-        }
-        if (["square", "market", "shop", "tavern", "classroom"].indexOf(normalized.villageLocation) === -1) {
-          normalized.villageLocation = "square";
-        }
-        if (normalized.villageLocation === "shop" &&
-            !shops.some(function (shop) { return shop.id === normalized.villageShopId; })) {
-          normalized.villageLocation = "market";
-        }
-      }
-      return normalized;
+      return readProfiles().map(function (profile) {
+        const normalized = rules.normalizeSavedGame(profile, characters);
+        return normalized && restoreVillageLocation(normalized);
+      }).filter(Boolean);
     } catch (error) {
-      console.warn("La sauvegarde existante est illisible.", error);
-      return null;
+      console.warn("Les profils sauvegardés sont illisibles.", error);
+      return [];
     }
   }
 
+  function createProfileId() {
+    return "profile-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
   function newGame() {
-    const form = document.getElementById("setup-form");
-    const names = Array.from(form.querySelectorAll("[data-player-name]"));
-    const selected = setup.characters.slice(0, setup.count);
-    state = {
-      version: 1,
-      area: "village",
-      villageLocation: "square",
-      villageShopId: null,
-      players: selected.map(function (character, index) {
-        const label = names[index].value.trim().slice(0, 18);
-        return rules.createPlayer(character, label || character.name);
-      }),
-      currentPlayer: 0,
-      movementRemaining: 0,
-      hasRolled: false,
-      lastRoll: null,
-      bossDefeated: false,
-      winner: null,
-      combat: null,
-      challenge: null,
-      log: ["L'aventure commence au village des Chatons."],
-      turnNumber: 1,
-      timedMode: document.getElementById("timed-mode").checked
-    };
-    resetInterface("village");
+    const label = document.getElementById("player-name").value.trim().slice(0, 18);
+    state = rules.createProfile(createProfileId(), setup.character, label, document.getElementById("timed-mode").checked);
+    openProfile(state);
+    announce("L'aventure de " + state.player.name + " commence au village.");
+  }
+
+  function openProfile(profile) {
+    state = profile;
+    knockoutNotice = false;
+    resetInterface(initialView());
     setup.view = "game";
-    persist();
     render();
     window.scrollTo(0, 0);
-    announce("La partie commence au village avec " + state.players[0].name + ".");
+  }
+
+  function showProfiles() {
+    persist();
+    state = null;
+    knockoutNotice = false;
+    settingsOpen = false;
+    resetInterface("village");
+    setup.view = "setup";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function deleteProfile(profileId) {
+    const profile = loadProfiles().find(function (entry) { return entry.profileId === profileId; });
+    if (!profile || !window.confirm("Supprimer le chaton « " + profile.player.name + " » et toute sa progression ?")) return;
+    writeProfiles(readProfiles().filter(function (entry) { return entry && entry.profileId !== profileId; }));
+    render();
+  }
+
+  function today() {
+    return rules.localDateKey(new Date());
   }
 
   function resetInterface(view) {
@@ -200,7 +232,7 @@
   }
 
   function currentPlayer() {
-    return state.players[state.currentPlayer];
+    return state.player;
   }
 
   function logMessage(message) {
@@ -274,7 +306,9 @@
       questReward: questReward,
       selectedItemId: selectedItemId,
       selectedShopItemId: selectedShopItemId,
-      hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
+      profiles: setup.view === "setup" ? loadProfiles() : [],
+      knockoutNotice: knockoutNotice,
+      canEnterDungeon: Boolean(state) && rules.canEnterDungeon(state, today()),
       currentPlayer: currentPlayer,
       roomById: roomById,
       inventoryCount: inventoryCount,
@@ -314,43 +348,21 @@
     if (focusTarget) window.setTimeout(function () { focusTarget.focus(); }, 0);
   }
 
-  function rollMovement() {
-    if (!state || state.hasRolled || state.challenge || state.winner) return;
-    const player = currentPlayer();
-    if (player.turnsLost > 0) {
-      player.turnsLost -= 1;
-      state.hasRolled = true;
-      state.movementRemaining = 0;
-      state.lastRoll = "—";
-      logMessage(player.name + " perd son tour après sa défaite.");
-      render();
-      return;
-    }
-    const roll = rules.rollDie(6);
-    state.lastRoll = roll;
-    state.movementRemaining = roll;
-    state.hasRolled = true;
-    logMessage(player.name + " lance le dé : " + roll + ".");
-    render();
-    announce("Tu as obtenu " + roll + ". Choisis une salle accessible.");
-  }
-
   function enterRoom(roomId) {
     const player = currentPlayer();
     const room = roomById(roomId);
     const possible = rules.accessibleRooms(player, state, rooms);
-    if (!room || possible.indexOf(roomId) === -1 || state.movementRemaining < 1 || state.challenge) return;
+    if (!room || possible.indexOf(roomId) === -1 || state.challenge || state.winner) return;
     state.roomAnimation = "enter";
     player.previousRoomId = player.roomId;
     player.roomId = room.id;
-    state.movementRemaining -= 1;
     mobileView = "room";
     logMessage(player.name + " entre dans « " + room.name + " ».");
     const firstVisit = player.visitedRooms.indexOf(room.id) === -1;
     if (firstVisit) player.visitedRooms.push(room.id);
 
     if (room.kind === "victory") {
-      state.winner = player.id;
+      state.winner = true;
       logMessage(player.name + " atteint la Salle de la Victoire !");
     } else if (room.kind === "quiz" && firstVisit) {
       state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rollTable()) };
@@ -384,7 +396,6 @@
     const enemy = Object.assign({}, enemies[enemyKey], { maxHp: enemies[enemyKey].hp });
     state.combat = {
       roomId: roomId,
-      originRoomId: currentPlayer().previousRoomId,
       enemy: enemy,
       round: 1,
       rerollUsed: false,
@@ -410,30 +421,52 @@
     if (state.timedMode) state.combat.deadline = Date.now() + state.combat.duration;
   }
 
-  function finishTurn() {
-    if (!state || state.winner) return;
-    state.currentPlayer = (state.currentPlayer + 1) % state.players.length;
-    state.turnNumber += 1;
-    state.movementRemaining = 0;
-    state.hasRolled = false;
-    state.lastRoll = null;
-    logMessage("C'est au tour de " + currentPlayer().name + ".");
-    render();
-    announce("Au tour de " + currentPlayer().name + ".");
-  }
-
   function continueAdventure() {
     if (!state || !state.winner) return;
-    state.winner = null;
+    state.winner = false;
+    state.dungeonInProgress = false;
+    state.lastDungeonCompletedOn = today();
+    returnToVillage();
+    logMessage("Le donjon est terminé. " + currentPlayer().name + " rentre au village et pourra repartir demain.");
+    render();
+    window.scrollTo(0, 0);
+    announce("Bravo ! Le donjon est terminé pour aujourd'hui. Reviens demain pour une nouvelle exploration.");
+  }
+
+  function returnToVillage() {
     state.area = "village";
     state.villageLocation = "square";
     state.villageShopId = null;
     resetInterface("village");
-    logMessage("Le donjon est terminé. L'équipe retourne au village pour la suite de l'aventure.");
-    persist();
+  }
+
+  function enterDungeon() {
+    if (state.area !== "village" || state.challenge || state.winner) return;
+    if (!rules.canEnterDungeon(state, today())) {
+      announce("Tu as déjà terminé le donjon aujourd'hui. Reviens demain !");
+      return;
+    }
+    const resuming = state.dungeonInProgress;
+    if (!resuming) rules.startDungeonRun(state);
+    state.area = "dungeon";
+    resetInterface("room");
+    logMessage(currentPlayer().name + (resuming ? " reprend son exploration du donjon." : " part explorer le donjon."));
     render();
     window.scrollTo(0, 0);
-    announce("Bravo ! La progression est conservée. Tu peux choisir une nouvelle quête.");
+    announce(resuming ? "Tu reprends ton exploration là où tu l'avais laissée." : "Le donjon t'attend. Bonne exploration !");
+  }
+
+  function knockOut() {
+    const player = currentPlayer();
+    playEffect("defaite", 0.75);
+    player.hp = player.maxHp;
+    state.combat = null;
+    state.challenge = null;
+    state.dungeonInProgress = false;
+    returnToVillage();
+    knockoutNotice = true;
+    logMessage(player.name + " est K.-O. et rentre au village. La mission est à recommencer depuis l'entrée du donjon.");
+    announce("K.-O. ! Retour au village : la mission recommencera depuis le début.");
   }
 
   function closeChallenge() {
@@ -456,7 +489,6 @@
       } else {
         player.visitedRooms = player.visitedRooms.filter(function (id) { return id !== challenge.roomId; });
         player.roomId = player.previousRoomId;
-        state.movementRemaining = 0;
         logMessage("Mauvaise réponse : " + player.name + " retourne à la salle précédente.");
       }
     } else if (challenge.kind === "combat") {
@@ -627,16 +659,7 @@
       logMessage(enemy.name + " riposte : " + received + " PV perdus.");
     }
     if (player.hp === 0) {
-      playEffect("defaite", 0.75);
-      player.hp = player.maxHp;
-      player.roomId = fight.originRoomId;
-      player.turnsLost = 1;
-      player.defeatedRooms = player.defeatedRooms.filter(function (id) { return id !== fight.roomId; });
-      state.combat = null;
-      state.challenge = null;
-      state.movementRemaining = 0;
-      logMessage(player.name + " est vaincu, revient à la salle précédente et perd son prochain tour.");
-      finishTurn();
+      knockOut();
       return;
     }
     fight.round += 1;
@@ -686,15 +709,11 @@
     const actionButton = event.target.closest("[data-action]");
     if (actionButton) {
       const action = actionButton.dataset.action;
-      if (action === "resume") {
-        const saved = loadSavedGame();
-        if (saved) {
-          state = saved;
-          resetInterface(initialView());
-          setup.view = "game";
-          render();
-          window.scrollTo(0, 0);
-        }
+      if (action === "play-profile") {
+        const profile = loadProfiles().find(function (entry) { return entry.profileId === actionButton.dataset.profileId; });
+        if (profile) openProfile(profile);
+      } else if (action === "delete-profile") {
+        deleteProfile(actionButton.dataset.profileId);
       } else if (action === "toggle-music") {
         if (window.GameSound) window.GameSound.toggleMusic();
         render();
@@ -741,25 +760,18 @@
         selectedShopItemId = actionButton.dataset.itemId;
         render();
       } else if (action === "enter-dungeon") {
-        if (!state.challenge && !state.winner) {
-          state.area = "dungeon";
-          state.villageLocation = "square";
-          resetInterface("room");
-          logMessage(currentPlayer().name + " part explorer le donjon.");
-          render();
-          window.scrollTo(0, 0);
-          announce("Le donjon t'attend. Tu reprends ton aventure là où tu l'avais laissée.");
-        }
+        enterDungeon();
       } else if (action === "return-village") {
         if (state.area === "dungeon" && !state.challenge && !state.winner) {
-          state.area = "village";
-          state.villageLocation = "square";
-          resetInterface("village");
-          logMessage(currentPlayer().name + " retourne au village. Sa progression est conservée.");
+          returnToVillage();
+          logMessage(currentPlayer().name + " retourne au village. Son exploration du donjon est mise en pause.");
           render();
           window.scrollTo(0, 0);
-          announce("De retour au village. Ta progression est conservée.");
+          announce("De retour au village. Tu pourras reprendre ton exploration du donjon.");
         }
+      } else if (action === "close-knockout") {
+        knockoutNotice = false;
+        render();
       } else if (action === "village-market") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "market";
@@ -812,23 +824,11 @@
         startTableTest();
       } else if (action === "back-table-picker") {
         returnToTablePicker();
-      } else if (action === "roll") rollMovement();
-      else if (action === "end-turn") finishTurn();
-      else if (action === "close-modal") closeChallenge();
+      } else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
       else if (action === "save") exportSave();
-      else if (action === "new-game") {
-        if (window.confirm("Commencer une nouvelle partie ? La sauvegarde actuelle sera remplacée.")) {
-          window.localStorage.removeItem(SAVE_KEY);
-          state = null;
-          resetInterface("village");
-          settingsOpen = false;
-          setup.view = "setup";
-          render();
-          window.scrollTo(0, 0);
-        }
-      }
+      else if (action === "switch-profile") showProfiles();
       return;
     }
     const roomButton = event.target.closest("[data-room-id]");
@@ -872,32 +872,22 @@
   }
 
   function handleChange(event) {
-    if (event.target.id === "player-count") {
-      setup.count = Number(event.target.value);
-      render();
-      return;
-    }
-    if (event.target.matches("[data-character-slot]")) {
-      const slot = Number(event.target.dataset.characterSlot);
-      const character = characters.find(function (entry) { return entry.id === event.target.value; });
-      if (!character) return;
-      setup.characters[slot] = character;
-      const preview = app.querySelector("#player-name-" + slot);
-      if (preview && !preview.value) preview.placeholder = character.name;
-      const jobImage = event.target.closest(".player-config").querySelector("[data-job-image]");
-      if (jobImage) {
-        jobImage.src = character.jobImage;
-        jobImage.alt = "Costume de " + character.jobName;
-      }
-      const jobName = event.target.closest(".player-config").querySelector("[data-job-name]");
-      if (jobName) jobName.textContent = character.jobName;
-      const jobDescription = event.target.closest(".player-config").querySelector("[data-job-description]");
-      if (jobDescription) jobDescription.textContent = character.jobDescription;
-    }
+    if (event.target.id !== "character-choice") return;
+    const character = characters.find(function (entry) { return entry.id === event.target.value; });
+    if (!character) return;
+    setup.character = character;
+    const form = event.target.closest(".player-config");
+    const nameInput = form.querySelector("#player-name");
+    if (nameInput && !nameInput.value) nameInput.placeholder = character.name;
+    const jobImage = form.querySelector("[data-job-image]");
+    jobImage.src = character.jobImage;
+    jobImage.alt = "Costume de " + character.jobName;
+    form.querySelector("[data-job-name]").textContent = character.jobName;
+    form.querySelector("[data-job-description]").textContent = character.jobDescription;
   }
 
   function pokeCharacter(event) {
-    const character = event.target.closest(".speech-character, .team-hero-cat");
+    const character = event.target.closest(".speech-character, .cat-hero-img");
     if (!character) return;
     character.classList.remove("is-poked");
     void character.offsetWidth;
@@ -914,6 +904,9 @@
     if (settingsOpen) {
       settingsOpen = false;
       render();
+    } else if (knockoutNotice) {
+      knockoutNotice = false;
+      render();
     } else if (questReward) {
       questReward = null;
       render();
@@ -922,10 +915,5 @@
       render();
     }
   });
-  state = loadSavedGame();
-  if (state) {
-    setup.view = "game";
-    mobileView = initialView();
-  }
   render();
 })();

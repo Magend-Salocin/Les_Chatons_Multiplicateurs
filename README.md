@@ -20,11 +20,11 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
-- Jeu en français, de 1 à 4 joueurs, avec choix de chaton, village central, donjon, défis de multiplication, combats animés, salle de classe au village pour apprendre et réviser les tables de 1 à 10 avec une professeure pleine d'humour, trois marchands, quêtes suivies et sauvegarde locale.
+- Jeu en français pour un joueur : chaque enfant crée son propre chaton, sauvegardé dans un profil, qui progresse de mission en mission. Le jeu comprend un village central, un donjon, des défis de multiplication, combats animés, salle de classe au village pour apprendre et réviser les tables de 1 à 10 avec une professeure pleine d'humour, trois marchands, quêtes suivies et sauvegarde locale.
 - La page [À propos et mentions légales](a-propos.html) indique la version 0.1.0, les coordonnées de contact, l’usage local et le stockage des sauvegardes.
 - Le donjon comprend 11 salles réparties entre l'Arbre à Chat et son annexe, le Jardin des Croquettes.
 - Depuis le village, le donjon se rejoint par l'onglet Carte (lieu « L'Arbre à Chat ») ou par le menu ☰ ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. Les quêtes suivies proposent trois objectifs et des pièces à réclamer ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
-- Interface optimisée pour téléphone, construite d'après la [maquette v1](docs/maquette/v1/) : en-tête avec pièces et PV, bannières en bois, scènes avec personnage et bulle de dialogue, onglets en bas (Village, Carte, Quêtes, Équipe, Sac au village ; Salle, Plan, Chaton, Équipe, Sac, Journal au donjon). Les quêtes ont une fiche détaillée (« C'est parti ! ») et la récompense s'affiche dans une fenêtre « Quête terminée ! ». Sur ordinateur, le jeu s'affiche dans une colonne de la largeur d'un téléphone.
+- Interface optimisée pour téléphone, construite d'après la [maquette v1](docs/maquette/v1/) : en-tête avec pièces et PV, bannières en bois, scènes avec personnage et bulle de dialogue, onglets en bas (Village, Carte, Quêtes, Chaton, Sac au village ; Salle, Plan, Chaton, Sac, Journal au donjon). Les quêtes ont une fiche détaillée (« C'est parti ! ») et la récompense s'affiche dans une fenêtre « Quête terminée ! ». Sur ordinateur, le jeu s'affiche dans une colonne de la largeur d'un téléphone.
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
 - Musique synthétisée en Web Audio, sans fichier audio : quatre morceaux (village, donjon, combat, boutique) qui changent selon le lieu, démarrent au premier clic et se coupent avec le bouton 🎵 Musique du menu. Des effets sonores accompagnent les combats (début, coup, riposte, soin, relance, victoire, défaite) et les achats (marchandage, achat, supplément, refus) ; le bouton 🔊 Effets les coupe. Les choix sont mémorisés.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
@@ -54,10 +54,15 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 
 ### Choix provisoires de la version jouable
 
-- Chaque joueur commence avec 100 PV et 50 pièces.
-- Une bonne réponse au défi de salle rapporte 10 pièces ; une mauvaise réponse renvoie dans la salle précédente et consomme les déplacements restants.
+- Le jeu se joue seul. L'écran d'accueil liste les profils : chaque profil contient un chaton et toute sa progression. On peut en créer plusieurs sur le même appareil, en reprendre un ou en supprimer un.
+- Chaque chaton commence avec 100 PV et 50 pièces.
+- Dans le donjon, le chaton se déplace librement vers n'importe quelle salle voisine : il n'y a ni dé de déplacement ni tour de jeu.
+- Une bonne réponse au défi de salle rapporte 10 pièces ; une mauvaise réponse renvoie dans la salle précédente.
 - L'expérience gagnée permet de monter de niveau tous les 50 XP, avec +10 PV maximum à chaque niveau.
-- Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le bouton « Continuer l'aventure » ramène l'équipe au village sans effacer la progression, pour accepter d'autres quêtes ou repartir explorer.
-- Après un K.-O., le chaton revient avec ses PV restaurés à la salle précédente et perd son prochain tour, afin qu'une partie solo reste jouable.
+- Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le chaton rentre au village en gardant pièces, objets, XP et badges.
+- Un seul donjon peut être terminé par jour (date locale de l'appareil). Le village reste accessible ; l'Arbre à Chat rouvre le lendemain.
+- Quitter le donjon par le menu met l'exploration en pause : elle reprend au même endroit, même un autre jour.
+- Après un K.-O., le chaton rentre au village avec ses PV restaurés et la mission recommence depuis l'entrée : salles, ennemis et boss sont remis à zéro. Il garde ce qu'il a gagné, et un K.-O. ne compte pas comme le donjon du jour.
+- Une ancienne sauvegarde à plusieurs joueurs est convertie automatiquement en un profil par chaton, de retour au village.
 - Les portraits existants n'étant pas accompagnés de fiches de personnages jouables, ils sont nommés « Chaton 1 » à « Chaton 8 » et ont les mêmes statistiques de départ.
 - Chaque chaton affiche maintenant un métier/costume provisoire issu de l'atlas. Cette association est visuelle uniquement : les chatons n'ont pas encore de compétence individuelle ; les bonus jouables viennent des badges et objets.

@@ -84,49 +84,88 @@ test("the complete room map has unique in-bounds positions", function () {
   assert.equal(data.rooms.length, 11);
 });
 
-test("legacy saves receive defaults without losing saved game state", function () {
+test("a former multiplayer save becomes one village profile per kitten", function () {
   const legacy = {
     version: 1,
-    players: [{ id: data.characters[0].id, hp: 80, roomId: 2 }],
-    currentPlayer: 0,
-    challenge: { kind: "shop" }
+    area: "dungeon",
+    timedMode: true,
+    players: [
+      { id: data.characters[0].id, name: "Mimi", hp: 80, roomId: 2, gold: 70, turnsLost: 1 },
+      { id: data.characters[1].id, name: "Tom", hp: 100, roomId: 5, badges: ["Apprenti Chat"] },
+      null
+    ],
+    currentPlayer: 1
   };
-  const normalized = rules.normalizeSavedGame(legacy, data.characters);
-  assert.equal(normalized.area, "dungeon");
-  assert.equal(normalized.players[0].hp, 80);
-  assert.equal(normalized.players[0].roomId, 2);
-  assert.equal(normalized.players[0].jobName, data.characters[0].jobName);
-  assert.deepEqual(normalized.players[0].activeQuests, []);
-  assert.deepEqual(normalized.players[0].completedQuests, []);
-  assert.equal(normalized.challenge.shopId, "fishmonger");
-  assert.equal(legacy.players[0].activeQuests, undefined);
+  const profiles = rules.profilesFromLegacySave(legacy, data.characters);
+  assert.equal(profiles.length, 2);
+  assert.deepEqual(profiles.map(function (profile) { return profile.player.name; }), ["Mimi", "Tom"]);
+  assert.equal(new Set(profiles.map(function (profile) { return profile.profileId; })).size, 2);
+  profiles.forEach(function (profile) {
+    assert.equal(profile.version, 2);
+    assert.equal(profile.area, "village");
+    assert.equal(profile.player.roomId, 0);
+    assert.equal(profile.timedMode, true);
+    assert.equal(profile.player.turnsLost, undefined);
+    assert.deepEqual(profile.player.activeQuests, []);
+  });
+  assert.equal(profiles[0].player.gold, 70);
+  assert.deepEqual(profiles[1].player.badges, ["Apprenti Chat"]);
+  assert.equal(legacy.players[0].roomId, 2);
 });
 
-test("saved games preserve the village classroom location", function () {
-  const saved = {
-    version: 1,
-    area: "village",
-    villageLocation: "classroom",
-    players: [{ id: data.characters[0].id, hp: 100, roomId: 0 }]
-  };
-  const normalized = rules.normalizeSavedGame(saved, data.characters);
+test("saved profiles preserve the village classroom location", function () {
+  const saved = rules.createProfile("profile-a", data.characters[0], "Mimi", false);
+  saved.villageLocation = "classroom";
+  const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
   assert.equal(normalized.villageLocation, "classroom");
+  assert.equal(normalized.player.name, "Mimi");
 });
 
-test("invalid saved games are rejected without throwing", function () {
+test("invalid saved profiles are rejected without throwing", function () {
+  const valid = rules.createProfile("profile-a", data.characters[0]);
   [
     null,
     {},
-    { version: 2, players: [] },
-    { version: 1, players: [] },
-    { version: 1, players: [null] },
-    { version: 1, players: [{ id: "cat-01", hp: "100", roomId: 0 }] },
-    { version: 1, players: [{ id: "cat-01", hp: 100, roomId: 1.5 }] },
-    { version: 1, area: "forest", players: [{ id: "cat-01", hp: 100, roomId: 0 }] }
+    { version: 1, players: [{ id: "cat-01", hp: 100, roomId: 0 }] },
+    Object.assign({}, valid, { profileId: undefined }),
+    Object.assign({}, valid, { player: null }),
+    Object.assign({}, valid, { player: Object.assign({}, valid.player, { hp: "100" }) }),
+    Object.assign({}, valid, { player: Object.assign({}, valid.player, { roomId: 1.5 }) }),
+    Object.assign({}, valid, { area: "forest" })
   ].forEach(function (saved) {
     assert.doesNotThrow(function () { rules.normalizeSavedGame(saved, data.characters); });
     assert.equal(rules.normalizeSavedGame(saved, data.characters), null);
   });
+  assert.deepEqual(rules.profilesFromLegacySave({ version: 2 }, data.characters), []);
+});
+
+test("a new dungeon run restarts from the entrance with every room reset", function () {
+  const profile = rules.createProfile("profile-a", data.characters[0]);
+  profile.player.roomId = 6;
+  profile.player.visitedRooms = [1, 2, 6];
+  profile.player.defeatedRooms = [2];
+  profile.player.rerollUsed = true;
+  profile.player.gold = 120;
+  profile.bossDefeated = true;
+  rules.startDungeonRun(profile);
+  assert.equal(profile.player.roomId, 0);
+  assert.deepEqual(profile.player.visitedRooms, []);
+  assert.deepEqual(profile.player.defeatedRooms, []);
+  assert.equal(profile.player.rerollUsed, false);
+  assert.equal(profile.bossDefeated, false);
+  assert.equal(profile.dungeonInProgress, true);
+  assert.equal(profile.player.gold, 120);
+});
+
+test("only one dungeon can be completed per calendar day", function () {
+  const profile = rules.createProfile("profile-a", data.characters[0]);
+  assert.equal(rules.localDateKey(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
+  assert.ok(rules.canEnterDungeon(profile, "2026-01-05"));
+  profile.lastDungeonCompletedOn = "2026-01-05";
+  assert.ok(!rules.canEnterDungeon(profile, "2026-01-05"));
+  assert.ok(rules.canEnterDungeon(profile, "2026-01-06"));
+  profile.dungeonInProgress = true;
+  assert.ok(rules.canEnterDungeon(profile, "2026-01-05"), "a run in progress can always be resumed");
 });
 
 test("the croquette garden is connected to the existing dungeon", function () {
@@ -174,6 +213,7 @@ test("player defaults match the project combat rules", function () {
   assert.equal(player.jobName, data.characters[0].jobName);
   assert.deepEqual(player.activeQuests, []);
   assert.deepEqual(player.completedQuests, []);
+  assert.equal(player.turnsLost, undefined);
 });
 
 test("tracked quests advance only on their matching objective and stop at the target", function () {
@@ -208,15 +248,22 @@ test("the shared game header shows gold and health", function () {
     fs.readFileSync(path.join(__dirname, "..", "src", "views", "common.js"), "utf8"),
     { window: { GameViews: gameViews } }
   );
-  const header = gameViews.common.renderGameHeader({
-    state: { area: "village", challenge: null, winner: null },
-    currentPlayer: function () { return { name: "Chaton 1", gold: 37, hp: 72, maxHp: 100 }; },
-    mobileMenuOpen: false
-  });
+  function renderHeader(canEnterDungeon) {
+    return gameViews.common.renderGameHeader({
+      state: { area: "village", challenge: null, winner: false },
+      currentPlayer: function () { return { name: "Chaton 1", gold: 37, hp: 72, maxHp: 100 }; },
+      canEnterDungeon: canEnterDungeon,
+      mobileMenuOpen: false
+    });
+  }
+  const header = renderHeader(true);
 
   assert.match(header, /aria-label="37 pièces d'or">.*<b>37<\/b>/);
   assert.match(header, /aria-label="72 points de vie sur 100">.*<b>72\/100<\/b>/);
   assert.match(header, /data-action="enter-dungeon"/);
+  assert.match(header, /data-action="switch-profile"/);
+  assert.doesNotMatch(renderHeader(false), /data-action="enter-dungeon"/);
+  assert.match(renderHeader(false), /reviens demain/);
 });
 
 test("the village shows its tabs, places and claimable reward badges", function () {
@@ -230,10 +277,11 @@ test("the village shows its tabs, places and claimable reward badges", function 
     hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
     activeQuests: [], completedQuests: []
   };
-  function renderVillage(activeQuests, mobileView, villageLocation) {
+  function renderVillage(activeQuests, mobileView, villageLocation, canEnterDungeon) {
     player.activeQuests = activeQuests;
     return gameViews.village({
-      state: { villageLocation: villageLocation || "square", villageShopId: "fishmonger", players: [player], currentPlayer: 0, log: [] },
+      state: { area: "village", villageLocation: villageLocation || "square", villageShopId: "fishmonger", player: player, log: [] },
+      canEnterDungeon: canEnterDungeon !== false,
       shops: data.shops,
       items: data.items,
       quests: data.quests,
@@ -250,7 +298,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const villagePage = renderVillage([]);
   assert.doesNotMatch(villagePage, /village-place-badge/);
   assert.match(villagePage, /data-view="village" aria-current="page"/);
-  ["village", "carte", "quests", "team", "items"].forEach(function (tab) {
+  ["village", "carte", "quests", "cat", "items"].forEach(function (tab) {
     assert.match(villagePage, new RegExp('data-action="mobile-view" data-view="' + tab + '"'));
   });
   ["village-market", "village-tavern", "village-classroom"].forEach(function (action) {
@@ -269,8 +317,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(tavernPage, /Le tableau des quêtes/);
   assert.match(tavernPage, /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
-  assert.match(renderVillage([], "carte"), /data-action="enter-dungeon"/);
-  assert.match(renderVillage([], "team"), /Mon Équipe/);
+  assert.match(renderVillage([], "carte"), /data-action="enter-dungeon" style="[^"]*"\s+aria-label/);
+  assert.match(renderVillage([], "carte", "square", false), /data-action="enter-dungeon" style="[^"]*" disabled/);
+  assert.match(renderVillage([], "cat"), /Mon Chaton/);
+  assert.doesNotMatch(villagePage, /Équipe/);
   assert.match(renderVillage([], "items"), /Ton sac est vide/);
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);

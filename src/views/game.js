@@ -29,6 +29,7 @@
       renderChallenge(ctx),
       combatResult,
       ctx.state.winner ? ctx.common.renderWinner(ctx) : "",
+      ctx.knockoutNotice ? ctx.common.renderKnockout(ctx) : "",
       ctx.questReward && !ctx.state.winner ? ctx.common.renderQuestReward(ctx.questReward) : "",
       ctx.settingsOpen ? ctx.common.renderSettings(ctx) : ""
     ].join("");
