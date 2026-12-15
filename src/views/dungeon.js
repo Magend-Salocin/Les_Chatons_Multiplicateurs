@@ -25,31 +25,41 @@
 
   function roomTone(room) {
     if (room.kind === "quiz" || room.kind === "quest") return "quiz";
-    if (room.kind === "mouse" || room.kind === "magpie" || room.kind === "boss") return "fight";
+    if (room.enemy) return "fight";
     if (room.kind === "shop") return "shop";
     if (room.kind === "victory") return "exit";
     return "room";
   }
 
+  // The decor sprites are drawn for the Arbre à Chat; other dungeons show the room emoji.
   function renderRoomObject(room, modifier) {
-    return SPRITE_KINDS.indexOf(room.kind) !== -1
+    return room.dungeon === "arbre" && SPRITE_KINDS.indexOf(room.kind) !== -1
       ? `<span class="room-sprite decor-${room.kind} ${modifier}" aria-hidden="true"></span>`
       : `<span class="room-emoji ${modifier}" aria-hidden="true">${room.icon}</span>`;
   }
 
+  function enemyName(ctx, room) {
+    return ctx.enemies[room.enemy] ? ctx.enemies[room.enemy].name : "";
+  }
+
   function roomActivity(ctx, room, player) {
+    const shop = room.kind === "shop" && ctx.shops.find(function (entry) { return entry.id === room.shopId; });
     if (room.kind === "start") return { icon: "🚪", title: "L'entrée du donjon", text: "Choisis une porte pour commencer ton exploration." };
     if (room.kind === "quiz") return { icon: "✖️", title: "Défi de multiplication", text: room.description };
     if (room.kind === "mouse") return player.defeatedRooms.indexOf(room.id) !== -1
       ? { icon: "✅", title: "Salle sécurisée", text: "La souris a été vaincue. Tu peux continuer ton exploration." }
       : { icon: "🐭", title: "Une souris garde la salle", text: "Prépare-toi : le combat démarre dès que tu entres." };
     if (room.kind === "yarn") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : "🧶", title: "La pelote porte-bonheur", text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé la pelote et récupéré son cadeau." : room.description };
-    if (room.kind === "shop") return { icon: "🐟", title: "La boutique à Poissons", text: "Choisis un objet et réussis le calcul pour marchander." };
-    if (room.kind === "quest") return { icon: "🗺️", title: "Le Trésor Royal", text: player.unlockedTables.length >= 10 ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs pour gagner un badge." };
+    if (room.kind === "treasure") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : room.icon, title: room.name, text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé " + room.treasure.name + " et récupéré son cadeau." : room.description };
+    if (shop) return { icon: shop.icon, title: shop.name, text: "Choisis un objet et réussis le calcul pour marchander." };
+    if (room.kind === "quest") return { icon: room.icon, title: room.name, text: ctx.rules.nextTable(player.unlockedTables) === null ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs pour gagner un badge." };
     if (room.kind === "boss") return ctx.state.bossDefeated
-      ? { icon: "✅", title: "Le Roi des Souris est vaincu", text: "Le chemin vers la sortie est ouvert." }
-      : { icon: "👑", title: "Le Roi des Souris t'attend", text: "Soigne-toi et prépare tes objets avant d'entrer dans son antre." };
-    if (room.kind === "victory") return { icon: "🏆", title: "La sortie du donjon", text: ctx.state.bossDefeated ? "Le royaume est sauvé : entre pour terminer l'aventure !" : "La sortie reste fermée tant que le Roi des Souris n'est pas vaincu." };
+      ? { icon: "✅", title: enemyName(ctx, room) + " est vaincu", text: "Le chemin vers la sortie est ouvert." }
+      : { icon: room.icon, title: enemyName(ctx, room) + " t'attend", text: "Soigne-toi et prépare tes objets avant d'entrer dans son antre." };
+    if (room.kind === "victory") return { icon: "🏆", title: "La sortie du donjon", text: ctx.state.bossDefeated ? room.description + " Entre pour terminer l'aventure !" : "La sortie reste fermée tant que le boss n'est pas vaincu." };
+    if (room.kind === "fight") return player.defeatedRooms.indexOf(room.id) !== -1
+      ? { icon: "✅", title: "Salle sécurisée", text: enemyName(ctx, room) + " a été vaincu. Tu peux continuer ton exploration." }
+      : { icon: room.icon, title: enemyName(ctx, room) + " garde la salle", text: "Prépare-toi : le combat démarre dès que tu entres." };
     if (room.kind === "magpie") return player.defeatedRooms.indexOf(room.id) !== -1
       ? { icon: "✅", title: "Le jardin est tranquille", text: "La Pie chapardeuse est partie. Tu as sécurisé les croquettes." }
       : { icon: "🐦", title: "Une pie chapardeuse !", text: "Entre dans le jardin pour protéger les croquettes." };
@@ -127,6 +137,12 @@
       "Ce calcul ne nous résistera pas longtemps.",
       "Réfléchissons bien pour gagner quelques pièces."
     ], roomSeed);
+    if (room.kind === "treasure") return chooseDialogue(player.visitedRooms.indexOf(room.id) !== -1
+      ? ["Notre trouvaille nous portera chance pour la suite !", "C'est dans la poche ! Continuons l'exploration."]
+      : ["Regarde, quelque chose brille ici !", "Un trésor ! Quelle chance !"], roomSeed);
+    if (room.kind === "fight") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
+      ? ["La salle est sûre, nous pouvons continuer.", "Plus personne ici. En avant !"]
+      : ["Attention, " + enemyName(ctx, room) + " nous barre le chemin !", "Restons sur nos gardes, quelque chose bouge…"], roomSeed);
     if (room.kind === "yarn") return chooseDialogue(player.visitedRooms.indexOf(room.id) !== -1
       ? ["La pelote porte-bonheur est à nous ! Continuons l'exploration.", "Notre trouvaille nous portera chance pour la suite !"]
       : ["Regarde, une pelote porte-bonheur !", "J'ai trouvé une pelote ! Quelle chance !"], roomSeed);
@@ -141,12 +157,12 @@
       "Quelques provisions nous aideraient bien pour la suite."
     ], roomSeed);
     if (room.kind === "boss") return state.bossDefeated
-      ? chooseDialogue(["Le Roi des Souris est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
-      : chooseDialogue(["Le Roi des Souris est là ! Aidons le royaume.", "C'est le grand méchant ! Restons courageux.", "À nous deux, Roi des Souris !"], roomSeed);
+      ? chooseDialogue([enemyName(ctx, room) + " est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
+      : chooseDialogue([enemyName(ctx, room) + " est là ! Restons courageux.", "C'est le grand méchant ! Une bonne multiplication et il tremblera.", "À nous deux, " + enemyName(ctx, room) + " !"], roomSeed);
     if (room.kind === "victory") return chooseDialogue([
-      "Nous avons retrouvé la sortie ! Le royaume est sauvé.",
-      "Quelle aventure ! Les pelotes sont de retour.",
-      "Bravo, nous avons sauvé le royaume !"
+      "Nous avons retrouvé la sortie ! Quelle aventure !",
+      "La Pelote Étoilée est à nous !",
+      "Bravo, nous avons réussi !"
     ], roomSeed);
     if (room.kind === "mouse") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
       ? ["La salle est sûre, nous pouvons continuer.", "Plus de souris ici. En avant !"]
@@ -177,7 +193,7 @@
   function catMood(ctx, player, room) {
     if (player.hp <= player.maxHp * 0.35) return "tired";
     const cleared = player.defeatedRooms.indexOf(room.id) !== -1 ||
-      room.kind === "yarn" || room.kind === "victory" || (room.kind === "boss" && ctx.state.bossDefeated);
+      Boolean(room.treasure) || room.kind === "victory" || (room.kind === "boss" && ctx.state.bossDefeated);
     return cleared && ctx.roomAnimation === "enter" ? "happy" : "";
   }
 
@@ -224,7 +240,7 @@
     if (!room) return "";
     const activity = roomActivity(ctx, room, player);
     return `<section class="room-panel" aria-labelledby="room-title">
-      <p class="panel-kicker">${escapeHtml(room.zone || "Donjon dans l'Arbre à Chat")}</p>
+      <p class="panel-kicker">${escapeHtml(room.zone || ctx.dungeon.kicker)}</p>
       <div class="room-stage">
         <h2 class="ribbon ribbon--room" id="room-title">${escapeHtml(room.name)}</h2>
         <div class="room-frame-wrap">
@@ -276,12 +292,13 @@
         tiles.push(renderMapTile(ctx, ctx.rooms.find(function (room) { return room.x === x && room.y === y; }), player, movableIds));
       }
     }
+    const boss = ctx.rooms.find(function (room) { return room.kind === "boss"; });
     const hint = state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
-      : state.winner ? "Bravo ! Le royaume est sauvé."
-        : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
+      : state.winner ? "Bravo ! Le donjon est terminé."
+        : state.bossDefeated && boss ? enemyName(ctx, boss) + " est vaincu ! Trouve la sortie."
           : "Touche une salle verte voisine pour t'y rendre.";
     return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
-      <h2 id="plan-title">Plan du donjon</h2>
+      <h2 id="plan-title">Plan : ${escapeHtml(ctx.dungeon.name)}</h2>
       <p class="plan-hint">${hint}</p>
       <div class="plan-grid" aria-label="Carte complète du donjon">${tiles.join("")}</div>
       <ul class="plan-legend" aria-label="Légende">${legend.map(function (entry) {

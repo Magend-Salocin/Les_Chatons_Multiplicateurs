@@ -22,6 +22,8 @@ Les calculs justes font briller les pelotes. C'est pour ça que les souris ont p
 | L'Arbre à Chat | Donjon principal, repaire du Roi des Souris. |
 | Jardin des Croquettes | Annexe de l'arbre, où la Pie chapardeuse cache ce qu'elle vole. |
 | Trésor Royal | Salle de l'arbre qui récompense ceux qui maîtrisent leurs tables, une après l'autre. |
+| Port des Moustaches | Village de pêcheurs, ouvert après la table de 5. Taverne du Phare et Comptoir du Port. Son phare s'est éteint quand on lui a volé sa Pelote Étoilée. |
+| L'Épave du Grand Thon | Donjon du port, repaire du Capitaine Pince-d'Or. |
 | Forêt Interdite | Évoquée seulement. Piste pour un futur donjon : d'autres pelotes y auraient été emportées. |
 
 ## Les personnages
@@ -35,7 +37,11 @@ Les calculs justes font briller les pelotes. C'est pour ça que les souris ont p
 | Brindille la forgeronne | Armurerie des Griffes. | Pratique, donne des conseils de combat. |
 | Une vieille chatte | Cliente de la taverne. | Observatrice, voit tout ce qui se passe au village. |
 | Un chaton marin | Client de la taverne. | Rapporte les rumeurs du port et des terres lointaines. |
+| Capitaine Barbe-Grise | Tient la Taverne du Phare, au port. | Vieux marin bourru mais protecteur, appelle tout le monde « moussaillon ». |
+| Bernique la marchande | Comptoir du Port. | Débrouillarde, fait la meilleure soupe du port. |
 | Le Roi des Souris | Grand méchant. | Vaniteux, tient à sa couronne. |
+| Le Capitaine Pince-d'Or | Boss de l'épave. | Crabe géant qui a volé la Pelote Étoilée du phare pour briller. |
+| La Mouette rieuse | Ennemie de l'épave. | Vole tout ce qui brille, même les cuillères. |
 | La Pie chapardeuse | Ennemie du jardin. | Attirée par tout ce qui brille et tout ce qui se mange. |
 
 ## Les chapitres de l'histoire
@@ -58,6 +64,22 @@ Conversations de lore, sans quête :
 | Pourquoi les pelotes brillent | Au niveau 2. |
 | La rumeur du marché | Au premier badge. |
 | Au-delà de l'Arbre à Chat | Après le chapitre 5. Ouvre vers la Forêt Interdite. |
+| L'appel de la mer | Avec la table de 5. Le chaton marin annonce le port. |
+
+Le chapeau perdu, Pourquoi les pelotes brillent et, au port, Le message du mousse révèlent aussi une quête secondaire.
+
+## L'histoire du port
+
+Le Capitaine Pince-d'Or, un crabe géant, a volé la Pelote Étoilée qui faisait briller le phare. Sans lumière, les bateaux ne rentrent plus la nuit. Il s'est caché dans l'épave du Grand Thon avec ses crabes et une mouette rieuse.
+
+| Chapitre | Conversation | Quête | Objectif |
+|---|---|---|---|
+| 1 | Le phare éteint | Une perle pour Bernique | Trouver la perle de la Grotte aux Perles. |
+| 2 | La cabine du mousse | Le crabe de la cabine | Battre le Crabe pinceur. |
+| 3 | La voleuse de cuillères | La mouette rieuse | Battre la Mouette rieuse. |
+| 4 | Le Capitaine Pince-d'Or | Le phare rallumé | Battre le Capitaine Pince-d'Or. |
+
+Après le chapitre 4, « La lumière du phare » relance la piste de la Forêt Interdite.
 
 ## Pistes pour la suite
 

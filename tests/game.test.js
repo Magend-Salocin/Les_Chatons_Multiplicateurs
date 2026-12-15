@@ -7,6 +7,8 @@ const path = require("node:path");
 const vm = require("node:vm");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
+const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
+const epaveRooms = rules.dungeonRooms(data.rooms, "epave");
 
 test("the five-question test has matching factors and products", function () {
   const questions = rules.createTableTest(7, function () { return 0.5; });
@@ -36,12 +38,15 @@ test("multiplication factors range from 1 to 10", function () {
 });
 
 test("room doors connect only to reciprocal doors", function () {
-  data.rooms.forEach(function (room) {
-    rules.connectedRooms(room.id, data.rooms).forEach(function (neighborId) {
-      assert.ok(rules.connectedRooms(neighborId, data.rooms).includes(room.id));
+  [arbreRooms, epaveRooms].forEach(function (rooms) {
+    rooms.forEach(function (room) {
+      rules.connectedRooms(room.id, rooms).forEach(function (neighborId) {
+        assert.ok(rules.connectedRooms(neighborId, rooms).includes(room.id));
+      });
     });
   });
-  assert.deepEqual(rules.connectedRooms(0, data.rooms), [1]);
+  assert.deepEqual(rules.connectedRooms(0, arbreRooms), [1]);
+  assert.deepEqual(rules.connectedRooms(20, epaveRooms), [21]);
 });
 
 test("each room door points to an adjacent room with a matching door", function () {
@@ -54,7 +59,7 @@ test("each room door points to an adjacent room with a matching door", function 
   data.rooms.forEach(function (room) {
     room.doors.forEach(function (direction) {
       const offset = directions[direction];
-      const neighbor = data.rooms.find(function (candidate) {
+      const neighbor = rules.dungeonRooms(data.rooms, room.dungeon).find(function (candidate) {
         return candidate.x === room.x + offset.x && candidate.y === room.y + offset.y;
       });
       assert.ok(neighbor, room.name + " has a " + direction + " door without an adjacent room.");
@@ -67,21 +72,44 @@ test("the victory room stays locked until the mouse king is defeated", function 
   const player = rules.createPlayer(data.characters[0]);
   player.roomId = 6;
   const state = { bossDefeated: false };
-  assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5]);
+  assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [5]);
   state.bossDefeated = true;
-  assert.deepEqual(rules.accessibleRooms(player, state, data.rooms), [5, 7]);
+  assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [5, 7]);
 });
 
-test("the complete room map has unique in-bounds positions", function () {
-  const positions = new Set();
-  data.rooms.forEach(function (room) {
-    assert.ok(Number.isInteger(room.x) && room.x >= 0 && room.x < 5);
-    assert.ok(Number.isInteger(room.y) && room.y >= 0 && room.y < 3);
-    const position = room.x + "," + room.y;
-    assert.ok(!positions.has(position), "Two rooms share map position " + position + ".");
-    positions.add(position);
+test("each dungeon map has unique in-bounds positions, one entrance, one boss and one exit", function () {
+  assert.equal(new Set(data.rooms.map(function (room) { return room.id; })).size, data.rooms.length);
+  Object.keys(data.dungeons).forEach(function (dungeonId) {
+    const rooms = rules.dungeonRooms(data.rooms, dungeonId);
+    const positions = new Set();
+    rooms.forEach(function (room) {
+      assert.ok(Number.isInteger(room.x) && room.x >= 0 && room.x < 5);
+      assert.ok(Number.isInteger(room.y) && room.y >= 0 && room.y < 3);
+      const position = room.x + "," + room.y;
+      assert.ok(!positions.has(position), "Two rooms share map position " + position + " in " + dungeonId + ".");
+      positions.add(position);
+      if (room.enemy) assert.ok(data.enemies[room.enemy], room.name + " has an unknown enemy.");
+      if (room.shopId) assert.ok(data.shops.some(function (shop) { return shop.id === room.shopId; }));
+    });
+    ["start", "boss", "victory"].forEach(function (kind) {
+      assert.equal(rooms.filter(function (room) { return room.kind === kind; }).length, 1, dungeonId + " needs one " + kind);
+    });
+    const entrance = rooms.find(function (room) { return room.kind === "start"; });
+    assert.equal(entrance.id, data.dungeons[dungeonId].entranceRoomId);
+    const reachable = new Set([entrance.id]);
+    const queue = [entrance.id];
+    while (queue.length) {
+      rules.connectedRooms(queue.shift(), rooms).forEach(function (roomId) {
+        if (!reachable.has(roomId)) {
+          reachable.add(roomId);
+          queue.push(roomId);
+        }
+      });
+    }
+    assert.equal(reachable.size, rooms.length, "every room of " + dungeonId + " is reachable");
   });
-  assert.equal(data.rooms.length, 11);
+  assert.equal(arbreRooms.length, 11);
+  assert.equal(epaveRooms.length, 10);
 });
 
 test("a former multiplayer save becomes one village profile per kitten", function () {
@@ -147,7 +175,7 @@ test("a new dungeon run restarts from the entrance with every room reset", funct
   profile.player.rerollUsed = true;
   profile.player.gold = 120;
   profile.bossDefeated = true;
-  rules.startDungeonRun(profile);
+  rules.startDungeonRun(profile, data.dungeons.arbre);
   assert.equal(profile.player.roomId, 0);
   assert.deepEqual(profile.player.visitedRooms, []);
   assert.deepEqual(profile.player.defeatedRooms, []);
@@ -155,6 +183,9 @@ test("a new dungeon run restarts from the entrance with every room reset", funct
   assert.equal(profile.bossDefeated, false);
   assert.equal(profile.dungeonInProgress, true);
   assert.equal(profile.player.gold, 120);
+  rules.startDungeonRun(profile, data.dungeons.epave);
+  assert.equal(profile.dungeonId, "epave");
+  assert.equal(profile.player.roomId, 20);
 });
 
 test("only one dungeon can be completed per calendar day", function () {
@@ -171,22 +202,10 @@ test("only one dungeon can be completed per calendar day", function () {
 test("the croquette garden is connected to the existing dungeon", function () {
   const gardenRooms = data.rooms.filter(function (room) { return room.zone === "Jardin des Croquettes"; });
   assert.deepEqual(gardenRooms.map(function (room) { return room.id; }), [8, 9, 10]);
-  assert.ok(rules.connectedRooms(3, data.rooms).includes(8));
-  assert.ok(rules.connectedRooms(8, data.rooms).includes(9));
-  assert.ok(rules.connectedRooms(9, data.rooms).includes(10));
-  assert.ok(rules.connectedRooms(10, data.rooms).includes(5));
-
-  const reachable = new Set([0]);
-  const queue = [0];
-  while (queue.length) {
-    rules.connectedRooms(queue.shift(), data.rooms).forEach(function (roomId) {
-      if (!reachable.has(roomId)) {
-        reachable.add(roomId);
-        queue.push(roomId);
-      }
-    });
-  }
-  assert.equal(reachable.size, data.rooms.length);
+  assert.ok(rules.connectedRooms(3, arbreRooms).includes(8));
+  assert.ok(rules.connectedRooms(8, arbreRooms).includes(9));
+  assert.ok(rules.connectedRooms(9, arbreRooms).includes(10));
+  assert.ok(rules.connectedRooms(10, arbreRooms).includes(5));
 });
 
 test("the garden magpie awards a valid healing item", function () {
@@ -273,21 +292,25 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const player = {
     name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
     hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
-    activeQuests: [], completedQuests: [], heardConversations: [],
+    activeQuests: [], completedQuests: [], heardConversations: [], unlockedTables: [],
     dailyQuests: { date: "2026-12-15", ids: ["daily-mouse", "daily-quiz", "daily-yarn"], claimed: [] }
   };
+  let village = data.villages[0];
   function renderVillage(activeQuests, mobileView, villageLocation, canEnterDungeon, tavernTab, conversationId) {
     player.activeQuests = activeQuests;
     return gameViews.village({
       conversations: data.conversations,
       tavernTab: tavernTab || "quests",
       conversationId: conversationId || null,
-      state: { area: "village", villageLocation: villageLocation || "square", villageShopId: "fishmonger", player: player, log: [] },
+      state: { area: "village", villageId: village.id, villageLocation: villageLocation || "square", villageShopId: village.shopIds[0], player: player, log: [] },
       canEnterDungeon: canEnterDungeon !== false,
       shops: data.shops,
+      villages: data.villages,
+      village: village,
+      dungeon: data.dungeons[village.dungeonId],
       items: data.items,
       quests: data.quests,
-      tavern: data.tavern,
+      tavern: village.tavern,
       classroom: data.classroom,
       rules: rules,
       mobileView: mobileView || "village",
@@ -338,6 +361,24 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
   assert.match(shopPage, /data-shop-item="potion"[^>]*>Acheter Potion de soin/);
+
+  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
+  assert.match(villagePage, /Gagne la table de 5 pour embarquer/);
+  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port" style="[^"]*" disabled/);
+  player.unlockedTables = [2, 3, 4, 5];
+  assert.match(renderVillage([], "village"), /data-action="travel" data-village-id="port"\s+aria-label|data-action="travel" data-village-id="port">/);
+  village = data.villages[1];
+  const portPage = renderVillage([], "village");
+  assert.match(portPage, /Port des Moustaches/);
+  assert.doesNotMatch(portPage, /data-action="village-classroom"/, "the port has no classroom");
+  assert.match(portPage, /data-action="travel" data-village-id="chatons"/);
+  assert.match(renderVillage([], "village", "market"), /data-shop-id="harbor"/);
+  assert.doesNotMatch(renderVillage([], "village", "market"), /data-shop-id="fishmonger"/);
+  const portTalk = renderVillage([], "village", "tavern", true, "talk");
+  assert.match(portTalk, /data-conversation-id="port-welcome"/);
+  assert.doesNotMatch(portTalk, /data-conversation-id="welcome"/, "each tavern has its own conversations");
+  assert.doesNotMatch(renderVillage([], "village", "tavern"), /data-quest-id="find-yarn"/, "village story stays at its own tavern");
+  assert.match(renderVillage([], "carte"), /L'Épave du Grand Thon/);
 });
 
 test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {
@@ -350,22 +391,38 @@ test("tracked quests have unique ids, valid targets, and temporary coin rewards"
     assert.ok(quest.trigger);
   });
   const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  assert.match(app, /progressQuests\(player, room\.treasure\.trigger\)/);
+  assert.match(app, /progressQuests\(player, room\.visit\.trigger\)/);
+  assert.match(app, /progressQuests\(player, "complete-" \+ dungeon\.id\)/);
   const emitted = Array.from(app.matchAll(/progressQuests\(player, "([^"]+)"\)/g)).map(function (match) { return match[1]; })
-    .concat(Object.keys(data.enemies).map(function (key) { return "defeat-" + key; }));
+    .concat(Object.keys(data.enemies).map(function (key) { return "defeat-" + key; }))
+    .concat(Object.keys(data.dungeons).map(function (id) { return "complete-" + id; }))
+    .concat(data.rooms.filter(function (room) { return room.treasure; }).map(function (room) { return room.treasure.trigger; }))
+    .concat(data.rooms.filter(function (room) { return room.visit; }).map(function (room) { return room.visit.trigger; }));
   data.quests.forEach(function (quest) {
     assert.ok(emitted.includes(quest.trigger), quest.id + " uses a trigger the game never sends: " + quest.trigger);
   });
-  const story = data.quests.filter(function (quest) { return quest.type === "story"; });
-  assert.deepEqual(story.map(function (quest) { return quest.chapter; }), [1, 2, 3, 4, 5]);
-  assert.ok(data.quests.filter(function (quest) { return quest.type === "daily"; }).length >= 3);
+  const chapters = function (villageId) {
+    return data.quests.filter(function (quest) { return quest.type === "story" && (quest.villageId || "chatons") === villageId; })
+      .map(function (quest) { return quest.chapter; });
+  };
+  assert.deepEqual(chapters("chatons"), [1, 2, 3, 4, 5]);
+  assert.deepEqual(chapters("port"), [1, 2, 3, 4]);
+  assert.ok(data.quests.filter(function (quest) { return quest.type === "daily" && !quest.villageId; }).length >= 3);
+  data.quests.filter(function (quest) { return quest.type === "side"; }).forEach(function (quest) {
+    assert.ok(data.conversations.some(function (entry) { return entry.questId === quest.id; }), quest.id + " is revealed by a conversation");
+  });
 });
 
 test("each story chapter is revealed by a conversation unlocked by the previous chapter", function () {
-  const story = data.quests.filter(function (quest) { return quest.type === "story"; });
-  story.forEach(function (quest, index) {
-    const conversation = data.conversations.find(function (entry) { return entry.questId === quest.id; });
-    assert.ok(conversation, quest.id + " has no conversation");
-    assert.deepEqual(conversation.unlock, index === 0 ? "start" : { quest: story[index - 1].id });
+  data.villages.forEach(function (village) {
+    const story = data.quests.filter(function (quest) { return quest.type === "story" && (quest.villageId || "chatons") === village.id; });
+    story.forEach(function (quest, index) {
+      const conversation = data.conversations.find(function (entry) { return entry.questId === quest.id; });
+      assert.ok(conversation, quest.id + " has no conversation");
+      assert.equal(conversation.villageId || "chatons", village.id);
+      assert.deepEqual(conversation.unlock, index === 0 ? "start" : { quest: story[index - 1].id });
+    });
   });
   assert.equal(new Set(data.conversations.map(function (entry) { return entry.id; })).size, data.conversations.length);
   data.conversations.forEach(function (conversation) {
@@ -386,6 +443,24 @@ test("conversations unlock with progression", function () {
   ["garden", "lost-hat", "shining-yarn", "market-rumor"].forEach(function (id) {
     assert.ok(rules.conversationUnlocked(byId(id), player), id);
   });
+  assert.ok(!rules.conversationUnlocked(byId("sea-call"), player));
+  player.unlockedTables.push(2, 3, 4, 5);
+  assert.ok(rules.conversationUnlocked(byId("sea-call"), player), "the sailor talks about the port once the table of 5 is won");
+});
+
+test("the port opens with the table of 5 and offers its daily quests only then", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  const port = data.villages.find(function (village) { return village.id === "port"; });
+  const portDaily = data.quests.find(function (quest) { return quest.id === "daily-crab"; });
+  assert.ok(!rules.villageUnlocked(port, player));
+  assert.ok(!rules.questAvailable(portDaily, player, data.villages));
+  assert.ok(rules.questAvailable(data.quests.find(function (quest) { return quest.id === "daily-mouse"; }), player, data.villages));
+  player.unlockedTables = [2, 3, 4, 5];
+  assert.ok(rules.villageUnlocked(port, player));
+  assert.ok(rules.questAvailable(portDaily, player, data.villages));
+  assert.ok(data.dungeons[port.dungeonId]);
+  port.shopIds.forEach(function (shopId) { assert.ok(data.shops.some(function (shop) { return shop.id === shopId; })); });
+  assert.ok(fs.existsSync(path.join(__dirname, "..", port.tavern.portrait)));
 });
 
 test("the tavern shows heard story chapters and today's daily quests", function () {
@@ -436,12 +511,13 @@ test("bargaining uses a mastered table, or the table of 2 at first", function ()
   assert.equal(rules.bargainTable([2, 5], function () { return 0; }), 2);
 });
 
-test("dungeon gold is halved after the first completed dungeon", function () {
+test("dungeon gold is halved once that dungeon has been completed", function () {
   const player = rules.createPlayer(data.characters[0]);
-  assert.equal(rules.dungeonGold(player, 15), 15);
-  player.dungeonsCompleted = 1;
-  assert.equal(rules.dungeonGold(player, 15), 8);
-  assert.equal(rules.dungeonGold(player, 80), 40);
+  assert.equal(rules.dungeonGold(player, 15, "arbre"), 15);
+  player.completedDungeons.arbre = 1;
+  assert.equal(rules.dungeonGold(player, 15, "arbre"), 8);
+  assert.equal(rules.dungeonGold(player, 80, "arbre"), 40);
+  assert.equal(rules.dungeonGold(player, 80, "epave"), 80, "the first run of a new dungeon pays in full");
 });
 
 test("each playable kitten has a provisional cosmetic job cutout", function () {
@@ -455,7 +531,7 @@ test("each playable kitten has a provisional cosmetic job cutout", function () {
 });
 
 test("village merchants have distinct inventories referencing existing items", function () {
-  assert.deepEqual(data.shops.map(function (shop) { return shop.id; }), ["fishmonger", "yarnshop", "clawsmith"]);
+  assert.deepEqual(data.shops.map(function (shop) { return shop.id; }), ["fishmonger", "yarnshop", "clawsmith", "harbor"]);
   const itemIds = new Set(data.items.map(function (item) { return item.id; }));
   const assignedItems = [];
   data.shops.forEach(function (shop) {
@@ -469,8 +545,10 @@ test("village merchants have distinct inventories referencing existing items", f
     });
   });
   assert.deepEqual(assignedItems.slice().sort(), Array.from(itemIds).sort());
-  assert.ok(data.tavern.greeting);
-  assert.ok(fs.existsSync(path.join(__dirname, "..", data.tavern.portrait)), data.tavern.portrait + " is missing.");
+  data.villages.forEach(function (village) {
+    assert.ok(village.tavern.greeting);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", village.tavern.portrait)), village.tavern.portrait + " is missing.");
+  });
 });
 
 test("the village classroom has a named teacher and an existing portrait", function () {
@@ -529,5 +607,11 @@ test("profiles saved before the tavern update receive the new fields", function 
   const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
   assert.deepEqual(normalized.player.heardConversations, []);
   assert.equal(normalized.player.dungeonsCompleted, 1);
+  assert.deepEqual(normalized.player.completedDungeons, { arbre: 1 });
   assert.equal(normalized.player.dailyQuests, null);
+  delete saved.villageId;
+  delete saved.dungeonId;
+  const beforePort = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
+  assert.equal(beforePort.villageId, "chatons");
+  assert.equal(beforePort.dungeonId, "arbre");
 });

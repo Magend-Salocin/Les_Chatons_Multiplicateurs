@@ -162,9 +162,9 @@
   function renderWinner(ctx) {
     return renderCelebration({
       titleId: "winner-title",
-      title: "Le royaume est sauvé !",
+      title: ctx.dungeon.winnerTitle,
       icon: "🏆",
-      text: ctx.currentPlayer().name + " a retrouvé la sortie. Le Roi des Souris est vaincu ! Le prochain donjon t'attend demain.",
+      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Le prochain donjon t'attend demain.",
       buttonLabel: "Rentrer au village",
       action: "continue-adventure"
     });

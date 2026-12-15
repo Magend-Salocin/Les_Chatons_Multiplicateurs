@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, items, shops, tavern, classroom, quests, conversations, enemies, badges } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, quests, conversations, enemies, badges } = window.GameData;
   const rules = window.GameRules;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -67,13 +67,15 @@
     });
   }
 
+  // A story chapter accepted after its objective was reached in the current run is ready at once.
   function storyObjectiveDone(quest, player) {
-    const yarnRoom = rooms.find(function (room) { return room.kind === "yarn"; });
-    const magpieRoom = rooms.find(function (room) { return room.kind === "magpie"; });
-    return (quest.trigger === "find-yarn" && Boolean(yarnRoom) && player.visitedRooms.indexOf(yarnRoom.id) !== -1) ||
-      (quest.trigger === "defeat-magpie" && Boolean(magpieRoom) && player.defeatedRooms.indexOf(magpieRoom.id) !== -1) ||
-      (quest.trigger === "pass-table-test" && player.unlockedTables.length > 0) ||
-      (quest.trigger === "defeat-boss" && state.bossDefeated);
+    if (quest.trigger === "pass-table-test") return player.unlockedTables.length > 0;
+    return rooms.some(function (room) {
+      const found = room.treasure && room.treasure.trigger === quest.trigger && player.visitedRooms.indexOf(room.id) !== -1;
+      const defeated = room.enemy && "defeat-" + room.enemy === quest.trigger &&
+        (room.kind === "boss" ? state.bossDefeated && state.dungeonId === room.dungeon : player.defeatedRooms.indexOf(room.id) !== -1);
+      return found || defeated;
+    });
   }
 
   function acceptQuest(questId) {
@@ -111,7 +113,7 @@
   function openConversation(id) {
     const player = currentPlayer();
     const conversation = conversations.find(function (entry) { return entry.id === id; });
-    if (!conversation || !rules.conversationUnlocked(conversation, player)) return;
+    if (!conversation || (conversation.villageId || "chatons") !== state.villageId || !rules.conversationUnlocked(conversation, player)) return;
     conversationId = id;
     if (player.heardConversations.indexOf(id) === -1) {
       player.heardConversations.push(id);
@@ -182,11 +184,16 @@
       profile.villageShopId = profile.challenge.shopId || "fishmonger";
       profile.challenge = null;
     }
-    if (["square", "market", "shop", "tavern", "classroom"].indexOf(profile.villageLocation) === -1) {
+    const village = villageById(profile.villageId);
+    if (!village) {
+      profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    if (profile.villageLocation === "shop" &&
-        !shops.some(function (shop) { return shop.id === profile.villageShopId; })) {
+    if (["square", "market", "shop", "tavern", "classroom"].indexOf(profile.villageLocation) === -1 ||
+        profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom) {
+      profile.villageLocation = "square";
+    }
+    if (profile.villageLocation === "shop" && villageById(profile.villageId).shopIds.indexOf(profile.villageShopId) === -1) {
       profile.villageLocation = "market";
     }
     return profile;
@@ -216,7 +223,8 @@
   }
 
   function refreshDailyQuests() {
-    if (rules.refreshDailyQuests(state.player, today(), quests, state.profileId)) {
+    const available = quests.filter(function (quest) { return rules.questAvailable(quest, state.player, villages); });
+    if (rules.refreshDailyQuests(state.player, today(), available, state.profileId)) {
       logMessage("De nouvelles quêtes du jour sont affichées à la taverne.");
     }
   }
@@ -278,6 +286,22 @@
     return state.player;
   }
 
+  function villageById(id) {
+    return villages.find(function (village) { return village.id === id; });
+  }
+
+  function currentVillage() {
+    return villageById(state.villageId) || villages[0];
+  }
+
+  function currentDungeon() {
+    return dungeons[state.dungeonId] || dungeons.arbre;
+  }
+
+  function currentRooms() {
+    return rules.dungeonRooms(rooms, currentDungeon().id);
+  }
+
   function logMessage(message) {
     state.log.push(message);
     state.log = state.log.slice(-30);
@@ -325,14 +349,18 @@
   }
 
   function createViewContext() {
+    const village = state ? currentVillage() : villages[0];
     return {
       setup: setup,
       state: state,
       characters: characters,
-      rooms: rooms,
+      rooms: state ? currentRooms() : [],
       items: items,
       shops: shops,
-      tavern: tavern,
+      villages: villages,
+      village: village,
+      dungeon: state ? (state.area === "dungeon" ? currentDungeon() : dungeons[village.dungeonId]) : null,
+      tavern: village.tavern,
       classroom: classroom,
       quests: quests,
       enemies: enemies,
@@ -414,7 +442,7 @@
   function enterRoom(roomId) {
     const player = currentPlayer();
     const room = roomById(roomId);
-    const possible = rules.accessibleRooms(player, state, rooms);
+    const possible = rules.accessibleRooms(player, state, currentRooms());
     if (!room || possible.indexOf(roomId) === -1 || state.challenge || state.winner) return;
     state.roomAnimation = "enter";
     player.previousRoomId = player.roomId;
@@ -429,27 +457,42 @@
       logMessage(player.name + " atteint la Salle de la Victoire !");
     } else if (room.kind === "quiz" && firstVisit) {
       state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rollTable()) };
-    } else if (room.kind === "mouse" && player.defeatedRooms.indexOf(room.id) === -1) {
-      startCombat("mouse", room.id);
-    } else if (room.kind === "magpie" && player.defeatedRooms.indexOf(room.id) === -1) {
-      startCombat("magpie", room.id);
-    } else if (room.kind === "yarn" && firstVisit) {
-      const gold = rules.dungeonGold(player, 10);
+    } else if (room.kind === "boss") {
+      if (!state.bossDefeated) startCombat(room.enemy, room.id);
+    } else if (room.enemy && player.defeatedRooms.indexOf(room.id) === -1) {
+      startCombat(room.enemy, room.id);
+    } else if (room.treasure && firstVisit) {
+      const gold = rules.dungeonGold(player, 10, state.dungeonId);
       player.gold += gold;
       player.hp = Math.min(player.maxHp, player.hp + 10);
-      logMessage(player.name + " trouve une pelote chanceuse : +" + gold + " pièces et +10 PV.");
-      progressQuests(player, "find-yarn");
+      logMessage(player.name + " trouve " + room.treasure.name + " : +" + gold + " pièces et +10 PV.");
+      progressQuests(player, room.treasure.trigger);
     } else if (room.kind === "shop") {
-      state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
+      state.challenge = { kind: "shop", itemId: null, shopId: room.shopId };
     } else if (room.kind === "quest" && rules.nextTable(player.unlockedTables) !== null) {
       state.challenge = { kind: "quest-pick" };
-    } else if (room.kind === "boss" && !state.bossDefeated) {
-      startCombat("boss", room.id);
     } else if (room.kind === "start") {
-      logMessage("Les portes de l'Arbre à Chat sont ouvertes : trouve le Roi des Souris.");
+      logMessage(currentDungeon().intro);
+    }
+    if (room.visit && isQuestTriggerPending(player, room.visit.trigger)) {
+      logMessage(player.name + " trouve " + room.visit.name + " !");
+      progressQuests(player, room.visit.trigger);
     }
     render();
     announce("Tu entres dans " + room.name + ".");
+  }
+
+  function isQuestTriggerPending(player, trigger) {
+    return player.activeQuests.some(function (active) {
+      const quest = quests.find(function (entry) { return entry.id === active.id; });
+      return !active.readyToClaim && quest && quest.trigger === trigger;
+    });
+  }
+
+  function playerDefense(player) {
+    return items.filter(function (item) { return item.effect === "defense"; }).reduce(function (total, item) {
+      return total + equippedCount(player, item.id) * item.amount;
+    }, 0);
   }
 
   function rollTable() {
@@ -492,10 +535,13 @@
     state.dungeonInProgress = false;
     state.lastDungeonCompletedOn = today();
     const player = currentPlayer();
+    const dungeon = currentDungeon();
     player.dungeonsCompleted += 1;
+    player.completedDungeons[dungeon.id] = (player.completedDungeons[dungeon.id] || 0) + 1;
     progressQuests(player, "complete-dungeon");
+    progressQuests(player, "complete-" + dungeon.id);
     returnToVillage();
-    logMessage("Le donjon est terminé. " + currentPlayer().name + " rentre au village et pourra repartir demain.");
+    logMessage(dungeon.name + " est terminé. " + player.name + " rentre au village et pourra repartir demain.");
     render();
     window.scrollTo(0, 0);
     announce("Bravo ! Le donjon est terminé pour aujourd'hui. Reviens demain pour une nouvelle exploration.");
@@ -514,14 +560,30 @@
       announce("Tu as déjà terminé le donjon aujourd'hui. Reviens demain !");
       return;
     }
-    const resuming = state.dungeonInProgress;
-    if (!resuming) rules.startDungeonRun(state);
+    const dungeon = dungeons[currentVillage().dungeonId];
+    // A run paused in another village's dungeon is abandoned.
+    const resuming = state.dungeonInProgress && state.dungeonId === dungeon.id;
+    if (!resuming) rules.startDungeonRun(state, dungeon);
     state.area = "dungeon";
     resetInterface("room");
-    logMessage(currentPlayer().name + (resuming ? " reprend son exploration du donjon." : " part explorer le donjon."));
+    logMessage(currentPlayer().name + (resuming ? " reprend son exploration de " : " part explorer ") + dungeon.name + ".");
     render();
     window.scrollTo(0, 0);
     announce(resuming ? "Tu reprends ton exploration là où tu l'avais laissée." : "Le donjon t'attend. Bonne exploration !");
+  }
+
+  function travelTo(villageId) {
+    const village = villageById(villageId);
+    if (!village || village.id === state.villageId || state.area !== "village" || state.challenge || state.winner) return;
+    if (!rules.villageUnlocked(village, currentPlayer())) return;
+    state.villageId = village.id;
+    state.villageLocation = "square";
+    state.villageShopId = null;
+    resetInterface("village");
+    logMessage(currentPlayer().name + " prend le bateau pour " + village.name + ".");
+    render();
+    window.scrollTo(0, 0);
+    announce("Bienvenue à " + village.name + " !");
   }
 
   function knockOut() {
@@ -551,7 +613,7 @@
       const correct = value === challenge.question.answer;
       state.challenge = null;
       if (correct) {
-        const gold = rules.dungeonGold(player, 10);
+        const gold = rules.dungeonGold(player, 10, state.dungeonId);
         player.gold += gold;
         gainXp(player, 10);
         logMessage("Bonne réponse ! " + player.name + " gagne " + gold + " pièces.");
@@ -587,6 +649,7 @@
       return;
     }
     progressQuests(player, "table-success");
+    if (challenge.correctCount === challenge.questions.length) progressQuests(player, "table-perfect");
     const next = rules.nextTable(player.unlockedTables);
     if (challenge.table !== next) {
       const hint = player.unlockedTables.indexOf(challenge.table) === -1 && next !== null
@@ -707,18 +770,20 @@
       playEffect(enemy.boss ? "victoire-boss" : "victoire", 0.25);
       state.combatAnimation = "victory";
       state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon };
-      const gold = rules.dungeonGold(player, enemy.reward);
+      const gold = rules.dungeonGold(player, enemy.reward, state.dungeonId);
       player.gold += gold;
       gainXp(player, enemy.boss ? 50 : 10);
       progressQuests(player, "defeat-" + (fight.enemyKey || (enemy.boss ? "boss" : "mouse")));
+      progressQuests(player, "defeat-any");
       const rewardItem = items.find(function (item) { return item.id === enemy.rewardItem; });
       if (rewardItem) player.inventory[rewardItem.id] = inventoryCount(player, rewardItem.id) + 1;
       if (enemy.boss) {
-        player.inventory.crown = 1;
+        // Boss trophies are kept once and are not usable items.
+        player.inventory[enemy.rewardItem] = 1;
         state.bossDefeated = true;
       }
       player.defeatedRooms.push(fight.roomId);
-      const rewardDescription = enemy.boss ? "la couronne légendaire" : rewardItem ? rewardItem.name : "";
+      const rewardDescription = enemy.boss ? enemy.trophyName : rewardItem ? rewardItem.name : "";
       logMessage(enemy.name + " est vaincu ! " + player.name + " gagne " + gold + " pièces" + (rewardDescription ? " et " + rewardDescription : "") + ".");
       state.combat = null;
       state.challenge = null;
@@ -730,7 +795,7 @@
     state.combatResult = { damage: appliedDamage };
     if (enemyCounters) {
       let received = rules.rollEnemyAttack(enemy);
-      received = Math.max(0, received - equippedCount(player, "shield") * 5);
+      received = Math.max(0, received - playerDefense(player));
       player.hp = Math.max(0, player.hp - received);
       playEffect("riposte", 0.35);
       logMessage(enemy.name + " riposte : " + received + " PV perdus.");
@@ -887,8 +952,10 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "travel") {
+        travelTo(actionButton.dataset.villageId);
       } else if (action === "village-classroom") {
-        if (state.area === "village" && !state.challenge && !state.winner) {
+        if (state.area === "village" && currentVillage().classroom && !state.challenge && !state.winner) {
           state.villageLocation = "classroom";
           resetInterface("village");
           render();
@@ -909,7 +976,7 @@
         }
       } else if (action === "shop-back") {
         if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId && state.area === "dungeon") {
-          state.challenge = { kind: "shop", itemId: null, shopId: "fishmonger" };
+          state.challenge = { kind: "shop", itemId: null, shopId: roomById(currentPlayer().roomId).shopId };
           render();
         }
       } else if (action === "accept-quest") {
@@ -943,7 +1010,7 @@
     }
     const shopButton = event.target.closest("[data-shop-id]");
     if (shopButton && state.area === "village" && state.villageLocation === "market" && !state.challenge) {
-      if (!shops.some(function (shop) { return shop.id === shopButton.dataset.shopId; })) return;
+      if (currentVillage().shopIds.indexOf(shopButton.dataset.shopId) === -1) return;
       state.villageShopId = shopButton.dataset.shopId;
       state.villageLocation = "shop";
       selectedShopItemId = null;

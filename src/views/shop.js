@@ -14,7 +14,8 @@
   }
 
   function renderVillageShopPicker(ctx) {
-    return `<nav class="merchant-list" aria-label="Boutiques du village">${ctx.shops.map(function (shop) {
+    const villageShops = ctx.shops.filter(function (shop) { return ctx.village.shopIds.indexOf(shop.id) !== -1; });
+    return `<nav class="merchant-list" aria-label="Boutiques du village">${villageShops.map(function (shop) {
       return `<button class="place-card merchant-card merchant-${shop.id}" type="button" data-shop-id="${shop.id}">
         <span class="place-art" data-art-slot="merchant-${shop.id}" aria-hidden="true"><span>${shop.icon}</span></span>
         <span class="place-copy"><strong>${escapeHtml(shop.name)}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>

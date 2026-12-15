@@ -17,7 +17,23 @@
   }
 
   function questKind(quest) {
-    return quest.type === "daily" ? "Quête du jour" : "Histoire · chapitre " + quest.chapter;
+    if (quest.type === "daily") return "Quête du jour";
+    if (quest.type === "side") return "Quête secondaire";
+    return (quest.villageId === "port" ? "Histoire du port" : "Histoire") + " · chapitre " + quest.chapter;
+  }
+
+  function inVillage(ctx, entry) {
+    return (entry.villageId || "chatons") === ctx.village.id;
+  }
+
+  // A quest is shown at the tavern of the conversation that revealed it; daily quests at every tavern.
+  function questVillageId(ctx, quest) {
+    const conversation = ctx.conversations.find(function (entry) { return entry.questId === quest.id; });
+    return conversation ? conversation.villageId || "chatons" : null;
+  }
+
+  function villageConversations(ctx) {
+    return ctx.conversations.filter(function (conversation) { return inVillage(ctx, conversation); });
   }
 
   function questProgress(quest, activeQuest) {
@@ -45,8 +61,11 @@
 
   function renderTavernBoard(ctx) {
     const player = ctx.currentPlayer();
-    const visible = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations);
+    const visible = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations).filter(function (quest) {
+      return quest.type === "daily" || questVillageId(ctx, quest) === ctx.village.id;
+    });
     const story = visible.filter(function (quest) { return quest.type === "story"; });
+    const side = visible.filter(function (quest) { return quest.type === "side"; });
     const daily = visible.filter(function (quest) { return quest.type === "daily"; });
     const pending = visible.filter(function (quest) {
       const status = questStatus(ctx, player, quest).id;
@@ -59,6 +78,8 @@
       <h2 class="panel-tab" id="quest-board-title"><span aria-hidden="true">📜</span> Le tableau des quêtes${pending ? ` <i class="count-badge" aria-label="${pending} à voir">${pending}</i>` : ""}</h2>
       <h3 class="section-title">Histoire</h3>
       <div class="quest-list">${storyRows}</div>
+      ${side.length ? `<h3 class="section-title">Quêtes secondaires</h3>
+      <div class="quest-list">${side.map(function (quest) { return renderBoardRow(ctx, player, quest); }).join("")}</div>` : ""}
       <h3 class="section-title">Quêtes du jour</h3>
       <div class="quest-list">${daily.map(function (quest) { return renderBoardRow(ctx, player, quest); }).join("")}</div>
       <p class="hint">De nouvelles quêtes du jour arrivent chaque matin.</p>
@@ -66,15 +87,16 @@
   }
 
   function unheardCount(ctx, player) {
-    return ctx.conversations.filter(function (conversation) {
+    return villageConversations(ctx).filter(function (conversation) {
       return ctx.rules.conversationUnlocked(conversation, player) && player.heardConversations.indexOf(conversation.id) === -1;
     }).length;
   }
 
   function renderConversationList(ctx) {
     const player = ctx.currentPlayer();
-    const unlocked = ctx.conversations.filter(function (conversation) { return ctx.rules.conversationUnlocked(conversation, player); });
-    const lockedCount = ctx.conversations.length - unlocked.length;
+    const conversations = villageConversations(ctx);
+    const unlocked = conversations.filter(function (conversation) { return ctx.rules.conversationUnlocked(conversation, player); });
+    const lockedCount = conversations.length - unlocked.length;
     const rows = unlocked.map(function (conversation) {
       const heard = player.heardConversations.indexOf(conversation.id) !== -1;
       return `<button class="conversation-row ${heard ? "is-heard" : ""}" type="button" data-action="open-conversation" data-conversation-id="${conversation.id}">
@@ -93,7 +115,7 @@
   function renderConversation(ctx, conversation) {
     const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
     const portraits = {};
-    portraits[ctx.tavern.keeper] = ctx.tavern.portrait;
+    ctx.villages.forEach(function (village) { portraits[village.tavern.keeper] = village.tavern.portrait; });
     portraits[ctx.classroom.teacher] = ctx.classroom.portrait;
     ctx.shops.forEach(function (shop) { portraits[shop.merchant] = shop.portrait; });
     const lines = conversation.lines.map(function (line) {
@@ -119,7 +141,7 @@
       return status === "active" || status === "ready" || (status === "done" && quest.type === "story");
     });
     const available = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations).filter(function (quest) {
-      return questStatus(ctx, player, quest).id === "new";
+      return questStatus(ctx, player, quest).id === "new" && (quest.type === "daily" || questVillageId(ctx, quest) === ctx.village.id);
     }).length;
     const rows = followed.map(function (quest) {
       const status = questStatus(ctx, player, quest);

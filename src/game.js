@@ -80,6 +80,7 @@
       rerollUsed: false,
       heardConversations: [],
       dungeonsCompleted: 0,
+      completedDungeons: {},
       dailyQuests: null
     };
   }
@@ -102,9 +103,27 @@
     return mastered[rollDie(mastered.length, random) - 1];
   }
 
-  // Gold found in the dungeon is halved once the kitten has completed it at least once.
-  function dungeonGold(player, amount) {
-    return player.dungeonsCompleted > 0 ? Math.ceil(amount / 2) : amount;
+  // Gold found in a dungeon is halved once the kitten has completed that dungeon at least once.
+  function dungeonGold(player, amount, dungeonId) {
+    return (player.completedDungeons[dungeonId || "arbre"] || 0) > 0 ? Math.ceil(amount / 2) : amount;
+  }
+
+  function hasTable(player, table) {
+    return player.unlockedTables.indexOf(table) !== -1;
+  }
+
+  function villageUnlocked(village, player) {
+    return Boolean(village) && (!village.unlock || hasTable(player, village.unlock.table));
+  }
+
+  // A quest tied to a village is only offered once that village is reachable.
+  function questAvailable(quest, player, villages) {
+    if (!quest.villageId) return true;
+    return villageUnlocked(villages.find(function (village) { return village.id === quest.villageId; }), player);
+  }
+
+  function dungeonRooms(rooms, dungeonId) {
+    return rooms.filter(function (room) { return room.dungeon === dungeonId; });
   }
 
   function conversationUnlocked(conversation, player) {
@@ -114,6 +133,7 @@
     if (unlock.dungeons) return player.dungeonsCompleted >= unlock.dungeons;
     if (unlock.level) return (player.level || 1) >= unlock.level;
     if (unlock.badges) return player.badges.length >= unlock.badges;
+    if (unlock.table) return hasTable(player, unlock.table);
     return false;
   }
 
@@ -183,6 +203,8 @@
       version: SAVE_VERSION,
       profileId: profileId,
       area: "village",
+      villageId: "chatons",
+      dungeonId: "arbre",
       villageLocation: "square",
       villageShopId: null,
       player: createPlayer(character, label),
@@ -198,10 +220,12 @@
   }
 
   // A run always restarts from the entrance with every room and enemy reset.
-  function startDungeonRun(state) {
+  function startDungeonRun(state, dungeon) {
     const player = state.player;
-    player.roomId = 0;
-    player.previousRoomId = 0;
+    const entrance = dungeon ? dungeon.entranceRoomId : 0;
+    state.dungeonId = dungeon ? dungeon.id : "arbre";
+    player.roomId = entrance;
+    player.previousRoomId = entrance;
     player.visitedRooms = [];
     player.defeatedRooms = [];
     player.rerollUsed = false;
@@ -263,6 +287,10 @@
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
     if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;
+    if (!normalized.completedDungeons || typeof normalized.completedDungeons !== "object") {
+      // Before the port, every completed dungeon was the Arbre à Chat.
+      normalized.completedDungeons = normalized.dungeonsCompleted > 0 ? { arbre: normalized.dungeonsCompleted } : {};
+    }
     if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
       normalized.dailyQuests = null;
     }
@@ -280,7 +308,12 @@
     if (!saved || saved.version !== SAVE_VERSION || typeof saved.profileId !== "string" || !isValidPlayer(saved.player)) return null;
     if (saved.area !== "village" && saved.area !== "dungeon") return null;
     const normalized = Object.assign({}, saved, { player: normalizePlayer(saved.player, characters) });
-    if (saved.lastDungeonCompletedOn && !saved.player.dungeonsCompleted) normalized.player.dungeonsCompleted = 1;
+    if (saved.lastDungeonCompletedOn && !saved.player.dungeonsCompleted) {
+      normalized.player.dungeonsCompleted = 1;
+      if (!normalized.player.completedDungeons.arbre) normalized.player.completedDungeons.arbre = 1;
+    }
+    if (typeof normalized.villageId !== "string") normalized.villageId = "chatons";
+    if (typeof normalized.dungeonId !== "string") normalized.dungeonId = "arbre";
     normalized.winner = Boolean(normalized.winner);
     normalized.dungeonInProgress = Boolean(normalized.dungeonInProgress);
     if (!Array.isArray(normalized.log)) normalized.log = [];
@@ -325,6 +358,9 @@
     nextTable: nextTable,
     bargainTable: bargainTable,
     dungeonGold: dungeonGold,
+    villageUnlocked: villageUnlocked,
+    questAvailable: questAvailable,
+    dungeonRooms: dungeonRooms,
     conversationUnlocked: conversationUnlocked,
     drawDailyQuests: drawDailyQuests,
     refreshDailyQuests: refreshDailyQuests,

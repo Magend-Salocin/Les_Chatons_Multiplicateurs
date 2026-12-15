@@ -7,9 +7,9 @@ ________________________________________
 
 ### Quêtes de la taverne
 
-La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../general/Lore.md)).
+La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../general/Lore.md)). Chaque village a sa taverne : on y entend ses propres conversations et on y trouve les quêtes qu'elles révèlent. Les quêtes du jour s'affichent dans toutes les tavernes.
 
-**Quêtes d'histoire.** Une chaîne de chapitres. Chaque chapitre apparaît au tableau après avoir écouté la conversation qui l'introduit. Réclamer sa récompense débloque la conversation du chapitre suivant. Une quête d'histoire ne se fait qu'une fois. Si son objectif est déjà atteint au moment de l'accepter, elle est tout de suite prête à être réclamée.
+**Quêtes d'histoire.** Une chaîne de chapitres par village. Chaque chapitre apparaît au tableau après avoir écouté la conversation qui l'introduit. Réclamer sa récompense débloque la conversation du chapitre suivant. Une quête d'histoire ne se fait qu'une fois. Si son objectif est déjà atteint au moment de l'accepter, elle est tout de suite prête à être réclamée.
 
 | Chapitre | Quête | Objectif | Récompense |
 |---|---|---|---:|
@@ -17,7 +17,24 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | 2 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
 | 3 | Petit champion des tables | Gagner une nouvelle table | 30 pièces |
 | 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
-| 5 | Gardien de l'Arbre à Chat | Terminer le donjon trois jours différents | 60 pièces |
+| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces |
+
+Histoire du Port des Moustaches (taverne du Phare, après la table de 5) :
+
+| Chapitre | Quête | Objectif | Récompense |
+|---|---|---|---:|
+| 1 | Une perle pour Bernique | Trouver la perle de la Grotte aux Perles | 25 pièces |
+| 2 | Le crabe de la cabine | Battre le Crabe pinceur | 30 pièces |
+| 3 | La mouette rieuse | Battre la Mouette rieuse | 30 pièces |
+| 4 | Le phare rallumé | Battre le Capitaine Pince-d'Or | 70 pièces |
+
+**Quêtes secondaires.** Révélées par une conversation de lore, sans ordre imposé. Elles se font une seule fois. Leur objectif ne compte qu'à partir du moment où la quête est acceptée.
+
+| Quête | Révélée par | Objectif | Récompense |
+|---|---|---|---:|
+| Le chapeau du tavernier | Le chapeau perdu (après un donjon terminé) | Passer par le Sentier Moussu | 30 pièces |
+| Des pelotes pour Milo | Pourquoi les pelotes brillent (niveau 2) | Trouver la pelote du Couloir lors de trois explorations | 40 pièces |
+| La bouteille à la mer | Le message du mousse (port, chapitre 2) | Passer par le Coffre du Capitaine | 35 pièces |
 
 **Quêtes du jour.** Chaque jour, trois quêtes sont tirées au hasard parmi la liste ci-dessous. Le tirage dépend du profil et de la date : il ne change pas si on recharge le jeu. Le lendemain, les quêtes du jour non terminées disparaissent ; celles déjà terminées restent à réclamer.
 
@@ -29,7 +46,13 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | Pelote du jour | Trouver la pelote du Couloir des Pelotes | 15 pièces |
 | Bonne affaire | Acheter un objet en réussissant le calcul du marchand | 15 pièces |
 | Leçon du jour | Réussir une épreuve de table, même en révision | 15 pièces |
-| Exploration du jour | Terminer le donjon | 20 pièces |
+| Exploration du jour | Terminer un donjon | 20 pièces |
+| Petit chasseur | Gagner trois combats | 20 pièces |
+| Sans faute | Réussir une épreuve de table avec 5/5 | 20 pièces |
+| Pinces en vue (port) | Battre un crabe pinceur | 15 pièces |
+| Perle du jour (port) | Trouver la perle de la Grotte aux Perles | 15 pièces |
+
+Les quêtes marquées « port » ne sont tirées qu'une fois le Port des Moustaches débloqué.
 
 **Épreuves de table.** Les tables se gagnent dans l'ordre, de 2 à 10 : au Trésor Royal, seule la table suivante est proposée. En classe, on peut réviser toutes les tables de 1 à 10, mais une épreuve réussie ne fait gagner une table que si c'est la suivante. Il faut 4 bonnes réponses sur 5. Une table gagnée rapporte 20 XP, des pièces (20 pour les tables 2 et 3, 50 de 4 à 6, 80 pour 7 et 8, 100 pour 9 et 10) et, pour certaines, un badge.
 

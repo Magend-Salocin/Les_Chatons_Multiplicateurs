@@ -5,7 +5,7 @@ Un système où les chatons négocient avec malice, où les multiplications réu
 
 > **Règles de référence de la version HTML :** les prix du tableau de la section 4 sont ceux du jeu. Une bonne réponse coûte le prix affiché ; une mauvaise réponse ajoute `prix affiché × 1d6`. Si le joueur ne peut pas payer le total, l'achat est annulé et aucune pièce n'est retirée. Le chrono de 15 secondes est facultatif et désactivé par défaut. Le calcul porte sur une table déjà gagnée par le chaton, tirée au hasard ; tant qu'il n'en a gagné aucune, c'est la table de 2. Le marchandage sert ainsi de révision.
 >
-> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Dans le donjon, la salle Boutique à Poissons propose les mêmes objets que la Boutique à Poissons du village (potion de soin et poisson grillé). Tous les objets de soin sont utilisables en combat. Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
+> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Le Port des Moustaches a le Comptoir du Port (Soupe de la mer, Coquille solide). Dans chaque donjon, la salle boutique propose les objets de la boutique correspondante : Boutique à Poissons dans l'Arbre à Chat, Comptoir du Port dans l'épave. Tous les objets de soin sont utilisables en combat. Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
 
 ________________________________________
 1. Préparation et Matériel
@@ -55,6 +55,8 @@ Pelote de laine	20	Soigne 15 PV
 Collier magique	50	+1 au dé de critique
 Griffe acérée	40	+1d6 d’attaque
 Bouclier en carton	25	Réduit les dégâts subis de 5 PV
+Soupe de la mer	35	+30 PV
+Coquille solide	45	Réduit les dégâts subis de 8 PV
 ________________________________________
 5. Exemple Complet de Marchandage
 Scénario : Whiskers entre dans "L'Atelier de Pelotes" et veut acheter un Collier magique (prix fixe = 50 pièces).
@@ -91,6 +93,10 @@ ________________________________________
 **L'Armurerie des Griffes**
 - Griffe acérée : 40 pièces
 - Bouclier en carton : 25 pièces
+
+**Le Comptoir du Port** (Port des Moustaches)
+- Soupe de la mer : 35 pièces
+- Coquille solide : 45 pièces
 
 **Événement du jour proposé, non implémenté** : "Marchand radin" (supplément doublé !)
 

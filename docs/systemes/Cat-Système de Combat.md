@@ -3,15 +3,18 @@ Système de Combat : Les Aventures des Chatons Multiplicateurs
 Système de Combat
 Un mélange de stratégie, de calcul mental et de chance pour des duels épiques entre chatons et ennemis !
 ________________________________________
-> **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les combats ont de courtes animations CSS d'entrée, d'attaque, de riposte, de soin et de victoire ; elles n'affectent pas les règles et respectent `prefers-reduced-motion`. La Pie chapardeuse du Jardin des Croquettes a 50 PV, attaque avec 1d6 + 10 et rapporte 20 pièces ainsi qu'une pelote de laine ; ces valeurs sont provisoires. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu. Le jeu est solo : un K.-O. renvoie le chaton au village avec ses PV restaurés, et la mission recommence depuis l'entrée du donjon.
+> **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les combats ont de courtes animations CSS d'entrée, d'attaque, de riposte, de soin et de victoire ; elles n'affectent pas les règles et respectent `prefers-reduced-motion`. Les valeurs des ennemis sont provisoires. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu. Le jeu est solo : un K.-O. renvoie le chaton au village avec ses PV restaurés, et la mission recommence depuis l'entrée du donjon.
 >
-> **Règles de référence du jeu :** un combat commence quand le chaton entre dans une salle gardée. Les ennemis ripostent après chaque attaque. Le Roi des Souris ne riposte qu'après un calcul faux ou un temps écoulé. Une victoire rapporte 10 XP (50 pour le boss), les pièces et l'objet du tableau ci-dessous. Après le premier donjon terminé, les pièces gagnées dans le donjon (ennemis, défi, pelote) sont divisées par deux, arrondi au supérieur ; l'XP et les objets restent entiers.
+> **Règles de référence du jeu :** un combat commence quand le chaton entre dans une salle gardée. Les ennemis ripostent après chaque attaque. Les boss (Roi des Souris, Capitaine Pince-d'Or) ne ripostent qu'après un calcul faux ou un temps écoulé. Une victoire rapporte 10 XP (50 pour le boss), les pièces et l'objet du tableau ci-dessous. Une fois un donjon terminé, les pièces gagnées dans ce même donjon (ennemis, défi, trésor) sont divisées par deux, arrondi au supérieur ; l'XP et les objets restent entiers. Le premier passage dans un nouveau donjon paie plein tarif. Les objets de défense (bouclier, coquille) s'additionnent.
 >
 > | Ennemi du jeu | PV | Attaque | Récompense |
 > |---|---|---|---|
 > | Souris voleuse | 30 | 2d6 | 10 pièces + poisson grillé |
 > | Pie chapardeuse | 40 | 1d6 + 8 | 15 pièces + pelote de laine |
 > | Roi des Souris | 150 | 4d6 + 5 | 80 pièces + couronne légendaire |
+> | Crabe pinceur (épave) | 45 | 2d6 + 3 | 15 pièces + poisson grillé |
+> | Mouette rieuse (épave) | 50 | 1d6 + 10 | 18 pièces + soupe de la mer |
+> | Capitaine Pince-d'Or (épave) | 180 | 4d6 + 7 | 100 pièces + Pelote Étoilée du phare |
 >
 > Le tableau de la section 4 et les compétences de boss de la section 5 sont des pistes de conception.
 

@@ -19,7 +19,8 @@
   }
 
   function renderPlaceCard(options) {
-    return `<button class="place-card place-card--${options.kind}" type="button" data-action="${options.action}"${options.ariaLabel ? ` aria-label="${escapeHtml(options.ariaLabel)}"` : ""}>
+    const target = options.villageId ? ` data-village-id="${options.villageId}"` : "";
+    return `<button class="place-card place-card--${options.kind}" type="button" data-action="${options.action}"${target}${options.disabled ? " disabled" : ""}${options.ariaLabel ? ` aria-label="${escapeHtml(options.ariaLabel)}"` : ""}>
       <span class="place-art place-art--${options.kind}" data-art-slot="village-${options.kind}" aria-hidden="true">
         <span>${options.icon}</span><i>${options.detail}</i>${options.badge ? `<span class="village-place-badge">${options.badge}</span>` : ""}
       </span>
@@ -28,12 +29,34 @@
     </button>`;
   }
 
+  // Other villages, reached by boat: locked ones say which table opens them.
+  function travelDestinations(ctx, player) {
+    return ctx.villages.filter(function (village) { return village.id !== ctx.village.id; }).map(function (village) {
+      return { village: village, open: ctx.rules.villageUnlocked(village, player) };
+    });
+  }
+
+  function renderTravelCard(destination) {
+    const village = destination.village;
+    return renderPlaceCard({
+      kind: "travel",
+      action: "travel",
+      villageId: village.id,
+      disabled: !destination.open,
+      icon: destination.open ? village.travelIcon : "🔒",
+      detail: "⛵",
+      title: (destination.open ? "Partir pour " : "") + village.name,
+      text: destination.open ? "Le bateau t'attend au quai." : "Gagne la table de " + village.unlock.table + " pour embarquer."
+    });
+  }
+
   function renderSquare(ctx, player, claimableCount) {
-    const ribbon = common.renderRibbon("Village", { icon: "🏠", align: "start", id: "village-title" });
-    const speech = common.renderSpeech(player.jobImage || player.image, "Bonjour !", "Où veux-tu aller ?");
+    const village = ctx.village;
+    const ribbon = common.renderRibbon(village.name, { icon: village.icon, align: "start", id: "village-title" });
+    const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
     return `${renderScene("village", ribbon, speech, "village-square")}
       <nav class="place-list" aria-label="Lieux du village">
-        ${renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: "Poissons, pelotes et équipement." })}
+        ${renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText })}
         ${renderPlaceCard({
           kind: "tavern",
           action: "village-tavern",
@@ -44,7 +67,8 @@
           badge: claimableCount,
           ariaLabel: claimableCount > 0 ? "Entrer à la taverne. " + claimableLabel(claimableCount) + "." : ""
         })}
-        ${renderPlaceCard({ kind: "classroom", action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." })}
+        ${village.classroom ? renderPlaceCard({ kind: "classroom", action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
+        ${travelDestinations(ctx, player).map(renderTravelCard).join("")}
       </nav>`;
   }
 
@@ -63,8 +87,8 @@
   }
 
   function renderTavern(ctx) {
-    const ribbon = common.renderRibbon("La Taverne", { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
-    const speech = common.renderSpeech(ctx.tavern.portrait, "Bienvenue à la taverne !", "Les voyageurs y racontent leurs aventures et affichent des quêtes.", "speech--merchant");
+    const ribbon = common.renderRibbon(ctx.tavern.name, { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
+    const speech = common.renderSpeech(ctx.tavern.portrait, ctx.tavern.keeper, ctx.tavern.greeting, "speech--merchant");
     const player = ctx.currentPlayer();
     const unheard = views.quests.unheardCount(ctx, player);
     const conversation = ctx.tavernTab === "talk" && ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
@@ -91,25 +115,37 @@
   }
 
   function renderVillageMap(ctx, claimableCount) {
+    const village = ctx.village;
     const location = ctx.state.villageLocation === "shop" ? "market" : ctx.state.villageLocation || "square";
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
+    // Without a classroom, the boat to the other village takes its spot on the map.
+    const boatSpots = village.classroom ? [[88, 46]] : [[72, 56]];
     const places = [
       { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 76 },
       { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 },
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
-      { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 },
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.canEnterDungeon ? "🌳" : "🌙", label: "L'Arbre à Chat", x: 58, y: 86 }
-    ];
+      village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.canEnterDungeon ? ctx.dungeon.icon : "🌙", label: ctx.dungeon.name, x: 58, y: 86, disabled: !ctx.canEnterDungeon }
+    ].concat(travelDestinations(ctx, ctx.currentPlayer()).map(function (destination, index) {
+      const spot = boatSpots[index] || [88, 70];
+      return {
+        id: "travel", action: "travel", villageId: destination.village.id, x: spot[0], y: spot[1], disabled: !destination.open,
+        icon: destination.open ? destination.village.travelIcon : "🔒",
+        label: destination.open ? destination.village.shortName : "Table de " + destination.village.unlock.table
+      };
+    })).filter(Boolean);
     return `<section class="village-map-view" aria-labelledby="map-title">
-      ${common.renderRibbon("Carte", { id: "map-title" })}
+      ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56"/>
+          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C78 52 84 50 88 46" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
           const here = place.id === location;
-          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}" style="left:${place.x}%;top:${place.y}%" ${place.id === "dungeon" ? (ctx.canEnterDungeon ? locked : "disabled") : ""} aria-label="${escapeHtml(place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
+          const disabled = place.disabled ? "disabled" : place.id === "dungeon" || place.id === "travel" ? locked : "";
+          const target = place.villageId ? ` data-village-id="${place.villageId}"` : "";
+          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}"${target} style="left:${place.x}%;top:${place.y}%" ${disabled} aria-label="${escapeHtml(place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
             <span class="map-node-icon" aria-hidden="true">${place.icon}${place.badge ? `<i class="nav-badge">${place.badge}</i>` : ""}</span>
             <span class="map-node-label" aria-hidden="true">${escapeHtml(place.label)}</span>
             ${here ? '<span class="map-node-here" aria-hidden="true">🐱</span>' : ""}
@@ -117,8 +153,8 @@
         }).join("")}
       </div>
       <p class="map-caption">${ctx.canEnterDungeon
-        ? "Touche un lieu pour t'y rendre. L'Arbre à Chat mène au donjon."
-        : "Tu as terminé le donjon aujourd'hui. L'Arbre à Chat rouvre demain."}</p>
+        ? "Touche un lieu pour t'y rendre. " + ctx.dungeon.name + " mène au donjon."
+        : "Tu as terminé un donjon aujourd'hui. Les donjons rouvrent demain."}</p>
     </section>`;
   }
 
@@ -137,7 +173,7 @@
     if (location === "shop" && shop) return renderShop(ctx, shop);
     if (location === "shop" || location === "market") return renderMarket(ctx, player);
     if (location === "tavern") return renderTavern(ctx);
-    if (location === "classroom") return renderClassroom(ctx);
+    if (location === "classroom" && ctx.village.classroom) return renderClassroom(ctx);
     return renderSquare(ctx, player, claimableCount);
   }
 
