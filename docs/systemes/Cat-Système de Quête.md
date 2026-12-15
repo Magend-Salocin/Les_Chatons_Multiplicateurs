@@ -3,17 +3,44 @@ Système de Quête : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
-> **État du prototype HTML :** un premier tableau de quêtes suivies est disponible au village. Le chaton peut accepter les missions ci-dessous, suivre leur progression et réclamer une récompense en pièces. Les montants sont provisoires. Les niveaux de difficulté, badges de quête, objets bonus, zones secrètes et autres exemples de ce document restent des pistes de conception, pas des fonctions implémentées. Le badge « Maître des Tables » existe séparément : il réduit de 10 % le prix affiché en boutique (arrondi à l'entier inférieur), et non le supplément de marchandage.
+> **État du prototype HTML :** les règles de cet encadré sont celles du jeu. Le reste du document contient des pistes de conception, pas des fonctions implémentées. Les montants sont provisoires.
 
-### Quêtes actuellement jouables
+### Quêtes de la taverne
 
-| Quête | Objectif suivi | Récompense provisoire |
+La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../general/Lore.md)).
+
+**Quêtes d'histoire.** Une chaîne de chapitres. Chaque chapitre apparaît au tableau après avoir écouté la conversation qui l'introduit. Réclamer sa récompense débloque la conversation du chapitre suivant. Une quête d'histoire ne se fait qu'une fois. Si son objectif est déjà atteint au moment de l'accepter, elle est tout de suite prête à être réclamée.
+
+| Chapitre | Quête | Objectif | Récompense |
+|---|---|---|---:|
+| 1 | La pelote porte-bonheur | Trouver la pelote du Couloir des Pelotes | 20 pièces |
+| 2 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
+| 3 | Petit champion des tables | Gagner une nouvelle table | 30 pièces |
+| 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
+| 5 | Gardien de l'Arbre à Chat | Terminer le donjon trois jours différents | 60 pièces |
+
+**Quêtes du jour.** Chaque jour, trois quêtes sont tirées au hasard parmi la liste ci-dessous. Le tirage dépend du profil et de la date : il ne change pas si on recharge le jeu. Le lendemain, les quêtes du jour non terminées disparaissent ; celles déjà terminées restent à réclamer.
+
+| Quête | Objectif | Récompense |
 |---|---|---:|
-| La pelote porte-bonheur | Découvrir le Couloir des Pelotes | 25 pièces |
-| Petit champion des tables | Réussir une épreuve de table | 30 pièces |
-| Sauveur du village | Vaincre le Roi des Souris | 50 pièces |
+| Chasse aux souris | Battre une souris voleuse | 15 pièces |
+| La pie du jardin | Battre la Pie chapardeuse | 15 pièces |
+| Calcul du jour | Réussir le défi de la Salle des Griffoirs | 15 pièces |
+| Pelote du jour | Trouver la pelote du Couloir des Pelotes | 15 pièces |
+| Bonne affaire | Acheter un objet en réussissant le calcul du marchand | 15 pièces |
+| Leçon du jour | Réussir une épreuve de table, même en révision | 15 pièces |
+| Exploration du jour | Terminer le donjon | 20 pièces |
 
-La progression est propre à chaque profil de chaton et conservée dans sa sauvegarde. Un objectif atteint reste à réclamer au tableau du village ; les mêmes quêtes ne peuvent pas être réclamées deux fois. Si l'objectif a déjà été atteint avant l'acceptation, la quête est immédiatement prête à être réclamée.
+**Épreuves de table.** Les tables se gagnent dans l'ordre, de 2 à 10 : au Trésor Royal, seule la table suivante est proposée. En classe, on peut réviser toutes les tables de 1 à 10, mais une épreuve réussie ne fait gagner une table que si c'est la suivante. Il faut 4 bonnes réponses sur 5. Une table gagnée rapporte 20 XP, des pièces (20 pour les tables 2 et 3, 50 de 4 à 6, 80 pour 7 et 8, 100 pour 9 et 10) et, pour certaines, un badge.
+
+| Table | Badge | Effet |
+|---|---|---|
+| 2 | Apprenti Chat | +5 PV maximum |
+| 3 | Griffe Affûtée | +1 au dé de critique |
+| 4 | Esprit Vif | Relancer un dé d'attaque une fois par exploration du donjon |
+| 10 | Maître des Tables | -10 % sur le prix affiché en boutique, arrondi à l'entier inférieur (pas sur le supplément de marchandage) |
+
+La progression est propre à chaque profil de chaton et conservée dans sa sauvegarde.
 
 1. Introduction
 Les quêtes permettent aux joueurs de gagner des récompenses, de débloquer des zones et de faire évoluer leur chaton en maîtrisant les tables de multiplication. Chaque quête est associée à un niveau de difficulté, lié à la maîtrise d’une table spécifique (de 2 à 10).

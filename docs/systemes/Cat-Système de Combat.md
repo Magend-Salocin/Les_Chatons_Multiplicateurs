@@ -4,9 +4,19 @@ Système de Combat
 Un mélange de stratégie, de calcul mental et de chance pour des duels épiques entre chatons et ennemis !
 ________________________________________
 > **Prototype HTML :** le chrono de 30 secondes est facultatif et désactivé par défaut. Les combats ont de courtes animations CSS d'entrée, d'attaque, de riposte, de soin et de victoire ; elles n'affectent pas les règles et respectent `prefers-reduced-motion`. La Pie chapardeuse du Jardin des Croquettes a 50 PV, attaque avec 1d6 + 10 et rapporte 20 pièces ainsi qu'une pelote de laine ; ces valeurs sont provisoires. Les exemples de compétences individuelles ci-dessous sont des propositions non intégrées ; les effets actuellement jouables sont ceux des badges et objets intégrés au jeu. Le jeu est solo : un K.-O. renvoie le chaton au village avec ses PV restaurés, et la mission recommence depuis l'entrée du donjon.
+>
+> **Règles de référence du jeu :** un combat commence quand le chaton entre dans une salle gardée. Les ennemis ripostent après chaque attaque. Le Roi des Souris ne riposte qu'après un calcul faux ou un temps écoulé. Une victoire rapporte 10 XP (50 pour le boss), les pièces et l'objet du tableau ci-dessous. Après le premier donjon terminé, les pièces gagnées dans le donjon (ennemis, défi, pelote) sont divisées par deux, arrondi au supérieur ; l'XP et les objets restent entiers.
+>
+> | Ennemi du jeu | PV | Attaque | Récompense |
+> |---|---|---|---|
+> | Souris voleuse | 30 | 2d6 | 10 pièces + poisson grillé |
+> | Pie chapardeuse | 40 | 1d6 + 8 | 15 pièces + pelote de laine |
+> | Roi des Souris | 150 | 4d6 + 5 | 80 pièces + couronne légendaire |
+>
+> Le tableau de la section 4 et les compétences de boss de la section 5 sont des pistes de conception.
 
 1. Préparation au Combat
-•	Déclenchement : Un combat commence quand un joueur tombe sur une case "Défi" ou rencontre un ennemi (souris, chien, boss).
+•	Déclenchement : Un combat commence quand le chaton entre dans une salle gardée par un ennemi (souris, pie, boss).
 •	Matériel nécessaire :
 o	3 dés d’attaque (d6).
 o	1 dé de critique (d6).
@@ -62,7 +72,8 @@ Boss final	150	4d6 + 5	100 pièces + couronne légendaire
 ________________________________________
 5. Combats Spéciaux (Boss)
 •	Les boss ont des compétences uniques :
-o	Exemple : Le boss "Roi des Souris" peut voler 10 pièces au joueur à chaque tour.
+o	Règle du jeu : le Roi des Souris ne riposte qu'après une erreur de calcul.
+o	Idée non intégrée : le boss pourrait voler 10 pièces à chaque riposte.
 •	Stratégie :
 o	Un allié PNJ temporaire peut rejoindre le chaton dans un combat scénarisé (ex : il ajoute un dé d’attaque pendant le combat contre le boss).
 o	Certains boss nécessitent des objets spéciaux pour être vaincus (ex : "Collier magique").

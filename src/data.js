@@ -59,16 +59,101 @@
     portrait: "assets/visuel/game/atlas-metiers/planche-01-haut-droite-mage.png"
   };
 
+  // Story quests form a chain: each one is revealed by a tavern conversation.
+  // Daily quests: three are drawn each day from this list.
   const quests = [
-    { id: "find-yarn", name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 25 },
-    { id: "master-table", name: "Petit champion des tables", description: "Réussis une épreuve de table au Trésor Royal.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
-    { id: "mouse-king", name: "Sauveur du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 }
+    { id: "find-yarn", type: "story", chapter: 1, name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 20 },
+    { id: "garden-croquettes", type: "story", chapter: 2, name: "Les croquettes du jardin", description: "Chasse la Pie chapardeuse du Jardin des Croquettes.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 25 },
+    { id: "master-table", type: "story", chapter: 3, name: "Petit champion des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
+    { id: "mouse-king", type: "story", chapter: 4, name: "Sauveur du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
+    { id: "tree-guardian", type: "story", chapter: 5, name: "Gardien de l'Arbre à Chat", description: "Termine le donjon trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-dungeon", target: 3, reward: 60 },
+    { id: "daily-mouse", type: "daily", name: "Chasse aux souris", description: "Bats une souris voleuse dans le donjon.", icon: "🐭", trigger: "defeat-mouse", target: 1, reward: 15 },
+    { id: "daily-magpie", type: "daily", name: "La pie du jardin", description: "Chasse la Pie chapardeuse.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 15 },
+    { id: "daily-quiz", type: "daily", name: "Calcul du jour", description: "Réussis le défi de la Salle des Griffoirs.", icon: "🪵", trigger: "quiz-correct", target: 1, reward: 15 },
+    { id: "daily-yarn", type: "daily", name: "Pelote du jour", description: "Trouve la pelote du Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 15 },
+    { id: "daily-bargain", type: "daily", name: "Bonne affaire", description: "Achète un objet en réussissant le calcul du marchand.", icon: "🛍️", trigger: "bargain-success", target: 1, reward: 15 },
+    { id: "daily-lesson", type: "daily", name: "Leçon du jour", description: "Réussis une épreuve de table, même en révision.", icon: "🏫", trigger: "table-success", target: 1, reward: 15 },
+    { id: "daily-dungeon", type: "daily", name: "Exploration du jour", description: "Termine le donjon aujourd'hui.", icon: "🏆", trigger: "complete-dungeon", target: 1, reward: 20 }
+  ];
+
+  // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges: n }.
+  // A conversation with questId reveals that story quest on the tavern board.
+  const conversations = [
+    {
+      id: "welcome", title: "Un nouveau héros", icon: "🐾", unlock: "start", questId: "find-yarn",
+      lines: [
+        { speaker: "Tavernier Moustache", text: "Tiens, un nouveau visage ! Assieds-toi, petit chaton. Tu as entendu parler des Pelotes Étoilées ?" },
+        { speaker: "Tavernier Moustache", text: "Ce sont elles qui gardent le village au chaud et qui brillent pendant la fête des étoiles. Le Roi des Souris les a toutes volées et les a cachées dans l'Arbre à Chat." },
+        { speaker: "Une vieille chatte", text: "Moi, j'ai vu une pelote rouler dans le Couloir des Pelotes. Si quelqu'un la rapportait, ça redonnerait du courage à tout le monde." },
+        { speaker: "Tavernier Moustache", text: "Je l'affiche au tableau. À toi de jouer !" }
+      ]
+    },
+    {
+      id: "garden", title: "Les croquettes disparues", icon: "🐦", unlock: { quest: "find-yarn" }, questId: "garden-croquettes",
+      lines: [
+        { speaker: "Mina la poissonnière", text: "Plus une seule croquette dans ma réserve ! Ce matin, j'ai vu des plumes noires et blanches partout." },
+        { speaker: "Tavernier Moustache", text: "Une pie chapardeuse ! Elle adore tout ce qui brille… et tout ce qui se mange. Elle s'est installée dans le Jardin des Croquettes, derrière l'Arbre à Chat." },
+        { speaker: "Mina la poissonnière", text: "Si tu la chasses, je te garderai mes meilleurs poissons." }
+      ]
+    },
+    {
+      id: "teacher-secret", title: "Le secret de la Professeure", icon: "✖️", unlock: { quest: "garden-croquettes" }, questId: "master-table",
+      lines: [
+        { speaker: "Professeure Miaouline", text: "Tu sais pourquoi les souris ont peur des chatons qui calculent ? Parce qu'un calcul juste fait briller les pelotes !" },
+        { speaker: "Professeure Miaouline", text: "Au fond de l'Arbre à Chat, le Trésor Royal récompense ceux qui connaissent leurs tables. Une table après l'autre, en commençant par celle de 2." },
+        { speaker: "Tavernier Moustache", text: "Réussis une nouvelle table et viens me raconter ça." }
+      ]
+    },
+    {
+      id: "mouse-king", title: "La couronne du Roi des Souris", icon: "👑", unlock: { quest: "master-table" }, questId: "mouse-king",
+      lines: [
+        { speaker: "Brindille la forgeronne", text: "Le Roi des Souris porte une couronne faite avec les fils d'une Pelote Étoilée. C'est ce qui le rend si fort." },
+        { speaker: "Tavernier Moustache", text: "Il se cache sur son trône, tout en haut de l'arbre. Prends des potions et un bon équipement avant d'y aller." },
+        { speaker: "Brindille la forgeronne", text: "Un petit conseil : s'il voit que tu calcules juste, il n'osera même pas riposter." }
+      ]
+    },
+    {
+      id: "every-night", title: "Les souris reviennent chaque nuit", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
+      lines: [
+        { speaker: "Tavernier Moustache", text: "Bravo, héros ! Mais j'ai une mauvaise nouvelle : chaque nuit, de nouvelles souris se faufilent dans l'Arbre à Chat." },
+        { speaker: "Une vieille chatte", text: "C'est pour ça qu'on ne peut le nettoyer qu'une fois par jour. Le lendemain, tout est à refaire !" },
+        { speaker: "Tavernier Moustache", text: "Termine le donjon trois jours différents, et les souris finiront par comprendre qui commande ici." }
+      ]
+    },
+    {
+      id: "lost-hat", title: "Le chapeau perdu", icon: "🎩", unlock: { dungeons: 1 },
+      lines: [
+        { speaker: "Tavernier Moustache", text: "Avant d'ouvrir cette taverne, moi aussi j'étais explorateur. J'ai perdu mon plus beau chapeau dans l'Arbre à Chat." },
+        { speaker: "Tavernier Moustache", text: "Je suis sûr qu'une souris dort dedans en ce moment. Si un jour tu le retrouves… garde-le, il te portera chance." }
+      ]
+    },
+    {
+      id: "shining-yarn", title: "Pourquoi les pelotes brillent", icon: "✨", unlock: { level: 2 },
+      lines: [
+        { speaker: "Milo le tricoteur", text: "Les Pelotes Étoilées ont été tricotées avec de la lumière d'étoile, il y a très longtemps." },
+        { speaker: "Milo le tricoteur", text: "Chaque fois qu'un chaton grandit et devient plus courageux, elles brillent un tout petit peu plus. Je crois bien qu'elles brillent pour toi en ce moment." }
+      ]
+    },
+    {
+      id: "market-rumor", title: "La rumeur du marché", icon: "🏅", unlock: { badges: 1 },
+      lines: [
+        { speaker: "Un chaton marin", text: "Hé, c'est toi qui as gagné un badge ? Au port, on raconte que les badges rendent les griffes plus précises." },
+        { speaker: "Brindille la forgeronne", text: "Ce n'est pas qu'une rumeur ! Badges et bons objets, c'est le meilleur moyen de se préparer contre le Roi des Souris." }
+      ]
+    },
+    {
+      id: "far-lands", title: "Au-delà de l'Arbre à Chat", icon: "🗺️", unlock: { quest: "tree-guardian" },
+      lines: [
+        { speaker: "Un chaton marin", text: "L'Arbre à Chat est calme grâce à toi. Mais il paraît que d'autres pelotes ont été emportées loin d'ici, vers la Forêt Interdite." },
+        { speaker: "Tavernier Moustache", text: "Un jour, peut-être, tu partiras les chercher. Pour l'instant, repose-toi : tu l'as bien mérité." }
+      ]
+    }
   ];
 
   const enemies = {
     mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", boss: false },
-    magpie: { name: "Pie chapardeuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 20, rewardItem: "yarn", icon: "🐦", boss: false },
-    boss: { name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 100, rewardItem: "crown", icon: "👑", boss: true }
+    magpie: { name: "Pie chapardeuse", hp: 40, attackDice: 1, attackBonus: 8, reward: 15, rewardItem: "yarn", icon: "🐦", boss: false },
+    boss: { name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 80, rewardItem: "crown", icon: "👑", boss: true }
   };
 
   const badges = {
@@ -78,6 +163,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, tavern: tavern, classroom: classroom, quests: quests, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, items: items, shops: shops, tavern: tavern, classroom: classroom, quests: quests, conversations: conversations, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

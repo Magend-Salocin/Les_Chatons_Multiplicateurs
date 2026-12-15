@@ -65,8 +65,22 @@
   function renderTavern(ctx) {
     const ribbon = common.renderRibbon("La Taverne", { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
     const speech = common.renderSpeech(ctx.tavern.portrait, "Bienvenue à la taverne !", "Les voyageurs y racontent leurs aventures et affichent des quêtes.", "speech--merchant");
+    const player = ctx.currentPlayer();
+    const unheard = views.quests.unheardCount(ctx, player);
+    const conversation = ctx.tavernTab === "talk" && ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
+    const content = ctx.tavernTab !== "talk"
+      ? views.quests.renderTavernBoard(ctx)
+      : conversation ? views.quests.renderConversation(ctx, conversation) : views.quests.renderConversationList(ctx);
+    const tab = function (id, label) {
+      const active = (ctx.tavernTab === "talk") === (id === "talk");
+      return `<button class="segmented-tab ${active ? "active" : ""}" type="button" data-action="tavern-tab" data-tab="${id}" aria-pressed="${active}">${label}</button>`;
+    };
     return `${renderScene("tavern", ribbon, speech, "village-tavern")}
-      ${views.quests.renderTavernBoard(ctx)}`;
+      <div class="segmented" role="group" aria-label="Activités de la taverne">
+        ${tab("quests", "📜 Quêtes")}
+        ${tab("talk", "👂 Écouter" + (unheard ? ` <i class="count-badge" aria-label="${unheard} nouvelle${unheard > 1 ? "s" : ""}">${unheard}</i>` : ""))}
+      </div>
+      ${content}`;
   }
 
   function renderClassroom(ctx) {

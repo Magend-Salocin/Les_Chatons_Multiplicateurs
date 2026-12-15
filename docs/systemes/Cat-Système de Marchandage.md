@@ -3,9 +3,9 @@ Système de Marchandage : Les Aventures des Chatons Multiplicateurs
 Marchandage
 Un système où les chatons négocient avec malice, où les multiplications réussies paient, et où les échecs coûtent cher !
 
-> **Règles de référence de la version HTML :** les prix du tableau de la section 4 sont ceux du jeu. Une bonne réponse coûte le prix affiché ; une mauvaise réponse ajoute `prix affiché × 1d6`. Si le joueur ne peut pas payer le total, l'achat est annulé et aucune pièce n'est retirée. Le chrono de 15 secondes est facultatif et désactivé par défaut.
+> **Règles de référence de la version HTML :** les prix du tableau de la section 4 sont ceux du jeu. Une bonne réponse coûte le prix affiché ; une mauvaise réponse ajoute `prix affiché × 1d6`. Si le joueur ne peut pas payer le total, l'achat est annulé et aucune pièce n'est retirée. Le chrono de 15 secondes est facultatif et désactivé par défaut. Le calcul porte sur une table déjà gagnée par le chaton, tirée au hasard ; tant qu'il n'en a gagné aucune, c'est la table de 2. Le marchandage sert ainsi de révision.
 >
-> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
+> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Dans le donjon, la salle Boutique à Poissons propose les mêmes objets que la Boutique à Poissons du village (potion de soin et poisson grillé). Tous les objets de soin sont utilisables en combat. Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
 
 ________________________________________
 1. Préparation et Matériel
@@ -14,7 +14,7 @@ ________________________________________
 o	1 dé de négociation (d6).
 o	Cartes "Objet" (avec prix fixe et effet).
 o	Fiches de chaton (pièces d’or, compétences).
-o	Liste de multiplications adaptées au niveau des joueurs.
+o	Multiplications tirées dans les tables déjà gagnées par le chaton.
 ________________________________________
 2. Déroulement du Marchandage
 A. Choix de l’Objet
@@ -50,8 +50,8 @@ ________________________________________
 4. Liste des Objets et Prix Fixes
 Objet	Prix fixe	Effet
 Potion de soin	30	+20 PV
-Poisson grillé	15	+10 PV (utilisable en combat)
-Pelote de laine	20	Soigne 15 PV ou annule un piège
+Poisson grillé	15	+10 PV
+Pelote de laine	20	Soigne 15 PV
 Collier magique	50	+1 au dé de critique
 Griffe acérée	40	+1d6 d’attaque
 Bouclier en carton	25	Réduit les dégâts subis de 5 PV

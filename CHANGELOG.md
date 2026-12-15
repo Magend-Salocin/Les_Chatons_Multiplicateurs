@@ -7,6 +7,17 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.3.0 — 15 décembre 2026
+
+- Taverne : onglet « Écouter » avec des conversations qui racontent l'histoire du royaume et se débloquent au fil de la progression. Une histoire en cinq chapitres, révélés par les conversations, et trois quêtes du jour renouvelées chaque jour.
+- Donjon : le chaton apparaît dans la salle. Il arrive par la porte empruntée, saute de joie dans les salles gagnées, montre sa fatigue quand ses PV sont bas et commente l'exploration dans une bulle sous la salle. Le toucher le fait réagir.
+- Lore du royaume proposé dans [docs/general/Lore.md](docs/general/Lore.md), à valider.
+- Les tables se gagnent dans l'ordre, de 2 à 10 ; le Trésor Royal ne propose que la table suivante.
+- Le marchandage pose un calcul dans une table déjà gagnée.
+- Après le premier donjon terminé, les pièces gagnées dans le donjon sont divisées par deux.
+- Équilibrage : Pie chapardeuse à 40 PV (1d6 + 8, 15 pièces), Roi des Souris à 80 pièces, nouvelles récompenses de quêtes.
+- Documentation : règles de quêtes, de combat et de marchandage alignées sur le jeu ; roadmap nettoyée (GitHub Pages retenu, visuels provisoires conservés, note périmée retirée).
+
 ## 0.2.0 — 15 décembre 2026
 
 - Au lancement, le dernier profil joué s'ouvre directement. La liste des profils reste accessible avec « Changer de chaton » dans le menu ☰.

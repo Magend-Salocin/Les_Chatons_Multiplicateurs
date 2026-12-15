@@ -667,6 +667,23 @@ p { margin: 0; }
 .quest-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(180deg, #8ee26a, var(--green)); }
 .quest-log .quest-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
 .quest-log .quest-row-icon { grid-row: auto; }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border: 3px solid var(--card-line); border-radius: 18px; background: var(--paper); padding: 5px; box-shadow: 0 3px 0 var(--card-shadow); }
+.segmented-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: 13px; background: transparent; color: var(--ink-soft); font: 800 1rem/1 var(--font-title); cursor: pointer; }
+.segmented-tab.active { background: linear-gradient(180deg, #ffd27a, #f6a43c); color: #3e2614; box-shadow: 0 2px 0 #c97a1e; }
+.conversation-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px 12px; color: inherit; text-align: left; cursor: pointer; }
+.conversation-row .quest-row-icon { grid-row: auto; }
+.conversation-row.is-heard { background: #fbf7ef; }
+.conversation-row-copy { display: grid; gap: 3px; }
+.conversation-row-copy strong { font: 800 1.08rem/1.15 var(--font-title); }
+.conversation-row-copy small { color: var(--ink-soft); font-size: .8rem; font-weight: 700; }
+.conversation-lines { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.conversation-line { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 8px; }
+.conversation-line img, .conversation-avatar { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fff7df, #fde8b8); object-fit: contain; font-size: 1.4rem; }
+.conversation-line p { border-radius: 4px 16px 16px 16px; background: #fff; padding: 8px 12px; font-size: .95rem; font-weight: 700; line-height: 1.4; box-shadow: 0 2px 0 var(--card-shadow); }
+.conversation-line strong { display: block; margin-bottom: 2px; color: #b0571a; font: 800 .85rem/1.1 var(--font-title); }
+.conversation-line--keeper p { background: #fff3d2; }
+.conversation-quest { border-radius: 14px; background: #e6f6db; padding: 10px 12px; color: #2e6b18; font-weight: 800; text-align: center; }
+.quest-kind { color: var(--ink-soft); font-size: .82rem; font-weight: 800; }
 .quest-log-more { display: grid; justify-items: center; gap: 8px; border-top: 2px dashed var(--card-line); padding-top: 12px; text-align: center; font-weight: 800; }
 
 .quest-hero, .cat-hero { position: relative; display: grid; min-height: 200px; place-items: center; margin: 0 -12px; overflow: hidden; }
@@ -820,7 +837,7 @@ p { margin: 0; }
 .table-select-grid button { display: grid; place-content: center; gap: 1px; min-height: 48px; border: 2px solid var(--card-line); border-radius: 14px; background: #fff; font-weight: 900; box-shadow: 0 3px 0 var(--card-shadow); cursor: pointer; touch-action: manipulation; }
 .table-select-grid small { color: var(--ink-soft); font-size: .78rem; }
 .table-select-grid button:hover:not(:disabled) { background: #fff3d2; }
-.table-select-grid button:disabled { background: #eee8dd; color: #847866; cursor: not-allowed; text-decoration: line-through; }
+.table-select-grid button:disabled { background: #eee8dd; color: #847866; cursor: not-allowed; }
 .test-progress { margin-bottom: 4px; font-weight: 900; text-align: center; }
 
 /* ---------- Donjon : salle ---------- */
@@ -842,6 +859,19 @@ p { margin: 0; }
   box-shadow: 0 6px 0 rgba(110,63,25,.35);
 }
 .room-frame--enter { animation: room-enter .45s ease-out; }
+/* Chaton du joueur, posé dans le quart bas-gauche pour ne pas cacher l'objet central ni les portes. */
+.room-cat { position: absolute; z-index: 2; top: 68%; left: 30%; width: 22%; aspect-ratio: 3 / 4; border: 0; background: none; padding: 0; transform: translate(-50%, -50%); cursor: pointer; touch-action: manipulation; }
+.room-cat img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 2px rgba(58,36,20,.35)); transform-origin: 50% 100%; animation: character-idle 6s ease-in-out infinite; }
+.room-cat--walk-in { animation: cat-walk-in .7s ease-out both; }
+.room-cat--happy img { animation: cat-hop .45s .7s ease-out 2, character-idle 6s 1.6s ease-in-out infinite; }
+.room-cat--tired img { animation: cat-tired 2.4s ease-in-out infinite; filter: drop-shadow(0 4px 2px rgba(58,36,20,.35)) saturate(.7); }
+.room-cat--poked img { animation: character-poke .75s ease-out, character-idle 6s .75s ease-in-out infinite; }
+@keyframes cat-walk-in { from { transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(.85); opacity: .4; } to { transform: translate(-50%, -50%); opacity: 1; } }
+@keyframes cat-hop { 40% { transform: translateY(-14%) scaleY(1.04); } 70% { transform: translateY(0) scaleY(.94); } }
+@keyframes cat-tired { 50% { transform: rotate(-4deg) translateY(3%); } }
+.room-speech { position: relative; display: grid; gap: 3px; justify-self: center; width: min(100%, 420px); border: 3px solid #f1dcb4; border-radius: 22px; background: #fffdf6; padding: 10px 14px; font-size: 1rem; font-weight: 700; line-height: 1.3; box-shadow: 0 4px 0 rgba(155,94,40,.22); }
+.room-speech:before { position: absolute; top: -14px; left: 26%; border-right: 9px solid transparent; border-bottom: 14px solid #f1dcb4; border-left: 9px solid transparent; content: ""; }
+.room-speech strong { color: #b0571a; font: 800 .9rem/1.1 var(--font-title); }
 /* Cache une porte inutile en recopiant un pan de mur voisin, décalé de 24 % le long du même mur. */
 .room-wall { position: absolute; inset: 0; background-image: inherit; background-repeat: no-repeat; background-size: cover; pointer-events: none; }
 .room-wall--north { clip-path: inset(0 37% 79% 37%); background-position: -24cqw 0; }

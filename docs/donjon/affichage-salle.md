@@ -37,7 +37,14 @@ Ces tailles ne concernent que la salle. Sur le plan, les objets restent à 62 % 
 - Les flèches sont centrées sur les portes de l'image : 11 % depuis le haut, 91 % pour le bas, 9 % depuis la gauche et 91 % pour la droite (`translate(-50%, -50%)`).
 - Taille : `clamp(44px, 13cqw, 50px)`. Le minimum de 44 px garde une cible tactile suffisante sur téléphone.
 - Une flèche n'apparaît que pour les portes réelles de la salle (`room.doors`).
-- La salle occupe toute la largeur de l'écran, jusqu'à 420 px (`.room-frame-wrap`). Il n'y a ni personnage qui parle au-dessus, ni bouton « Voir le plan » : le plan s'ouvre avec l'onglet Plan.
+- La salle occupe toute la largeur de l'écran, jusqu'à 420 px (`.room-frame-wrap`). Il n'y a pas de bouton « Voir le plan » : le plan s'ouvre avec l'onglet Plan.
+
+## Chaton du joueur
+
+- Le chaton est dans la salle, centré à 30 % de la largeur et 68 % de la hauteur, sur 22 % de la largeur (`.room-cat`). Ce quart bas-gauche ne cache ni l'objet central ni les flèches des portes.
+- En entrant, il arrive depuis la porte empruntée (`--from-x` et `--from-y`, calculés avec les positions des portes ci-dessus).
+- Il saute de joie en entrant dans une salle sûre ou gagnée (pelote, ennemi vaincu, sortie). Sous 35 % de ses PV, il se balance, fatigué.
+- Ce qu'il dit s'affiche dans la bulle sous la salle (`.room-speech`) et dépend de la salle, du défi en cours et de ses PV. Le toucher le fait réagir et changer de phrase.
 
 Si l'image de salle change, il faut remesurer le centre des portes et ajuster ces quatre positions.
 

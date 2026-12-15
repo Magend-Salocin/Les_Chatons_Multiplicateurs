@@ -12,11 +12,12 @@
     </section>`;
   }
 
-  function questStatus(player, quest) {
-    if (player.completedQuests.indexOf(quest.id) !== -1) return { id: "done" };
-    const active = player.activeQuests.find(function (entry) { return entry.id === quest.id; });
-    if (!active) return { id: "new" };
-    return { id: active.readyToClaim ? "ready" : "active", active: active };
+  function questStatus(ctx, player, quest) {
+    return ctx.rules.questStatus(player, quest);
+  }
+
+  function questKind(quest) {
+    return quest.type === "daily" ? "Quête du jour" : "Histoire · chapitre " + quest.chapter;
   }
 
   function questProgress(quest, activeQuest) {
@@ -28,36 +29,100 @@
     return `<button class="btn btn-green btn-small" type="button" data-action="claim-quest" data-quest-id="${quest.id}">Réclamer ${common.coin()}${quest.reward}</button>`;
   }
 
+  function renderBoardRow(ctx, player, quest) {
+    const status = questStatus(ctx, player, quest);
+    const action = status.id === "ready"
+      ? claimButton(quest)
+      : status.id === "done"
+        ? '<span class="status-chip status-chip--done">✓ Terminée</span>'
+        : `<button class="btn ${status.id === "new" ? "btn-green" : "btn-cream"} btn-small" type="button" data-action="quest-detail" data-quest-id="${quest.id}">${status.id === "new" ? "Voir la quête ›" : "En cours ›"}</button>`;
+    return `<article class="quest-row ${status.id === "done" ? "is-done" : ""}">
+      <span class="quest-row-icon" aria-hidden="true">${quest.icon}</span>
+      <div class="quest-row-copy"><h3>${escapeHtml(quest.name)}</h3><p>${escapeHtml(quest.description)}</p></div>
+      <div class="quest-row-action">${action}</div>
+    </article>`;
+  }
+
   function renderTavernBoard(ctx) {
     const player = ctx.currentPlayer();
-    const pending = ctx.quests.filter(function (quest) {
-      const status = questStatus(player, quest).id;
+    const visible = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations);
+    const story = visible.filter(function (quest) { return quest.type === "story"; });
+    const daily = visible.filter(function (quest) { return quest.type === "daily"; });
+    const pending = visible.filter(function (quest) {
+      const status = questStatus(ctx, player, quest).id;
       return status === "new" || status === "ready";
     }).length;
-    const rows = ctx.quests.map(function (quest) {
-      const status = questStatus(player, quest);
-      const action = status.id === "ready"
-        ? claimButton(quest)
-        : status.id === "done"
-          ? '<span class="status-chip status-chip--done">✓ Terminée</span>'
-          : `<button class="btn ${status.id === "new" ? "btn-green" : "btn-cream"} btn-small" type="button" data-action="quest-detail" data-quest-id="${quest.id}">${status.id === "new" ? "Voir la quête ›" : "En cours ›"}</button>`;
-      return `<article class="quest-row ${status.id === "done" ? "is-done" : ""}">
-        <span class="quest-row-icon" aria-hidden="true">${quest.icon}</span>
-        <div class="quest-row-copy"><h3>${escapeHtml(quest.name)}</h3><p>${escapeHtml(quest.description)}</p></div>
-        <div class="quest-row-action">${action}</div>
-      </article>`;
-    }).join("");
+    const storyRows = story.length
+      ? story.map(function (quest) { return renderBoardRow(ctx, player, quest); }).join("")
+      : '<p class="empty-state">Aucune quête d\'histoire pour l\'instant. Écoute les conversations : quelqu\'un a peut-être besoin d\'aide.</p>';
     return `<section class="panel-card quest-board" aria-labelledby="quest-board-title">
       <h2 class="panel-tab" id="quest-board-title"><span aria-hidden="true">📜</span> Le tableau des quêtes${pending ? ` <i class="count-badge" aria-label="${pending} à voir">${pending}</i>` : ""}</h2>
+      <h3 class="section-title">Histoire</h3>
+      <div class="quest-list">${storyRows}</div>
+      <h3 class="section-title">Quêtes du jour</h3>
+      <div class="quest-list">${daily.map(function (quest) { return renderBoardRow(ctx, player, quest); }).join("")}</div>
+      <p class="hint">De nouvelles quêtes du jour arrivent chaque matin.</p>
+    </section>`;
+  }
+
+  function unheardCount(ctx, player) {
+    return ctx.conversations.filter(function (conversation) {
+      return ctx.rules.conversationUnlocked(conversation, player) && player.heardConversations.indexOf(conversation.id) === -1;
+    }).length;
+  }
+
+  function renderConversationList(ctx) {
+    const player = ctx.currentPlayer();
+    const unlocked = ctx.conversations.filter(function (conversation) { return ctx.rules.conversationUnlocked(conversation, player); });
+    const lockedCount = ctx.conversations.length - unlocked.length;
+    const rows = unlocked.map(function (conversation) {
+      const heard = player.heardConversations.indexOf(conversation.id) !== -1;
+      return `<button class="conversation-row ${heard ? "is-heard" : ""}" type="button" data-action="open-conversation" data-conversation-id="${conversation.id}">
+        <span class="quest-row-icon" aria-hidden="true">${conversation.icon}</span>
+        <span class="conversation-row-copy"><strong>${escapeHtml(conversation.title)}</strong><small>${heard ? "Déjà écoutée" : "Nouvelle conversation"}</small></span>
+        ${heard ? "" : '<i class="count-badge" aria-hidden="true">!</i>'}
+      </button>`;
+    }).join("");
+    return `<section class="panel-card conversation-board" aria-labelledby="conversation-board-title">
+      <h2 class="panel-tab" id="conversation-board-title"><span aria-hidden="true">👂</span> Les conversations</h2>
       <div class="quest-list">${rows}</div>
+      ${lockedCount ? `<p class="hint">${lockedCount === 1 ? "Une autre conversation se débloquera" : lockedCount + " autres conversations se débloqueront"} en progressant dans l'aventure.</p>` : ""}
+    </section>`;
+  }
+
+  function renderConversation(ctx, conversation) {
+    const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
+    const portraits = {};
+    portraits[ctx.tavern.keeper] = ctx.tavern.portrait;
+    portraits[ctx.classroom.teacher] = ctx.classroom.portrait;
+    ctx.shops.forEach(function (shop) { portraits[shop.merchant] = shop.portrait; });
+    const lines = conversation.lines.map(function (line) {
+      const keeper = line.speaker === ctx.tavern.keeper;
+      const portrait = portraits[line.speaker];
+      return `<li class="conversation-line ${keeper ? "conversation-line--keeper" : ""}">
+        ${portrait ? `<img src="${escapeHtml(portrait)}" alt="">` : '<span class="conversation-avatar" aria-hidden="true">🐱</span>'}
+        <p><strong>${escapeHtml(line.speaker)}</strong>${escapeHtml(line.text)}</p>
+      </li>`;
+    }).join("");
+    return `<section class="panel-card conversation-view" aria-labelledby="conversation-title">
+      <h2 class="panel-tab" id="conversation-title"><span aria-hidden="true">${conversation.icon}</span> ${escapeHtml(conversation.title)}</h2>
+      <ol class="conversation-lines">${lines}</ol>
+      ${quest ? `<p class="conversation-quest">📜 Nouvelle quête au tableau : « ${escapeHtml(quest.name)} »</p>
+        <button class="btn btn-green" type="button" data-action="show-tavern-quests">Voir le tableau des quêtes</button>` : ""}
+      <button class="btn btn-cream" type="button" data-action="close-conversation">← Autres conversations</button>
     </section>`;
   }
 
   function renderQuestLog(ctx, player) {
-    const followed = ctx.quests.filter(function (quest) { return questStatus(player, quest).id !== "new"; });
-    const available = ctx.quests.length - followed.length;
+    const followed = ctx.quests.filter(function (quest) {
+      const status = questStatus(ctx, player, quest).id;
+      return status === "active" || status === "ready" || (status === "done" && quest.type === "story");
+    });
+    const available = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations).filter(function (quest) {
+      return questStatus(ctx, player, quest).id === "new";
+    }).length;
     const rows = followed.map(function (quest) {
-      const status = questStatus(player, quest);
+      const status = questStatus(ctx, player, quest);
       const subtitle = status.id === "ready"
         ? "Objectif atteint ! Réclame ta récompense."
         : status.id === "done" ? "Quête terminée." : quest.description;
@@ -87,7 +152,7 @@
 
   function renderQuestDetail(ctx, quest) {
     const player = ctx.currentPlayer();
-    const status = questStatus(player, quest);
+    const status = questStatus(ctx, player, quest);
     const button = status.id === "new"
       ? `<button class="btn btn-green btn-large" type="button" data-action="accept-quest" data-quest-id="${quest.id}">C'est parti !</button>`
       : status.id === "ready"
@@ -105,6 +170,7 @@
       <h2 class="title-plate" id="quest-detail-title">${escapeHtml(quest.name)}</h2>
       <div class="panel-card quest-detail-card">
         <span class="status-chip status-chip--${status.id}">${statusLabel}</span>
+        <p class="quest-kind">${escapeHtml(questKind(quest))}</p>
         <p class="quest-detail-text">${escapeHtml(quest.description)}</p>
         ${status.id === "active" ? questProgress(quest, status.active) : ""}
         <p class="quest-reward-label">Récompense :</p>
@@ -115,20 +181,25 @@
   }
 
   views.quests = {
-    questStatus: questStatus,
     renderTavernBoard: renderTavernBoard,
+    renderConversationList: renderConversationList,
+    renderConversation: renderConversation,
+    unheardCount: unheardCount,
     renderQuestLog: renderQuestLog,
     renderQuestDetail: renderQuestDetail,
     renderRoomQuiz: function (ctx, challenge) {
       return common.modalFrame(ctx, "Défi multiplication", "Réussis pour gagner 10 pièces. Si tu échoues, tu reviens dans la pièce précédente.", common.renderAnswerForm(challenge.question, "Vérifier"), false);
     },
     renderTablePicker: function (ctx) {
-      const buttons = Array.from({ length: 10 }, function (_, index) {
-        const table = index + 1;
-        const completed = ctx.currentPlayer().unlockedTables.indexOf(table) !== -1;
-        return `<button type="button" data-table="${table}" ${completed ? "disabled" : ""}>${completed ? "✓ " : ""}Table de ${table}</button>`;
+      const unlocked = ctx.currentPlayer().unlockedTables;
+      const next = ctx.rules.nextTable(unlocked);
+      const buttons = Array.from({ length: 9 }, function (_, index) {
+        const table = index + 2;
+        const completed = unlocked.indexOf(table) !== -1;
+        const label = completed ? "✓ " : table === next ? "" : "🔒 ";
+        return `<button type="button" data-table="${table}" ${table === next ? "" : "disabled"}>${label}Table de ${table}</button>`;
       }).join("");
-      return common.modalFrame(ctx, "Le test des tables", "Choisis une table. Il faut réussir au moins 4 calculs sur 5 pour gagner un badge et des pièces.", `<div class="table-select-grid">${buttons}</div>`, true);
+      return common.modalFrame(ctx, "Le test des tables", "Les tables se gagnent dans l'ordre. Réussis au moins 4 calculs sur 5 pour gagner un badge et des pièces.", `<div class="table-select-grid">${buttons}</div>`, true);
     },
     renderClassroomWelcome: function () {
       return `<section class="panel-card classroom-card" aria-labelledby="classroom-card-title">

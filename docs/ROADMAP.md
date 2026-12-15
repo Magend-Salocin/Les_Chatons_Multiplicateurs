@@ -12,9 +12,10 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 - Quitter le donjon met l'exploration en pause ; les ressources et l'endroit visité sont sauvegardés.
 - Les 8 portraits ont chacun un métier/costume provisoire visible pendant le choix et sur la fiche du chaton ; les métiers sont cosmétiques et sans pouvoir individuel.
 - L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
-- Le tableau du village propose trois quêtes suivies par chaton : découvrir une pelote, réussir une épreuve de table et vaincre le Roi des Souris. La progression est sauvegardée et les pièces de récompense doivent être réclamées ; les montants restent provisoires.
+- La taverne propose une histoire en cinq chapitres, révélés par des conversations, et trois quêtes du jour renouvelées chaque jour. Les conversations se débloquent avec la progression et racontent le lore du royaume.
 - Les combats contre la souris et le Roi des Souris incluent de courtes animations CSS d'attaque, de riposte, de soin et de victoire ; la réduction des animations est respectée.
-- Le Jardin des Croquettes ajoute trois salles connectées et une Pie chapardeuse ; ses statistiques et récompenses sont provisoires.
+- Le Jardin des Croquettes ajoute trois salles connectées et une Pie chapardeuse.
+- Le jeu est diffusé sur GitHub Pages par le workflow du dépôt.
 
 ## Étapes à réaliser
 
@@ -28,22 +29,23 @@ Cette feuille de route distingue les fonctions déjà présentes dans le prototy
 | **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
 | **P6 — terminé** | Étendre les zones et le contenu | Ajouter une zone annexe, ses salles et un nouvel ennemi sans modifier la victoire finale. | Terminé : le Jardin des Croquettes ajoute trois salles accessibles depuis le Couloir des Pelotes et une Pie chapardeuse. Les visuels restent des placeholders et les statistiques sont provisoires, à valider en jeu. |
 | **P8 — terminé** | Passer en jeu solo | Suppression du multijoueur local, du dé de déplacement et des tours ; profils de sauvegarde par chaton ; un donjon terminé par jour ; K.-O. avec retour au village et mission recommencée. | Terminé : règles, code, tests et documents alignés. Les alliés PNJ temporaires restent à scénariser dans les futurs donjons. |
-| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 27 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
+| **P9 — terminé** | Enrichir la taverne et équilibrer | Onglet « Écouter » avec conversations débloquées au fil de la progression ; histoire en cinq chapitres et quêtes du jour ; tables à gagner dans l'ordre ; marchandage sur les tables gagnées ; pièces du donjon réduites après le premier donjon terminé ; Pie et boss rééquilibrés. | Terminé. Le [lore](./general/Lore.md) est une proposition à valider. |
+| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 35 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
 
 ## Points à valider
 
-1. **Quêtes** : valider ou ajuster les récompenses provisoires et les objectifs après essais de jeu.
-2. **Direction artistique** : les ressources déjà présentes suffisent-elles pour le village, ou faut-il créer de nouvelles illustrations ?
-3. **Équilibrage** : vérifier en partie la difficulté et la récompense de la Pie chapardeuse.
-4. **K.-O.** : le chaton garde ce qu'il a gagné avant un K.-O. et peut retenter le donjon le jour même. À surveiller : un enfant pourrait enchaîner les tentatives pour accumuler des pièces. Si c'est le cas, faire compter un K.-O. comme le donjon du jour.
-5. **Alliés PNJ** : définir quand un PNJ temporaire vient aider le chaton (combat difficile, énigme) et ce qu'il apporte.
-6. **Métiers** : définir plus tard les effets des métiers sur le chaton.
+1. **Lore** : relire et valider la proposition de [lore](./general/Lore.md) et le texte des conversations.
+2. **Équilibrage** : les valeurs ont été ajustées le 15 décembre 2026 (Pie à 40 PV et 1d6 + 8, boss à 80 pièces, quêtes d'histoire de 20 à 60 pièces, quêtes du jour à 15 ou 20 pièces). À confirmer en faisant jouer des enfants.
+3. **K.-O.** : le chaton garde ce qu'il a gagné avant un K.-O. et peut retenter le donjon le jour même. À surveiller : un enfant pourrait enchaîner les tentatives pour accumuler des pièces. Si c'est le cas, faire compter un K.-O. comme le donjon du jour.
+4. **Alliés PNJ** : définir quand un PNJ temporaire vient aider le chaton (combat difficile, énigme) et ce qu'il apporte.
+5. **Métiers** : définir plus tard les effets des métiers sur le chaton.
+6. **Visuels** : les décors en CSS et les découpes de l'atlas restent provisoires. Décision du 15 décembre 2026 : on avance sur le gameplay, les images finales remplaceront les emplacements `data-art-slot` plus tard.
 
 ## Ce qui peut être lancé en autonomie
 
 Sans accès ou service externe, le travail peut avancer sur le code du village, les trois écrans de boutique, la navigation entre zones, les vues et fiches de personnage, le suivi de quêtes, les animations CSS, les tests automatisés et la mise à jour des documents.
 
-Les éléments qui ne peuvent pas être validés automatiquement sont les choix de règles des fonctionnalités à venir, l’équilibrage pédagogique et les essais réels auprès d’enfants. La publication sur un hébergement nécessiterait également un accès ou une autorisation dédiée.
+Les éléments qui ne peuvent pas être validés automatiquement sont les choix de règles des fonctionnalités à venir, l’équilibrage pédagogique et les essais réels auprès d’enfants. L'hébergement retenu est GitHub Pages.
 
 ## Ordre conseillé
 
@@ -51,7 +53,7 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 2. ✅ Construire le village et ses accès.
 3. ✅ Ajouter les trois marchands en réutilisant le marchandage actuel.
 4. ✅ Donner une identité provisoire aux chatons, avec des métiers cosmétiques.
-5. ✅ Ajouter les quêtes suivies.
+5. ✅ Ajouter les quêtes suivies, puis l'histoire, les quêtes du jour et les conversations de la taverne.
 6. ✅ Ajouter des animations de combat.
 7. ✅ Ajouter une zone annexe et un nouvel ennemi.
 8. 🧪 Vérifications techniques automatisées et parcours navigateur effectués ; faire les essais sur téléphone réel et avec des testeurs humains avant diffusion.
@@ -66,29 +68,4 @@ Les éléments qui ne peuvent pas être validés automatiquement sont les choix 
 - [Système de marchandage](./systemes/Cat-Système%20de%20Marchandage.md)
 - [Système de quêtes](./systemes/Cat-Système%20de%20Quête.md)
 - [Système de combat](./systemes/Cat-Système%20de%20Combat.md)
-
-
-## NOte
-D'après la feuille de route, le README et l'état du dépôt, le code est prêt : les 25 tests passent (node --test tests/game.test.js) et aucun TODO ne traîne dans src/. Pour finaliser, il reste surtout de la validation et des visuels.
-
-Bloquant avant de déclarer une version stable (étape P7)
-
-Tester sur un vrai téléphone. Jusqu'ici, le rendu mobile n'a été vérifié que dans un navigateur.
-Faire jouer des enfants pour valider la difficulté des tables et la lisibilité.
-Revoir les proportions des objets dans le donjon. Le compte-rendu du 11/12 indique que ce point n'est pas résolu.
-Points de règles encore provisoires (ROADMAP.md, section « Points à valider »)
-4. Les récompenses des quêtes (25, 30 et 50 pièces) et leurs objectifs.
-5. L'équilibrage de la Pie chapardeuse (statistiques et récompense).
-
-Visuels
-6. Les illustrations détaillées de la maquette v1 n'existent pas encore. Les décors sont faits en CSS et les personnages sont les découpes provisoires de l'atlas, sur fond blanc fondu avec mix-blend-mode. Des PNG détourés amélioreraient nettement le rendu.
-7. Les métiers des chatons sont aussi des costumes provisoires, affichés comme tels dans l'écran de choix.
-
-Ménage dans le dépôt
-8. Tout le passage à la maquette v1 n'est pas commité : environ 2 000 lignes réparties sur 19 fichiers, dont le déplacement des images vers docs/maquette/v1/.
-9. ROADMAP.md indique « 15 tests automatisés » alors qu'il y en a 25 aujourd'hui.
-10. Il faut choisir un hébergement si vous voulez diffuser le jeu au-delà du réseau local.
-
-Les points 1 à 7 demandent des décisions ou des essais de votre côté. Je peux m'occuper tout de suite des points 8 et 9.
-
-Voulez-vous que je corrige le nombre de tests dans ROADMAP.md et que je commite le travail de la maquette v1 sur main ?
+- [Lore du royaume](./general/Lore.md)

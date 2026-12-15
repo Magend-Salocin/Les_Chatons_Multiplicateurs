@@ -191,9 +191,9 @@ test("the croquette garden is connected to the existing dungeon", function () {
 
 test("the garden magpie awards a valid healing item", function () {
   const magpie = data.enemies.magpie;
-  assert.equal(magpie.hp, 50);
-  assert.equal(rules.rollEnemyAttack(magpie, function () { return 0; }), 11);
-  assert.equal(magpie.reward, 20);
+  assert.equal(magpie.hp, 40);
+  assert.equal(rules.rollEnemyAttack(magpie, function () { return 0; }), 9);
+  assert.equal(magpie.reward, 15);
   assert.ok(data.items.some(function (item) { return item.id === magpie.rewardItem; }));
 });
 
@@ -275,11 +275,15 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const player = {
     name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
     hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
-    activeQuests: [], completedQuests: []
+    activeQuests: [], completedQuests: [], heardConversations: [],
+    dailyQuests: { date: "2026-12-15", ids: ["daily-mouse", "daily-quiz", "daily-yarn"], claimed: [] }
   };
-  function renderVillage(activeQuests, mobileView, villageLocation, canEnterDungeon) {
+  function renderVillage(activeQuests, mobileView, villageLocation, canEnterDungeon, tavernTab, conversationId) {
     player.activeQuests = activeQuests;
     return gameViews.village({
+      conversations: data.conversations,
+      tavernTab: tavernTab || "quests",
+      conversationId: conversationId || null,
       state: { area: "village", villageLocation: villageLocation || "square", villageShopId: "fishmonger", player: player, log: [] },
       canEnterDungeon: canEnterDungeon !== false,
       shops: data.shops,
@@ -315,7 +319,16 @@ test("the village shows its tabs, places and claimable reward badges", function 
 
   const tavernPage = renderVillage([], "village", "tavern");
   assert.match(tavernPage, /Le tableau des quêtes/);
-  assert.match(tavernPage, /data-action="quest-detail" data-quest-id="find-yarn"/);
+  assert.doesNotMatch(tavernPage, /data-quest-id="find-yarn"/, "story quests wait for their conversation");
+  assert.match(tavernPage, /Écoute les conversations/);
+  assert.match(tavernPage, /data-action="quest-detail" data-quest-id="daily-mouse"/);
+  assert.match(tavernPage, /data-action="tavern-tab" data-tab="talk"[^>]*>👂 Écouter <i class="count-badge"/);
+  const talkPage = renderVillage([], "village", "tavern", true, "talk");
+  assert.match(talkPage, /data-action="open-conversation" data-conversation-id="welcome"/);
+  assert.doesNotMatch(talkPage, /data-conversation-id="garden"/, "locked conversations stay hidden");
+  assert.match(renderVillage([], "village", "tavern", true, "talk", "welcome"), /Tavernier Moustache.*Pelotes Étoilées/);
+  player.heardConversations = ["welcome"];
+  assert.match(renderVillage([], "village", "tavern"), /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
   assert.match(renderVillage([], "carte"), /data-action="enter-dungeon" style="[^"]*"\s+aria-label/);
   assert.match(renderVillage([], "carte", "square", false), /data-action="enter-dungeon" style="[^"]*" disabled/);
@@ -336,7 +349,99 @@ test("tracked quests have unique ids, valid targets, and temporary coin rewards"
     assert.ok(quest.reward > 0);
     assert.ok(quest.trigger);
   });
-  assert.deepEqual(data.quests.map(function (quest) { return quest.trigger; }), ["find-yarn", "pass-table-test", "defeat-boss"]);
+  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  const emitted = Array.from(app.matchAll(/progressQuests\(player, "([^"]+)"\)/g)).map(function (match) { return match[1]; })
+    .concat(Object.keys(data.enemies).map(function (key) { return "defeat-" + key; }));
+  data.quests.forEach(function (quest) {
+    assert.ok(emitted.includes(quest.trigger), quest.id + " uses a trigger the game never sends: " + quest.trigger);
+  });
+  const story = data.quests.filter(function (quest) { return quest.type === "story"; });
+  assert.deepEqual(story.map(function (quest) { return quest.chapter; }), [1, 2, 3, 4, 5]);
+  assert.ok(data.quests.filter(function (quest) { return quest.type === "daily"; }).length >= 3);
+});
+
+test("each story chapter is revealed by a conversation unlocked by the previous chapter", function () {
+  const story = data.quests.filter(function (quest) { return quest.type === "story"; });
+  story.forEach(function (quest, index) {
+    const conversation = data.conversations.find(function (entry) { return entry.questId === quest.id; });
+    assert.ok(conversation, quest.id + " has no conversation");
+    assert.deepEqual(conversation.unlock, index === 0 ? "start" : { quest: story[index - 1].id });
+  });
+  assert.equal(new Set(data.conversations.map(function (entry) { return entry.id; })).size, data.conversations.length);
+  data.conversations.forEach(function (conversation) {
+    assert.ok(conversation.lines.length > 0 && conversation.lines.every(function (line) { return line.speaker && line.text; }));
+  });
+});
+
+test("conversations unlock with progression", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  const byId = function (id) { return data.conversations.find(function (entry) { return entry.id === id; }); };
+  assert.ok(rules.conversationUnlocked(byId("welcome"), player));
+  assert.ok(!rules.conversationUnlocked(byId("garden"), player));
+  assert.ok(!rules.conversationUnlocked(byId("lost-hat"), player));
+  player.completedQuests.push("find-yarn");
+  player.dungeonsCompleted = 1;
+  player.level = 2;
+  player.badges.push("Apprenti Chat");
+  ["garden", "lost-hat", "shining-yarn", "market-rumor"].forEach(function (id) {
+    assert.ok(rules.conversationUnlocked(byId(id), player), id);
+  });
+});
+
+test("the tavern shows heard story chapters and today's daily quests", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  rules.refreshDailyQuests(player, "2026-12-15", data.quests, "profile-a");
+  const ids = function () { return rules.tavernQuests(player, data.quests, data.conversations).map(function (quest) { return quest.id; }); };
+  assert.deepEqual(ids(), player.dailyQuests.ids.slice().sort(function (a, b) {
+    return data.quests.findIndex(function (q) { return q.id === a; }) - data.quests.findIndex(function (q) { return q.id === b; });
+  }));
+  player.heardConversations.push("welcome");
+  assert.equal(ids()[0], "find-yarn");
+  player.completedQuests.push("find-yarn");
+  assert.ok(!ids().includes("find-yarn"), "claimed story quests leave the board");
+});
+
+test("daily quests are stable within a day and renewed the next day", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  assert.ok(rules.refreshDailyQuests(player, "2026-12-15", data.quests, "profile-a"));
+  const first = player.dailyQuests.ids.slice();
+  assert.equal(first.length, 3);
+  assert.equal(new Set(first).size, 3);
+  assert.ok(!rules.refreshDailyQuests(player, "2026-12-15", data.quests, "profile-a"));
+  assert.deepEqual(player.dailyQuests.ids, first);
+  player.activeQuests = [
+    { id: first[0], progress: 0, readyToClaim: false },
+    { id: first[1], progress: 1, readyToClaim: true },
+    { id: "find-yarn", progress: 0, readyToClaim: false }
+  ];
+  player.dailyQuests.claimed.push(first[2]);
+  assert.equal(rules.questStatus(player, data.quests.find(function (q) { return q.id === first[2]; })).id, "done");
+  rules.refreshDailyQuests(player, "2026-12-16", data.quests, "profile-a");
+  assert.deepEqual(player.activeQuests.map(function (active) { return active.id; }), [first[1], "find-yarn"],
+    "unfinished daily quests expire, completed ones stay claimable");
+  assert.deepEqual(player.dailyQuests.claimed, []);
+});
+
+test("table tests unlock in order from 2 to 10", function () {
+  assert.equal(rules.nextTable([]), 2);
+  assert.equal(rules.nextTable([1, 2, 3]), 4);
+  assert.equal(rules.nextTable([2, 4]), 3);
+  assert.equal(rules.nextTable([2, 3, 4, 5, 6, 7, 8, 9, 10]), null);
+});
+
+test("bargaining uses a mastered table, or the table of 2 at first", function () {
+  assert.equal(rules.bargainTable([]), 2);
+  assert.equal(rules.bargainTable([1]), 2);
+  assert.equal(rules.bargainTable([2, 5], function () { return 0.99; }), 5);
+  assert.equal(rules.bargainTable([2, 5], function () { return 0; }), 2);
+});
+
+test("dungeon gold is halved after the first completed dungeon", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  assert.equal(rules.dungeonGold(player, 15), 15);
+  player.dungeonsCompleted = 1;
+  assert.equal(rules.dungeonGold(player, 15), 8);
+  assert.equal(rules.dungeonGold(player, 80), 40);
 });
 
 test("each playable kitten has a provisional cosmetic job cutout", function () {
@@ -413,4 +518,16 @@ test("every sound effect used by the game exists", function () {
     .flatMap(function (match) { return match.slice(1).filter(Boolean); });
   assert.ok(used.length >= 10);
   used.forEach(function (name) { assert.ok(sound.effects.indexOf(name) !== -1, name + " is a known effect"); });
+});
+
+test("profiles saved before the tavern update receive the new fields", function () {
+  const saved = rules.createProfile("profile-a", data.characters[0]);
+  delete saved.player.heardConversations;
+  delete saved.player.dungeonsCompleted;
+  delete saved.player.dailyQuests;
+  saved.lastDungeonCompletedOn = "2026-12-14";
+  const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
+  assert.deepEqual(normalized.player.heardConversations, []);
+  assert.equal(normalized.player.dungeonsCompleted, 1);
+  assert.equal(normalized.player.dailyQuests, null);
 });

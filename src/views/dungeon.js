@@ -56,6 +56,142 @@
     return { icon: room.icon, title: room.name, text: room.description };
   }
 
+  function chooseDialogue(options, seed) {
+    const index = Number.isFinite(seed) ? Math.abs(Math.floor(seed)) % options.length : 0;
+    return options[index];
+  }
+
+  const POKE_LINES = [
+    "Hé, ça chatouille !",
+    "Miaou ! On continue l'exploration ?",
+    "Je suis prêt pour la suite, et toi ?",
+    "Tu crois qu'il reste des souris par ici ?"
+  ];
+
+  function dungeonDialogue(ctx, player, room) {
+    const state = ctx.state;
+    const roomSeed = room.id + state.log.length + ctx.catChatter;
+    if (!state.challenge && !state.winner && player.hp <= player.maxHp * 0.35) {
+      return chooseDialogue([
+        "Je suis un peu fatigué… une potion me ferait du bien.",
+        "Aïe, j'ai besoin de souffler. Regarde dans le sac s'il reste un soin.",
+        "Prudence : encore un combat et je risque le K.-O. !"
+      ], roomSeed);
+    }
+    if (ctx.catTalk) return chooseDialogue(POKE_LINES, roomSeed);
+    if (state.challenge && state.challenge.kind === "combat" && state.combat) {
+      return chooseDialogue([
+        "Attention, " + state.combat.enemy.name + " ! Calcule les dégâts pour riposter.",
+        "Vite, " + state.combat.enemy.name + " approche ! À toi de calculer.",
+        "Concentre-toi : une bonne multiplication peut nous sauver !"
+      ], state.combat.roomId + state.combat.round);
+    }
+    if (state.challenge && state.challenge.kind === "quiz") {
+      return chooseDialogue([
+        "Réponds au calcul de multiplication pour continuer !",
+        "À nous de jouer : combien font ces deux nombres multipliés ?",
+        "Un petit calcul nous ouvrira le passage."
+      ], roomSeed);
+    }
+    if (state.challenge && state.challenge.kind === "quest-pick") {
+      return chooseDialogue([
+        "Choisissons une table à maîtriser.",
+        "Quelle table veux-tu réviser aujourd'hui ?",
+        "Prêt pour une épreuve de multiplication ?"
+      ], roomSeed);
+    }
+    if (state.challenge && state.challenge.kind === "quest-test") {
+      return chooseDialogue([
+        "Une question à la fois : tu peux y arriver !",
+        "Bien joué, continuons l'épreuve !",
+        "Concentre-toi, tu connais cette table."
+      ], state.challenge.index);
+    }
+    if (state.challenge && state.challenge.kind === "shop") {
+      return chooseDialogue([
+        "Réponds au calcul pour réussir ton marchandage.",
+        "Un calcul exact nous fera faire une bonne affaire !",
+        "À toi de jouer pour convaincre le marchand."
+      ], roomSeed);
+    }
+    if (state.winner) return "Nous avons sauvé le royaume ! Quelle aventure !";
+    if (room.kind === "start") {
+      return chooseDialogue([
+        "Prêts à explorer ? Chaque salle nous réserve une surprise !",
+        "En route, l'aventure nous attend derrière cette porte.",
+        "Ouvre l'œil, les souris ont peut-être laissé des indices."
+      ], roomSeed);
+    }
+    if (room.kind === "quiz") return chooseDialogue([
+      "Un défi de multiplication ! À nous de jouer.",
+      "Ce calcul ne nous résistera pas longtemps.",
+      "Réfléchissons bien pour gagner quelques pièces."
+    ], roomSeed);
+    if (room.kind === "yarn") return chooseDialogue(player.visitedRooms.indexOf(room.id) !== -1
+      ? ["La pelote porte-bonheur est à nous ! Continuons l'exploration.", "Notre trouvaille nous portera chance pour la suite !"]
+      : ["Regarde, une pelote porte-bonheur !", "J'ai trouvé une pelote ! Quelle chance !"], roomSeed);
+    if (room.kind === "quest") return chooseDialogue([
+      "Le trésor est peut-être caché derrière cette épreuve.",
+      "Réussissons le défi pour gagner un badge.",
+      "Une table maîtrisée nous rapproche du trésor."
+    ], roomSeed);
+    if (room.kind === "shop") return chooseDialogue([
+      "Faisons une pause à la boutique pour nous équiper.",
+      "Voyons si le marchand a quelque chose d'utile.",
+      "Quelques provisions nous aideraient bien pour la suite."
+    ], roomSeed);
+    if (room.kind === "boss") return state.bossDefeated
+      ? chooseDialogue(["Le Roi des Souris est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
+      : chooseDialogue(["Le Roi des Souris est là ! Aidons le royaume.", "C'est le grand méchant ! Restons courageux.", "À nous deux, Roi des Souris !"], roomSeed);
+    if (room.kind === "victory") return chooseDialogue([
+      "Nous avons retrouvé la sortie ! Le royaume est sauvé.",
+      "Quelle aventure ! Les pelotes sont de retour.",
+      "Bravo, nous avons sauvé le royaume !"
+    ], roomSeed);
+    if (room.kind === "mouse") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
+      ? ["La salle est sûre, nous pouvons continuer.", "Plus de souris ici. En avant !"]
+      : ["Une souris garde cette salle. Restons sur nos gardes !", "Je crois que cette souris cache quelque chose...", "Attention, une souris voleuse nous barre le chemin !"], roomSeed);
+    if (room.kind === "magpie") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
+      ? ["La pie est partie. Les croquettes sont en sécurité !", "Le jardin est tranquille maintenant."]
+      : ["Une pie chapardeuse ! Protégeons les croquettes.", "Cette pie ne nous prendra pas les provisions !", "À nous de protéger le jardin !"], roomSeed);
+    return chooseDialogue([
+      "Nous sommes dans « " + room.name + " ». Explorons les alentours !",
+      "Que peut-on découvrir dans « " + room.name + " » ?",
+      "Cette salle a peut-être un secret à nous révéler."
+    ], roomSeed);
+  }
+
+  // Where each door sits in the room image, as a percentage of its width and height.
+  const DOOR_POSITIONS = { north: [50, 11], east: [91, 50], south: [50, 91], west: [9, 50] };
+  const CAT_SPOT = [30, 68];
+
+  function entryDoor(ctx, player, room) {
+    const previous = ctx.roomById(player.previousRoomId);
+    if (!previous || previous.id === room.id) return null;
+    if (previous.x < room.x) return "west";
+    if (previous.x > room.x) return "east";
+    if (previous.y < room.y) return "north";
+    return "south";
+  }
+
+  function catMood(ctx, player, room) {
+    if (player.hp <= player.maxHp * 0.35) return "tired";
+    const cleared = player.defeatedRooms.indexOf(room.id) !== -1 ||
+      room.kind === "yarn" || room.kind === "victory" || (room.kind === "boss" && ctx.state.bossDefeated);
+    return cleared && ctx.roomAnimation === "enter" ? "happy" : "";
+  }
+
+  // The kitten walks in from the door it used, then idles; touching it makes it talk.
+  function renderRoomCat(ctx, player, room) {
+    const door = ctx.roomAnimation === "enter" ? entryDoor(ctx, player, room) : null;
+    const from = door ? DOOR_POSITIONS[door] : CAT_SPOT;
+    const mood = catMood(ctx, player, room);
+    const classes = ["room-cat", door ? "room-cat--walk-in" : "", mood ? "room-cat--" + mood : "", ctx.catTalk ? "room-cat--poked" : ""].filter(Boolean).join(" ");
+    return `<button class="${classes}" type="button" data-action="talk-cat" style="--from-x:${from[0] - CAT_SPOT[0]}cqw;--from-y:${from[1] - CAT_SPOT[1]}cqw" aria-label="Parler à ${escapeHtml(player.name)}">
+      <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
+    </button>`;
+  }
+
   function roomExits(ctx, room, movableIds) {
     const connected = ctx.rules.connectedRooms(room.id, ctx.rooms);
     return room.doors.map(function (direction) {
@@ -96,9 +232,11 @@
             ${renderWallPatches(room)}
             ${renderRoomObject(room, "room-frame-object")}
           </div>
+          ${renderRoomCat(ctx, player, room)}
           <div class="room-exits" aria-label="Portes de la salle">${roomExits(ctx, room, movableIds)}</div>
         </div>
       </div>
+      <p class="room-speech" aria-live="polite"><strong>${escapeHtml(player.name)}</strong>${escapeHtml(dungeonDialogue(ctx, player, room))}</p>
       <article class="activity-card">
         <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
         <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>

@@ -77,8 +77,105 @@
       unlockedTables: [],
       xp: 0,
       level: 1,
-      rerollUsed: false
+      rerollUsed: false,
+      heardConversations: [],
+      dungeonsCompleted: 0,
+      dailyQuests: null
     };
+  }
+
+  const FIRST_TABLE = 2;
+  const LAST_TABLE = 10;
+
+  // Table tests unlock in order (2, 3, … 10); the table of 1 is revised in class only.
+  function nextTable(unlockedTables) {
+    for (let table = FIRST_TABLE; table <= LAST_TABLE; table += 1) {
+      if (unlockedTables.indexOf(table) === -1) return table;
+    }
+    return null;
+  }
+
+  // Bargaining revises a table the kitten has already mastered.
+  function bargainTable(unlockedTables, random) {
+    const mastered = unlockedTables.filter(function (table) { return table >= FIRST_TABLE; });
+    if (!mastered.length) return FIRST_TABLE;
+    return mastered[rollDie(mastered.length, random) - 1];
+  }
+
+  // Gold found in the dungeon is halved once the kitten has completed it at least once.
+  function dungeonGold(player, amount) {
+    return player.dungeonsCompleted > 0 ? Math.ceil(amount / 2) : amount;
+  }
+
+  function conversationUnlocked(conversation, player) {
+    const unlock = conversation.unlock;
+    if (unlock === "start") return true;
+    if (unlock.quest) return player.completedQuests.indexOf(unlock.quest) !== -1;
+    if (unlock.dungeons) return player.dungeonsCompleted >= unlock.dungeons;
+    if (unlock.level) return (player.level || 1) >= unlock.level;
+    if (unlock.badges) return player.badges.length >= unlock.badges;
+    return false;
+  }
+
+  function hashText(text) {
+    let hash = 2166136261;
+    for (let index = 0; index < text.length; index += 1) {
+      hash ^= text.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  const DAILY_QUEST_COUNT = 3;
+
+  // Same seed, same draw: reloading the game keeps the day's quests.
+  function drawDailyQuests(seed, quests) {
+    const pool = quests.filter(function (quest) { return quest.type === "daily"; }).map(function (quest) { return quest.id; });
+    const drawn = [];
+    for (let attempt = 0; drawn.length < Math.min(DAILY_QUEST_COUNT, pool.length); attempt += 1) {
+      const id = pool[hashText(seed + "#" + attempt) % pool.length];
+      if (drawn.indexOf(id) === -1) drawn.push(id);
+    }
+    return drawn;
+  }
+
+  // On a new day, draw new daily quests and drop yesterday's unfinished ones.
+  // Daily quests already completed stay claimable.
+  function refreshDailyQuests(player, today, quests, seed) {
+    if (player.dailyQuests && player.dailyQuests.date === today) return false;
+    const dailyIds = quests.filter(function (quest) { return quest.type === "daily"; }).map(function (quest) { return quest.id; });
+    player.activeQuests = player.activeQuests.filter(function (active) {
+      return dailyIds.indexOf(active.id) === -1 || active.readyToClaim;
+    });
+    player.dailyQuests = { date: today, ids: drawDailyQuests(seed + ":" + today, quests), claimed: [] };
+    return true;
+  }
+
+  function questStatus(player, quest) {
+    const active = player.activeQuests.find(function (entry) { return entry.id === quest.id; });
+    if (active) return { id: active.readyToClaim ? "ready" : "active", active: active };
+    const done = quest.type === "daily"
+      ? Boolean(player.dailyQuests) && player.dailyQuests.claimed.indexOf(quest.id) !== -1
+      : player.completedQuests.indexOf(quest.id) !== -1;
+    return { id: done ? "done" : "new" };
+  }
+
+  function isQuestRevealed(player, quest, conversations) {
+    if (quest.type === "daily") {
+      return player.activeQuests.some(function (active) { return active.id === quest.id; }) ||
+        Boolean(player.dailyQuests) && player.dailyQuests.ids.indexOf(quest.id) !== -1;
+    }
+    return conversations.some(function (conversation) {
+      return conversation.questId === quest.id && player.heardConversations.indexOf(conversation.id) !== -1;
+    });
+  }
+
+  // Quests shown at the tavern: revealed story chapters not yet claimed, then today's daily quests.
+  function tavernQuests(player, quests, conversations) {
+    return quests.filter(function (quest) {
+      return isQuestRevealed(player, quest, conversations) &&
+        (quest.type === "daily" || questStatus(player, quest).id !== "done");
+    });
   }
 
   function createProfile(profileId, character, label, timedMode) {
@@ -161,10 +258,14 @@
   function normalizePlayer(player, characters) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
+    if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;
+    if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
+      normalized.dailyQuests = null;
+    }
     const character = characters.find(function (entry) { return entry.id === normalized.id; });
     if (character) {
       normalized.image = character.image;
@@ -179,6 +280,7 @@
     if (!saved || saved.version !== SAVE_VERSION || typeof saved.profileId !== "string" || !isValidPlayer(saved.player)) return null;
     if (saved.area !== "village" && saved.area !== "dungeon") return null;
     const normalized = Object.assign({}, saved, { player: normalizePlayer(saved.player, characters) });
+    if (saved.lastDungeonCompletedOn && !saved.player.dungeonsCompleted) normalized.player.dungeonsCompleted = 1;
     normalized.winner = Boolean(normalized.winner);
     normalized.dungeonInProgress = Boolean(normalized.dungeonInProgress);
     if (!Array.isArray(normalized.log)) normalized.log = [];
@@ -220,6 +322,14 @@
     rollEnemyAttack: rollEnemyAttack,
     createPlayer: createPlayer,
     createProfile: createProfile,
+    nextTable: nextTable,
+    bargainTable: bargainTable,
+    dungeonGold: dungeonGold,
+    conversationUnlocked: conversationUnlocked,
+    drawDailyQuests: drawDailyQuests,
+    refreshDailyQuests: refreshDailyQuests,
+    questStatus: questStatus,
+    tavernQuests: tavernQuests,
     startDungeonRun: startDungeonRun,
     localDateKey: localDateKey,
     canEnterDungeon: canEnterDungeon,
