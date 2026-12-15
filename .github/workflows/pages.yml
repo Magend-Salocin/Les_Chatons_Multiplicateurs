@@ -9,6 +9,7 @@ on:
       - 'styles.css'
       - 'src/**'
       - 'assets/**'
+      - 'build/**'
       - 'tests/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
