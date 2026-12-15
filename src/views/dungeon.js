@@ -2,52 +2,39 @@
   "use strict";
 
   const views = root.GameViews = root.GameViews || {};
-  const escapeHtml = views.common.escapeHtml;
+  const common = views.common;
+  const escapeHtml = common.escapeHtml;
   const characterView = views.character;
+  const ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).png";
+  const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "shop", "quest", "boss", "victory"];
   const doorDirections = {
-    north: { x: 0, y: -1, opposite: "south", arrow: "↑", label: "haut" },
-    east: { x: 1, y: 0, opposite: "west", arrow: "→", label: "droite" },
-    south: { x: 0, y: 1, opposite: "north", arrow: "↓", label: "bas" },
-    west: { x: -1, y: 0, opposite: "east", arrow: "←", label: "gauche" }
+    north: { x: 0, y: -1, arrow: "↑", label: "haut" },
+    east: { x: 1, y: 0, arrow: "→", label: "droite" },
+    south: { x: 0, y: 1, arrow: "↓", label: "bas" },
+    west: { x: -1, y: 0, arrow: "←", label: "gauche" }
   };
+  const legend = [
+    { kind: "current", label: "Ta salle" },
+    { kind: "available", label: "Accessible" },
+    { kind: "room", label: "Salle" },
+    { kind: "quiz", label: "Défi" },
+    { kind: "fight", label: "Combat" },
+    { kind: "shop", label: "Boutique" },
+    { kind: "exit", label: "Sortie" }
+  ];
 
-  function roomStyle() {
-    return "background-image:url('assets/visuel/game/donjon/Salle_ (1).png')";
+  function roomTone(room) {
+    if (room.kind === "quiz" || room.kind === "quest") return "quiz";
+    if (room.kind === "mouse" || room.kind === "magpie" || room.kind === "boss") return "fight";
+    if (room.kind === "shop") return "shop";
+    if (room.kind === "victory") return "exit";
+    return "room";
   }
 
-  function renderDoorMarkers(room) {
-    return room.doors.map(function (direction) {
-      const door = doorDirections[direction];
-      return door
-        ? `<span class="room-door-marker room-door-marker--${direction}" aria-hidden="true">${door.arrow}</span>`
-        : "";
-    }).join("");
-  }
-
-  function renderRoom(ctx, room, player, movableIds) {
-    if (!room) return '<div class="room empty" aria-hidden="true"></div>';
-    const state = ctx.state;
-    const occupiedBy = state.players.filter(function (candidate) { return candidate.roomId === room.id; });
-    const isCurrent = player.roomId === room.id;
-    const isLocked = room.kind === "victory" && !state.bossDefeated;
-    const isAvailable = movableIds.indexOf(room.id) !== -1;
-    const visited = player.visitedRooms.indexOf(room.id) !== -1;
-    const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
-    const title = `${room.name}. ${room.description} Portes : ${directions.join(", ")}.`;
-    const status = isLocked ? "🔒" : (isCurrent ? "Ici" : (isAvailable ? "➡️" : (visited ? "✓" : "")));
-    return `
-      <button class="room ${isCurrent ? "current" : ""} ${visited ? "visited" : ""} ${isLocked ? "locked" : ""} ${isAvailable ? "available" : ""}"
-        type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};${roomStyle()}"
-        data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(title)}">
-        ${status ? `<span class="room-status">${status}</span>` : ""}
-        <span class="room-decoration decor-${room.kind}" aria-hidden="true"></span>
-        <span class="room-icon" aria-hidden="true">${room.icon}</span>
-        <span class="room-title">${escapeHtml(room.name)}</span>
-        ${renderDoorMarkers(room)}
-        <span class="room-pawns" aria-label="${occupiedBy.length} chaton${occupiedBy.length > 1 ? "s" : ""} dans la salle">
-          ${occupiedBy.map(function (occupant) { return `<span title="${escapeHtml(occupant.name)}">🐱</span>`; }).join("")}
-        </span>
-      </button>`;
+  function renderRoomObject(room, modifier) {
+    return SPRITE_KINDS.indexOf(room.kind) !== -1
+      ? `<span class="room-sprite decor-${room.kind} ${modifier}" aria-hidden="true"></span>`
+      : `<span class="room-emoji ${modifier}" aria-hidden="true">${room.icon}</span>`;
   }
 
   function roomActivity(ctx, room, player) {
@@ -179,112 +166,118 @@
       const locked = target.kind === "victory" && !ctx.state.bossDefeated;
       const helper = available ? "Tu peux y aller." : locked ? "La sortie est verrouillée." : ctx.state.hasRolled ? "Pas accessible pour ce déplacement." : "Lance le dé pour ouvrir ce passage.";
       return `<button class="room-exit room-exit--${direction} ${available ? "available" : ""} ${locked ? "locked" : ""}" type="button" data-room-id="${target.id}" ${available ? "" : "disabled"} aria-label="Porte vers ${escapeHtml(target.name)}. ${helper}">
-        <span class="room-exit-arrow" aria-hidden="true">${locked ? "🔒" : door.arrow}</span>
-        <span class="room-exit-label" aria-hidden="true">${door.label}</span>
+        <span aria-hidden="true">${locked ? "🔒" : door.arrow}</span>
       </button>`;
     }).join("");
   }
 
-  function renderRoomScene(ctx, player, movableIds) {
+  function renderRoomScreen(ctx, player, movableIds) {
     const room = ctx.roomById(player.roomId);
     if (!room) return "";
     const activity = roomActivity(ctx, room, player);
-    const movementHint = ctx.state.challenge
-      ? "Termine le défi affiché pour continuer ton aventure."
-      : ctx.state.winner
-        ? "Bravo ! Le royaume des Chatons est sauvé."
-        : ctx.state.hasRolled && ctx.state.movementRemaining > 0
-          ? `Il te reste ${ctx.state.movementRemaining} pas. Choisis une porte verte.`
-          : ctx.state.hasRolled
-            ? "Tu as terminé tes déplacements. Tu peux finir ton tour."
-            : "Lance le dé pour découvrir les passages ouverts.";
-    return `
-      <section class="room-screen" aria-labelledby="room-screen-title">
-        <div class="room-screen-heading">
-          <div><p class="eyebrow">${escapeHtml(room.zone || "Donjon dans l'Arbre à Chat")}</p><h2 id="room-screen-title">${escapeHtml(room.name)}</h2></div>
-          <button class="btn btn-small room-plan-button" type="button" data-action="mobile-view" data-view="map">🗺️ Voir le plan</button>
-        </div>
-        <div class="current-room-scene" style="${roomStyle()}" aria-label="Salle carrée : ${escapeHtml(room.name)}">
-          <span class="room-scene-wash" aria-hidden="true"></span>
-          <span class="room-decoration decor-${room.kind}" aria-hidden="true"></span>
-          <span class="room-scene-object" aria-hidden="true">${room.icon}</span>
+    return `<section class="panel-card room-panel" aria-labelledby="room-title">
+      <p class="panel-kicker">${escapeHtml(room.zone || "Donjon dans l'Arbre à Chat")}</p>
+      <div class="room-stage">
+        <h2 class="ribbon ribbon--room" id="room-title">${escapeHtml(room.name)}</h2>
+        <div class="room-frame-wrap">
+          <div class="room-frame ${ctx.roomAnimation === "enter" ? "room-frame--enter" : ""}" style="background-image:url('${ROOM_IMAGE}')" role="img" aria-label="Salle : ${escapeHtml(room.name)}">
+            ${renderRoomObject(room, "room-frame-object")}
+          </div>
           <div class="room-exits" aria-label="Portes de la salle">${roomExits(ctx, room, movableIds)}</div>
         </div>
-        <article class="room-object-card">
-          <span class="room-object-icon" aria-hidden="true">${activity.icon}</span>
-          <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
-        </article>
-        <p class="room-movement-hint">${escapeHtml(movementHint)}</p>
-      </section>`;
+        <button class="plank-button room-plan-button" type="button" data-action="mobile-view" data-view="map">🗺️ Voir le plan</button>
+      </div>
+      <article class="activity-card">
+        <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
+        <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
+      </article>
+      ${characterView.renderTurnActions(ctx, player)}
+    </section>`;
   }
 
-  function renderBoard(ctx, player, movableIds) {
+  function renderMapTile(ctx, room, player, movableIds) {
+    if (!room) return '<span class="map-tile map-tile--empty" aria-hidden="true"></span>';
+    const isCurrent = player.roomId === room.id;
+    const isLocked = room.kind === "victory" && !ctx.state.bossDefeated;
+    const isAvailable = movableIds.indexOf(room.id) !== -1;
+    const visited = player.visitedRooms.indexOf(room.id) !== -1;
+    const others = ctx.state.players.filter(function (candidate) { return candidate.roomId === room.id && candidate.id !== player.id; }).length;
+    const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
+    const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " : visited ? "Déjà visitée. " : "";
+    const label = `${room.name}. ${state}${room.description} Portes : ${directions.join(", ")}.`;
+    return `<button class="map-tile map-tile--${roomTone(room)} ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""} ${visited ? "visited" : ""}"
+      type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"
+      data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
+      ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
+      ${renderRoomObject(room, "map-tile-object")}
+      <span class="map-dot" aria-hidden="true"></span>
+      ${isCurrent ? '<span class="map-pawn" aria-hidden="true">🐱</span>' : others ? `<span class="map-others" aria-hidden="true">🐾${others > 1 ? others : ""}</span>` : ""}
+      ${isLocked ? '<span class="map-lock" aria-hidden="true">🔒</span>' : ""}
+    </button>`;
+  }
+
+  function renderPlan(ctx, player, movableIds) {
     const state = ctx.state;
-    const currentRoom = ctx.roomById(player.roomId);
-    const roomCells = [];
+    const tiles = [];
     for (let y = 0; y < 3; y += 1) {
       for (let x = 0; x < 5; x += 1) {
-        roomCells.push(renderRoom(ctx, ctx.rooms.find(function (room) { return room.x === x && room.y === y; }), player, movableIds));
+        tiles.push(renderMapTile(ctx, ctx.rooms.find(function (room) { return room.x === x && room.y === y; }), player, movableIds));
       }
     }
-    const mapHint = state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
+    const hint = state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
       : state.winner ? "Bravo ! Le royaume est sauvé."
         : state.hasRolled && state.movementRemaining > 0
-          ? `Choisis une salle verte pour avancer (${state.movementRemaining} pas restant${state.movementRemaining === 1 ? "" : "s"}).`
+          ? `Touche une salle verte pour avancer (${state.movementRemaining} pas restant${state.movementRemaining === 1 ? "" : "s"}).`
           : state.hasRolled ? "Tes déplacements sont terminés. Termine ton tour !"
             : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
-              : "Voici tout le donjon. Les portes vertes sont accessibles après le lancer.";
-    return `
-      <section class="board-card" aria-labelledby="board-title">
-        <div class="board-heading">
-          <div><p class="eyebrow">${escapeHtml(currentRoom && currentRoom.zone ? currentRoom.zone : "Donjon dans l'arbre à chat")}</p><h2 id="board-title">Plan du donjon</h2></div>
-          <button class="btn btn-small room-plan-close" type="button" data-action="mobile-view" data-view="room">↩️ Fermer le plan</button>
-          <p class="desktop-map-hint">${state.bossDefeated ? "La sortie est ouverte !" : "Trouve le Roi des Souris"}</p>
-        </div>
-        <p class="mobile-map-hint">${mapHint}</p>
-        <div class="board-grid" aria-label="Carte complète du donjon">${roomCells.join("")}</div>
-        <div class="map-legend" aria-label="Légende">
-          <span class="legend-chip">📍 Ta salle</span><span class="legend-chip">🟢 Accessible</span>
-          <span class="legend-chip">📚 Défi</span><span class="legend-chip">⚔️ Combat</span>
-          <span class="legend-chip">🛍️ Boutique</span><span class="legend-chip">🏆 Sortie</span>
-        </div>
-      </section>`;
+              : "Lance le dé depuis la salle pour ouvrir des passages.";
+    return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
+      <div class="plan-heading">
+        <h2 id="plan-title">Plan du donjon</h2>
+        <button class="pill-button" type="button" data-action="mobile-view" data-view="room">Fermer le plan</button>
+      </div>
+      <p class="plan-hint">${hint}</p>
+      <div class="plan-grid" aria-label="Carte complète du donjon">${tiles.join("")}</div>
+      <ul class="plan-legend" aria-label="Légende">${legend.map(function (entry) {
+        return `<li><span class="legend-dot legend-dot--${entry.kind}" aria-hidden="true"></span>${entry.label}</li>`;
+      }).join("")}</ul>
+    </section>`;
+  }
+
+  function renderDungeonContent(ctx, player, movableIds) {
+    if (ctx.mobileView === "map") return renderPlan(ctx, player, movableIds);
+    if (ctx.mobileView === "cat") return `${characterView.renderCatSheet(ctx, player)}<div class="panel-card">${characterView.renderTurnActions(ctx, player)}</div>`;
+    if (ctx.mobileView === "team") return characterView.renderTeam(ctx);
+    if (ctx.mobileView === "items") return `${characterView.renderBag(ctx, player)}<div class="panel-card">${characterView.renderTurnActions(ctx, player)}</div>`;
+    if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
+    return renderRoomScreen(ctx, player, movableIds);
   }
 
   views.dungeon = function (ctx) {
     const player = ctx.currentPlayer();
+    const room = ctx.roomById(player.roomId);
     const movableIds = !ctx.state.challenge && !ctx.state.winner && ctx.state.hasRolled && ctx.state.movementRemaining > 0
       ? ctx.rules.accessibleRooms(player, ctx.state, ctx.rooms)
       : [];
-    return `
-      <div class="game-layout" data-mobile-view="${ctx.mobileView}">
-        ${ctx.common.renderCharacterDialogue(player, dungeonDialogue(ctx, player, ctx.roomById(player.roomId)), ctx.roomAnimation === "enter" ? "dungeon-dialogue--enter" : "")}
-        ${renderBoard(ctx, player, movableIds)}
-        ${renderRoomScene(ctx, player, movableIds)}
-        <aside class="sidebar">
-          ${characterView.renderCharacterCard(ctx, player)}
-          ${characterView.renderTeam(ctx)}
-          ${characterView.renderInventory(ctx, player)}
-          ${characterView.renderJournal(ctx)}
-        </aside>
+    const showGuide = ctx.mobileView === "room" || ctx.mobileView === "map";
+    const guide = showGuide
+      ? `<section class="scene scene--dungeon scene--compact" aria-label="${escapeHtml(player.name)} parle">
+          <div class="scene-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          ${common.renderSpeech(player.jobImage || player.image, "", dungeonDialogue(ctx, player, room), ctx.roomAnimation === "enter" ? "speech--enter" : "")}
+        </section>`
+      : "";
+    const tabs = [
+      { id: "room", label: "Salle", icon: "🚪" },
+      { id: "map", label: "Plan", icon: "🗺️" },
+      { id: "cat", label: "Chaton", icon: "🐱" },
+      { id: "team", label: "Équipe", icon: "👥" },
+      { id: "items", label: "Sac", icon: "🎒" },
+      { id: "journal", label: "Journal", icon: "📖" }
+    ];
+    return `<div class="screen dungeon-view" data-mobile-view="${ctx.mobileView}">
+        ${guide}
+        ${renderDungeonContent(ctx, player, movableIds)}
       </div>
-      <div class="mobile-bottom-menu">
-        ${characterView.renderMobileDock(ctx, player)}
-        <nav class="mobile-nav" aria-label="Pages de la partie">
-          ${[
-            { id: "room", label: "Salle", icon: "🚪" },
-            { id: "map", label: "Plan", icon: "🗺️" },
-            { id: "cat", label: "Chaton", icon: "🐱" },
-            { id: "team", label: "Équipe", icon: "👥" },
-            { id: "items", label: "Sac", icon: "🎒" },
-            { id: "journal", label: "Journal", icon: "📜" }
-          ].map(function (tab) {
-            const active = ctx.mobileView === tab.id;
-            return `<button class="mobile-nav-button ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}">
-              <span aria-hidden="true">${tab.icon}</span><small>${tab.label}</small>
-            </button>`;
-          }).join("")}
-        </nav>
-      </div>`;
+      ${common.renderBottomNav(tabs, ctx.mobileView, "Pages du donjon")}`;
   };
 })(window);

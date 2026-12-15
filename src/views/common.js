@@ -9,30 +9,78 @@
     });
   }
 
-  function renderGameHeader(ctx, title, mobileTitle) {
+  const catLogo = `<svg class="cat-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path d="M9 7 L24 19 H40 L55 7 L57 34 C57 50 46 59 32 59 C18 59 7 50 7 34 Z" fill="#f6a43c" stroke="#6b3d16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 14 L21 21 L14 25 Z M51 14 L43 21 L50 25 Z" fill="#ffc9a6"/>
+    <path d="M28 23 L30 29 M32 22 V29 M36 23 L34 29" stroke="#cf7020" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="22" cy="36" r="3.6" fill="#3a2414"/><circle cx="42" cy="36" r="3.6" fill="#3a2414"/>
+    <circle cx="17" cy="43" r="3" fill="#ff9d86" opacity=".7"/><circle cx="47" cy="43" r="3" fill="#ff9d86" opacity=".7"/>
+    <path d="M29 42 H35 L32 45 Z" fill="#e2736e"/>
+    <path d="M32 45 C30 49 26 49 25 47 M32 45 C34 49 38 49 39 47" stroke="#3a2414" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+
+  function coin() {
+    return '<span class="coin" aria-hidden="true"></span>';
+  }
+
+  function renderGameHeader(ctx) {
     const player = ctx.currentPlayer();
-    const navigationButton = ctx.state.area === "dungeon"
-      ? `<button class="btn btn-small" type="button" data-action="return-village" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🏡 Retour au village</button>`
-      : `<button class="btn btn-small btn-primary" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.state.winner ? "disabled" : ""}>🗺️ Partir au donjon</button>`;
+    const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
+    const inDungeon = ctx.state.area === "dungeon";
+    const travelButton = inDungeon
+      ? `<button class="menu-item" type="button" data-action="return-village" ${locked}>🏡 Retour au village</button>`
+      : `<button class="menu-item" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`;
+    const journalButton = inDungeon
+      ? ""
+      : '<button class="menu-item" type="button" data-action="mobile-view" data-view="journal">📖 Journal</button>';
     return `
-      <div class="game-header">
-        <div class="game-header-copy">
-          <p class="eyebrow">Une aventure éducative</p>
-          <h1><span class="desktop-game-title">${title}</span><span class="mobile-game-title">${mobileTitle}</span></h1>
-          <div class="game-status-strip" aria-label="Statistiques du joueur">
-            <span class="game-stat" aria-label="${player.gold} pièces d'or">💰 ${player.gold}</span>
-            <span class="game-stat" aria-label="${player.hp} points de vie sur ${player.maxHp}">❤️ ${player.hp}/${player.maxHp}</span>
+      <header class="game-header">
+        <div class="game-brand">${catLogo}<span class="sr-only">Les Chatons Multiplicateurs</span></div>
+        <div class="game-stats" aria-label="Statistiques de ${escapeHtml(player.name || "ton chaton")}">
+          <span class="stat-pill" aria-label="${player.gold} pièces d'or">${coin()}<b>${player.gold}</b></span>
+          <span class="stat-pill" aria-label="${player.hp} points de vie sur ${player.maxHp}"><span class="heart" aria-hidden="true">❤️</span><b>${player.hp}/${player.maxHp}</b></span>
+        </div>
+        <div class="game-menu">
+          <button class="menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}" aria-label="Menu de la partie"><span></span><span></span><span></span></button>
+          <div class="menu-panel ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu">
+            ${travelButton}
+            ${journalButton}
+            <button class="menu-item" type="button" data-action="open-settings" aria-haspopup="dialog">⚙️ Paramètres</button>
+            <button class="menu-item menu-item--danger" type="button" data-action="new-game">✨ Nouvelle partie</button>
+            <a class="menu-item" href="a-propos.html">ℹ️ À propos</a>
           </div>
         </div>
-        <div class="game-actions">
-          <button class="btn btn-small mobile-menu-toggle" type="button" data-action="mobile-menu" aria-controls="game-action-menu" aria-expanded="${ctx.mobileMenuOpen}">☰ Menu</button>
-          <div class="game-action-menu ${ctx.mobileMenuOpen ? "is-open" : ""}" id="game-action-menu" aria-label="Menu de la partie">
-            ${navigationButton}
-            <button class="btn btn-small" type="button" data-action="open-settings" aria-haspopup="dialog">⚙️ Paramètres</button>
-            <button class="btn btn-small btn-red" type="button" data-action="new-game">Nouvelle partie</button>
-          </div>
-        </div>
-      </div>`;
+      </header>`;
+  }
+
+  function renderRibbon(title, options) {
+    const settings = options || {};
+    const back = settings.back
+      ? `<button class="round-back" type="button" data-action="${settings.back.action}"${settings.back.view ? ` data-view="${settings.back.view}"` : ""} aria-label="${escapeHtml(settings.back.label)}">←</button>`
+      : "";
+    return `<div class="ribbon-bar ${settings.align === "start" ? "ribbon-bar--start" : ""}">
+      ${back}
+      <h1 class="ribbon"${settings.id ? ` id="${settings.id}"` : ""}>${settings.icon ? `<span class="ribbon-icon" aria-hidden="true">${settings.icon}</span>` : ""}<span>${escapeHtml(title)}</span></h1>
+    </div>`;
+  }
+
+  function renderSpeech(portrait, bubbleTitle, bubbleText, modifier) {
+    return `<div class="speech${modifier ? " " + modifier : ""}">
+      <img class="speech-character" src="${escapeHtml(portrait)}" alt="" fetchpriority="high">
+      <p class="speech-bubble">${bubbleTitle ? `<strong>${escapeHtml(bubbleTitle)}</strong>` : ""}<span>${escapeHtml(bubbleText)}</span></p>
+    </div>`;
+  }
+
+  function renderBottomNav(tabs, activeId, label) {
+    return `<nav class="bottom-nav" aria-label="${escapeHtml(label)}" style="--tab-count:${tabs.length}">
+      ${tabs.map(function (tab) {
+        const active = tab.id === activeId;
+        const badge = tab.badge ? `<i class="nav-badge" aria-hidden="true">${tab.badge}</i>` : "";
+        return `<button class="nav-tab ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}"${tab.ariaLabel ? ` aria-label="${escapeHtml(tab.ariaLabel)}"` : ""}>
+          <span class="nav-icon" aria-hidden="true">${tab.icon}${badge}</span><span class="nav-label">${tab.label}</span>
+        </button>`;
+      }).join("")}
+    </nav>`;
   }
 
   function renderSettingToggle(icon, label, action, enabled) {
@@ -47,15 +95,17 @@
     return `
       <div class="modal-backdrop" role="presentation">
         <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-          <button class="settings-gear" type="button" data-action="close-settings" aria-label="Fermer les paramètres">⚙️</button>
-          <h2 class="settings-title" id="settings-title">Paramètres</h2>
+          <div class="settings-heading">
+            <span class="settings-gear" aria-hidden="true">⚙️</span>
+            <h2 class="settings-title" id="settings-title">Paramètres</h2>
+          </div>
           <div class="settings-list">
             ${renderSettingToggle("🎵", "Musique", "toggle-music", ctx.musicEnabled)}
             ${renderSettingToggle("🔊", "Sons", "toggle-effects", ctx.effectsEnabled)}
           </div>
           <div class="settings-actions">
             <button class="btn btn-blue" type="button" data-action="save">💾 Exporter</button>
-            <button class="btn btn-danger" type="button" data-action="close-settings" autofocus>↩ Fermer</button>
+            <button class="btn btn-red" type="button" data-action="close-settings" autofocus>↩ Fermer</button>
           </div>
         </section>
       </div>`;
@@ -65,10 +115,10 @@
     return `
       <div class="modal-backdrop" role="presentation">
         <section class="modal-card ${wide ? "wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <div class="modal-top">
-            <div><p class="eyebrow">À toi de jouer, ${escapeHtml(ctx.currentPlayer().name)}</p><h2 id="modal-title">${title}</h2><p>${description}</p></div>
-            ${closeable === false ? "" : '<button class="close-button" type="button" data-action="close-modal" aria-label="Fermer le défi">×</button>'}
-          </div>
+          ${closeable === false ? "" : '<button class="close-button" type="button" data-action="close-modal" aria-label="Fermer le défi">×</button>'}
+          <p class="modal-eyebrow">À toi de jouer, ${escapeHtml(ctx.currentPlayer().name)}</p>
+          <h2 class="modal-title" id="modal-title">${title}</h2>
+          ${description ? `<p class="modal-description">${description}</p>` : ""}
           ${body}
         </section>
       </div>`;
@@ -76,20 +126,12 @@
 
   function renderAnswerForm(question, actionLabel) {
     return `
-      <div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p><p class="question-label">Écris le résultat de la multiplication</p></div>
+      <div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p></div>
       <form class="answer-form" data-answer-form>
         <label class="sr-only" for="math-answer">Ta réponse</label>
-        <input class="input" id="math-answer" name="answer" type="number" inputmode="numeric" step="1" autocomplete="off" required autofocus>
-        <button class="btn btn-primary" type="submit">${actionLabel}</button>
+        <input class="input answer-input" id="math-answer" name="answer" type="number" inputmode="numeric" step="1" autocomplete="off" required autofocus>
+        <button class="btn btn-orange" type="submit">${actionLabel}</button>
       </form>`;
-  }
-
-  function renderCharacterDialogue(player, message, modifier) {
-    const characterImage = player.jobImage || player.image;
-    return `<aside class="dungeon-dialogue${modifier ? " " + modifier : ""}" aria-label="Dialogue de ${escapeHtml(player.name)}">
-      <img class="dungeon-dialogue-avatar" src="${escapeHtml(characterImage)}" alt="">
-      <p class="dungeon-dialogue-bubble"><strong>${escapeHtml(player.name)}</strong><span>${escapeHtml(message)}</span></p>
-    </aside>`;
   }
 
   function renderCountdown(challenge) {
@@ -103,28 +145,56 @@
     </div>`;
   }
 
-  function renderWinner(ctx) {
-    const winner = ctx.state.players.find(function (player) { return player.id === ctx.state.winner; });
+  function renderCelebration(options) {
     return `
-      <div class="modal-backdrop">
-        <section class="modal-card winner-card" role="dialog" aria-modal="true" aria-labelledby="winner-title">
-          <div class="winner-icon" aria-hidden="true">🏆</div>
-          <p class="eyebrow">Le royaume est sauvé</p>
-          <h2 id="winner-title">${escapeHtml(winner.name)} a retrouvé la sortie !</h2>
-          <p>Le Roi des Souris est vaincu et les pelotes sont de retour. Bravo à toute l'équipe !</p>
-          <button class="btn btn-primary" type="button" data-action="continue-adventure">Continuer l'aventure</button>
+      <div class="modal-backdrop" role="presentation">
+        <section class="celebration" role="dialog" aria-modal="true" aria-labelledby="${options.titleId}">
+          <h2 class="celebration-ribbon" id="${options.titleId}">${escapeHtml(options.title)}</h2>
+          <div class="celebration-burst" aria-hidden="true"><span>${options.icon}</span></div>
+          ${options.amount ? `<p class="celebration-amount">${coin()}+${options.amount} pièces</p>` : ""}
+          ${options.text ? `<p class="celebration-text">${escapeHtml(options.text)}</p>` : ""}
+          <button class="btn btn-green btn-large" type="button" data-action="${options.action}" autofocus>${escapeHtml(options.buttonLabel)}</button>
         </section>
       </div>`;
   }
 
+  function renderWinner(ctx) {
+    const winner = ctx.state.players.find(function (player) { return player.id === ctx.state.winner; });
+    return renderCelebration({
+      titleId: "winner-title",
+      title: "Le royaume est sauvé !",
+      icon: "🏆",
+      text: winner.name + " a retrouvé la sortie. Le Roi des Souris est vaincu et les pelotes sont de retour !",
+      buttonLabel: "Continuer l'aventure",
+      action: "continue-adventure"
+    });
+  }
+
+  function renderQuestReward(reward) {
+    return renderCelebration({
+      titleId: "quest-reward-title",
+      title: "Quête terminée !",
+      icon: reward.icon,
+      amount: reward.reward,
+      text: reward.name,
+      buttonLabel: "Super !",
+      action: "close-quest-reward"
+    });
+  }
+
   views.common = {
     escapeHtml: escapeHtml,
+    coin: coin,
+    catLogo: catLogo,
     renderGameHeader: renderGameHeader,
+    renderRibbon: renderRibbon,
+    renderSpeech: renderSpeech,
+    renderBottomNav: renderBottomNav,
     modalFrame: modalFrame,
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,
-    renderCharacterDialogue: renderCharacterDialogue,
     renderCountdown: renderCountdown,
-    renderWinner: renderWinner
+    renderWinner: renderWinner,
+    renderQuestReward: renderQuestReward
   };
 })(window);

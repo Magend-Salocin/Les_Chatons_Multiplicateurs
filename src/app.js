@@ -10,9 +10,13 @@
   const setup = { count: 1, characters: characters.slice(0, 4), view: "setup" };
   let state = null;
   let timerInterval = null;
-  let mobileView = "map";
+  let mobileView = "village";
   let mobileMenuOpen = false;
   let settingsOpen = false;
+  let questDetailId = null;
+  let questReward = null;
+  let selectedItemId = null;
+  let selectedShopItemId = null;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -82,6 +86,7 @@
     player.gold += quest.reward;
     player.activeQuests = player.activeQuests.filter(function (entry) { return entry.id !== questId; });
     player.completedQuests.push(questId);
+    questReward = { name: quest.name, icon: quest.icon, reward: quest.reward };
     logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces.");
     announce("Récompense récupérée : " + quest.reward + " pièces !");
     render();
@@ -173,13 +178,25 @@
       turnNumber: 1,
       timedMode: document.getElementById("timed-mode").checked
     };
-    mobileView = "map";
-    mobileMenuOpen = false;
+    resetInterface("village");
     setup.view = "game";
     persist();
     render();
     window.scrollTo(0, 0);
     announce("La partie commence au village avec " + state.players[0].name + ".");
+  }
+
+  function resetInterface(view) {
+    mobileView = view;
+    mobileMenuOpen = false;
+    questDetailId = null;
+    questReward = null;
+    selectedItemId = null;
+    selectedShopItemId = null;
+  }
+
+  function initialView() {
+    return state.area === "dungeon" ? "room" : "village";
   }
 
   function currentPlayer() {
@@ -253,6 +270,10 @@
       mobileView: mobileView,
       mobileMenuOpen: mobileMenuOpen,
       settingsOpen: settingsOpen,
+      questDetailId: questDetailId,
+      questReward: questReward,
+      selectedItemId: selectedItemId,
+      selectedShopItemId: selectedShopItemId,
       hasSavedGame: setup.view === "setup" && Boolean(loadSavedGame()),
       currentPlayer: currentPlayer,
       roomById: roomById,
@@ -275,7 +296,7 @@
     if (challengeKind === "combat") return "combat";
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
     if (state.area === "dungeon") return "donjon";
-    if (state.villageLocation === "market" || state.villageLocation === "shop") return "boutique";
+    if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
     return "village";
   }
 
@@ -287,7 +308,6 @@
       state.combatResult = null;
     }
     if (state && state.roomAnimation) state.roomAnimation = null;
-    app.classList.toggle("village-mode", Boolean(state && state.area === "village"));
     persist();
     syncTimer();
     const focusTarget = app.querySelector('[autofocus]');
@@ -408,8 +428,7 @@
     state.area = "village";
     state.villageLocation = "square";
     state.villageShopId = null;
-    mobileView = "map";
-    mobileMenuOpen = false;
+    resetInterface("village");
     logMessage("Le donjon est terminé. L'équipe retourne au village pour la suite de l'aventure.");
     persist();
     render();
@@ -671,8 +690,7 @@
         const saved = loadSavedGame();
         if (saved) {
           state = saved;
-          mobileView = state.area === "dungeon" ? "room" : state.villageLocation === "tavern" ? "quests" : "map";
-          mobileMenuOpen = false;
+          resetInterface(initialView());
           setup.view = "game";
           render();
           window.scrollTo(0, 0);
@@ -695,19 +713,38 @@
         render();
       } else if (action === "mobile-view") {
         mobileView = actionButton.dataset.view;
-        if (state && state.area === "village") {
-          state.villageLocation = mobileView === "quests" ? "tavern" : "square";
+        questDetailId = null;
+        if (state && state.area === "village" && mobileView === "village") {
+          state.villageLocation = "square";
           state.villageShopId = null;
         }
         mobileMenuOpen = false;
         render();
         window.scrollTo(0, 0);
+      } else if (action === "quest-detail") {
+        if (state.area === "village" && quests.some(function (quest) { return quest.id === actionButton.dataset.questId; })) {
+          questDetailId = actionButton.dataset.questId;
+          mobileMenuOpen = false;
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "quest-detail-close") {
+        questDetailId = null;
+        render();
+      } else if (action === "close-quest-reward") {
+        questReward = null;
+        render();
+      } else if (action === "select-item") {
+        selectedItemId = actionButton.dataset.item;
+        render();
+      } else if (action === "select-shop-item") {
+        selectedShopItemId = actionButton.dataset.itemId;
+        render();
       } else if (action === "enter-dungeon") {
         if (!state.challenge && !state.winner) {
           state.area = "dungeon";
           state.villageLocation = "square";
-          mobileView = "room";
-          mobileMenuOpen = false;
+          resetInterface("room");
           logMessage(currentPlayer().name + " part explorer le donjon.");
           render();
           window.scrollTo(0, 0);
@@ -717,8 +754,7 @@
         if (state.area === "dungeon" && !state.challenge && !state.winner) {
           state.area = "village";
           state.villageLocation = "square";
-          mobileView = "map";
-          mobileMenuOpen = false;
+          resetInterface("village");
           logMessage(currentPlayer().name + " retourne au village. Sa progression est conservée.");
           render();
           window.scrollTo(0, 0);
@@ -728,21 +764,21 @@
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "market";
           state.villageShopId = null;
-          mobileView = "map";
+          resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-tavern") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "tavern";
-          mobileView = "quests";
+          resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-classroom") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "classroom";
-          mobileView = "map";
+          resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
@@ -750,7 +786,7 @@
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "square";
           state.villageShopId = null;
-          mobileView = "map";
+          resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
@@ -765,7 +801,7 @@
           render();
         }
       } else if (action === "accept-quest") {
-        if (state.area === "village" && state.villageLocation === "tavern" && !state.challenge) {
+        if (state.area === "village" && !state.challenge && !state.winner) {
           acceptQuest(actionButton.dataset.questId);
         }
       } else if (action === "claim-quest") {
@@ -786,8 +822,7 @@
         if (window.confirm("Commencer une nouvelle partie ? La sauvegarde actuelle sera remplacée.")) {
           window.localStorage.removeItem(SAVE_KEY);
           state = null;
-          mobileView = "map";
-          mobileMenuOpen = false;
+          resetInterface("village");
           settingsOpen = false;
           setup.view = "setup";
           render();
@@ -811,6 +846,7 @@
       if (!shops.some(function (shop) { return shop.id === shopButton.dataset.shopId; })) return;
       state.villageShopId = shopButton.dataset.shopId;
       state.villageLocation = "shop";
+      selectedShopItemId = null;
       render();
       window.scrollTo(0, 0);
       return;
@@ -848,9 +884,6 @@
       setup.characters[slot] = character;
       const preview = app.querySelector("#player-name-" + slot);
       if (preview && !preview.value) preview.placeholder = character.name;
-      const image = event.target.closest(".player-config").querySelector("img");
-      image.src = character.image;
-      image.alt = character.name;
       const jobImage = event.target.closest(".player-config").querySelector("[data-job-image]");
       if (jobImage) {
         jobImage.src = character.jobImage;
@@ -863,19 +896,36 @@
     }
   }
 
+  function pokeCharacter(event) {
+    const character = event.target.closest(".speech-character, .team-hero-cat");
+    if (!character) return;
+    character.classList.remove("is-poked");
+    void character.offsetWidth;
+    character.classList.add("is-poked");
+    character.addEventListener("animationend", function () { character.classList.remove("is-poked"); }, { once: true });
+  }
+
   app.addEventListener("click", handleClick);
+  app.addEventListener("click", pokeCharacter);
   app.addEventListener("submit", handleSubmit);
   app.addEventListener("change", handleChange);
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && settingsOpen) {
+    if (event.key !== "Escape") return;
+    if (settingsOpen) {
       settingsOpen = false;
+      render();
+    } else if (questReward) {
+      questReward = null;
+      render();
+    } else if (mobileMenuOpen) {
+      mobileMenuOpen = false;
       render();
     }
   });
   state = loadSavedGame();
   if (state) {
     setup.view = "game";
-    mobileView = state.area === "dungeon" ? "room" : state.villageLocation === "tavern" ? "quests" : "map";
+    mobileView = initialView();
   }
   render();
 })();

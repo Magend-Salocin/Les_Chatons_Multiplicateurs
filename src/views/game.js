@@ -21,27 +21,17 @@
   views.game = function (ctx) {
     if (ctx.setup.view === "setup" || !ctx.state) return views.setup(ctx);
     const player = ctx.currentPlayer();
-    const currentRoom = ctx.roomById(player.roomId);
-    const currentZone = currentRoom && currentRoom.zone;
-    const villageLocation = ctx.state.villageLocation || "square";
-    const currentShop = ctx.shops.find(function (shop) { return shop.id === ctx.state.villageShopId; });
-    const villageTitles = {
-      square: ["Village des Chatons", "Village"],
-      market: ["Le marché du village", "Marchands"],
-      shop: [currentShop ? currentShop.name : "Boutique du village", "Boutique"],
-      tavern: [ctx.tavern.name, "Taverne"],
-      classroom: [ctx.classroom.name, "Classe"]
-    };
-    const villageTitle = villageTitles[villageLocation] || villageTitles.square;
-    const header = ctx.common.renderGameHeader(
-      ctx,
-      ctx.state.area === "village" ? villageTitle[0] : currentZone || "Donjon dans l'Arbre à Chat",
-      ctx.state.area === "village" ? villageTitle[1] : currentZone ? "Jardin" : "Donjon"
-    );
     const main = ctx.state.area === "village"
       ? views.village(ctx, player)
       : views.dungeon(ctx);
     const combatResult = ctx.combatAnimation === "victory" ? views.combat.renderVictory(ctx) : "";
-    return `${header}${main}${renderChallenge(ctx)}${combatResult}${ctx.state.winner ? ctx.common.renderWinner(ctx) : ""}${ctx.settingsOpen ? ctx.common.renderSettings(ctx) : ""}`;
+    const overlays = [
+      renderChallenge(ctx),
+      combatResult,
+      ctx.state.winner ? ctx.common.renderWinner(ctx) : "",
+      ctx.questReward && !ctx.state.winner ? ctx.common.renderQuestReward(ctx.questReward) : "",
+      ctx.settingsOpen ? ctx.common.renderSettings(ctx) : ""
+    ].join("");
+    return `${ctx.common.renderGameHeader(ctx)}${main}${overlays}`;
   };
 })(window);

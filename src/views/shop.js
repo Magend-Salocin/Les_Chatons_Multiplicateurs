@@ -2,57 +2,71 @@
   "use strict";
 
   const views = root.GameViews = root.GameViews || {};
-  const escapeHtml = views.common.escapeHtml;
+  const common = views.common;
+  const escapeHtml = common.escapeHtml;
+
+  function itemPrice(ctx, player, item) {
+    return Math.floor(item.price * (1 - ctx.playerDiscount(player)));
+  }
+
+  function shopItems(ctx, shop) {
+    return ctx.items.filter(function (item) { return shop.itemIds.indexOf(item.id) !== -1; });
+  }
 
   function renderVillageShopPicker(ctx) {
-    return `<nav class="merchant-grid" aria-label="Boutiques du village">${ctx.shops.map(function (shop) {
-      return `<button class="merchant-card merchant-${shop.id}" type="button" data-shop-id="${shop.id}">
-        <span class="merchant-card-art" data-art-slot="merchant-${shop.id}" aria-hidden="true">${shop.icon}</span>
-        <span class="merchant-card-copy"><strong>${escapeHtml(shop.name)}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
-        <span class="merchant-arrow" aria-hidden="true">›</span>
+    return `<nav class="merchant-list" aria-label="Boutiques du village">${ctx.shops.map(function (shop) {
+      return `<button class="place-card merchant-card merchant-${shop.id}" type="button" data-shop-id="${shop.id}">
+        <span class="place-art" data-art-slot="merchant-${shop.id}" aria-hidden="true"><span>${shop.icon}</span></span>
+        <span class="place-copy"><strong>${escapeHtml(shop.name)}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
+        <span class="chevron-button" aria-hidden="true">›</span>
       </button>`;
     }).join("")}</nav>`;
   }
 
   function renderShopPicker(ctx) {
-    return views.common.modalFrame(ctx, "Les marchands du village", "Choisis une boutique pour voir ses objets et leurs prix.", renderVillageShopPicker(ctx), true);
+    return common.modalFrame(ctx, "Les marchands du village", "Choisis une boutique pour voir ses objets et leurs prix.", renderVillageShopPicker(ctx), true);
   }
 
   function renderVillageShop(ctx, shop) {
     const player = ctx.currentPlayer();
-    const shopItems = ctx.items.filter(function (item) { return shop.itemIds.indexOf(item.id) !== -1; });
-    return `
-      <div class="village-shop-items">
-        <div class="village-section-heading"><div><p class="eyebrow">À vendre aujourd'hui</p><h2>Qu'est-ce qui te ferait plaisir ?</h2></div><span class="village-wallet">💰 ${player.gold}</span></div>
-        <div class="shop-grid">${shopItems.map(function (item) {
-          const price = Math.floor(item.price * (1 - ctx.playerDiscount(player)));
-          return `<button class="shop-item" type="button" data-shop-item="${item.id}" ${player.gold < price ? "disabled" : ""}>
-            <span class="shop-icon">${item.icon}</span><strong>${escapeHtml(item.name)} · ${price} 💰</strong><span>${escapeHtml(item.description)}</span>
-          </button>`;
-        }).join("")}</div>
-        <p class="hint">Tu as ${player.gold} pièces. Réussis le petit calcul pour marchander ; les objets de soin s'utilisent depuis ta fiche de chaton.</p>
-      </div>`;
+    const items = shopItems(ctx, shop);
+    const selected = items.find(function (item) { return item.id === ctx.selectedShopItemId; }) || items[0];
+    const selectedPrice = selected ? itemPrice(ctx, player, selected) : 0;
+    return `<section class="panel-card shop-panel" aria-labelledby="shop-items-title">
+      <h2 class="sr-only" id="shop-items-title">Objets à vendre</h2>
+      <div class="shop-list">${items.map(function (item) {
+        const price = itemPrice(ctx, player, item);
+        const active = selected && item.id === selected.id;
+        return `<button class="shop-row ${active ? "active" : ""}" type="button" data-action="select-shop-item" data-item-id="${item.id}" aria-pressed="${active}">
+          <span class="shop-row-icon" aria-hidden="true">${item.icon}</span>
+          <span class="shop-row-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description)}</small></span>
+          <span class="price-tag ${player.gold < price ? "is-too-expensive" : ""}">${common.coin()}${price}</span>
+        </button>`;
+      }).join("")}</div>
+      ${selected ? `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>` : ""}
+      <p class="hint">Réussis le petit calcul pour payer le prix affiché. En cas d'erreur, le marchand ajoute un supplément.</p>
+    </section>`;
   }
 
   views.shop = function (ctx, challenge) {
+    const player = ctx.currentPlayer();
     if (!challenge.itemId) {
-      const player = ctx.currentPlayer();
       const shop = ctx.shops.find(function (entry) { return entry.id === challenge.shopId; }) || ctx.shops[0];
       if (!shop) return "";
-      const shopItems = ctx.items.filter(function (item) { return shop.itemIds.indexOf(item.id) !== -1; });
       const body = `
-        <button class="btn btn-small shop-back" type="button" data-action="shop-back">← Tous les marchands</button>
-        <p class="shop-merchant-name">${shop.icon} ${escapeHtml(shop.merchant)} vous accueille !</p>
-        <div class="shop-grid">${shopItems.map(function (item) {
-          const price = Math.floor(item.price * (1 - ctx.playerDiscount(player)));
-          return `<button class="shop-item" type="button" data-shop-item="${item.id}" ${player.gold < price ? "disabled" : ""}>
-            <span class="shop-icon">${item.icon}</span><strong>${escapeHtml(item.name)} · ${price} 💰</strong><span>${escapeHtml(item.description)}</span>
+        <div class="shop-list">${shopItems(ctx, shop).map(function (item) {
+          const price = itemPrice(ctx, player, item);
+          return `<button class="shop-row" type="button" data-shop-item="${item.id}" ${player.gold < price ? "disabled" : ""}>
+            <span class="shop-row-icon" aria-hidden="true">${item.icon}</span>
+            <span class="shop-row-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description)}</small></span>
+            <span class="price-tag">${common.coin()}${price}</span>
           </button>`;
-        }).join("")}</div><p class="hint">Tu as ${player.gold} pièces. Les objets de soin s'utilisent depuis ta fiche de chaton.</p>`;
-      return views.common.modalFrame(ctx, shop.name, "Réussis le marchandage pour payer le prix affiché. En cas d'erreur, un supplément de 1d6 × le prix est ajouté.", body, true);
+        }).join("")}</div>
+        <p class="hint">Tu as ${player.gold} pièces. Les objets de soin s'utilisent depuis ton sac.</p>`;
+      return common.modalFrame(ctx, escapeHtml(shop.name), "Dépense tes pièces pour acheter des objets utiles !", body, false);
     }
     const item = ctx.items.find(function (entry) { return entry.id === challenge.itemId; });
-    return views.common.modalFrame(ctx, "Marchandage : " + escapeHtml(item.name), `Prix fixe : ${challenge.price} pièces. Ta réponse détermine le prix final.`, views.common.renderCountdown(challenge) + views.common.renderAnswerForm(challenge.question, "Négocier"), false);
+    return common.modalFrame(ctx, "Marchandage : " + escapeHtml(item.name), `Prix affiché : ${challenge.price} pièces. Ta réponse détermine le prix final.`, common.renderCountdown(challenge) + common.renderAnswerForm(challenge.question, "Négocier"), false);
   };
 
   views.shop.renderVillageShopPicker = renderVillageShopPicker;

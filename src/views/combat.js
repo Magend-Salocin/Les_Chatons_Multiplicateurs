@@ -4,22 +4,19 @@
   const views = root.GameViews = root.GameViews || {};
   const escapeHtml = views.common.escapeHtml;
 
+  function hpBar(modifier, name, hp, maxHp) {
+    return `<div class="hp-bar hp-bar--${modifier}" role="img" aria-label="${escapeHtml(name)} : ${hp} points de vie sur ${maxHp}">
+      <span style="width:${Math.max(0, hp / maxHp * 100)}%"></span><b aria-hidden="true">${hp}</b>
+    </div>`;
+  }
+
   views.combat = function (ctx) {
     const fight = ctx.state.combat;
     if (!fight) return "";
     const player = ctx.currentPlayer();
     const enemy = fight.enemy;
-    const damage = fight.attack.total * fight.critical;
-    const combatLines = [
-      "Vite, calcule " + fight.attack.total + " × " + fight.critical + " pour attaquer " + enemy.name + " !",
-      "À toi de jouer : combien de dégâts fera " + fight.attack.total + " × " + fight.critical + " ?",
-      "Concentre-toi, une bonne réponse fera reculer " + enemy.name + " !"
-    ];
-    const dialogueIndex = ((ctx.state.turnNumber || 1) + fight.roomId + fight.round) % combatLines.length;
-    const combatDialogue = combatLines[dialogueIndex];
-    const playerImage = player.jobImage || player.image;
     const rerollButton = ctx.hasBadge(player, 4) && !player.rerollUsed
-      ? `<button class="btn btn-small btn-blue" type="button" data-action="reroll-attack">🎲 Relancer un dé d'attaque</button>` : "";
+      ? '<button class="btn btn-blue btn-small" type="button" data-action="reroll-attack">🎲 Relancer un dé</button>' : "";
     const healButtons = views.character.renderItemActions(ctx, player);
     const playerAnimation = ctx.combatAnimation === "start" ? "combat-figure--enter-player"
       : ctx.combatAnimation === "counter" ? "combat-figure--counter"
@@ -33,29 +30,28 @@
         ? `<span class="combat-effect combat-effect--damage" aria-hidden="true">−${ctx.combatResult.damage} PV</span>`
         : "";
     const body = `
-      ${views.common.renderCharacterDialogue(player, combatDialogue, "dungeon-dialogue--combat")}
-      <div class="combat-arena" aria-hidden="true">
+      <div class="versus" aria-hidden="true">
         <figure class="combat-figure ${playerAnimation}">
-          <div class="combat-avatar"><img src="${escapeHtml(playerImage)}" alt=""></div>
+          <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
           <figcaption>${escapeHtml(player.name)}</figcaption>
           ${ctx.combatAnimation === "healing" ? combatEffect : ""}
         </figure>
-        <span class="combat-clash">⚔️</span>
+        <span class="versus-mark">VS</span>
         <figure class="combat-figure ${enemyAnimation}">
-          <div class="combat-enemy-avatar">${escapeHtml(enemy.icon)}</div>
+          <span class="combat-enemy">${escapeHtml(enemy.icon)}</span>
           <figcaption>${escapeHtml(enemy.name)}</figcaption>
           ${ctx.combatAnimation === "impact" || ctx.combatAnimation === "counter" ? combatEffect : ""}
         </figure>
       </div>
-      <div class="fight-stats">
-        <div class="fight-stat"><strong>${enemy.icon} ${escapeHtml(enemy.name)}</strong><span>${enemy.hp} / ${enemy.maxHp} PV</span><div class="meter"><div class="meter-fill" style="width:${Math.max(0, enemy.hp / enemy.maxHp * 100)}%"></div></div></div>
-        <div class="fight-stat"><strong>🐱 ${escapeHtml(player.name)}</strong><span>${player.hp} / ${player.maxHp} PV</span><div class="meter"><div class="meter-fill" style="width:${Math.max(0, player.hp / player.maxHp * 100)}%"></div></div></div>
+      <div class="versus-bars">
+        ${hpBar("player", player.name, player.hp, player.maxHp)}
+        ${hpBar("enemy", enemy.name, enemy.hp, enemy.maxHp)}
       </div>
       ${views.common.renderCountdown(fight)}
-      <p class="turn-message">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ${fight.critical} · À calculer : ${fight.attack.total} × ${fight.critical}</p>
-      <div class="button-row" style="margin-top:10px">${rerollButton}${healButtons}</div>
+      <p class="combat-dice">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ×${fight.critical}</p>
+      ${rerollButton || healButtons ? `<div class="chip-row chip-row--center">${rerollButton}${healButtons}</div>` : ""}
       ${views.common.renderAnswerForm({ left: fight.attack.total, right: fight.critical }, "Infliger les dégâts")}`;
-    return views.common.modalFrame(ctx, "Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Calcule les dégâts de ton attaque.`, body, false, false);
+    return views.common.modalFrame(ctx, "Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Combien de dégâts donnes-tu ?`, body, false, false);
   };
 
   views.combat.renderVictory = function (ctx) {

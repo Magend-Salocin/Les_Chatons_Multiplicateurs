@@ -210,59 +210,71 @@ test("the shared game header shows gold and health", function () {
   );
   const header = gameViews.common.renderGameHeader({
     state: { area: "village", challenge: null, winner: null },
-    currentPlayer: function () { return { gold: 37, hp: 72, maxHp: 100 }; },
+    currentPlayer: function () { return { name: "Chaton 1", gold: 37, hp: 72, maxHp: 100 }; },
     mobileMenuOpen: false
-  }, "Village", "Village");
+  });
 
-  assert.match(header, /aria-label="37 pièces d'or">💰 37/);
-  assert.match(header, /aria-label="72 points de vie sur 100">❤️ 72\/100/);
+  assert.match(header, /aria-label="37 pièces d'or">.*<b>37<\/b>/);
+  assert.match(header, /aria-label="72 points de vie sur 100">.*<b>72\/100<\/b>/);
+  assert.match(header, /data-action="enter-dungeon"/);
 });
 
-test("the village tavern displays a badge for claimable rewards", function () {
-  const gameViews = {
-    common: { escapeHtml: function (value) { return String(value); } },
-    character: {
-      renderPlayerRow: function () { return ""; },
-      renderTeam: function () { return "<section>Équipe du test</section>"; },
-      renderInventory: function () { return "<section>Sac du test</section>"; }
-    },
-    quests: {
-      renderTrackedQuests: function () { return ""; },
-      renderVillageQuestBoard: function () { return "<section>Quêtes du test</section>"; }
-    },
-    shop: {}
+test("the village shows its tabs, places and claimable reward badges", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js", "quests.js", "shop.js", "village.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const player = {
+    name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
+    hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
+    activeQuests: [], completedQuests: []
   };
-  vm.runInNewContext(
-    fs.readFileSync(path.join(__dirname, "..", "src", "views", "village.js"), "utf8"),
-    { window: { GameViews: gameViews } }
-  );
-  function renderVillage(activeQuests, mobileView) {
-    const activeView = mobileView || "map";
+  function renderVillage(activeQuests, mobileView, villageLocation) {
+    player.activeQuests = activeQuests;
     return gameViews.village({
-      state: { villageLocation: activeView === "quests" ? "tavern" : "square", players: [] },
-      shops: [],
+      state: { villageLocation: villageLocation || "square", villageShopId: "fishmonger", players: [player], currentPlayer: 0, log: [] },
+      shops: data.shops,
+      items: data.items,
+      quests: data.quests,
+      tavern: data.tavern,
+      classroom: data.classroom,
       rules: rules,
-      mobileView: activeView,
-      tavern: { name: "Taverne", icon: "🍵", keeper: "Tavernier", greeting: "Bienvenue." }
-    }, { hp: 100, maxHp: 100, gold: 50, activeQuests: activeQuests });
+      mobileView: mobileView || "village",
+      currentPlayer: function () { return player; },
+      inventoryCount: function () { return 0; },
+      playerDiscount: function () { return 0; }
+    }, player);
   }
 
   const villagePage = renderVillage([]);
   assert.doesNotMatch(villagePage, /village-place-badge/);
-  assert.match(villagePage, /data-view="map" aria-current="page"/);
-  ["map", "quests", "team", "items"].forEach(function (tab) {
+  assert.match(villagePage, /data-view="village" aria-current="page"/);
+  ["village", "carte", "quests", "team", "items"].forEach(function (tab) {
     assert.match(villagePage, new RegExp('data-action="mobile-view" data-view="' + tab + '"'));
   });
-  assert.match(renderVillage([{ readyToClaim: true }]), /village-place-badge[^>]*>1</);
-  const questPage = renderVillage([{ readyToClaim: true }], "quests");
-  assert.match(questPage, /Quêtes du test/);
-  assert.match(questPage, /aria-label="Quêtes : 1 récompense à réclamer"/);
-  assert.match(renderVillage([], "team"), /Équipe du test/);
-  assert.match(renderVillage([], "items"), /Sac du test/);
+  ["village-market", "village-tavern", "village-classroom"].forEach(function (action) {
+    assert.match(villagePage, new RegExp('data-action="' + action + '"'));
+  });
+
+  const ready = [{ id: "find-yarn", progress: 1, readyToClaim: true }];
+  assert.match(renderVillage(ready), /village-place-badge[^>]*>1</);
+  assert.match(renderVillage(ready), /aria-label="Quêtes : 1 récompense à réclamer"/);
   assert.match(renderVillage([
-    { readyToClaim: true },
-    { readyToClaim: true }
+    { id: "find-yarn", progress: 1, readyToClaim: true },
+    { id: "master-table", progress: 1, readyToClaim: true }
   ]), /aria-label="Entrer à la taverne\. 2 récompenses à réclamer\."/);
+
+  const tavernPage = renderVillage([], "village", "tavern");
+  assert.match(tavernPage, /Le tableau des quêtes/);
+  assert.match(tavernPage, /data-action="quest-detail" data-quest-id="find-yarn"/);
+  assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
+  assert.match(renderVillage([], "carte"), /data-action="enter-dungeon"/);
+  assert.match(renderVillage([], "team"), /Mon Équipe/);
+  assert.match(renderVillage([], "items"), /Ton sac est vide/);
+  const shopPage = renderVillage([], "village", "shop");
+  assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
+  assert.match(shopPage, /data-shop-item="potion"[^>]*>Acheter Potion de soin/);
 });
 
 test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {
