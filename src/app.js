@@ -8,6 +8,7 @@
   const announcer = document.getElementById("announcer");
   const LEGACY_SAVE_KEY = "chatons-multiplicateurs-save-v1";
   const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
+  const LAST_PROFILE_KEY = "chatons-multiplicateurs-last-profile";
   const setup = { character: characters[0], view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -189,6 +190,11 @@
 
   function openProfile(profile) {
     state = profile;
+    try {
+      window.localStorage.setItem(LAST_PROFILE_KEY, profile.profileId);
+    } catch (error) {
+      console.warn("Impossible de mémoriser le dernier profil.", error);
+    }
     knockoutNotice = false;
     resetInterface(initialView());
     setup.view = "game";
@@ -211,6 +217,7 @@
     const profile = loadProfiles().find(function (entry) { return entry.profileId === profileId; });
     if (!profile || !window.confirm("Supprimer le chaton « " + profile.player.name + " » et toute sa progression ?")) return;
     writeProfiles(readProfiles().filter(function (entry) { return entry && entry.profileId !== profileId; }));
+    if (window.localStorage.getItem(LAST_PROFILE_KEY) === profileId) window.localStorage.removeItem(LAST_PROFILE_KEY);
     render();
   }
 
@@ -915,5 +922,13 @@
       render();
     }
   });
-  render();
+
+  function lastProfile() {
+    const lastId = window.localStorage.getItem(LAST_PROFILE_KEY);
+    return lastId ? loadProfiles().find(function (profile) { return profile.profileId === lastId; }) : null;
+  }
+
+  const resumedProfile = lastProfile();
+  if (resumedProfile) openProfile(resumedProfile);
+  else render();
 })();

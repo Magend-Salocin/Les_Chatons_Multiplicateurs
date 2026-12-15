@@ -376,17 +376,24 @@ test("the village classroom has a named teacher and an existing portrait", funct
   assert.ok(fs.existsSync(path.join(__dirname, "..", data.classroom.portrait)));
 });
 
-test("the about page shows the current version and supplied legal contact details", function () {
+test("the about page shows the latest changelog version and supplied legal contact details", function () {
   const projectRoot = path.join(__dirname, "..");
   const aboutPage = fs.readFileSync(path.join(projectRoot, "a-propos.html"), "utf8");
   const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
-  assert.match(aboutPage, /Version :<\/strong> 0\.1\.0/);
+  const changelog = fs.readFileSync(path.join(projectRoot, "CHANGELOG.md"), "utf8");
+  const latestVersion = changelog.match(/^## (\d+\.\d+\.\d+)/m)[1];
+  assert.match(aboutPage, new RegExp("Version :</strong> " + latestVersion.replace(/\./g, "\\.") + "<"));
+  assert.match(aboutPage, new RegExp("version " + latestVersion.replace(/\./g, "\\.") + "<"));
   assert.match(aboutPage, /Berger Nicolas/);
   assert.match(aboutPage, /mailto:berger\.n@hotmail\.fr/);
   assert.match(aboutPage, /Adresse postale/);
   assert.match(aboutPage, /Utilisation locale/);
   assert.match(aboutPage, /localStorage/);
-  assert.match(homePage, /href="a-propos\.html"/);
+  const common = fs.readFileSync(path.join(projectRoot, "src", "views", "common.js"), "utf8");
+  const setupView = fs.readFileSync(path.join(projectRoot, "src", "views", "setup.js"), "utf8");
+  assert.match(common, /href="a-propos\.html"/, "the in-game menu links to the about page");
+  assert.match(setupView, /href="a-propos\.html"/, "the profile screen links to the about page");
+  assert.doesNotMatch(homePage, /a-propos\.html/, "no permanent footer under the game");
 });
 
 test("the four music tracks compile with full-length parts", function () {

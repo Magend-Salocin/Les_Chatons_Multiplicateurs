@@ -53,7 +53,7 @@ Chaque niveau de quête débloqué donne un badge au joueur, visible sur sa fich
 Badge	Bonus
 Apprenti Chat	+5 PV
 Griffe Affûtée	+1 au dé de critique
-Esprit Vif	Relance un dé d’attaque une fois/partie
+Esprit Vif	Relance un dé d’attaque une fois par exploration du donjon
 Maître des Tables	-10% sur le prix affiché en boutique
 ________________________________________
 B. Récompenses Matérielles

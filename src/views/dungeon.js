@@ -56,96 +56,6 @@
     return { icon: room.icon, title: room.name, text: room.description };
   }
 
-  function chooseDialogue(options, seed) {
-    const index = Number.isFinite(seed) ? Math.abs(Math.floor(seed)) % options.length : 0;
-    return options[index];
-  }
-
-  function dungeonDialogue(ctx, player, room) {
-    const state = ctx.state;
-    const roomSeed = room.id + state.log.length;
-    if (state.challenge && state.challenge.kind === "combat" && state.combat) {
-      return chooseDialogue([
-        "Attention, " + state.combat.enemy.name + " ! Calcule les dégâts pour riposter.",
-        "Vite, " + state.combat.enemy.name + " approche ! À toi de calculer.",
-        "Concentre-toi : une bonne multiplication peut nous sauver !"
-      ], state.combat.roomId + state.combat.round);
-    }
-    if (state.challenge && state.challenge.kind === "quiz") {
-      return chooseDialogue([
-        "Réponds au calcul de multiplication pour continuer !",
-        "À nous de jouer : combien font ces deux nombres multipliés ?",
-        "Un petit calcul nous ouvrira le passage."
-      ], roomSeed);
-    }
-    if (state.challenge && state.challenge.kind === "quest-pick") {
-      return chooseDialogue([
-        "Choisissons une table à maîtriser.",
-        "Quelle table veux-tu réviser aujourd'hui ?",
-        "Prêt pour une épreuve de multiplication ?"
-      ], roomSeed);
-    }
-    if (state.challenge && state.challenge.kind === "quest-test") {
-      return chooseDialogue([
-        "Une question à la fois : tu peux y arriver !",
-        "Bien joué, continuons l'épreuve !",
-        "Concentre-toi, tu connais cette table."
-      ], state.challenge.index);
-    }
-    if (state.challenge && state.challenge.kind === "shop") {
-      return chooseDialogue([
-        "Réponds au calcul pour réussir ton marchandage.",
-        "Un calcul exact nous fera faire une bonne affaire !",
-        "À toi de jouer pour convaincre le marchand."
-      ], roomSeed);
-    }
-    if (state.winner) return "Nous avons sauvé le royaume ! Quelle aventure !";
-    if (room.kind === "start") {
-      return chooseDialogue([
-        "Prêts à explorer ? Chaque salle nous réserve une surprise !",
-        "En route, l'aventure nous attend derrière cette porte.",
-        "Ouvre l'œil, les souris ont peut-être laissé des indices."
-      ], roomSeed);
-    }
-    if (room.kind === "quiz") return chooseDialogue([
-      "Un défi de multiplication ! À nous de jouer.",
-      "Ce calcul ne nous résistera pas longtemps.",
-      "Réfléchissons bien pour gagner quelques pièces."
-    ], roomSeed);
-    if (room.kind === "yarn") return chooseDialogue(player.visitedRooms.indexOf(room.id) !== -1
-      ? ["La pelote porte-bonheur est à nous ! Continuons l'exploration.", "Notre trouvaille nous portera chance pour la suite !"]
-      : ["Regarde, une pelote porte-bonheur !", "J'ai trouvé une pelote ! Quelle chance !"], roomSeed);
-    if (room.kind === "quest") return chooseDialogue([
-      "Le trésor est peut-être caché derrière cette épreuve.",
-      "Réussissons le défi pour gagner un badge.",
-      "Une table maîtrisée nous rapproche du trésor."
-    ], roomSeed);
-    if (room.kind === "shop") return chooseDialogue([
-      "Faisons une pause à la boutique pour nous équiper.",
-      "Voyons si le marchand a quelque chose d'utile.",
-      "Quelques provisions nous aideraient bien pour la suite."
-    ], roomSeed);
-    if (room.kind === "boss") return state.bossDefeated
-      ? chooseDialogue(["Le Roi des Souris est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
-      : chooseDialogue(["Le Roi des Souris est là ! Aidons le royaume.", "C'est le grand méchant ! Restons courageux.", "À nous deux, Roi des Souris !"], roomSeed);
-    if (room.kind === "victory") return chooseDialogue([
-      "Nous avons retrouvé la sortie ! Le royaume est sauvé.",
-      "Quelle aventure ! Les pelotes sont de retour.",
-      "Bravo, nous avons sauvé le royaume !"
-    ], roomSeed);
-    if (room.kind === "mouse") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
-      ? ["La salle est sûre, nous pouvons continuer.", "Plus de souris ici. En avant !"]
-      : ["Une souris garde cette salle. Restons sur nos gardes !", "Je crois que cette souris cache quelque chose...", "Attention, une souris voleuse nous barre le chemin !"], roomSeed);
-    if (room.kind === "magpie") return chooseDialogue(player.defeatedRooms.indexOf(room.id) !== -1
-      ? ["La pie est partie. Les croquettes sont en sécurité !", "Le jardin est tranquille maintenant."]
-      : ["Une pie chapardeuse ! Protégeons les croquettes.", "Cette pie ne nous prendra pas les provisions !", "À nous de protéger le jardin !"], roomSeed);
-    return chooseDialogue([
-      "Nous sommes dans « " + room.name + " ». Explorons les alentours !",
-      "Que peut-on découvrir dans « " + room.name + " » ?",
-      "Cette salle a peut-être un secret à nous révéler."
-    ], roomSeed);
-  }
-
   function roomExits(ctx, room, movableIds) {
     const connected = ctx.rules.connectedRooms(room.id, ctx.rooms);
     return room.doors.map(function (direction) {
@@ -177,7 +87,7 @@
     const room = ctx.roomById(player.roomId);
     if (!room) return "";
     const activity = roomActivity(ctx, room, player);
-    return `<section class="panel-card room-panel" aria-labelledby="room-title">
+    return `<section class="room-panel" aria-labelledby="room-title">
       <p class="panel-kicker">${escapeHtml(room.zone || "Donjon dans l'Arbre à Chat")}</p>
       <div class="room-stage">
         <h2 class="ribbon ribbon--room" id="room-title">${escapeHtml(room.name)}</h2>
@@ -188,7 +98,6 @@
           </div>
           <div class="room-exits" aria-label="Portes de la salle">${roomExits(ctx, room, movableIds)}</div>
         </div>
-        <button class="plank-button room-plan-button" type="button" data-action="mobile-view" data-view="map">🗺️ Voir le plan</button>
       </div>
       <article class="activity-card">
         <span class="activity-icon" aria-hidden="true">${activity.icon}</span>
@@ -231,10 +140,7 @@
         : state.bossDefeated ? "Le Roi des Souris est vaincu ! Trouve la sortie."
           : "Touche une salle verte voisine pour t'y rendre.";
     return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
-      <div class="plan-heading">
-        <h2 id="plan-title">Plan du donjon</h2>
-        <button class="pill-button" type="button" data-action="mobile-view" data-view="room">Fermer le plan</button>
-      </div>
+      <h2 id="plan-title">Plan du donjon</h2>
       <p class="plan-hint">${hint}</p>
       <div class="plan-grid" aria-label="Carte complète du donjon">${tiles.join("")}</div>
       <ul class="plan-legend" aria-label="Légende">${legend.map(function (entry) {
@@ -253,17 +159,9 @@
 
   views.dungeon = function (ctx) {
     const player = ctx.currentPlayer();
-    const room = ctx.roomById(player.roomId);
     const movableIds = !ctx.state.challenge && !ctx.state.winner
       ? ctx.rules.accessibleRooms(player, ctx.state, ctx.rooms)
       : [];
-    const showGuide = ctx.mobileView === "room" || ctx.mobileView === "map";
-    const guide = showGuide
-      ? `<section class="scene scene--dungeon scene--compact" aria-label="${escapeHtml(player.name)} parle">
-          <div class="scene-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          ${common.renderSpeech(player.jobImage || player.image, "", dungeonDialogue(ctx, player, room), ctx.roomAnimation === "enter" ? "speech--enter" : "")}
-        </section>`
-      : "";
     const tabs = [
       { id: "room", label: "Salle", icon: "🚪" },
       { id: "map", label: "Plan", icon: "🗺️" },
@@ -272,7 +170,6 @@
       { id: "journal", label: "Journal", icon: "📖" }
     ];
     return `<div class="screen dungeon-view" data-mobile-view="${ctx.mobileView}">
-        ${guide}
         ${renderDungeonContent(ctx, player, movableIds)}
       </div>
       ${common.renderBottomNav(tabs, ctx.mobileView, "Pages du donjon")}`;

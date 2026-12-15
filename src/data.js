@@ -5,7 +5,7 @@
     { id: "cat-01", name: "Chaton 1", jobName: "Épéiste", jobImage: "planche-01-haut-gauche-epeiste.png", jobDescription: "Aime se lancer dans l'aventure." },
     { id: "cat-02", name: "Chaton 2", jobName: "Mage", jobImage: "planche-01-haut-droite-mage.png", jobDescription: "Rêve de découvrir les mystères." },
     { id: "cat-03", name: "Chaton 3", jobName: "Archer", jobImage: "planche-01-bas-gauche-archer.png", jobDescription: "Observe les chemins avant de partir." },
-    { id: "cat-04", name: "Chaton 4", jobName: "Guerrier à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.png", jobDescription: "Toujours prêt à aider son équipe." },
+    { id: "cat-04", name: "Chaton 4", jobName: "Guerrier à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.png", jobDescription: "Toujours prêt à aider ses amis." },
     { id: "cat-05", name: "Chaton 5", jobName: "Alchimiste", jobImage: "planche-02-haut-gauche-alchimiste.png", jobDescription: "Collectionne fioles et idées." },
     { id: "cat-06", name: "Chaton 6", jobName: "Clerc", jobImage: "planche-02-haut-droite-clerc.png", jobDescription: "Encourage ses amis à continuer." },
     { id: "cat-07", name: "Chaton 7", jobName: "Voleur éclaireur", jobImage: "planche-02-bas-gauche-voleur-eclaireur.png", jobDescription: "Repère les passages cachés." },

@@ -79,6 +79,7 @@
         <p class="setup-pitch">Les souris ont dérobé les pelotes du royaume ! Explore le village, pars dans le donjon, réponds aux défis et affronte le Roi des Souris.</p>
         ${renderProfiles(ctx.profiles)}
         ${renderNewProfileForm(ctx)}
+        <footer class="site-footer"><a href="a-propos.html">À propos et mentions légales</a></footer>
       </section>`;
   };
 })(window);

@@ -120,28 +120,6 @@ p { margin: 0; }
   font: 900 1.6rem/1 var(--font-title);
   cursor: pointer;
 }
-.pill-button {
-  min-height: 36px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #6cbaf7, var(--blue));
-  padding: 6px 14px;
-  color: #fff;
-  font: 800 .88rem/1 var(--font-title);
-  box-shadow: 0 3px 0 var(--blue-dark);
-  cursor: pointer;
-}
-.plank-button {
-  min-height: 40px;
-  border: 3px solid var(--wood-dark);
-  border-radius: 12px;
-  background: linear-gradient(180deg, var(--wood-light), var(--wood));
-  padding: 6px 18px;
-  color: #4a2a12;
-  font: 800 1rem/1 var(--font-title);
-  box-shadow: 0 3px 0 var(--wood-dark);
-  cursor: pointer;
-}
 
 /* ---------- Pièces, pastilles, badges ---------- */
 
@@ -424,14 +402,6 @@ p { margin: 0; }
 .scene--classroom .scene-decor i:nth-child(1):before { position: absolute; inset: 0; display: grid; place-items: center; color: #f4f7ee; font: 800 1.35rem/1.2 var(--font-title); content: "3 × 4 = 12"; }
 
 /* Donjon : forêt de l'Arbre à Chat. */
-.scene--dungeon { background: linear-gradient(180deg, #a7e0f8 0%, #cdeccf 60%, #7dbf5b 60%, #5fa346 100%); }
-.scene--dungeon .scene-decor i:nth-child(1),
-.scene--dungeon .scene-decor i:nth-child(2),
-.scene--dungeon .scene-decor i:nth-child(3) { bottom: 34%; width: 70px; height: 70px; border-radius: 50%; background: #5ca447; box-shadow: 26px 10px 0 #4f9a3d, -20px 14px 0 #6db457; }
-.scene--dungeon .scene-decor i:nth-child(1) { right: 6%; }
-.scene--dungeon .scene-decor i:nth-child(2) { right: 42%; transform: scale(.8); }
-.scene--dungeon .scene-decor i:nth-child(3) { left: 4%; transform: scale(.6); }
-.scene--compact { min-height: 150px; }
 
 /* ---------- Micro-animations des décors ---------- */
 
@@ -507,15 +477,6 @@ p { margin: 0; }
 .scene--classroom .scene-decor i:nth-child(2):after { height: 12px; background: var(--red); animation: clock-hand 6s steps(12) infinite; }
 
 /* Donjon : arbres qui ondulent, feuille qui tombe, papillon. */
-.scene--dungeon .scene-decor i:nth-child(1),
-.scene--dungeon .scene-decor i:nth-child(2),
-.scene--dungeon .scene-decor i:nth-child(3) { transform-origin: 50% 100%; animation: tree-sway 5s ease-in-out infinite; }
-.scene--dungeon .scene-decor i:nth-child(2) { animation-delay: -1.7s; }
-.scene--dungeon .scene-decor i:nth-child(3) { animation-delay: -3.1s; }
-.scene--dungeon .scene-decor i:nth-child(4) { top: -20px; left: 62%; font-size: 1rem; font-style: normal; animation: leaf-fall 9s ease-in-out infinite; }
-.scene--dungeon .scene-decor i:nth-child(4):before { content: "🍃"; }
-.scene--dungeon .scene-decor i:nth-child(5) { top: 40px; left: 46%; font-size: .9rem; font-style: normal; animation: butterfly 11s -4s ease-in-out infinite; }
-.scene--dungeon .scene-decor i:nth-child(5):before { content: "🦋"; }
 
 /* Carte du village : la rivière scintille. */
 .village-map-river { animation: river-shimmer 3s ease-in-out infinite; }
@@ -582,10 +543,6 @@ p { margin: 0; }
 .speech-bubble span { color: #5a3f29; }
 .speech--merchant .speech-character { width: 38%; animation-duration: 7s; animation-delay: -3s; }
 .speech--merchant .speech-bubble { font-size: .92rem; }
-.scene--compact .speech { min-height: 146px; margin-top: 0; }
-.scene--compact .speech-character { width: 32%; max-height: 132px; }
-.scene--compact .speech-bubble { font-size: .95rem; }
-.speech--enter .speech-character { animation: character-enter .5s ease-out, character-idle 6s .5s ease-in-out infinite; }
 .speech-character.is-poked, .cat-hero-img.is-poked { animation: character-poke .75s ease-out; }
 /* Attente : respiration, léger balancement, puis un petit saut avec élan et réception. */
 @keyframes character-idle {
@@ -610,7 +567,6 @@ p { margin: 0; }
   100% { transform: none; }
 }
 @keyframes character-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes character-enter { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Village : cartes de lieux ---------- */
 
@@ -869,11 +825,11 @@ p { margin: 0; }
 
 /* ---------- Donjon : salle ---------- */
 
-.room-panel { margin-top: -6px; }
+.room-panel { display: grid; gap: 12px; }
 .room-stage { position: relative; display: grid; justify-items: center; padding-top: 18px; }
 .ribbon--room { position: absolute; z-index: 3; top: 0; left: 50%; max-width: 92%; font-size: 1.25rem; padding: 4px 18px; transform: translateX(-50%); white-space: nowrap; }
 .ribbon--room:before, .ribbon--room:after { display: none; }
-.room-frame-wrap { position: relative; width: min(100%, 360px); aspect-ratio: 1; container-type: inline-size; }
+.room-frame-wrap { position: relative; width: min(100%, 420px); aspect-ratio: 1; container-type: inline-size; }
 .room-frame {
   position: absolute;
   inset: 0;
@@ -948,7 +904,6 @@ p { margin: 0; }
 .room-exit:disabled { cursor: not-allowed; }
 .room-exit:disabled:not(.locked) { opacity: .75; }
 @keyframes exit-pulse { 50% { box-shadow: 0 4px 0 var(--green-dark), 0 0 0 8px rgba(92,188,57,.18); } }
-.room-plan-button { position: relative; z-index: 3; margin-top: 10px; }
 .activity-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 10px; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px 12px; }
 .activity-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: #e6f6db; font-size: 1.6rem; }
 .activity-card strong { font: 800 1.08rem/1.15 var(--font-title); }
@@ -958,8 +913,7 @@ p { margin: 0; }
 
 /* ---------- Donjon : plan ---------- */
 
-.plan-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.plan-heading h2 { font-size: 1.35rem; }
+.plan-panel > h2 { font-size: 1.35rem; }
 .plan-hint { color: var(--ink-soft); font-size: .86rem; font-weight: 800; }
 .plan-grid { position: relative; z-index: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); gap: 12px; padding: 6px; }
 .map-tile {

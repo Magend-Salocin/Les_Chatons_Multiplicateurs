@@ -7,6 +7,7 @@
 - [General](docs/general/)
 - [Style visuel](docs/style/)
 - [Prompts de création du jeu HTML/JavaScript](docs/PROMPTS-JEU-HTML.md)
+- [Journal des versions](CHANGELOG.md)
 
 Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour les supports Word lorsque cela est disponible.
 
@@ -21,10 +22,10 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
 - Jeu en français pour un joueur : chaque enfant crée son propre chaton, sauvegardé dans un profil, qui progresse de mission en mission. Le jeu comprend un village central, un donjon, des défis de multiplication, combats animés, salle de classe au village pour apprendre et réviser les tables de 1 à 10 avec une professeure pleine d'humour, trois marchands, quêtes suivies et sauvegarde locale.
-- La page [À propos et mentions légales](a-propos.html) indique la version 0.1.0, les coordonnées de contact, l’usage local et le stockage des sauvegardes.
+- La page [À propos et mentions légales](a-propos.html) indique la version en cours (voir le [journal des versions](CHANGELOG.md)), les coordonnées de contact, l’usage local et le stockage des sauvegardes.
 - Le donjon comprend 11 salles réparties entre l'Arbre à Chat et son annexe, le Jardin des Croquettes.
 - Depuis le village, le donjon se rejoint par l'onglet Carte (lieu « L'Arbre à Chat ») ou par le menu ☰ ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. Les quêtes suivies proposent trois objectifs et des pièces à réclamer ; les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
-- Interface optimisée pour téléphone, construite d'après la [maquette v1](docs/maquette/v1/) : en-tête avec pièces et PV, bannières en bois, scènes avec personnage et bulle de dialogue, onglets en bas (Village, Carte, Quêtes, Chaton, Sac au village ; Salle, Plan, Chaton, Sac, Journal au donjon). Les quêtes ont une fiche détaillée (« C'est parti ! ») et la récompense s'affiche dans une fenêtre « Quête terminée ! ». Sur ordinateur, le jeu s'affiche dans une colonne de la largeur d'un téléphone.
+- Interface optimisée pour téléphone, construite d'après la [maquette v1](docs/maquette/v1/) : en-tête avec pièces et PV, bannières en bois, scènes avec personnage et bulle de dialogue au village, salle affichée directement en pleine largeur au donjon, onglets en bas (Village, Carte, Quêtes, Chaton, Sac au village ; Salle, Plan, Chaton, Sac, Journal au donjon). Les quêtes ont une fiche détaillée (« C'est parti ! ») et la récompense s'affiche dans une fenêtre « Quête terminée ! ». Sur ordinateur, le jeu s'affiche dans une colonne de la largeur d'un téléphone.
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
 - Musique synthétisée en Web Audio, sans fichier audio : quatre morceaux (village, donjon, combat, boutique) qui changent selon le lieu, démarrent au premier clic et se coupent avec le bouton 🎵 Musique du menu. Des effets sonores accompagnent les combats (début, coup, riposte, soin, relance, victoire, défaite) et les achats (marchandage, achat, supplément, refus) ; le bouton 🔊 Effets les coupe. Les choix sont mémorisés.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
@@ -54,7 +55,7 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 
 ### Choix provisoires de la version jouable
 
-- Le jeu se joue seul. L'écran d'accueil liste les profils : chaque profil contient un chaton et toute sa progression. On peut en créer plusieurs sur le même appareil, en reprendre un ou en supprimer un.
+- Le jeu se joue seul. Chaque profil contient un chaton et toute sa progression ; on peut en créer plusieurs sur le même appareil. Au lancement, le dernier profil joué s'ouvre directement ; « Changer de chaton » dans le menu ☰ mène à la liste des profils, où l'on peut en reprendre, créer ou supprimer un. Le lien « À propos et mentions légales » est dans le menu ☰ et sur la liste des profils.
 - Chaque chaton commence avec 100 PV et 50 pièces.
 - Dans le donjon, le chaton se déplace librement vers n'importe quelle salle voisine : il n'y a ni dé de déplacement ni tour de jeu.
 - Une bonne réponse au défi de salle rapporte 10 pièces ; une mauvaise réponse renvoie dans la salle précédente.

@@ -37,7 +37,7 @@ Ces tailles ne concernent que la salle. Sur le plan, les objets restent à 62 % 
 - Les flèches sont centrées sur les portes de l'image : 11 % depuis le haut, 91 % pour le bas, 9 % depuis la gauche et 91 % pour la droite (`translate(-50%, -50%)`).
 - Taille : `clamp(44px, 13cqw, 50px)`. Le minimum de 44 px garde une cible tactile suffisante sur téléphone.
 - Une flèche n'apparaît que pour les portes réelles de la salle (`room.doors`).
-- Le bouton « Voir le plan » est placé sous la salle (`margin-top: 10px`) pour ne pas recouvrir la flèche du bas.
+- La salle occupe toute la largeur de l'écran, jusqu'à 420 px (`.room-frame-wrap`). Il n'y a ni personnage qui parle au-dessus, ni bouton « Voir le plan » : le plan s'ouvre avec l'onglet Plan.
 
 Si l'image de salle change, il faut remesurer le centre des portes et ajuster ces quatre positions.
 
@@ -66,16 +66,17 @@ Le plan n'est pas concerné : ses cases montrent encore les quatre portes, et le
 
 ## Vérifier le rendu d'une salle
 
-Le jeu reprend la partie enregistrée dans `localStorage` sous la clé `chatons-multiplicateurs-save-v1`. Pour ouvrir directement une salle, servir le projet en local, puis exécuter dans la console du navigateur :
+Les profils sont enregistrés dans `localStorage` sous la clé `chatons-multiplicateurs-profiles-v1`. Pour ouvrir directement une salle, servir le projet en local, puis exécuter dans la console du navigateur :
 
 ```js
-const player = GameRules.createPlayer(GameData.characters[0], "Test");
-player.roomId = 4; // identifiant de la salle, voir rooms dans src/data.js
-localStorage.setItem("chatons-multiplicateurs-save-v1", JSON.stringify({
-  version: 1, area: "dungeon", villageLocation: "square", villageShopId: null,
-  players: [player], currentPlayer: 0,
-  movementRemaining: 0, hasRolled: false, lastRoll: null, bossDefeated: false,
-  winner: null, combat: null, challenge: null, log: [], turnNumber: 1, timedMode: false
-}));
+const profile = GameRules.createProfile("test-salle", GameData.characters[0], "Test");
+GameRules.startDungeonRun(profile);
+profile.area = "dungeon";
+profile.player.roomId = 4; // identifiant de la salle, voir rooms dans src/data.js
+const key = "chatons-multiplicateurs-profiles-v1";
+const others = JSON.parse(localStorage.getItem(key) || "[]").filter((entry) => entry.profileId !== "test-salle");
+localStorage.setItem(key, JSON.stringify(others.concat(profile)));
 location.reload();
 ```
+
+Choisir ensuite le profil « Test » sur l'écran d'accueil. Les autres profils ne sont pas modifiés.
