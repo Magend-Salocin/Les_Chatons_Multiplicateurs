@@ -1,71 +1,94 @@
-# Feuille de route — Les Chatons Multiplicateurs
+# Feuille de route
 
-Cette feuille de route distingue les fonctions déjà présentes dans le prototype des évolutions à réaliser. Les éléments marqués « à valider » concernent des choix de règles ou de personnages qui ne sont pas encore définis de façon cohérente dans les documents.
+Mise à jour le 16 décembre 2026, version 0.4.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
-- Le jeu propose une aventure jouable dans 11 salles réparties entre le donjon de l'Arbre à Chat et son annexe, le Jardin des Croquettes, avec déplacements, défis de multiplication, combats, boutique, badges et sauvegarde locale.
-- L’interface suit la maquette v1 (`docs/maquette/v1/`) : en-tête avec pièces et PV, menu ☰, onglets inférieurs Village, Carte, Quêtes, Chaton et Sac au village, et Salle, Plan, Chaton, Sac et Journal au donjon. Les illustrations détaillées de la maquette restent à produire : les décors sont en CSS et les personnages sont les découpes provisoires de l’atlas.
-- La carte du village et le menu ☰ permettent de partir au donjon ; le menu permet d’en revenir. Depuis la place, le marché mène à trois boutiques illustrées avec leurs marchands ; les objets restent visibles dans la boutique, et seul le calcul de marchandage ouvre une fenêtre de défi.
-- La taverne accueille le tavernier et affiche directement les trois quêtes, leur progression et les boutons pour les accepter ou réclamer les récompenses, sans fenêtre modale.
-- Le jeu est solo : un profil par chaton, plusieurs profils possibles sur un même appareil. Le déplacement dans le donjon est libre, les donjons peuvent être refaits sans limite et un K.-O. fait recommencer la mission depuis le village.
-- Quitter le donjon met l'exploration en pause ; les ressources et l'endroit visité sont sauvegardés.
-- Les 8 portraits ont chacun un métier/costume provisoire visible pendant le choix et sur la fiche du chaton ; les métiers sont cosmétiques et sans pouvoir individuel.
-- L’atlas contient 20 découpes ; les huit premières sont affectées aux portraits dans l’ordre pour le prototype, comme correspondance provisoire retenue.
-- La taverne propose une histoire en cinq chapitres, révélés par des conversations, et trois quêtes du jour renouvelées chaque jour. Les conversations se débloquent avec la progression et racontent le lore du royaume.
-- Les combats contre la souris et le Roi des Souris incluent de courtes animations CSS d'attaque, de riposte, de soin et de victoire ; la réduction des animations est respectée.
-- Le Jardin des Croquettes ajoute trois salles connectées et une Pie chapardeuse.
-- Le jeu est diffusé sur GitHub Pages par le workflow du dépôt.
+Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec un profil de sauvegarde par chaton.
 
-## Étapes à réaliser
+| Domaine | Contenu en jeu |
+|---|---|
+| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe) et Port des Moustaches (taverne, boutique), ouvert après la table de 5 |
+| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles). Déplacement libre, donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
+| Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
+| Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
+| Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
+| Habillage | Musique et effets synthétisés, voix du chaton. Six décors de village illustrés ; le reste est en CSS ou en découpes provisoires de l'atlas |
+| Qualité | 37 tests automatisés (`node --test tests/game.test.js`) |
 
-| Priorité | Étape | Livrable | Autonomie |
-|---|---|---|---|
-| **P0 — terminé** | Harmoniser les règles et la documentation | Référence alignée sur le prototype : prix actuels, supplément de marchandage, achat annulé sans frais si le total est inabordable, chrono facultatif désactivé par défaut, bonus de badge et absence de compétences individuelles. Les règles retenues ont été confirmées. | Terminé : code et documentation harmonisés. |
-| **P1 — terminé** | Créer le village | Place centrale, menu supérieur vers le donjon et lieux secondaires pour les activités du village ; retour sans perdre la progression. | Terminé : le marché, les boutiques et la taverne sont des scènes dédiées et leur emplacement est sauvegardé. |
-| **P2 — terminé** | Ajouter plusieurs marchands | Marché du village, trois personnages commerçants, boutique à Poissons, Atelier de Pelotes et Armurerie des Griffes avec inventaires distincts. | Terminé : chaque boutique a sa scène d'accueil, son personnage temporaire et ses objets dédiés ; le marchandage existant est conservé. |
-| **P3 — terminé** | Donner une identité aux chatons | Les 8 portraits ont un métier/costume provisoire visible dans la sélection et la fiche du chaton. Les métiers sont cosmétiques, sans pouvoir individuel, conformément au choix retenu. | Terminé : les associations provisoires et le rôle uniquement visuel sont retenus pour le prototype. |
-| **P4 — terminé** | Ajouter des quêtes suivies | Taverne du village avec trois missions, progression visible et récompense en pièces à réclamer. | Terminé : découverte d'une pelote, réussite d'une épreuve de table et défaite du Roi des Souris ; récompenses provisoires de 25, 30 et 50 pièces. |
-| **P5 — terminé** | Animer les combats | Petites animations de coup, de dégâts, de soin et de victoire, sans bloquer les commandes ni gêner les personnes qui réduisent les animations. | Terminé : animations CSS autonomes, raccourcies par `prefers-reduced-motion` ; aucune nouvelle illustration requise. |
-| **P6 — terminé** | Étendre les zones et le contenu | Ajouter une zone annexe, ses salles et un nouvel ennemi sans modifier la victoire finale. | Terminé : le Jardin des Croquettes ajoute trois salles accessibles depuis le Couloir des Pelotes et une Pie chapardeuse. Les visuels restent des placeholders et les statistiques sont provisoires, à valider en jeu. |
-| **P8 — terminé** | Passer en jeu solo | Suppression du multijoueur local, du dé de déplacement et des tours ; profils de sauvegarde par chaton ; un donjon terminé par jour ; K.-O. avec retour au village et mission recommencée. | Terminé : règles, code, tests et documents alignés. Les alliés PNJ temporaires restent à scénariser dans les futurs donjons. |
-| **P9 — terminé** | Enrichir la taverne et équilibrer | Onglet « Écouter » avec conversations débloquées au fil de la progression ; histoire en cinq chapitres et quêtes du jour ; tables à gagner dans l'ordre ; marchandage sur les tables gagnées ; pièces du donjon réduites après le premier donjon terminé ; Pie et boss rééquilibrés. | Terminé. Le [lore](./general/Lore.md) est une proposition à valider. |
-| **P7 — validation humaine restante** | Tester et préparer une version stable | Tests des règles, des sauvegardes, des parcours, des boutiques et des vues mobiles ; vérification sur téléphone et correction des problèmes trouvés. | Vérifications autonomes effectuées : 35 tests automatisés et un parcours navigateur complet (quête sauvegardée après rechargement, achat, donjon, récompense réclamée) sans débordement horizontal sur mobile. Les essais sur téléphone réel, avec des enfants et la validation de la difficulté restent à faire avant de déclarer la version stable. |
+## Jalons
 
-## Points à valider
+Les jalons sont indépendants, sauf mention contraire. L'ordre conseillé est donné en fin de document.
 
-1. **Lore** : relire et valider la proposition de [lore](./general/Lore.md) et le texte des conversations.
-2. **Équilibrage** : les valeurs ont été ajustées le 15 décembre 2026 (Pie à 40 PV et 1d6 + 8, boss à 80 pièces, quêtes d'histoire de 20 à 60 pièces, quêtes du jour à 15 ou 20 pièces). À confirmer en faisant jouer des enfants.
-3. **K.-O.** : le chaton garde ce qu'il a gagné avant un K.-O. et peut retenter le donjon le jour même. À surveiller : un enfant pourrait enchaîner les tentatives pour accumuler des pièces. Si c'est le cas, faire compter un K.-O. comme le donjon du jour.
-4. **Alliés PNJ** : définir quand un PNJ temporaire vient aider le chaton (combat difficile, énigme) et ce qu'il apporte.
-5. **Métiers** : définir plus tard les effets des métiers sur le chaton.
-6. **Visuels** : les décors en CSS et les découpes de l'atlas restent provisoires. Décision du 15 décembre 2026 : on avance sur le gameplay, les images finales remplaceront les emplacements `data-art-slot` plus tard.
+### J1. Version stable 1.0
 
-## Ce qui peut être lancé en autonomie
+Objectif : une version que des enfants peuvent utiliser sans accompagnement.
 
-Sans accès ou service externe, le travail peut avancer sur le code du village, les trois écrans de boutique, la navigation entre zones, les vues et fiches de personnage, le suivi de quêtes, les animations CSS, les tests automatisés et la mise à jour des documents.
+| Tâche | Qui | Critère de fin |
+|---|---|---|
+| Essai sur téléphone réel (Android et iOS si possible) | Humain | Parcours complet sans blocage ni débordement |
+| Séance de jeu avec des enfants de 7 à 10 ans | Humain | Notes sur la difficulté, la lecture des textes et la durée d'une session |
+| Vérifier l'économie avec les donjons refaisables | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
+| Corriger les problèmes relevés | Code | Tests à jour, nouvelle version publiée |
 
-Les éléments qui ne peuvent pas être validés automatiquement sont les choix de règles des fonctionnalités à venir, l’équilibrage pédagogique et les essais réels auprès d’enfants. L'hébergement retenu est GitHub Pages.
+### J2. Lore validé et reporté dans le jeu
+
+Objectif : figer le lore pour écrire la suite sans contradiction.
+
+| Tâche | Qui | Critère de fin |
+|---|---|---|
+| Trancher Q3, Q4, Q8, Q10, Q11 et Q13 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Plus de question ouverte |
+| Reporter les quatre écarts listés dans [QUESTIONS.md](lore/QUESTIONS.md) (Milo et les calculs, « moussaillon », textes accordés chaton ou chatonne, lanterne temporaire) | Code | Textes de [src/data.js](../src/data.js) alignés |
+| Ajouter les éléments validés absents du jeu : Riton, Ariane, Biscotte et Docteur Ronron au village | Code | Personnages et conversations en jeu |
+| Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers thématiques validés |
+
+### J3. Visuels
+
+Objectif : remplacer les visuels provisoires. Liste et prompts dans [style/prompts-images.md](style/prompts-images.md).
+
+| Tâche | Qui | Critère de fin |
+|---|---|---|
+| Générer les images restantes : 2 intérieurs de boutique, marché du Port, vignettes des lieux, PNJ, ennemis, salle de l'Épave, atlas d'objets, trophées | Humain (générateur d'images) | Fichiers aux chemins indiqués |
+| Étendre `ROOM_IMAGE` et `SPRITE_KINDS` de [src/views/dungeon.js](../src/views/dungeon.js) à l'Épave | Code | Chaque donjon a son décor |
+| Brancher chaque image sur son emplacement `data-art-slot` | Code | Plus de découpe provisoire visible |
+
+### J4. Arc 3 : la Forêt Interdite
+
+Objectif : troisième région, sur le modèle du Port. Dépend de J2 pour la répartition des tables (Q10).
+
+| Tâche | Qui | Critère de fin |
+|---|---|---|
+| Écrire l'arc : chapitres, conversations, quêtes, PNJ | Humain puis code | Scénario ajouté à [lore/05-scenario.md](lore/05-scenario.md) |
+| Créer le lieu, son accès et sa taverne | Code | Accessible après l'arc 2 |
+| Créer le donjon et le boss, le Gardien Mousseux | Code | Donjon jouable, tables 7 et 8 |
+| Récompense de fin d'arc : une Pelote et une page du Livre des Multiplications | Code | Visible dans le journal |
+
+### J5. Systèmes à définir
+
+Chaque point demande d'abord une décision de conception, puis un document dans `systemes/`.
+
+| Sujet | Question à trancher |
+|---|---|
+| Alliés PNJ temporaires | Quand un PNJ vient-il aider (combat difficile, énigme) et que fait-il ? Pistes dans [lore/07-pistes.md](lore/07-pistes.md) |
+| Métiers | Les métiers restent-ils décoratifs ou donnent-ils un effet ? |
+| Carnet du héros | Faut-il un journal qui se remplit seul (histoires, tables, personnages, Pelotes) ? |
+
+### Plus tard
+
+Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothèque et final avec le Roi des Souris. Ordre et boss dans [lore/05-scenario.md](lore/05-scenario.md).
 
 ## Ordre conseillé
 
-1. ✅ Harmoniser les règles et les documents.
-2. ✅ Construire le village et ses accès.
-3. ✅ Ajouter les trois marchands en réutilisant le marchandage actuel.
-4. ✅ Donner une identité provisoire aux chatons, avec des métiers cosmétiques.
-5. ✅ Ajouter les quêtes suivies, puis l'histoire, les quêtes du jour et les conversations de la taverne.
-6. ✅ Ajouter des animations de combat.
-7. ✅ Ajouter une zone annexe et un nouvel ennemi.
-8. 🧪 Vérifications techniques automatisées et parcours navigateur effectués ; faire les essais sur téléphone réel et avec des testeurs humains avant diffusion.
+1. J1, pour tester ce qui existe avant d'ajouter du contenu.
+2. J2 en parallèle, car il ne demande que des décisions et des changements de texte.
+3. J5, au moins les alliés PNJ, pour pouvoir les intégrer dès l'arc 3.
+4. J4.
+5. J3 au fil de l'eau, quand les images sont prêtes.
 
-## Références du projet
+## Décisions déjà prises
 
-- [README du projet](../README.md)
-- [Données du jeu](../src/data.js)
-- [Index des découpes de métiers](../assets/visuel/game/atlas-metiers/README.md)
-- [Système de donjon](./donjon/Cat-Système%20de%20donjon.md)
-- [Affichage d'une salle du donjon](./donjon/affichage-salle.md)
-- [Système de marchandage](./systemes/Cat-Système%20de%20Marchandage.md)
-- [Système de quêtes](./systemes/Cat-Système%20de%20Quête.md)
-- [Système de combat](./systemes/Cat-Système%20de%20Combat.md)
-- [Lore du royaume](./general/Lore.md)
+- Jeu solo, un profil par chaton (15 décembre 2026).
+- Après un K.-O., le chaton garde ses gains et la mission recommence depuis l'entrée (15 décembre 2026).
+- Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0).
+- On avance sur le gameplay ; les images finales remplaceront les emplacements `data-art-slot` plus tard (15 décembre 2026).
+- Hébergement sur GitHub Pages.

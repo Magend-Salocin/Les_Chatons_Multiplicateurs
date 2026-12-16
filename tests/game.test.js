@@ -637,3 +637,26 @@ test("profiles saved before the tavern update receive the new fields", function 
   assert.equal(beforePort.villageId, "chatons");
   assert.equal(beforePort.dungeonId, "arbre");
 });
+
+test("the game is installable and its service worker matches the site build", function () {
+  const projectRoot = path.join(__dirname, "..");
+  const read = function (file) { return fs.readFileSync(path.join(projectRoot, file), "utf8"); };
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "./");
+  manifest.icons.forEach(function (icon) {
+    assert.ok(fs.existsSync(path.join(projectRoot, icon.src)), icon.src + " exists");
+  });
+  const homePage = read("index.html");
+  assert.match(homePage, /<link rel="manifest" href="manifest\.webmanifest">/);
+  assert.match(homePage, /src="src\/pwa\.js"/);
+  const serviceWorker = read("sw.js");
+  const buildScript = read("tools/build_site.py");
+  ['const SITE_VERSION = "dev";', "const SITE_FILES = [];"].forEach(function (placeholder) {
+    assert.ok(serviceWorker.includes(placeholder), "sw.js keeps " + placeholder);
+    assert.ok(buildScript.includes(placeholder), "build_site.py replaces " + placeholder);
+  });
+  ["manifest.webmanifest", "sw.js", "build/icon-192.png", "build/icon.png"].forEach(function (file) {
+    assert.ok(buildScript.includes('"' + file + '"'), file + " is published");
+  });
+});

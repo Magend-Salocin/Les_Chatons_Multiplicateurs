@@ -17,7 +17,7 @@ Une table peut être découverte dans une région et réutilisée ailleurs, pour
 | 2 | Les croquettes disparues | Les croquettes du jardin | Chasser la Pie chapardeuse. |
 | 3 | Le secret de la Professeure | Petit champion des tables | Gagner une nouvelle table. |
 | 4 | La couronne du Roi des Souris | Sauveur du village | Battre le Roi des Souris. |
-| 5 | Les souris reviennent chaque nuit | Gardien de l'Arbre à Chat | Terminer le donjon trois jours différents. |
+| 5 | Les souris reviennent chaque nuit | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois fois. |
 
 **Validé** : au chapitre 4, le héros fait briller la Pelote de la couronne grâce aux calculs justes. Le Roi s'enfuit en abandonnant une Pelote et reviendra plus tard. Le chapitre 5 en découle : il continue d'envoyer ses souris chaque nuit. Le texte de fin de donjon en jeu (« Le Roi des Souris est vaincu ! ») reste compatible.
 

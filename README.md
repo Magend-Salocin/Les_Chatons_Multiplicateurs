@@ -2,11 +2,8 @@
 
 ## Documentation
 
-- [Systemes](docs/systemes/)
-- [Donjon](docs/donjon/)
-- [General](docs/general/)
-- [Style visuel](docs/style/)
-- [Prompts de création du jeu HTML/JavaScript](docs/PROMPTS-JEU-HTML.md)
+- [Index de la documentation](docs/README.md)
+- [Feuille de route](docs/ROADMAP.md)
 - [Journal des versions](CHANGELOG.md)
 
 Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour les supports Word lorsque cela est disponible.
@@ -21,15 +18,37 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
+### Installer le jeu et jouer hors ligne
+
+Le jeu publié sur GitHub Pages est une application web installable (PWA). Au premier lancement en ligne, le service worker [sw.js](sw.js) met tous ses fichiers en cache ; ensuite, le jeu se lance sans connexion.
+
+- Android (Chrome) : menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
+- iPhone (Safari) : bouton Partager puis « Sur l'écran d'accueil ». L'application installée a son propre stockage : les chatons créés dans Safari n'y apparaissent pas. Safari peut effacer les données d'un site non installé et non ouvert depuis 7 jours ; installer le jeu les protège.
+- Mise à jour : au lancement, le jeu démarre depuis le cache et télécharge la nouvelle version en arrière-plan. Elle s'affiche au lancement suivant.
+- Les sauvegardes restent dans le `localStorage` du navigateur, comme avant.
+
+Le hors ligne n'est actif qu'en HTTPS ou sur `localhost`. En ouvrant `index.html` directement, le jeu fonctionne sans cache. Sur `localhost`, sans construction, le service worker charge toujours la dernière version depuis le serveur.
+
+### Publication
+
+Le workflow [Pages](.github/workflows/pages.yml) lance [tools/build_site.py](tools/build_site.py), qui copie dans `_site` uniquement les fichiers chargés par le jeu et y inscrit la liste du cache et la version (CHANGELOG + commit). Les documents, tests, outils et images sources ne sont pas publiés. Une image ajoutée dans un nouveau dossier doit être ajoutée à `SITE_FILES` dans ce script.
+
+Pour vérifier le site avant de pousser :
+
+```
+python tools/build_site.py
+python -m http.server 8000 --directory _site
+```
+
 - Jeu en français pour un joueur : chaque enfant crée son propre chaton, sauvegardé dans un profil, qui progresse de mission en mission. Le jeu comprend un village central, un donjon, des défis de multiplication, combats animés, salle de classe au village pour apprendre et réviser les tables de 1 à 10 avec une professeure pleine d'humour, trois marchands, une taverne avec quêtes d'histoire, quêtes du jour et conversations, et sauvegarde locale.
 - La page [À propos et mentions légales](a-propos.html) indique la version en cours (voir le [journal des versions](CHANGELOG.md)), les coordonnées de contact, l’usage local et le stockage des sauvegardes.
 - Le donjon comprend 11 salles réparties entre l'Arbre à Chat et son annexe, le Jardin des Croquettes.
-- Depuis le village, le donjon se rejoint par l'onglet Carte (lieu « L'Arbre à Chat ») ou par le menu ☰ ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. La taverne a deux onglets : le tableau des quêtes (une quête d'histoire par chapitre et trois quêtes du jour) et « Écouter », où les conversations racontent l'histoire du royaume ([lore](docs/general/Lore.md)) et révèlent les chapitres. Les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
+- Depuis le village, le donjon se rejoint par l'onglet Carte (lieu « L'Arbre à Chat ») ou par le menu ☰ ; les marchands et la taverne sont des lieux dédiés avec leurs propres personnages et contenus, sans fenêtre modale pour parcourir les boutiques ou les quêtes. La taverne a deux onglets : le tableau des quêtes (une quête d'histoire par chapitre et trois quêtes du jour) et « Écouter », où les conversations racontent l'histoire du royaume ([lore](docs/lore/README.md)) et révèlent les chapitres. Les récompenses sont provisoires. Les marchands ont des inventaires séparés et partagent les mêmes règles de marchandage.
 - Interface optimisée pour téléphone, construite d'après la [maquette v1](docs/maquette/v1/) : en-tête avec pièces et PV, bannières en bois, scènes avec personnage et bulle de dialogue au village, salle affichée en pleine largeur au donjon avec le chaton qui s'y déplace et commente l'exploration, onglets en bas (Village, Carte, Quêtes, Chaton, Sac au village ; Salle, Plan, Chaton, Sac, Journal au donjon). Les quêtes ont une fiche détaillée (« C'est parti ! ») et la récompense s'affiche dans une fenêtre « Quête terminée ! ». Sur ordinateur, le jeu s'affiche dans une colonne de la largeur d'un téléphone.
 - Les combats ont de courtes animations de lancement, de coup, de riposte, de soin et de victoire ; elles respectent le réglage de réduction des animations et ne bloquent pas les commandes.
 - Musique synthétisée en Web Audio, sans fichier audio : quatre morceaux (village, donjon, combat, boutique) qui changent selon le lieu, démarrent au premier clic et se coupent avec le bouton 🎵 Musique du menu. Des effets sonores accompagnent les combats (début, coup, riposte, soin, relance, victoire, défaite) et les achats (marchandage, achat, supplément, refus) ; le bouton 🔊 Effets les coupe. Les choix sont mémorisés.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
-- Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/Cat-Système%20de%20Marchandage.md) et [le système de combat](docs/systemes/Cat-Système%20de%20Combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
+- Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/marchandage.md) et [le système de combat](docs/systemes/combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
 - Les tests de la logique de jeu s'exécutent avec `node --test tests/game.test.js` ; ils couvrent notamment les règles, la carte et la compatibilité des sauvegardes.
 - Avant diffusion, il reste à tester sur un téléphone réel et à valider la difficulté et l'expérience auprès de testeurs humains.
 
@@ -62,7 +81,7 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Après le premier donjon terminé, les pièces gagnées dans le donjon (défi, pelote, ennemis) sont divisées par deux. L'XP et les objets restent entiers.
 - Les tables se gagnent dans l'ordre, de 2 à 10. Le Trésor Royal ne propose que la table suivante ; la salle de classe permet de réviser toutes les tables.
 - Le calcul de marchandage porte sur une table déjà gagnée (la table de 2 au départ).
-- Quêtes d'histoire et quêtes du jour sont détaillées dans le [système de quêtes](docs/systemes/Cat-Système%20de%20Quête.md).
+- Quêtes d'histoire et quêtes du jour sont détaillées dans le [système de quêtes](docs/systemes/quetes.md).
 - L'expérience gagnée permet de monter de niveau tous les 50 XP, avec +10 PV maximum à chaque niveau.
 - Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le chaton rentre au village en gardant pièces, objets, XP et badges.
 - Les donjons peuvent être refaits sans limite : une fois terminé, le donjon est de nouveau accessible depuis le village.

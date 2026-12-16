@@ -1,4 +1,5 @@
-# Publie le jeu HTML/JavaScript statique à la racine du dépôt sur GitHub Pages.
+# Publie sur GitHub Pages uniquement les fichiers chargés par le jeu.
+# Les documents, tests, outils et images sources ne sont pas publiés.
 name: Pages
 
 on:
@@ -6,11 +7,15 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'a-propos.html'
       - 'styles.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'CHANGELOG.md'
+      - 'tools/build_site.py'
       - 'src/**'
       - 'assets/**'
       - 'build/**'
-      - 'tests/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -32,8 +37,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # La liste des fichiers publiés est dans tools/build_site.py, qui prépare aussi le cache hors ligne (sw.js).
+      - name: Préparer le site
+        run: python3 tools/build_site.py _site "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deploiement
         uses: actions/deploy-pages@v4

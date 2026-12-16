@@ -1,17 +1,17 @@
 # Prompts pour les images du jeu
 
-Ce document liste les images à produire pour remplacer les visuels provisoires (point 6 de la [feuille de route](./ROADMAP.md)) : décors en CSS, emojis et découpes de l'atlas. Chaque prompt est prêt à coller dans un générateur d'images (les planches actuelles ont été faites avec ChatGPT Image).
+Ce document liste les images à produire pour remplacer les visuels provisoires (voir la [feuille de route](../ROADMAP.md)) : décors en CSS, emojis et découpes de l'atlas. Chaque prompt est prêt à coller dans un générateur d'images (les planches actuelles ont été faites avec ChatGPT Image).
 
 ## Mode d'emploi
 
 1. Coller le **bloc de style commun** en tête de chaque prompt, ou une seule fois en début de conversation.
-2. Générer, puis comparer avec les planches existantes de [atlas-metiers](../assets/visuel/game/atlas-metiers/) pour garder le même trait.
+2. Générer, puis comparer avec les planches existantes de [atlas-metiers](../../assets/visuel/game/atlas-metiers/) pour garder le même trait.
 3. Pour un fond transparent, générer sur fond blanc uni puis détourer avec `python tools/detour_cutouts.py dossier/source dossier/cible`.
 4. Enregistrer le PNG sous le nom et le chemin indiqués (il sert de source).
-5. Pour les décors, lancer `python tools/optimize_scenes.py` : il produit à côté un `.webp` en 1024 × 640 (environ 100 Ko au lieu de 2 Mo), seul fichier chargé par le jeu. Ajouter ensuite l'emplacement dans `SCENE_IMAGES` de [src/views/village.js](../src/views/village.js).
+5. Pour les décors, lancer `python tools/optimize_scenes.py` : il produit à côté un `.webp` en 1024 × 640 (environ 100 Ko au lieu de 2 Mo), seul fichier chargé par le jeu. Ajouter ensuite l'emplacement dans `SCENE_IMAGES` de [src/views/village.js](../../src/views/village.js).
 6. Pour les autres images, brancher le fichier sur l'emplacement `data-art-slot` correspondant.
 
-Les personnages et lieux viennent du [lore](./general/Lore.md), qui reste à valider : si un nom ou un caractère change, adapter le prompt avant de générer.
+Les personnages et lieux viennent du [lore](../lore/README.md), qui reste à valider : si un nom ou un caractère change, adapter le prompt avant de générer.
 
 ## Bloc de style commun
 
@@ -45,13 +45,13 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.png` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
 | 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.png` | 768 × 512 | Transparent | Journal, quêtes | À faire |
 
-Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
+Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
 
 ## 1. Décors du village
 
 Les décors servent d'arrière-plan aux scènes. Le bas de l'image est recouvert par la bulle de dialogue et les cartes de lieux : garder le centre et le tiers haut lisibles, et le tiers bas simple (sol, pavés).
 
-Fonctionnement dans le jeu : `renderScene` cherche l'emplacement dans `SCENE_IMAGES` ([src/views/village.js](../src/views/village.js)). S'il y trouve une image, la scène reçoit la classe `scene--illustrated` et l'image en fond (cadrée en haut, `cover`) ; les formes CSS animées sont masquées. Sinon, le décor CSS reste affiché. Les emplacements du Village des Chatons commencent par `village-`, ceux des autres villages par leur identifiant (`port-square`, `port-tavern`, `port-market`).
+Fonctionnement dans le jeu : `renderScene` cherche l'emplacement dans `SCENE_IMAGES` ([src/views/village.js](../../src/views/village.js)). S'il y trouve une image, la scène reçoit la classe `scene--illustrated` et l'image en fond (cadrée en haut, `cover`) ; les formes CSS animées sont masquées. Sinon, le décor CSS reste affiché. Les emplacements du Village des Chatons commencent par `village-`, ceux des autres villages par leur identifiant (`port-square`, `port-tavern`, `port-market`).
 
 Les générations actuelles sortent en 1586 × 992 : le script recadre au centre en 1024 × 640, la perte est négligeable.
 
@@ -166,7 +166,7 @@ Lisible même affichée à 64 pixels de large : formes simples, peu de détails,
 
 ## 3. Marchands et PNJ
 
-Portraits en pied, même échelle et même cadrage que les découpes de l'[atlas des métiers](../assets/visuel/game/atlas-metiers/README.md). Le tavernier, la professeure et le capitaine utilisent aujourd'hui une découpe de l'atlas : les régénérer n'est utile que si l'on veut un personnage distinct des chatons jouables.
+Portraits en pied, même échelle et même cadrage que les découpes de l'[atlas des métiers](../../assets/visuel/game/atlas-metiers/README.md). Le tavernier, la professeure et le capitaine utilisent aujourd'hui une découpe de l'atlas : les régénérer n'est utile que si l'on veut un personnage distinct des chatons jouables.
 
 ```text
 Personnage de jeu en pied, de face, légèrement de trois quarts, centré sur fond blanc uni, sans ombre portée ni décor.
@@ -210,7 +210,7 @@ Style « mignon mais menaçant », jamais effrayant pour un enfant de 7 ans.
 
 ### 5.1 Salle de l'Épave
 
-Doit reprendre exactement la géométrie de `Salle_ (1).png` : les flèches de sortie et les caches de portes sont positionnés en pourcentage (voir [affichage-salle.md](./donjon/affichage-salle.md)). Joindre `Salle_ (1).png` au prompt comme référence.
+Doit reprendre exactement la géométrie de `Salle_ (1).png` : les flèches de sortie et les caches de portes sont positionnés en pourcentage (voir [affichage-salle.md](../donjon/affichage-salle.md)). Joindre `Salle_ (1).png` au prompt comme référence.
 
 ```text
 Vue de dessus d'une salle de donjon carrée, format 1:1, même cadrage et même géométrie que l'image de référence jointe.
@@ -224,7 +224,7 @@ Vérifier après génération que les portes tombent bien aux positions ci-dessu
 
 ### 5.2 Atlas d'objets
 
-Grille de 4 × 4 cases de 192 px (768 × 768), comme [donjon-items-atlas.png](../assets/visuel/game/donjon/donjon-items-atlas.png). Les générateurs respectent mal les grilles : il est plus fiable de générer chaque objet seul puis d'assembler l'atlas.
+Grille de 4 × 4 cases de 192 px (768 × 768), comme [donjon-items-atlas.png](../../assets/visuel/game/donjon/donjon-items-atlas.png). Les générateurs respectent mal les grilles : il est plus fiable de générer chaque objet seul puis d'assembler l'atlas.
 
 ```text
 Objet de décor de donjon vu de dessus en légère perspective, isolé et centré sur fond blanc uni, sans ombre portée au sol.
@@ -259,7 +259,7 @@ Jardin des Croquettes (salles de l'Arbre à Chat sans objet aujourd'hui) :
 
 ### 6.1 Objets de boutique
 
-Huit objets, un par case, pour les cartes de la boutique et du sac. Format carte objet du [style visuel](./style/Style%20Visuel.md) : l'objet seul, le cadre doré est ajouté en CSS.
+Huit objets, un par case, pour les cartes de la boutique et du sac. Format carte objet du [style visuel](./style-visuel.md) : l'objet seul, le cadre doré est ajouté en CSS.
 
 ```text
 Icône d'objet de RPG, vue de trois quarts, isolée et centrée sur fond blanc uni, sans cadre.
@@ -280,7 +280,7 @@ Lisible à 48 pixels de large : silhouette simple, couleurs franches, petit refl
 
 ### 6.2 Trophées et objets de quête
 
-Même prompt qu'en 6.1. Seuls `crown` et `lighthouse-yarn` existent dans [src/data.js](../src/data.js) ; les autres identifiants sont proposés pour les objets trouvés pendant les quêtes.
+Même prompt qu'en 6.1. Seuls `crown` et `lighthouse-yarn` existent dans [src/data.js](../../src/data.js) ; les autres identifiants sont proposés pour les objets trouvés pendant les quêtes.
 
 | `id` | Remplacer `[OBJET]` par |
 |---|---|

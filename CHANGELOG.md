@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.5.0 — 16 décembre 2026
+
+- Hors ligne : le jeu s'installe sur l'écran d'accueil du téléphone et se lance sans connexion après une première visite. La nouvelle version se télécharge en arrière-plan et s'affiche au lancement suivant.
+- Publication : GitHub Pages ne publie plus que les fichiers du jeu (30 Mo au lieu du dépôt entier). Les documents, tests, outils et images sources ne sont plus en ligne. La liste est dans `tools/build_site.py`.
+- Documentation : dossier `docs/` rangé (index, comptes rendus, archive), fichiers renommés sans espaces ni accents, nouvelle feuille de route en cinq jalons, règles mises à jour pour les donjons refaisables sans limite, guide pour reproduire la PWA sur un autre projet.
+
 ## 0.4.0 — 16 décembre 2026
 
 - Donjons : plus de limite d'un donjon terminé par jour. Un donjon terminé peut être refait tout de suite. « Gardien de l'Arbre à Chat » demande de terminer l'Arbre à Chat trois fois.
@@ -22,7 +28,7 @@ Un test automatisé vérifie que la version de la page À propos correspond à l
 - Nouvelles quêtes : 3 quêtes secondaires (chapeau du tavernier, pelotes pour Milo, bouteille à la mer) et 4 nouvelles quêtes du jour, dont 2 réservées au port. « Gardien de l'Arbre à Chat » ne compte que l'Arbre à Chat.
 - Les pièces d'un donjon ne sont divisées par deux qu'après avoir terminé ce donjon-là ; le premier passage dans l'épave paie plein tarif. Un seul donjon terminé par jour, tous villages confondus.
 - « Partir au donjon » passe du menu ☰ à un grand bouton en haut de l'onglet Quêtes. Le menu ne garde que Journal, Paramètres, Changer de chaton et À propos (plus « Retour au village » dans le donjon), et ses entrées tiennent sur une ligne.
-- Lore du royaume proposé dans [docs/general/Lore.md](docs/general/Lore.md), à valider.
+- Lore du royaume proposé dans [docs/archive/lore-proposition-2026-12-15.md](docs/archive/lore-proposition-2026-12-15.md), à valider.
 - Les tables se gagnent dans l'ordre, de 2 à 10 ; le Trésor Royal ne propose que la table suivante.
 - Le marchandage pose un calcul dans une table déjà gagnée.
 - Après le premier donjon terminé, les pièces gagnées dans le donjon sont divisées par deux.

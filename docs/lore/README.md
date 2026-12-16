@@ -1,6 +1,6 @@
 # Lore des Chatons Multiplicateurs
 
-Bible narrative du jeu, rangée par thème. Version de travail du 16 décembre 2026, issue de [all.md](all.md) (brouillon brut, conservé tant que la mise au propre n'est pas validée).
+Bible narrative du jeu, rangée par thème. Version de travail du 16 décembre 2026, issue de [brouillon.md](brouillon.md) (brouillon brut, conservé tant que la mise au propre n'est pas validée).
 
 | Fichier | Contenu |
 |---|---|
@@ -19,4 +19,4 @@ Bible narrative du jeu, rangée par thème. Version de travail du 16 décembre 2
 - **Retenu** : proposé dans le brouillon, cohérent avec le reste, à confirmer.
 - **À trancher (Qn)** : contradiction ou choix ouvert, voir [QUESTIONS.md](QUESTIONS.md).
 
-Le texte exact des conversations reste dans `conversations` de [src/data.js](../../src/data.js). [docs/general/Lore.md](../general/Lore.md) fait doublon avec ce dossier et sera fusionné ici une fois le lore validé.
+Le texte exact des conversations reste dans `conversations` de [src/data.js](../../src/data.js). La première proposition de lore, remplacée par ce dossier, est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).

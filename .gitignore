@@ -1,2 +1,5 @@
 # Fichiers temporaires Microsoft Office
 ~$*.docx
+
+# Site construit par tools/build_site.py
+_site/

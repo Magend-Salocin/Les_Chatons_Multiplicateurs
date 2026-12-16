@@ -7,7 +7,7 @@ ________________________________________
 
 ### Quêtes de la taverne
 
-La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../general/Lore.md)). Chaque village a sa taverne : on y entend ses propres conversations et on y trouve les quêtes qu'elles révèlent. Les quêtes du jour s'affichent dans toutes les tavernes.
+La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../lore/README.md)). Chaque village a sa taverne : on y entend ses propres conversations et on y trouve les quêtes qu'elles révèlent. Les quêtes du jour s'affichent dans toutes les tavernes.
 
 **Quêtes d'histoire.** Une chaîne de chapitres par village. Chaque chapitre apparaît au tableau après avoir écouté la conversation qui l'introduit. Réclamer sa récompense débloque la conversation du chapitre suivant. Une quête d'histoire ne se fait qu'une fois. Si son objectif est déjà atteint au moment de l'accepter, elle est tout de suite prête à être réclamée.
 
@@ -17,7 +17,7 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | 2 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
 | 3 | Petit champion des tables | Gagner une nouvelle table | 30 pièces |
 | 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
-| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces |
+| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois fois | 60 pièces |
 
 Histoire du Port des Moustaches (taverne du Phare, après la table de 5) :
 
