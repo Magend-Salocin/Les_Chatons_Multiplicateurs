@@ -7,7 +7,9 @@ Ce document liste les images à produire pour remplacer les visuels provisoires 
 1. Coller le **bloc de style commun** en tête de chaque prompt, ou une seule fois en début de conversation.
 2. Générer, puis comparer avec les planches existantes de [atlas-metiers](../assets/visuel/game/atlas-metiers/) pour garder le même trait.
 3. Pour un fond transparent, générer sur fond blanc uni puis détourer avec `python tools/detour_cutouts.py dossier/source dossier/cible`.
-4. Enregistrer sous le nom et le chemin indiqués, puis brancher l'image sur l'emplacement `data-art-slot` correspondant.
+4. Enregistrer le PNG sous le nom et le chemin indiqués (il sert de source).
+5. Pour les décors, lancer `python tools/optimize_scenes.py` : il produit à côté un `.webp` en 1024 × 640 (environ 100 Ko au lieu de 2 Mo), seul fichier chargé par le jeu. Ajouter ensuite l'emplacement dans `SCENE_IMAGES` de [src/views/village.js](../src/views/village.js).
+6. Pour les autres images, brancher le fichier sur l'emplacement `data-art-slot` correspondant.
 
 Les personnages et lieux viennent du [lore](./general/Lore.md), qui reste à valider : si un nom ou un caractère change, adapter le prompt avant de générer.
 
@@ -24,31 +26,36 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 
 ## Récapitulatif
 
-| # | Image | Fichier proposé | Format | Fond | Branchement |
-|---|---|---|---|---|---|
-| 1 | Place du Village des Chatons | `assets/visuel/game/village/village-square.png` | 1024 × 640 | Opaque | `village-square` |
-| 2 | Place du Port des Moustaches | `assets/visuel/game/village/port-square.png` | 1024 × 640 | Opaque | Nouvel emplacement à créer |
-| 3 | Marché | `assets/visuel/game/village/village-market.png` | 1024 × 640 | Opaque | `village-market` |
-| 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.png` | 1024 × 640 | Opaque | `village-tavern` |
-| 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.png` | 1024 × 640 | Opaque | Nouvel emplacement à créer |
-| 6 | Salle de classe | `assets/visuel/game/village/village-classroom.png` | 1024 × 640 | Opaque | `village-classroom` |
-| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` |
-| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` |
-| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits |
-| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat |
-| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon |
-| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` |
-| 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` |
-| 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.png` | 1024 × 512 | Transparent | Cartes de la boutique et du sac |
-| 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.png` | 768 × 512 | Transparent | Journal, quêtes |
+| # | Image | Fichier | Format | Fond | Branchement | État |
+|---|---|---|---|---|---|---|
+| 1 | Place du Village des Chatons | `assets/visuel/game/village/village-square.png` | 1024 × 640 | Opaque | `village-square` | Intégrée |
+| 2 | Place du Port des Moustaches | `assets/visuel/game/village/port-square.png` | 1024 × 640 | Opaque | `port-square` | Intégrée |
+| 3 | Marché | `assets/visuel/game/village/village-market.png` | 1024 × 640 | Opaque | `village-market` | Intégrée |
+| 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.png` | 1024 × 640 | Opaque | `village-tavern` | Intégrée |
+| 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.png` | 1024 × 640 | Opaque | `port-tavern` | Intégrée |
+| 6 | Salle de classe | `assets/visuel/game/village/village-classroom.png` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
+| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | 2 sur 4 : `fishmonger`, `yarnshop` |
+| 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | À faire |
+| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` | À faire |
+| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | À faire |
+| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | À faire |
+| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
+| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.png` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
+| 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.png` | 768 × 512 | Transparent | Journal, quêtes | À faire |
 
-Les images 2 et 5 demandent une petite modification de code : aujourd'hui `renderScene` utilise le même emplacement pour les deux villages. Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
+Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
 
 ## 1. Décors du village
 
 Les décors servent d'arrière-plan aux scènes. Le bas de l'image est recouvert par la bulle de dialogue et les cartes de lieux : garder le centre et le tiers haut lisibles, et le tiers bas simple (sol, pavés).
 
-### 1.1 Place du Village des Chatons
+Fonctionnement dans le jeu : `renderScene` cherche l'emplacement dans `SCENE_IMAGES` ([src/views/village.js](../src/views/village.js)). S'il y trouve une image, la scène reçoit la classe `scene--illustrated` et l'image en fond (cadrée en haut, `cover`) ; les formes CSS animées sont masquées. Sinon, le décor CSS reste affiché. Les emplacements du Village des Chatons commencent par `village-`, ceux des autres villages par leur identifiant (`port-square`, `port-tavern`, `port-market`).
+
+Les générations actuelles sortent en 1586 × 992 : le script recadre au centre en 1024 × 640, la perte est négligeable.
+
+### 1.1 Place du Village des Chatons (fait)
 
 ```text
 Décor de jeu vu de face, légère plongée, format paysage 16:10.
@@ -59,7 +66,7 @@ Fanions colorés entre les maisons, pavés arrondis, quelques pelotes de laine d
 Aucun personnage. Tiers bas de l'image dégagé et peu détaillé.
 ```
 
-### 1.2 Place du Port des Moustaches
+### 1.2 Place du Port des Moustaches (fait)
 
 ```text
 Décor de jeu vu de face, légère plongée, format paysage 16:10.
@@ -70,7 +77,7 @@ Mouettes stylisées dans le ciel, mer turquoise.
 Aucun personnage. Tiers bas de l'image dégagé et peu détaillé.
 ```
 
-### 1.3 Marché
+### 1.3 Marché (fait)
 
 ```text
 Décor de jeu vu de face, format paysage 16:10.
@@ -80,7 +87,7 @@ Lanternes en papier, caisses en bois, pavés.
 Aucun personnage. Les trois étals bien séparés pour que chacun soit reconnaissable.
 ```
 
-### 1.4 Taverne des Pelotes
+### 1.4 Taverne des Pelotes (fait)
 
 ```text
 Décor de jeu, intérieur, format paysage 16:10.
@@ -90,7 +97,7 @@ Tables rondes, tabourets en forme de bobines, pelotes de laine posées sur les �
 Lumière orangée et douce. Aucun personnage.
 ```
 
-### 1.5 Taverne du Phare
+### 1.5 Taverne du Phare (fait)
 
 ```text
 Décor de jeu, intérieur, format paysage 16:10.
@@ -100,7 +107,7 @@ Un tableau de liège avec des parchemins et une carte marine (sans texte lisible
 Lumière de lanternes à huile. Aucun personnage.
 ```
 
-### 1.6 Salle de classe
+### 1.6 Salle de classe (fait)
 
 ```text
 Décor de jeu, intérieur, format paysage 16:10.
@@ -122,10 +129,21 @@ Aucun personnage.
 
 | `id` | Remplacer `[DESCRIPTION]` par |
 |---|---|
-| `fishmonger` | La Boutique à Poissons : comptoir en bois couvert de glace pilée et de poissons brillants, potions rouges en fiole sur une étagère, filets au mur, carrelage bleu et blanc. |
-| `yarnshop` | L'Atelier de Pelotes : étagères remplies de pelotes de toutes les couleurs, rouet, aiguilles à tricoter géantes, présentoir de colliers à pendentif étoile qui scintillent. |
+| `fishmonger` (fait) | La Boutique à Poissons : comptoir en bois couvert de glace pilée et de poissons brillants, potions rouges en fiole sur une étagère, filets au mur, carrelage bleu et blanc. |
+| `yarnshop` (fait) | L'Atelier de Pelotes : étagères remplies de pelotes de toutes les couleurs, rouet, aiguilles à tricoter géantes, présentoir de colliers à pendentif étoile qui scintillent. |
 | `clawsmith` | L'Armurerie des Griffes : forge avec enclume et braises, râtelier de griffes en métal doré, boucliers en carton décorés de pattes, petits casques en forme de poisson. |
 | `harbor` | Le Comptoir du Port, étal amarré dans une épave : planches de bateau, marmite de soupe fumante, coquillages solides empilés, cordages, lumière verte filtrant par la coque. |
+
+### 1.8 Marché du Port
+
+Le marché du port (emplacement `port-market`, fichier `port-market.png`) garde le décor CSS tant que cette image n'existe pas.
+
+```text
+Décor de jeu vu de face, format paysage 16:10.
+Le petit marché du Port des Moustaches, sur le quai : un seul étal de marin sous une voile tendue en guise d'auvent.
+Marmite de soupe fumante, coquillages empilés, casiers à homards, cordages et bouées. La mer turquoise et le phare au fond.
+Aucun personnage. Tiers bas de l'image dégagé et peu détaillé.
+```
 
 ## 2. Vignettes des lieux
 

@@ -10,8 +10,28 @@
     return count === 1 ? "1 récompense à réclamer" : count + " récompenses à réclamer";
   }
 
+  // Illustrated backgrounds by art slot; a slot without an image keeps its CSS decor.
+  const SCENE_IMAGE_DIR = "assets/visuel/game/village/";
+  const SCENE_IMAGES = {
+    "village-square": "village-square.webp",
+    "village-market": "village-market.webp",
+    "village-tavern": "village-tavern.webp",
+    "village-classroom": "village-classroom.webp",
+    "village-shop-fishmonger": "shop-fishmonger.webp",
+    "village-shop-yarnshop": "shop-yarnshop.webp",
+    "port-square": "port-square.webp",
+    "port-tavern": "port-tavern.webp"
+  };
+
+  // The first village keeps the historical "village-" prefix; the others use their id.
+  function sceneSlot(ctx, place) {
+    return (ctx.village.id === "chatons" ? "village" : ctx.village.id) + "-" + place;
+  }
+
   function renderScene(kind, ribbon, speech, artSlot) {
-    return `<section class="scene scene--${kind}" data-art-slot="${artSlot}">
+    const image = SCENE_IMAGES[artSlot];
+    const illustrated = image ? ` scene--illustrated" style="--scene-image:url('${SCENE_IMAGE_DIR + image}')` : "";
+    return `<section class="scene scene--${kind}${illustrated}" data-art-slot="${artSlot}">
       <div class="scene-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       ${ribbon}
       ${speech}
@@ -54,7 +74,7 @@
     const village = ctx.village;
     const ribbon = common.renderRibbon(village.name, { icon: village.icon, align: "start", id: "village-title" });
     const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
-    return `${renderScene("village", ribbon, speech, "village-square")}
+    return `${renderScene("village", ribbon, speech, sceneSlot(ctx, "square"))}
       <nav class="place-list" aria-label="Lieux du village">
         ${renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText })}
         ${renderPlaceCard({
@@ -75,7 +95,7 @@
   function renderMarket(ctx, player) {
     const ribbon = common.renderRibbon("Le Marché", { icon: "🏪", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
     const speech = common.renderSpeech(player.jobImage || player.image, "Les étals sont ouverts !", "Quelle boutique veux-tu visiter ?");
-    return `${renderScene("market", ribbon, speech, "village-market")}
+    return `${renderScene("market", ribbon, speech, sceneSlot(ctx, "market"))}
       ${views.shop.renderVillageShopPicker(ctx)}`;
   }
 
@@ -99,7 +119,7 @@
       const active = (ctx.tavernTab === "talk") === (id === "talk");
       return `<button class="segmented-tab ${active ? "active" : ""}" type="button" data-action="tavern-tab" data-tab="${id}" aria-pressed="${active}">${label}</button>`;
     };
-    return `${renderScene("tavern", ribbon, speech, "village-tavern")}
+    return `${renderScene("tavern", ribbon, speech, sceneSlot(ctx, "tavern"))}
       <div class="segmented" role="group" aria-label="Activités de la taverne">
         ${tab("quests", "📜 Quêtes")}
         ${tab("talk", "👂 Écouter" + (unheard ? ` <i class="count-badge" aria-label="${unheard} nouvelle${unheard > 1 ? "s" : ""}">${unheard}</i>` : ""))}
