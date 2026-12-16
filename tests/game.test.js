@@ -592,7 +592,8 @@ test("the about page shows the latest changelog version and supplied legal conta
   assert.match(aboutPage, /Berger Nicolas/);
   assert.match(aboutPage, /mailto:berger\.n@hotmail\.fr/);
   assert.match(aboutPage, /Adresse postale/);
-  assert.match(aboutPage, /Utilisation locale/);
+  assert.match(aboutPage, /GitHub Pages/);
+  assert.match(aboutPage, /cache du navigateur/);
   assert.match(aboutPage, /localStorage/);
   const common = fs.readFileSync(path.join(projectRoot, "src", "views", "common.js"), "utf8");
   const setupView = fs.readFileSync(path.join(projectRoot, "src", "views", "setup.js"), "utf8");

@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.6.0 — 16 décembre 2026
+
+- Page À propos : l'hébergeur est indiqué (GitHub Pages), les sauvegardes sont précisées comme restant toujours sur l'appareil, et le cache hors ligne est expliqué.
+
 ## 0.5.0 — 16 décembre 2026
 
 - Hors ligne : le jeu s'installe sur l'écran d'accueil du téléphone et se lance sans connexion après une première visite. La nouvelle version se télécharge en arrière-plan et s'affiche au lancement suivant.
