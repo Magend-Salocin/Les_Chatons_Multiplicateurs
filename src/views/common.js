@@ -25,7 +25,7 @@
 
   function renderGameHeader(ctx) {
     const player = ctx.currentPlayer();
-    const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
+    const locked = ctx.state.challenge || ctx.state.winner || ctx.state.arrivingRoomId != null ? "disabled" : "";
     const inDungeon = ctx.state.area === "dungeon";
     // Le départ au donjon se fait depuis l'onglet Quêtes ; le menu garde seulement le retour.
     const travelButton = inDungeon

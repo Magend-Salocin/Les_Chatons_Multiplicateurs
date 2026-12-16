@@ -871,7 +871,7 @@ p { margin: 0; }
 .room-cat { position: absolute; z-index: 2; top: 68%; left: 30%; width: 22%; aspect-ratio: 3 / 4; border: 0; background: none; padding: 0; transform: translate(-50%, -50%); cursor: pointer; touch-action: manipulation; }
 .room-cat img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 2px rgba(58,36,20,.35)); transform-origin: 50% 100%; animation: character-idle 6s ease-in-out infinite; }
 .room-cat--walk-in { animation: cat-walk-in .7s ease-out both; }
-.room-cat--happy img { animation: cat-hop .45s .7s ease-out 2, character-idle 6s 1.6s ease-in-out infinite; }
+.room-cat--happy img { animation: cat-hop .45s ease-out 2, character-idle 6s .9s ease-in-out infinite; }
 .room-cat--tired img { animation: cat-tired 2.4s ease-in-out infinite; filter: drop-shadow(0 4px 2px rgba(58,36,20,.35)) saturate(.7); }
 .room-cat--poked img { animation: character-poke .75s ease-out, character-idle 6s .75s ease-in-out infinite; }
 @keyframes cat-walk-in { from { transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(.85); opacity: .4; } to { transform: translate(-50%, -50%); opacity: 1; } }
@@ -906,7 +906,6 @@ p { margin: 0; }
 .room-frame-object.decor-quiz { --object-size: 24%; }
 .room-frame-object.decor-mouse { --object-size: 26%; }
 .room-frame-object.decor-yarn { --object-size: 15%; }
-.room-frame-object.decor-shop { --object-size: 32%; }
 .room-frame-object.decor-quest { --object-size: 26%; }
 .room-frame-object.decor-boss { --object-size: 30%; }
 .room-frame-object.decor-victory { --object-size: 40%; }
@@ -914,7 +913,6 @@ p { margin: 0; }
 .decor-quiz { background-position: 66.6667% 0; }
 .decor-mouse { background-position: 33.3333% 66.6667%; }
 .decor-yarn { background-position: 33.3333% 100%; }
-.decor-shop { background-position: 66.6667% 33.3333%; }
 .decor-quest { background-position: 0 66.6667%; }
 .decor-boss { background-position: 66.6667% 66.6667%; }
 .decor-victory { background-position: 100% 33.3333%; }
@@ -987,7 +985,6 @@ p { margin: 0; }
 .map-dot { position: absolute; top: 3px; left: 3px; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #5aa7e6; }
 .map-tile--quiz .map-dot { background: var(--orange); }
 .map-tile--fight .map-dot { background: var(--red); }
-.map-tile--shop .map-dot { background: #a46ad8; }
 .map-tile--exit .map-dot { background: #2bb3a3; }
 .map-pawn { position: absolute; right: -6px; bottom: -8px; font-size: 1.15rem; filter: drop-shadow(0 2px 1px rgba(0,0,0,.3)); }
 .map-lock { position: absolute; top: -6px; right: -6px; font-size: .9rem; }
@@ -998,7 +995,6 @@ p { margin: 0; }
 .legend-dot--available { background: var(--green); }
 .legend-dot--quiz { background: var(--orange); }
 .legend-dot--fight { background: var(--red); }
-.legend-dot--shop { background: #a46ad8; }
 .legend-dot--room { background: #5aa7e6; }
 .legend-dot--exit { background: #2bb3a3; }
 

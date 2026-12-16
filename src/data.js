@@ -21,7 +21,7 @@
     { id: 1, name: "Salle des Griffoirs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🪵", kind: "quiz", description: "Réponds au défi de multiplication pour gagner des pièces." },
     { id: 2, name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", enemy: "mouse", description: "Une souris voleuse garde les sacs de croquettes." },
     { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east", "south"], icon: "🧶", kind: "yarn", treasure: { trigger: "find-yarn", name: "une pelote chanceuse" }, description: "Des pelotes colorées sont éparpillées dans le passage." },
-    { id: 4, name: "Boutique à Poissons", x: 2, y: 1, doors: ["north", "west", "east", "south"], icon: "🐟", kind: "shop", shopId: "fishmonger", description: "Marchande avec malice pour acheter un objet utile." },
+    { id: 4, name: "Salle des Arêtes", x: 2, y: 1, doors: ["north", "west", "east", "south"], icon: "🐟", kind: "passage", description: "Des arêtes de poisson traînent partout : les souris ont fait un festin ici." },
     { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north", "south"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
     { id: 6, name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", enemy: "boss", description: "Le Roi des Souris protège la sortie du donjon." },
     { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" },
@@ -32,7 +32,7 @@
     { id: 21, dungeon: "epave", name: "Cale aux Tonneaux", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🛢️", kind: "quiz", description: "Réponds au défi de multiplication pour écarter les tonneaux et gagner des pièces." },
     { id: 22, dungeon: "epave", name: "Cabine du Mousse", x: 2, y: 0, doors: ["west", "south"], icon: "🦀", kind: "fight", enemy: "crab", description: "Un crabe pinceur s'est installé dans la cabine." },
     { id: 23, dungeon: "epave", name: "Grotte aux Perles", x: 1, y: 1, doors: ["north", "east", "south"], icon: "🦪", kind: "treasure", treasure: { trigger: "find-pearl", name: "une perle nacrée" }, description: "Une huître géante brille au fond de l'eau." },
-    { id: 24, dungeon: "epave", name: "Comptoir Flottant", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐚", kind: "shop", shopId: "harbor", description: "Bernique a amarré son étal dans l'épave." },
+    { id: 24, dungeon: "epave", name: "Coursive du Navire", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐚", kind: "passage", description: "Une coursive humide relie les cabines de l'épave." },
     { id: 25, dungeon: "epave", name: "Salle des Cartes", x: 3, y: 1, doors: ["west", "north"], icon: "🧭", kind: "quest", description: "Les cartes du capitaine récompensent ceux qui maîtrisent leurs tables." },
     { id: 26, dungeon: "epave", name: "Nid de Mouettes", x: 1, y: 2, doors: ["north", "east"], icon: "🕊️", kind: "fight", enemy: "seagull", zone: "Pont inférieur", description: "Une mouette rieuse garde son nid rempli d'objets brillants." },
     { id: 27, dungeon: "epave", name: "Coffre du Capitaine", x: 2, y: 2, doors: ["west"], icon: "🧰", kind: "clearing", visit: { trigger: "find-bottle", name: "la bouteille à la mer du chaton marin" }, zone: "Pont inférieur", description: "Un vieux coffre couvert d'algues dort dans un coin." },
@@ -74,7 +74,8 @@
     { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, moussaillon ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png", itemIds: ["soup", "shell"] }
   ];
 
-  // Each village has its tavern, its shops and its dungeon. unlock: { table: n } once that table is won.
+  // Each village has its tavern, its shops and its dungeon.
+  // unlock: { table: n } once that table is won, or { dungeon: id } once that dungeon is completed; hint and label explain it.
   const villages = [
     {
       id: "chatons", name: "Village des Chatons", shortName: "Village", icon: "🏠", travelIcon: "🏡", dungeonId: "arbre",
@@ -88,7 +89,7 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "epave",
-      shopIds: ["harbor"], classroom: false, unlock: { table: 5 },
+      shopIds: ["harbor"], classroom: false, unlock: { dungeon: "arbre", hint: "Termine l'Arbre à Chat pour embarquer.", label: "Après l'Arbre" },
       marketText: "Soupe chaude et provisions de marin.", welcome: "Ça sent la mer !",
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
@@ -206,9 +207,9 @@
       ]
     },
     {
-      id: "sea-call", title: "L'appel de la mer", icon: "⛵", unlock: { table: 5 },
+      id: "sea-call", title: "L'appel de la mer", icon: "⛵", unlock: { dungeon: "arbre" },
       lines: [
-        { speaker: "Un chaton marin", text: "Tu connais ta table de 5 ? Alors tu sais compter les vagues ! Au Port des Moustaches, le phare s'est éteint et personne ne sait compter assez vite pour aider." },
+        { speaker: "Un chaton marin", text: "Tu as chassé le Roi des Souris ? Alors la mer ne te fait pas peur ! Au Port des Moustaches, le phare s'est éteint et personne ne sait compter assez vite pour aider." },
         { speaker: "Tavernier Moustache", text: "Le port, hein ? Fais attention aux crabes. Le bateau t'attend : regarde la carte du village." }
       ]
     },

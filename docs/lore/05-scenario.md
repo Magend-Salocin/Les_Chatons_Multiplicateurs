@@ -31,7 +31,7 @@ Proposé : un chapitre « Les mécanismes oubliés » (table de 4) avec les note
 | Pourquoi les pelotes brillent | Milo | Niveau 2 | Rapporter 3 pelotes |
 | La rumeur du marché | Chaton marin, Brindille | 1er badge | Aucune |
 | Au-delà de l'Arbre à Chat | Chaton marin, Moustache | Après le chapitre 5 | Aucune, annonce la Forêt Interdite |
-| L'appel de la mer | Chaton marin | Table de 5 | Ouvre le port |
+| L'appel de la mer | Chaton marin | Arbre à Chat terminé | Annonce le port, ouvert au même moment |
 
 Écarts avec le brouillon :
 - « Pourquoi les pelotes brillent » : en jeu, Milo dit qu'elles brillent quand un chaton devient plus courageux, pas grâce aux calculs. À réécrire pour coller au lore validé (savoir + calculs justes).

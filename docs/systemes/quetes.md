@@ -19,7 +19,7 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
 | 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois fois | 60 pièces |
 
-Histoire du Port des Moustaches (taverne du Phare, après la table de 5) :
+Histoire du Port des Moustaches (taverne du Phare, ouverte après le premier Arbre à Chat terminé) :
 
 | Chapitre | Quête | Objectif | Récompense |
 |---|---|---|---:|

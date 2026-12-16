@@ -297,7 +297,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const player = {
     name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
     hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
-    activeQuests: [], completedQuests: [], heardConversations: [], unlockedTables: [],
+    activeQuests: [], completedQuests: [], heardConversations: [], unlockedTables: [], completedDungeons: {},
     dailyQuests: { date: "2026-12-15", ids: ["daily-mouse", "daily-quiz", "daily-yarn"], claimed: [] }
   };
   let village = data.villages[0];
@@ -384,10 +384,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
   player.unequipped = [];
   villageShopItemId = null;
 
-  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
-  assert.match(villagePage, /Gagne la table de 5 pour embarquer/);
+  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the Arbre à Chat");
+  assert.match(villagePage, /Termine l'Arbre à Chat pour embarquer/);
   assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port" style="[^"]*" disabled/);
-  player.unlockedTables = [2, 3, 4, 5];
+  player.completedDungeons = { arbre: 1 };
   assert.match(renderVillage([], "village"), /data-action="travel" data-village-id="port"\s+aria-label|data-action="travel" data-village-id="port">/);
   village = data.villages[1];
   const portPage = renderVillage([], "village");
@@ -467,17 +467,21 @@ test("conversations unlock with progression", function () {
   });
   assert.ok(!rules.conversationUnlocked(byId("sea-call"), player));
   player.unlockedTables.push(2, 3, 4, 5);
-  assert.ok(rules.conversationUnlocked(byId("sea-call"), player), "the sailor talks about the port once the table of 5 is won");
+  assert.ok(!rules.conversationUnlocked(byId("sea-call"), player), "tables alone do not open the port");
+  player.completedDungeons = { arbre: 1 };
+  assert.ok(rules.conversationUnlocked(byId("sea-call"), player), "the sailor talks about the port once the Arbre à Chat is completed");
 });
 
-test("the port opens with the table of 5 and offers its daily quests only then", function () {
+test("the port opens once the Arbre à Chat is completed and offers its daily quests only then", function () {
   const player = rules.createPlayer(data.characters[0]);
   const port = data.villages.find(function (village) { return village.id === "port"; });
   const portDaily = data.quests.find(function (quest) { return quest.id === "daily-crab"; });
   assert.ok(!rules.villageUnlocked(port, player));
   assert.ok(!rules.questAvailable(portDaily, player, data.villages));
   assert.ok(rules.questAvailable(data.quests.find(function (quest) { return quest.id === "daily-mouse"; }), player, data.villages));
-  player.unlockedTables = [2, 3, 4, 5];
+  player.unlockedTables = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  assert.ok(!rules.villageUnlocked(port, player), "tables alone do not open the port");
+  player.completedDungeons = { arbre: 1 };
   assert.ok(rules.villageUnlocked(port, player));
   assert.ok(rules.questAvailable(portDaily, player, data.villages));
   assert.ok(data.dungeons[port.dungeonId]);
@@ -660,4 +664,28 @@ test("the game is installable and its service worker matches the site build", fu
   ["manifest.webmanifest", "sw.js", "build/icon-192.png", "build/icon.png"].forEach(function (file) {
     assert.ok(buildScript.includes('"' + file + '"'), file + " is published");
   });
+});
+
+test("entering a dungeon room shows the walk first, then the room action", function () {
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  const styles = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
+  const enterRoom = source.slice(source.indexOf("function enterRoom("), source.indexOf("function resolveRoomArrival("));
+  assert.ok(enterRoom.length > 0, "enterRoom comes before resolveRoomArrival");
+  assert.match(enterRoom, /state\.arrivingRoomId = room\.id/);
+  assert.match(enterRoom, /setTimeout\([\s\S]*resolveRoomArrival\(\)/);
+  assert.doesNotMatch(enterRoom, /startCombat|state\.challenge =/, "no action is triggered before the walk ends");
+  const walkMs = Number(source.match(/const CAT_WALK_MS = (\d+);/)[1]);
+  const walkCss = styles.match(/\.room-cat--walk-in \{ animation: cat-walk-in ([\d.]+)s/)[1];
+  assert.equal(walkMs, Number(walkCss) * 1000, "the delay matches the walk animation");
+});
+
+test("dungeons have no shop and a shop left open in a dungeon save is closed", function () {
+  data.rooms.forEach(function (room) {
+    assert.notEqual(room.kind, "shop", room.name);
+    assert.equal(room.shopId, undefined, room.name);
+  });
+  const profile = rules.createProfile("p1", data.characters[0], "", false);
+  profile.area = "dungeon";
+  profile.challenge = { kind: "shop", itemId: null, shopId: "harbor" };
+  assert.equal(rules.normalizeSavedGame(profile, data.characters).challenge, null);
 });

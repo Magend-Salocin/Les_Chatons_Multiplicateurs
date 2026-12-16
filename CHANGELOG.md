@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.7.0 — 16 décembre 2026
+
+- Donjon : en entrant dans une salle, le chaton marche d'abord jusqu'à sa place, puis la salle affiche son action (défi, combat, trésor, table). Les portes sont bloquées pendant la marche.
+- Donjons sans boutique : la Boutique à Poissons de l'Arbre à Chat devient la Salle des Arêtes et le Comptoir Flottant de l'épave devient la Coursive du Navire, deux salles de passage. On s'équipe au village.
+- Port des Moustaches : il ouvre après le premier Arbre à Chat terminé, au lieu de la table de 5. La conversation « L'appel de la mer » se débloque au même moment.
+
 ## 0.6.0 — 16 décembre 2026
 
 - Page À propos : l'hébergeur est indiqué (GitHub Pages), les sauvegardes sont précisées comme restant toujours sur l'appareil, et le cache hors ligne est expliqué.

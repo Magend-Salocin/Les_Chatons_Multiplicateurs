@@ -113,8 +113,15 @@
     return player.unlockedTables.indexOf(table) !== -1;
   }
 
+  // unlock: { table: n } once that table is won, { dungeon: id } once that dungeon is completed.
+  function unlockReached(unlock, player) {
+    if (unlock.table) return hasTable(player, unlock.table);
+    if (unlock.dungeon) return ((player.completedDungeons || {})[unlock.dungeon] || 0) > 0;
+    return false;
+  }
+
   function villageUnlocked(village, player) {
-    return Boolean(village) && (!village.unlock || hasTable(player, village.unlock.table));
+    return Boolean(village) && (!village.unlock || unlockReached(village.unlock, player));
   }
 
   // A quest tied to a village is only offered once that village is reachable.
@@ -134,7 +141,7 @@
     if (unlock.dungeons) return player.dungeonsCompleted >= unlock.dungeons;
     if (unlock.level) return (player.level || 1) >= unlock.level;
     if (unlock.badges) return player.badges.length >= unlock.badges;
-    if (unlock.table) return hasTable(player, unlock.table);
+    if (unlock.table || unlock.dungeon) return unlockReached(unlock, player);
     return false;
   }
 
@@ -325,6 +332,8 @@
     normalized.winner = Boolean(normalized.winner);
     normalized.dungeonInProgress = Boolean(normalized.dungeonInProgress);
     if (!Array.isArray(normalized.log)) normalized.log = [];
+    // Dungeons no longer have shops: a shop left open in a dungeon is closed.
+    if (normalized.area === "dungeon" && normalized.challenge && normalized.challenge.kind === "shop") normalized.challenge = null;
     if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.shopId) {
       normalized.challenge = Object.assign({}, normalized.challenge, { shopId: "fishmonger" });
     }

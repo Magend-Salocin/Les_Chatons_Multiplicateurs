@@ -6,7 +6,7 @@
   const escapeHtml = common.escapeHtml;
   const characterView = views.character;
   const ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).png";
-  const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "shop", "quest", "boss", "victory"];
+  const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "quest", "boss", "victory"];
   const doorDirections = {
     north: { x: 0, y: -1, arrow: "↑", label: "haut" },
     east: { x: 1, y: 0, arrow: "→", label: "droite" },
@@ -19,14 +19,12 @@
     { kind: "room", label: "Salle" },
     { kind: "quiz", label: "Défi" },
     { kind: "fight", label: "Combat" },
-    { kind: "shop", label: "Boutique" },
     { kind: "exit", label: "Sortie" }
   ];
 
   function roomTone(room) {
     if (room.kind === "quiz" || room.kind === "quest") return "quiz";
     if (room.enemy) return "fight";
-    if (room.kind === "shop") return "shop";
     if (room.kind === "victory") return "exit";
     return "room";
   }
@@ -43,7 +41,6 @@
   }
 
   function roomActivity(ctx, room, player) {
-    const shop = room.kind === "shop" && ctx.shops.find(function (entry) { return entry.id === room.shopId; });
     if (room.kind === "start") return { icon: "🚪", title: "L'entrée du donjon", text: "Choisis une porte pour commencer ton exploration." };
     if (room.kind === "quiz") return { icon: "✖️", title: "Défi de multiplication", text: room.description };
     if (room.kind === "mouse") return player.defeatedRooms.indexOf(room.id) !== -1
@@ -51,7 +48,6 @@
       : { icon: "🐭", title: "Une souris garde la salle", text: "Prépare-toi : le combat démarre dès que tu entres." };
     if (room.kind === "yarn") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : "🧶", title: "La pelote porte-bonheur", text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé la pelote et récupéré son cadeau." : room.description };
     if (room.kind === "treasure") return { icon: player.visitedRooms.indexOf(room.id) !== -1 ? "✅" : room.icon, title: room.name, text: player.visitedRooms.indexOf(room.id) !== -1 ? "Tu as trouvé " + room.treasure.name + " et récupéré son cadeau." : room.description };
-    if (shop) return { icon: shop.icon, title: shop.name, text: "Choisis un objet et réussis le calcul pour marchander." };
     if (room.kind === "quest") return { icon: room.icon, title: room.name, text: ctx.rules.nextTable(player.unlockedTables) === null ? "Tu as maîtrisé toutes les tables !" : "Choisis une table et réponds à cinq calculs pour gagner un badge." };
     if (room.kind === "boss") return ctx.state.bossDefeated
       ? { icon: "✅", title: enemyName(ctx, room) + " est vaincu", text: "Le chemin vers la sortie est ouvert." }
@@ -117,13 +113,6 @@
         "Concentre-toi, tu connais cette table."
       ], state.challenge.index);
     }
-    if (state.challenge && state.challenge.kind === "shop") {
-      return chooseDialogue([
-        "Réponds au calcul pour réussir ton marchandage.",
-        "Un calcul exact nous fera faire une bonne affaire !",
-        "À toi de jouer pour convaincre le marchand."
-      ], roomSeed);
-    }
     if (state.winner) return "Nous avons sauvé le royaume ! Quelle aventure !";
     if (room.kind === "start") {
       return chooseDialogue([
@@ -150,11 +139,6 @@
       "Le trésor est peut-être caché derrière cette épreuve.",
       "Réussissons le défi pour gagner un badge.",
       "Une table maîtrisée nous rapproche du trésor."
-    ], roomSeed);
-    if (room.kind === "shop") return chooseDialogue([
-      "Faisons une pause à la boutique pour nous équiper.",
-      "Voyons si le marchand a quelque chose d'utile.",
-      "Quelques provisions nous aideraient bien pour la suite."
     ], roomSeed);
     if (room.kind === "boss") return state.bossDefeated
       ? chooseDialogue([enemyName(ctx, room) + " est vaincu ! La sortie est ouverte.", "Nous avons réussi ! Retrouvons la sortie."], roomSeed)
@@ -194,7 +178,7 @@
     if (player.hp <= player.maxHp * 0.35) return "tired";
     const cleared = player.defeatedRooms.indexOf(room.id) !== -1 ||
       Boolean(room.treasure) || room.kind === "victory" || (room.kind === "boss" && ctx.state.bossDefeated);
-    return cleared && ctx.roomAnimation === "enter" ? "happy" : "";
+    return cleared && ctx.roomAnimation === "arrived" ? "happy" : "";
   }
 
   // The kitten walks in from the door it used, then idles; touching it makes it talk.
@@ -293,7 +277,8 @@
       }
     }
     const boss = ctx.rooms.find(function (room) { return room.kind === "boss"; });
-    const hint = state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
+    const hint = state.arrivingRoomId != null ? "Ton chaton entre dans la salle…"
+      : state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
       : state.winner ? "Bravo ! Le donjon est terminé."
         : state.bossDefeated && boss ? enemyName(ctx, boss) + " est vaincu ! Trouve la sortie."
           : "Touche une salle verte voisine pour t'y rendre.";
@@ -317,7 +302,7 @@
 
   views.dungeon = function (ctx) {
     const player = ctx.currentPlayer();
-    const movableIds = !ctx.state.challenge && !ctx.state.winner
+    const movableIds = !ctx.state.challenge && !ctx.state.winner && ctx.state.arrivingRoomId == null
       ? ctx.rules.accessibleRooms(player, ctx.state, ctx.rooms)
       : [];
     const tabs = [

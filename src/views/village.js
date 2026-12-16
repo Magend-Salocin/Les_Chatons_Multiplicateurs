@@ -66,7 +66,7 @@
       icon: destination.open ? village.travelIcon : "🔒",
       detail: "⛵",
       title: (destination.open ? "Partir pour " : "") + village.name,
-      text: destination.open ? "Le bateau t'attend au quai." : "Gagne la table de " + village.unlock.table + " pour embarquer."
+      text: destination.open ? "Le bateau t'attend au quai." : village.unlock.hint
     });
   }
 
@@ -151,7 +151,7 @@
       return {
         id: "travel", action: "travel", villageId: destination.village.id, x: spot[0], y: spot[1], disabled: !destination.open,
         icon: destination.open ? destination.village.travelIcon : "🔒",
-        label: destination.open ? destination.village.shortName : "Table de " + destination.village.unlock.table
+        label: destination.open ? destination.village.shortName : destination.village.unlock.label
       };
     })).filter(Boolean);
     return `<section class="village-map-view" aria-labelledby="map-title">

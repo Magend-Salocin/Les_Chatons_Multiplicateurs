@@ -9,6 +9,7 @@
   const LEGACY_SAVE_KEY = "chatons-multiplicateurs-save-v1";
   const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
   const LAST_PROFILE_KEY = "chatons-multiplicateurs-last-profile";
+  const CAT_WALK_MS = 700;
   const setup = { character: characters[0], view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -231,6 +232,7 @@
 
   function openProfile(profile) {
     state = profile;
+    resolveRoomArrival();
     refreshDailyQuests();
     try {
       window.localStorage.setItem(LAST_PROFILE_KEY, profile.profileId);
@@ -448,16 +450,39 @@
     if (focusTarget) window.setTimeout(function () { focusTarget.focus(); }, 0);
   }
 
+  // Entering a room happens in two steps: the kitten walks in first (CAT_WALK_MS, as cat-walk-in in styles.css),
+  // then the room triggers its action (challenge, combat, treasure, shop...).
   function enterRoom(roomId) {
     const player = currentPlayer();
     const room = roomById(roomId);
     const possible = rules.accessibleRooms(player, state, currentRooms());
-    if (!room || possible.indexOf(roomId) === -1 || state.challenge || state.winner) return;
+    if (!room || possible.indexOf(roomId) === -1 || state.challenge || state.winner || state.arrivingRoomId != null) return;
     state.roomAnimation = "enter";
+    state.arrivingRoomId = room.id;
     player.previousRoomId = player.roomId;
     player.roomId = room.id;
     mobileView = "room";
     logMessage(player.name + " entre dans « " + room.name + " ».");
+    render();
+    announce("Tu entres dans " + room.name + ".");
+    const arrivingState = state;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(function () {
+      if (state === arrivingState && state.arrivingRoomId === room.id) {
+        resolveRoomArrival();
+        render();
+      }
+    }, reducedMotion ? 0 : CAT_WALK_MS);
+  }
+
+  // Applies the action of the room the kitten has just walked into. Also called when a profile saved mid-walk is opened.
+  function resolveRoomArrival() {
+    if (!state || state.arrivingRoomId == null) return;
+    const player = currentPlayer();
+    const room = roomById(state.arrivingRoomId);
+    state.arrivingRoomId = null;
+    if (!room || player.roomId !== room.id) return;
+    state.roomAnimation = "arrived";
     const firstVisit = player.visitedRooms.indexOf(room.id) === -1;
     if (firstVisit) player.visitedRooms.push(room.id);
 
@@ -476,8 +501,6 @@
       player.hp = Math.min(player.maxHp, player.hp + 10);
       logMessage(player.name + " trouve " + room.treasure.name + " : +" + gold + " pièces et +10 PV.");
       progressQuests(player, room.treasure.trigger);
-    } else if (room.kind === "shop") {
-      state.challenge = { kind: "shop", itemId: null, shopId: room.shopId };
     } else if (room.kind === "quest" && rules.nextTable(player.unlockedTables) !== null) {
       state.challenge = { kind: "quest-pick" };
     } else if (room.kind === "start") {
@@ -487,8 +510,6 @@
       logMessage(player.name + " trouve " + room.visit.name + " !");
       progressQuests(player, room.visit.trigger);
     }
-    render();
-    announce("Tu entres dans " + room.name + ".");
   }
 
   function isQuestTriggerPending(player, trigger) {
@@ -990,11 +1011,6 @@
       } else if (action === "classroom-open") {
         if (state.area === "village" && state.villageLocation === "classroom" && !state.challenge && !state.winner) {
           state.challenge = { kind: "classroom-picker" };
-          render();
-        }
-      } else if (action === "shop-back") {
-        if (state.challenge && state.challenge.kind === "shop" && !state.challenge.itemId && state.area === "dungeon") {
-          state.challenge = { kind: "shop", itemId: null, shopId: roomById(currentPlayer().roomId).shopId };
           render();
         }
       } else if (action === "accept-quest") {

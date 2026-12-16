@@ -8,8 +8,8 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe) et Port des Moustaches (taverne, boutique), ouvert après la table de 5 |
-| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles). Déplacement libre, donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
+| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe) et Port des Moustaches (taverne, boutique), ouvert après le premier Arbre à Chat terminé |
+| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre, donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
 | Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |

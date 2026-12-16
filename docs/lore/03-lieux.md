@@ -35,7 +35,7 @@ Derrière l'arbre. Autrefois, on y cultivait des herbes et stockait les croquett
 
 Salle de l'arbre protégée par des mécanismes qui réagissent aux tables. Chaque table maîtrisée ouvre une nouvelle partie : pièces anciennes, objets rares, accessoires, traces de l'histoire des Pelotes.
 
-## Port des Moustaches (en jeu, ouvert avec la table de 5)
+## Port des Moustaches (en jeu, ouvert après le premier Arbre à Chat terminé)
 
 Village de pêcheurs : Taverne du Phare (Capitaine Barbe-Grise), Comptoir du Port (Bernique), bateaux, filets, caisses de poissons, mouettes curieuses. Son grand phare est éteint depuis le vol de sa Pelote : les marins ont peur de naviguer la nuit.
 
@@ -43,7 +43,7 @@ Village de pêcheurs : Taverne du Phare (Capitaine Barbe-Grise), Comptoir du Por
 
 Navire échoué rempli de caisses, cordages, trésors et cachettes. Repaire du Capitaine Pince-d'Or et de ses crabes.
 
-Salles en jeu : Grotte aux Perles, Comptoir Flottant (Bernique), Salle des Cartes (épreuves de tables), Nid de Mouettes (pont inférieur), Cabine du Mousse, Cabine du Capitaine.
+Salles en jeu : Grotte aux Perles, Coursive du Navire, Salle des Cartes (épreuves de tables), Nid de Mouettes (pont inférieur), Cabine du Mousse, Cabine du Capitaine.
 
 **Validé** : l'épave reste le donjon du port. Le brouillon en faisait une région à part ; Octave la pieuvre gardienne et les plans d'inventions transportés par le navire peuvent devenir une extension de ce même donjon plus tard.
 
