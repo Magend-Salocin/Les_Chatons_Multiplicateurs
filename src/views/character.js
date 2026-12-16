@@ -81,8 +81,8 @@
     return Object.keys(player.inventory).filter(function (itemId) { return player.inventory[itemId] > 0; }).map(function (itemId) {
       const item = ctx.items.find(function (candidate) { return candidate.id === itemId; });
       return item
-        ? { id: itemId, icon: item.icon, name: item.name, description: item.description, count: player.inventory[itemId], heal: item.effect === "heal" }
-        : { id: itemId, icon: "👑", name: "Couronne légendaire", description: "Le trésor du Roi des Souris.", count: player.inventory[itemId], heal: false };
+        ? { id: itemId, icon: item.icon, name: item.name, description: item.description, count: player.inventory[itemId], heal: item.effect === "heal", equipment: ctx.isEquipment(item), equipped: ctx.isEquipped(player, itemId) }
+        : { id: itemId, icon: "👑", name: "Couronne légendaire", description: "Le trésor du Roi des Souris.", count: player.inventory[itemId], heal: false, equipment: false, equipped: false };
     });
   }
 
@@ -94,6 +94,7 @@
           <span class="item-detail-icon" aria-hidden="true">${selected.icon}</span>
           <div><strong>${escapeHtml(selected.name)}</strong><p>${escapeHtml(selected.description)}</p></div>
           ${selected.heal ? `<button class="btn btn-green btn-small" type="button" data-action="use-item" data-item="${selected.id}" ${player.hp < player.maxHp ? "" : "disabled"}>Utiliser</button>` : ""}
+          ${selected.equipment ? `<button class="btn ${selected.equipped ? "btn-cream" : "btn-green"} btn-small" type="button" data-action="toggle-equip" data-item="${selected.id}" aria-pressed="${selected.equipped}">${selected.equipped ? "Retirer" : "Équiper"}</button>` : ""}
         </article>`
       : '<p class="empty-state">Ton sac est vide. Achète des objets au marché ou gagne-les dans le donjon.</p>';
     return `<section class="bag-view" aria-labelledby="bag-title">
@@ -101,8 +102,11 @@
       <div class="panel-card">
         ${entries.length ? `<div class="bag-grid">${entries.map(function (entry) {
           const active = selected && entry.id === selected.id;
-          return `<button class="bag-slot ${active ? "active" : ""}" type="button" data-action="select-item" data-item="${entry.id}" aria-pressed="${active}" aria-label="${escapeHtml(entry.name)}, ${entry.count}">
-            <span aria-hidden="true">${entry.icon}</span><b aria-hidden="true">×${entry.count}</b>
+          const status = entry.equipment ? (entry.equipped ? "équipé" : "non équipé") : entry.count;
+          return `<button class="bag-slot ${active ? "active" : ""} ${entry.equipped ? "is-equipped" : ""}" type="button" data-action="select-item" data-item="${entry.id}" aria-pressed="${active}" aria-label="${escapeHtml(entry.name)}, ${status}">
+            <span aria-hidden="true">${entry.icon}</span>${entry.equipment
+              ? (entry.equipped ? '<b class="bag-slot-equipped" aria-hidden="true">✓</b>' : "")
+              : `<b aria-hidden="true">×${entry.count}</b>`}
           </button>`;
         }).join("")}</div>` : ""}
         ${detail}

@@ -65,9 +65,10 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Quêtes d'histoire et quêtes du jour sont détaillées dans le [système de quêtes](docs/systemes/Cat-Système%20de%20Quête.md).
 - L'expérience gagnée permet de monter de niveau tous les 50 XP, avec +10 PV maximum à chaque niveau.
 - Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le chaton rentre au village en gardant pièces, objets, XP et badges.
-- Un seul donjon peut être terminé par jour (date locale de l'appareil). Le village reste accessible ; l'Arbre à Chat rouvre le lendemain.
+- Les donjons peuvent être refaits sans limite : une fois terminé, le donjon est de nouveau accessible depuis le village.
+- Un équipement (collier, griffe, bouclier, coquille) ne s'achète qu'une fois. Il est équipé à l'achat et peut être retiré ou remis depuis le sac ; seul l'équipement porté donne son bonus. Les objets de soin s'achètent autant de fois que voulu.
 - Quitter le donjon par le menu met l'exploration en pause : elle reprend au même endroit, même un autre jour.
-- Après un K.-O., le chaton rentre au village avec ses PV restaurés et la mission recommence depuis l'entrée : salles, ennemis et boss sont remis à zéro. Il garde ce qu'il a gagné, et un K.-O. ne compte pas comme le donjon du jour.
+- Après un K.-O., le chaton rentre au village avec ses PV restaurés et la mission recommence depuis l'entrée : salles, ennemis et boss sont remis à zéro. Il garde ce qu'il a gagné.
 - Une ancienne sauvegarde à plusieurs joueurs est convertie automatiquement en un profil par chaton, de retour au village.
 - Les portraits existants n'étant pas accompagnés de fiches de personnages jouables, ils sont nommés « Chaton 1 » à « Chaton 8 » et ont les mêmes statistiques de départ.
 - Chaque chaton affiche maintenant un métier/costume provisoire issu de l'atlas. Cette association est visuelle uniquement : les chatons n'ont pas encore de compétence individuelle ; les bonus jouables viennent des badges et objets.

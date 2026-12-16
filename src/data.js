@@ -111,7 +111,7 @@
     { id: "garden-croquettes", type: "story", chapter: 2, name: "Les croquettes du jardin", description: "Chasse la Pie chapardeuse du Jardin des Croquettes.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 25 },
     { id: "master-table", type: "story", chapter: 3, name: "Petit champion des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
     { id: "mouse-king", type: "story", chapter: 4, name: "Sauveur du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
-    { id: "tree-guardian", type: "story", chapter: 5, name: "Gardien de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
+    { id: "tree-guardian", type: "story", chapter: 5, name: "Gardien de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois fois pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
     { id: "port-pearl", type: "story", villageId: "port", chapter: 1, name: "Une perle pour Bernique", description: "Trouve la perle nacrée de la Grotte aux Perles, dans l'épave.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 25 },
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
@@ -172,8 +172,8 @@
       id: "every-night", title: "Les souris reviennent chaque nuit", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
       lines: [
         { speaker: "Tavernier Moustache", text: "Bravo, héros ! Mais j'ai une mauvaise nouvelle : chaque nuit, de nouvelles souris se faufilent dans l'Arbre à Chat." },
-        { speaker: "Une vieille chatte", text: "C'est pour ça qu'on ne peut le nettoyer qu'une fois par jour. Le lendemain, tout est à refaire !" },
-        { speaker: "Tavernier Moustache", text: "Termine le donjon trois jours différents, et les souris finiront par comprendre qui commande ici." }
+        { speaker: "Une vieille chatte", text: "On a beau le nettoyer, il en revient toujours. Tout est à refaire !" },
+        { speaker: "Tavernier Moustache", text: "Termine le donjon trois fois, et les souris finiront par comprendre qui commande ici." }
       ]
     },
     {

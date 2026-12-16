@@ -145,7 +145,7 @@
       { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 },
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.canEnterDungeon ? ctx.dungeon.icon : "🌙", label: ctx.dungeon.name, x: 58, y: 86, disabled: !ctx.canEnterDungeon }
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 58, y: 86 }
     ].concat(travelDestinations(ctx, ctx.currentPlayer()).map(function (destination, index) {
       const spot = boatSpots[index] || [88, 70];
       return {
@@ -172,9 +172,7 @@
           </button>`;
         }).join("")}
       </div>
-      <p class="map-caption">${ctx.canEnterDungeon
-        ? "Touche un lieu pour t'y rendre. " + ctx.dungeon.name + " mène au donjon."
-        : "Tu as terminé un donjon aujourd'hui. Les donjons rouvrent demain."}</p>
+      <p class="map-caption">Touche un lieu pour t'y rendre. ${escapeHtml(ctx.dungeon.name)} mène au donjon.</p>
     </section>`;
   }
 

@@ -9,6 +9,15 @@
     return Math.floor(item.price * (1 - ctx.playerDiscount(player)));
   }
 
+  // Equipment is bought once; healing items can be bought again.
+  function isOwnedEquipment(ctx, player, item) {
+    return item.effect !== "heal" && ctx.inventoryCount(player, item.id) > 0;
+  }
+
+  function priceLabel(ctx, player, item) {
+    return isOwnedEquipment(ctx, player, item) ? "Possédé" : common.coin() + itemPrice(ctx, player, item);
+  }
+
   function shopItems(ctx, shop) {
     return ctx.items.filter(function (item) { return shop.itemIds.indexOf(item.id) !== -1; });
   }
@@ -41,10 +50,12 @@
         return `<button class="shop-row ${active ? "active" : ""}" type="button" data-action="select-shop-item" data-item-id="${item.id}" aria-pressed="${active}">
           <span class="shop-row-icon" aria-hidden="true">${item.icon}</span>
           <span class="shop-row-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description)}</small></span>
-          <span class="price-tag ${player.gold < price ? "is-too-expensive" : ""}">${common.coin()}${price}</span>
+          <span class="price-tag ${player.gold < price ? "is-too-expensive" : ""}">${priceLabel(ctx, player, item)}</span>
         </button>`;
       }).join("")}</div>
-      ${selected ? `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>` : ""}
+      ${selected ? (isOwnedEquipment(ctx, player, selected)
+        ? `<button class="btn btn-cream btn-large" type="button" disabled>${escapeHtml(selected.name)} déjà possédé</button>`
+        : `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>`) : ""}
       <p class="hint">Réussis le petit calcul pour payer le prix affiché. En cas d'erreur, le marchand ajoute un supplément.</p>
     </section>`;
   }
@@ -57,10 +68,11 @@
       const body = `
         <div class="shop-list">${shopItems(ctx, shop).map(function (item) {
           const price = itemPrice(ctx, player, item);
-          return `<button class="shop-row" type="button" data-shop-item="${item.id}" ${player.gold < price ? "disabled" : ""}>
+          const unavailable = player.gold < price || isOwnedEquipment(ctx, player, item);
+          return `<button class="shop-row" type="button" data-shop-item="${item.id}" ${unavailable ? "disabled" : ""}>
             <span class="shop-row-icon" aria-hidden="true">${item.icon}</span>
             <span class="shop-row-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description)}</small></span>
-            <span class="price-tag">${common.coin()}${price}</span>
+            <span class="price-tag">${priceLabel(ctx, player, item)}</span>
           </button>`;
         }).join("")}</div>
         <p class="hint">Tu as ${player.gold} pièces. Les objets de soin s'utilisent depuis ton sac.</p>`;

@@ -327,8 +327,16 @@
     return player.inventory[itemId] || 0;
   }
 
-  function equippedCount(player, itemId) {
-    return inventoryCount(player, itemId);
+  function isEquipment(item) {
+    return Boolean(item) && item.effect !== "heal";
+  }
+
+  function isEquipped(player, itemId) {
+    return rules.isEquipped(player, itemId);
+  }
+
+  function ownsEquipment(player, item) {
+    return isEquipment(item) && inventoryCount(player, item.id) > 0;
   }
 
   function hasBadge(player, table) {
@@ -336,7 +344,7 @@
   }
 
   function playerCritBonus(player) {
-    return (equippedCount(player, "collar") > 0 ? 1 : 0) +
+    return (isEquipped(player, "collar") ? 1 : 0) +
       player.badges.reduce(function (total, badgeName) {
         const badge = Object.keys(badges).map(Number).map(function (table) { return badges[table]; })
           .find(function (entry) { return entry.name === badgeName; });
@@ -385,11 +393,12 @@
       selectedShopItemId: selectedShopItemId,
       profiles: setup.view === "setup" ? loadProfiles() : [],
       knockoutNotice: knockoutNotice,
-      canEnterDungeon: Boolean(state) && rules.canEnterDungeon(state, today()),
       currentPlayer: currentPlayer,
       roomById: roomById,
       inventoryCount: inventoryCount,
-      equippedCount: equippedCount,
+      isEquipment: isEquipment,
+      isEquipped: isEquipped,
+      ownsEquipment: ownsEquipment,
       hasBadge: hasBadge,
       playerDiscount: playerDiscount,
       musicEnabled: Boolean(window.GameSound && window.GameSound.isMusicEnabled()),
@@ -491,7 +500,7 @@
 
   function playerDefense(player) {
     return items.filter(function (item) { return item.effect === "defense"; }).reduce(function (total, item) {
-      return total + equippedCount(player, item.id) * item.amount;
+      return total + (isEquipped(player, item.id) ? item.amount : 0);
     }, 0);
   }
 
@@ -521,7 +530,7 @@
 
   function prepareAttack() {
     const player = currentPlayer();
-    const bonusDice = equippedCount(player, "claw");
+    const bonusDice = isEquipped(player, "claw") ? 1 : 0;
     const attack = rules.rollAttack(undefined, bonusDice);
     const rawCrit = Math.min(6, attack.critical + playerCritBonus(player));
     state.combat.attack = attack;
@@ -533,7 +542,6 @@
     if (!state || !state.winner) return;
     state.winner = false;
     state.dungeonInProgress = false;
-    state.lastDungeonCompletedOn = today();
     const player = currentPlayer();
     const dungeon = currentDungeon();
     player.dungeonsCompleted += 1;
@@ -541,10 +549,10 @@
     progressQuests(player, "complete-dungeon");
     progressQuests(player, "complete-" + dungeon.id);
     returnToVillage();
-    logMessage(dungeon.name + " est terminé. " + player.name + " rentre au village et pourra repartir demain.");
+    logMessage(dungeon.name + " est terminé. " + player.name + " rentre au village.");
     render();
     window.scrollTo(0, 0);
-    announce("Bravo ! Le donjon est terminé pour aujourd'hui. Reviens demain pour une nouvelle exploration.");
+    announce("Bravo ! Le donjon est terminé. Tu peux repartir quand tu veux.");
   }
 
   function returnToVillage() {
@@ -556,10 +564,6 @@
 
   function enterDungeon() {
     if (state.area !== "village" || state.challenge || state.winner) return;
-    if (!rules.canEnterDungeon(state, today())) {
-      announce("Tu as déjà terminé le donjon aujourd'hui. Reviens demain !");
-      return;
-    }
     const dungeon = dungeons[currentVillage().dungeonId];
     // A run paused in another village's dungeon is abandoned.
     const resuming = state.dungeonInProgress && state.dungeonId === dungeon.id;
@@ -717,6 +721,10 @@
         : null;
     const shop = shops.find(function (entry) { return entry.id === shopId; });
     if (!item || !shop || shop.itemIds.indexOf(item.id) === -1) return;
+    if (ownsEquipment(player, item)) {
+      announce("Tu possèdes déjà " + item.name + ".");
+      return;
+    }
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
     if (player.gold < price) {
       playEffect("achat-refuse");
@@ -739,7 +747,7 @@
     const challenge = state.challenge;
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === challenge.itemId; });
-    if (!item) return;
+    if (!item || ownsEquipment(player, item)) return;
     let total = challenge.price;
     if (!answerCorrect) total += challenge.price * rules.rollDie(6);
     state.challenge = null;
@@ -822,6 +830,16 @@
       state.combatResult = { healed: healed };
     }
     render();
+  }
+
+  function toggleEquipment(itemId) {
+    const player = currentPlayer();
+    const item = items.find(function (entry) { return entry.id === itemId; });
+    if (!isEquipment(item) || !rules.toggleEquipment(player, itemId)) return;
+    const equipped = isEquipped(player, itemId);
+    logMessage(player.name + (equipped ? " équipe " : " retire ") + item.name + ".");
+    render();
+    announce(item.name + (equipped ? " équipé." : " retiré."));
   }
 
   function rerollAttack() {
@@ -993,6 +1011,7 @@
         returnToTablePicker();
       } else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
+      else if (action === "toggle-equip") toggleEquipment(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
       else if (action === "save") exportSave();
       else if (action === "switch-profile") showProfiles();

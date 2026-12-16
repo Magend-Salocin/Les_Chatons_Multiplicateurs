@@ -188,15 +188,20 @@ test("a new dungeon run restarts from the entrance with every room reset", funct
   assert.equal(profile.player.roomId, 20);
 });
 
-test("only one dungeon can be completed per calendar day", function () {
-  const profile = rules.createProfile("profile-a", data.characters[0]);
+test("local dates are keyed by the device calendar day", function () {
   assert.equal(rules.localDateKey(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
-  assert.ok(rules.canEnterDungeon(profile, "2026-01-05"));
-  profile.lastDungeonCompletedOn = "2026-01-05";
-  assert.ok(!rules.canEnterDungeon(profile, "2026-01-05"));
-  assert.ok(rules.canEnterDungeon(profile, "2026-01-06"));
-  profile.dungeonInProgress = true;
-  assert.ok(rules.canEnterDungeon(profile, "2026-01-05"), "a run in progress can always be resumed");
+});
+
+test("owned equipment is worn until it is taken off", function () {
+  const player = rules.createProfile("profile-a", data.characters[0]).player;
+  assert.ok(!rules.isEquipped(player, "claw"));
+  assert.ok(!rules.toggleEquipment(player, "claw"), "an item not owned cannot be equipped");
+  player.inventory.claw = 1;
+  assert.ok(rules.isEquipped(player, "claw"));
+  assert.ok(rules.toggleEquipment(player, "claw"));
+  assert.ok(!rules.isEquipped(player, "claw"));
+  rules.toggleEquipment(player, "claw");
+  assert.ok(rules.isEquipped(player, "claw"));
 });
 
 test("the croquette garden is connected to the existing dungeon", function () {
@@ -296,14 +301,14 @@ test("the village shows its tabs, places and claimable reward badges", function 
     dailyQuests: { date: "2026-12-15", ids: ["daily-mouse", "daily-quiz", "daily-yarn"], claimed: [] }
   };
   let village = data.villages[0];
-  function renderVillage(activeQuests, mobileView, villageLocation, canEnterDungeon, tavernTab, conversationId) {
+  let villageShopItemId = null;
+  function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId) {
     player.activeQuests = activeQuests;
     return gameViews.village({
       conversations: data.conversations,
       tavernTab: tavernTab || "quests",
       conversationId: conversationId || null,
-      state: { area: "village", villageId: village.id, villageLocation: villageLocation || "square", villageShopId: village.shopIds[0], player: player, log: [] },
-      canEnterDungeon: canEnterDungeon !== false,
+      state: { area: "village", villageId: village.id, villageLocation: villageLocation || "square", villageShopId: villageShopItemId ? "yarnshop" : village.shopIds[0], player: player, log: [] },
       shops: data.shops,
       villages: data.villages,
       village: village,
@@ -315,14 +320,17 @@ test("the village shows its tabs, places and claimable reward badges", function 
       rules: rules,
       mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
-      inventoryCount: function () { return 0; },
+      inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
+      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
+      selectedItemId: null,
+      selectedShopItemId: villageShopItemId,
       playerDiscount: function () { return 0; }
     }, player);
   }
 
   const villagePage = renderVillage([]);
   assert.match(renderVillage([], "quests"), /quest-log-dungeon" type="button" data-action="enter-dungeon"/);
-  assert.match(renderVillage([], "quests", "square", false), /disabled>🌙 Donjon terminé, reviens demain/);
   assert.doesNotMatch(villagePage, /village-place-badge/);
   assert.match(villagePage, /data-view="village" aria-current="page"/);
   ["village", "carte", "quests", "cat", "items"].forEach(function (tab) {
@@ -346,21 +354,35 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(tavernPage, /Écoute les conversations/);
   assert.match(tavernPage, /data-action="quest-detail" data-quest-id="daily-mouse"/);
   assert.match(tavernPage, /data-action="tavern-tab" data-tab="talk"[^>]*>👂 Écouter <i class="count-badge"/);
-  const talkPage = renderVillage([], "village", "tavern", true, "talk");
+  const talkPage = renderVillage([], "village", "tavern", "talk");
   assert.match(talkPage, /data-action="open-conversation" data-conversation-id="welcome"/);
   assert.doesNotMatch(talkPage, /data-conversation-id="garden"/, "locked conversations stay hidden");
-  assert.match(renderVillage([], "village", "tavern", true, "talk", "welcome"), /Tavernier Moustache.*Pelotes Étoilées/);
+  assert.match(renderVillage([], "village", "tavern", "talk", "welcome"), /Tavernier Moustache.*Pelotes Étoilées/);
   player.heardConversations = ["welcome"];
   assert.match(renderVillage([], "village", "tavern"), /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
   assert.match(renderVillage([], "carte"), /data-action="enter-dungeon" style="[^"]*"\s+aria-label/);
-  assert.match(renderVillage([], "carte", "square", false), /data-action="enter-dungeon" style="[^"]*" disabled/);
   assert.match(renderVillage([], "cat"), /Mon Chaton/);
   assert.doesNotMatch(villagePage, /Équipe/);
   assert.match(renderVillage([], "items"), /Ton sac est vide/);
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
   assert.match(shopPage, /data-shop-item="potion"[^>]*>Acheter Potion de soin/);
+  player.inventory = { potion: 1 };
+  assert.match(renderVillage([], "village", "shop"), /data-shop-item="potion"[^>]*>Acheter Potion de soin/, "healing items can be bought again");
+  village = data.villages[0];
+  player.inventory = { collar: 1 };
+  player.unequipped = [];
+  villageShopItemId = "collar";
+  const ownedShopPage = renderVillage([], "village", "shop");
+  assert.match(ownedShopPage, /disabled>Collier magique déjà possédé/);
+  assert.doesNotMatch(ownedShopPage, /data-shop-item="collar"/);
+  assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar" aria-pressed="true">Retirer/);
+  player.unequipped = ["collar"];
+  assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar" aria-pressed="false">Équiper/);
+  player.inventory = {};
+  player.unequipped = [];
+  villageShopItemId = null;
 
   assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
   assert.match(villagePage, /Gagne la table de 5 pour embarquer/);
@@ -374,11 +396,11 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(portPage, /data-action="travel" data-village-id="chatons"/);
   assert.match(renderVillage([], "village", "market"), /data-shop-id="harbor"/);
   assert.doesNotMatch(renderVillage([], "village", "market"), /data-shop-id="fishmonger"/);
-  const portTalk = renderVillage([], "village", "tavern", true, "talk");
+  const portTalk = renderVillage([], "village", "tavern", "talk");
   assert.match(portTalk, /data-conversation-id="port-welcome"/);
   assert.doesNotMatch(portTalk, /data-conversation-id="welcome"/, "each tavern has its own conversations");
   assert.doesNotMatch(renderVillage([], "village", "tavern"), /data-quest-id="find-yarn"/, "village story stays at its own tavern");
-  assert.match(renderVillage([], "carte"), /L'Épave du Grand Thon/);
+  assert.match(renderVillage([], "carte"), /L(&#39;|')Épave du Grand Thon/);
 });
 
 test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {

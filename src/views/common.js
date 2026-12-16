@@ -164,7 +164,7 @@
       titleId: "winner-title",
       title: ctx.dungeon.winnerTitle,
       icon: "🏆",
-      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Le prochain donjon t'attend demain.",
+      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Tu peux repartir quand tu veux.",
       buttonLabel: "Rentrer au village",
       action: "continue-adventure"
     });

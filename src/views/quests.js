@@ -160,9 +160,7 @@
       </article>`;
     }).join("");
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
-    const dungeonButton = ctx.canEnterDungeon
-      ? `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`
-      : '<button class="btn btn-cream btn-large quest-log-dungeon" type="button" disabled>🌙 Donjon terminé, reviens demain</button>';
+    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`;
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
       ${dungeonButton}

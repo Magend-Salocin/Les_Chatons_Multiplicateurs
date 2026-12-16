@@ -69,6 +69,7 @@
       roomId: 0,
       previousRoomId: 0,
       inventory: {},
+      unequipped: [],
       badges: [],
       activeQuests: [],
       completedQuests: [],
@@ -209,7 +210,6 @@
       villageShopId: null,
       player: createPlayer(character, label),
       dungeonInProgress: false,
-      lastDungeonCompletedOn: null,
       bossDefeated: false,
       winner: false,
       combat: null,
@@ -241,9 +241,17 @@
     return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
   }
 
-  // One completed dungeon per calendar day; a run in progress can always be resumed.
-  function canEnterDungeon(state, today) {
-    return state.dungeonInProgress || state.lastDungeonCompletedOn !== today;
+  // Equipment the kitten owns is worn unless it was taken off in the bag.
+  function isEquipped(player, itemId) {
+    return (player.inventory[itemId] || 0) > 0 && player.unequipped.indexOf(itemId) === -1;
+  }
+
+  function toggleEquipment(player, itemId) {
+    if (!player.inventory[itemId]) return false;
+    const index = player.unequipped.indexOf(itemId);
+    if (index === -1) player.unequipped.push(itemId);
+    else player.unequipped.splice(index, 1);
+    return true;
   }
 
   function canEnter(room, state) {
@@ -282,7 +290,7 @@
   function normalizePlayer(player, characters) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "unequipped"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
@@ -335,8 +343,7 @@
         villageShopId: null,
         player: Object.assign({}, player, { roomId: 0, previousRoomId: 0 }),
         dungeonInProgress: false,
-        lastDungeonCompletedOn: null,
-        bossDefeated: false,
+          bossDefeated: false,
         winner: false,
         combat: null,
         challenge: null,
@@ -368,7 +375,8 @@
     tavernQuests: tavernQuests,
     startDungeonRun: startDungeonRun,
     localDateKey: localDateKey,
-    canEnterDungeon: canEnterDungeon,
+    isEquipped: isEquipped,
+    toggleEquipment: toggleEquipment,
     accessibleRooms: accessibleRooms,
     advanceQuestProgress: advanceQuestProgress,
     countClaimableQuests: countClaimableQuests,

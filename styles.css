@@ -807,6 +807,7 @@ p { margin: 0; }
 }
 .bag-slot b { position: absolute; right: 8px; bottom: 4px; font: 800 1rem/1 var(--font-title); }
 .bag-slot.active { border-color: var(--green); background: #f1fae9; }
+.bag-slot .bag-slot-equipped { color: var(--green); }
 .item-detail { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px; }
 .item-detail-icon { font-size: 2.4rem; text-align: center; }
 .item-detail strong { font: 800 1.2rem/1.1 var(--font-title); }
