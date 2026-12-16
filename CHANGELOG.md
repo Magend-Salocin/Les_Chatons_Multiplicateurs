@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.4.0 — 16 décembre 2026
+
+- Donjons : plus de limite d'un donjon terminé par jour. Un donjon terminé peut être refait tout de suite. « Gardien de l'Arbre à Chat » demande de terminer l'Arbre à Chat trois fois.
+- Sac : un équipement (collier, griffe, bouclier, coquille) peut être retiré ou remis. Seul l'équipement porté donne son bonus. Un équipement acheté est porté tout de suite.
+- Boutiques : un équipement ne s'achète qu'une fois. Une fois possédé, il est affiché « Possédé » et ne peut plus être acheté. Les objets de soin s'achètent sans limite.
+
 ## 0.3.0 — 15 décembre 2026
 
 - Taverne : onglet « Écouter » avec des conversations qui racontent l'histoire du royaume et se débloquent au fil de la progression. Une histoire en cinq chapitres, révélés par les conversations, et trois quêtes du jour renouvelées chaque jour.
