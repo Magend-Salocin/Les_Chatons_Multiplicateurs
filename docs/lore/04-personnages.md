@@ -28,7 +28,7 @@ Atelier de Pelotes. Rêveur, connaît les légendes des Pelotes, étudie les anc
 - « Il faut parfois savoir démêler les mystères comme les pelotes. »
 
 ### Rouille-Poil
-Atelier des Mosaïques, au village. Souris bricoleuse alliée des chatons, lunettes de soudeuse et clé à molette. Dirige vingt petites souris colorées qui délogent les souris du Roi cachées dans les mosaïques (La Grande Dépixelisation). Présentée par Milo, qui étudie les anciens motifs.
+Atelier des Mosaïques, au village. Souris bricoleuse alliée des chatons, lunettes de soudeuse et clé à molette. Dirige des souris colorées, nourries aux croquettes, qui délogent les souris du Roi cachées dans les mosaïques (La Grande Dépixelisation). Présentée par Milo, qui étudie les anciens motifs.
 - « Pas toutes les souris sont du côté du Roi ! »
 - « Une souris, une couleur, un pixel à la fois. »
 

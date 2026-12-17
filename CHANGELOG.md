@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.9.0 — 17 décembre 2026
+
+- Atelier des Mosaïques, réserves de croquettes : chaque souris affiche sa charge en multiplication (« 2 × 8 » = 16 croquettes) et efface un pixel par croquette. Le chaton envoie les souris par 4 terriers, à tout moment, en calculant combien il en faut pour chaque couleur. Ce calcul remplace les 3 questions de comptage.
+- Une souris rentre quand elle n'a plus de croquette ou que sa couleur est terminée ; ses croquettes restantes sont alors gaspillées. En pause, une souris qui attend peut être rappelée dans la réserve avec ses croquettes.
+- Portrait caché : chaque pixel effacé dévoile un morceau du portrait d'un habitant, entier à la fin. Les mosaïques terminées affichent leur portrait dans la liste. Les 10 portraits carrés sont fabriqués par `tools/mosaic_portraits.py`.
+- Or : +2 par couleur sans croquette gaspillée remplace +2 par bonne réponse. Le Blason du village est redessiné avec des couleurs multiples de 9.
+
 ## 0.8.0 — 17 décembre 2026
 
 - Nouveau lieu au village : l'Atelier des Mosaïques, tenu par Rouille-Poil, la souris bricoleuse. Il propose La Grande Dépixelisation, 10 mosaïques à effacer, une par table de 2 à 10, plus un portrait du Roi des Souris en révision.

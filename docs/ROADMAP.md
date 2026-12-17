@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 17 décembre 2026, version 0.8.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 17 décembre 2026, version 0.9.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -12,7 +12,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre, donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
 | Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
-| Mini-jeux | La Grande Dépixelisation : 10 mosaïques (tables 2 à 10 et révision) effacées par 4 souris colorées, pour gagner de l'or |
+| Mini-jeux | La Grande Dépixelisation : 10 mosaïques (tables 2 à 10 et révision) effacées par des souris colorées chargées de croquettes en multiplications, chacune cachant un portrait, pour gagner de l'or |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
@@ -107,4 +107,5 @@ Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothè
 - Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).
 - Pas de boutique dans les donjons : on s'équipe au village (16 décembre 2026, version 0.7.0).
 - Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0).
-- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques. Après un pixel, une souris reste sur place et cherche le suivant (règle A) (17 décembre 2026, version 0.8.0).
+- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques. Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
+- Mosaïques : les charges de croquettes en multiplications remplacent le comptage avant la partie, et chaque mosaïque cache un portrait. Pas d'échec possible : l'enjeu est de ne gaspiller aucune croquette (17 décembre 2026, version 0.9.0).

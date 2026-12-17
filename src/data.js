@@ -226,8 +226,8 @@
       id: "mosaic-mice", title: "Les souris des mosaïques", icon: "🐭", unlock: { table: 2 },
       lines: [
         { speaker: "Milo le tricoteur", text: "Les anciens motifs de mon atelier sont envahis ! Les souris du Roi ont appris une vieille magie : elles se cachent dans les mosaïques colorées." },
-        { speaker: "Rouille-Poil", text: "Pas toutes les souris sont du côté du Roi ! Moi, j'ai vingt petites souris alliées. Chacune efface les pixels de sa couleur." },
-        { speaker: "Rouille-Poil", text: "Viens à l'Atelier des Mosaïques. Tu comptes les pixels, tu choisis quatre souris, et elles font le ménage. Il y a de l'or à gagner !" }
+        { speaker: "Rouille-Poil", text: "Pas toutes les souris sont du côté du Roi ! Moi, j'ai des souris alliées. Chacune efface les pixels de sa couleur, une croquette par pixel." },
+        { speaker: "Rouille-Poil", text: "Viens à l'Atelier des Mosaïques. Une souris « 2 × 8 » mange 16 croquettes : calcule bien qui envoyer ! Sous chaque mosaïque se cache un portrait, et il y a de l'or à gagner." }
       ]
     },
     {

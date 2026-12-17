@@ -31,6 +31,7 @@ SITE_FILES = [
     "build/icon.png",
     "assets/visuel/concept/card/card_player_0[1-8].jpg",
     "assets/visuel/game/atlas-metiers/*.png",
+    "assets/visuel/game/mosaiques/*.webp",
     "assets/visuel/game/donjon/Salle_ (1).png",
     "assets/visuel/game/donjon/donjon-items-atlas.png",
     "assets/visuel/game/village/*.webp",

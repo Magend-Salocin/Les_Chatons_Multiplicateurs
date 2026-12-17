@@ -903,75 +903,34 @@
     const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === levelId; });
     if (!inWorkshop() || !level || !mosaicRules.levelUnlocked(level, currentPlayer())) return;
     closeMosaic();
-    mosaic = {
-      levelId: level.id,
-      phase: "count",
-      grid: mosaicRules.createGrid(level),
-      questions: mosaicRules.pickQuestions(level),
-      questionIndex: 0,
-      correct: 0,
-      feedback: null,
-      team: Array(mosaicRules.TEAM_SIZE).fill(null),
-      run: null,
-      running: false,
-      blockedNotice: false,
-      reward: null
-    };
+    mosaic = { levelId: level.id, phase: "play", run: mosaicRules.createRun(level), running: false, notice: null, reward: null };
     render();
     window.scrollTo(0, 0);
   }
 
-  function answerMosaicQuestion(value) {
-    if (!mosaic || mosaic.phase !== "count") return;
-    const question = mosaic.questions[mosaic.questionIndex];
-    const correct = value === question.answer;
-    if (correct) mosaic.correct += 1;
-    mosaic.feedback = { correct: correct, rows: question.rows, columns: question.columns, answer: question.answer };
-    mosaic.questionIndex += 1;
-    if (mosaic.questionIndex >= mosaic.questions.length) mosaic.phase = "team";
-    playEffect(correct ? "achat" : "achat-refuse");
-    render();
-    announce((correct ? "Bravo ! " : "Presque. ") + question.rows + " fois " + question.columns + " égale " + question.answer + ".");
-  }
-
-  function canEditTeam() {
-    return mosaic && (mosaic.phase === "team" || mosaic.phase === "run" && !mosaic.running);
-  }
-
-  function addMouse(color) {
-    if (!canEditTeam() || !mosaicRules.canAddMouse(mosaic.team, color)) return;
-    const slot = mosaic.team.indexOf(null);
-    mosaic.team[slot] = color;
-    if (mosaic.run) mosaic.run.mice[slot] = mosaicRules.createMouse(color, slot);
-    mosaic.blockedNotice = false;
+  // Mice can be sent at any time, even while the others work.
+  function sendMosaicMouse(id) {
+    if (!mosaic || mosaic.phase !== "play" || !mosaicRules.sendMouse(mosaic.run, id)) return;
+    mosaic.notice = null;
     render();
   }
 
-  function removeMouse(slot) {
-    if (!canEditTeam() || !mosaic.team[slot]) return;
-    mosaic.team[slot] = null;
-    if (mosaic.run) mosaic.run.mice[slot] = null;
+  // Recalling a mouse is only possible during a pause, to unblock the board.
+  function recallMosaicMouse(slot) {
+    if (!mosaic || mosaic.phase !== "play" || mosaic.running || !mosaicRules.recallMouse(mosaic.run, slot)) return;
     render();
-  }
-
-  function launchMosaic() {
-    if (!mosaic || mosaic.phase !== "team" || !mosaic.team.some(Boolean)) return;
-    const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === mosaic.levelId; });
-    mosaic.run = mosaicRules.createRun(level, mosaic.team);
-    mosaic.phase = "run";
-    mosaic.feedback = null;
-    resumeMosaic();
   }
 
   function resumeMosaic() {
-    if (!mosaic || mosaic.phase !== "run" || !mosaic.run.mice.some(Boolean)) return;
+    if (!mosaic || mosaic.phase !== "play" || !mosaicRules.boardMice(mosaic.run).length) return;
     mosaic.running = true;
-    mosaic.blockedNotice = false;
+    mosaic.notice = null;
     render();
     mosaicTimer = window.setInterval(mosaicTurn, MOSAIC_TURN_MS);
   }
 
-  // Each turn redraws only the board and the counter: the Pause button stays under the finger.
+  // Each turn redraws only the board and the counter, so the Pause button and the reserve stay
+  // under the finger. A full redraw happens when a mouse goes home and frees a burrow.
   function mosaicTurn() {
     const board = app.querySelector("[data-mosaic-board]");
     const progress = app.querySelector("[data-mosaic-progress]");
@@ -984,11 +943,15 @@
       finishMosaic();
       return;
     }
-    if (result.blocked) {
+    if (result.blocked || result.empty) {
       pauseMosaic();
-      mosaic.blockedNotice = true;
+      mosaic.notice = result.blocked ? "blocked" : "empty";
       render();
-      announce("Les souris sont bloquées. Change l'équipe pour continuer.");
+      announce(result.blocked ? "Les souris sont bloquées. Rappelle une souris pour continuer." : "Toutes les souris sont rentrées. Envoie la suite.");
+      return;
+    }
+    if (result.returned) {
+      render();
       return;
     }
     const ctx = createViewContext();
@@ -1001,15 +964,15 @@
     const player = currentPlayer();
     const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === mosaic.levelId; });
     const timesCompleted = player.completedMosaics[level.id] || 0;
-    mosaic.reward = mosaicRules.mosaicReward(level, mosaic.correct, mosaic.run.blocked, timesCompleted);
+    mosaic.reward = mosaicRules.mosaicReward(level, mosaic.run, timesCompleted);
     mosaic.phase = "result";
     player.gold += mosaic.reward.gold;
     player.completedMosaics[level.id] = timesCompleted + 1;
-    logMessage(player.name + " efface la mosaïque « " + level.name + " » et gagne " + mosaic.reward.gold + " pièces.");
+    logMessage(player.name + " découvre le portrait de " + level.picture.name + " sous « " + level.name + " » et gagne " + mosaic.reward.gold + " pièces.");
     progressQuests(player, "mosaic-complete");
     playEffect("victoire");
     render();
-    announce("Mosaïque terminée ! Tu gagnes " + mosaic.reward.gold + " pièces d'or.");
+    announce("Mosaïque terminée ! Tu découvres le portrait de " + level.picture.name + " et gagnes " + mosaic.reward.gold + " pièces d'or.");
   }
 
   function exportSave() {
@@ -1152,11 +1115,9 @@
         render();
         window.scrollTo(0, 0);
       } else if (action === "mosaic-add") {
-        addMouse(actionButton.dataset.color);
+        sendMosaicMouse(Number(actionButton.dataset.mouseId));
       } else if (action === "mosaic-remove") {
-        removeMouse(Number(actionButton.dataset.slot));
-      } else if (action === "mosaic-launch") {
-        launchMosaic();
+        recallMosaicMouse(Number(actionButton.dataset.slot));
       } else if (action === "mosaic-toggle") {
         if (mosaic && mosaic.running) {
           pauseMosaic();
@@ -1228,11 +1189,6 @@
     if (event.target.id === "setup-form") {
       event.preventDefault();
       newGame();
-      return;
-    }
-    if (event.target.matches("[data-mosaic-form]")) {
-      event.preventDefault();
-      answerMosaicQuestion(Number(new FormData(event.target).get("answer")));
       return;
     }
     if (event.target.matches("[data-answer-form]")) {

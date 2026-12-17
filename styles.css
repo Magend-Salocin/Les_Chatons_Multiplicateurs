@@ -1281,6 +1281,7 @@ p { margin: 0; }
 .mosaic-level:disabled { cursor: not-allowed; opacity: .6; }
 .mosaic-level.is-done { border-color: #bfe3a8; background: #f3fbec; }
 .mosaic-level-icon { font-size: 1.8rem; text-align: center; }
+.mosaic-level-icon img { display: block; width: 44px; height: 44px; border-radius: 10px; background: #f6ecdc; object-fit: contain; }
 .mosaic-level-copy { display: grid; gap: 2px; }
 .mosaic-level-copy small { color: var(--ink-soft); font-weight: 700; }
 
@@ -1291,7 +1292,9 @@ p { margin: 0; }
 }
 .mosaic-cell { position: relative; min-width: 0; min-height: 0; border-radius: 4px; background: #f6ecdc; font-style: normal; }
 .mosaic-cell.is-burrow { background: #c9a97c; }
-.mosaic-cell.is-asked { outline: 3px solid var(--ink); outline-offset: -1px; z-index: 1; }
+/* A revealed cell shows its piece of the square portrait (background-position set per cell). */
+.mosaic-cell.is-revealed { background: var(--picture) 0 0 / 1000% 1000% no-repeat; border-radius: 1px; }
+.mosaic-board.is-finished { gap: 0; }
 .px-R, .mouse-R { background: #e76a61; }
 .px-B, .mouse-B { background: #5798df; }
 .px-G, .mouse-G { background: #63b77b; }
@@ -1304,17 +1307,23 @@ p { margin: 0; }
 }
 .mosaic-status { font-weight: 900; text-align: center; }
 .mosaic-subtitle { margin-top: 4px; font-weight: 900; }
-.mosaic-team, .mosaic-reserve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.mosaic-reserve { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mosaic-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mosaic-reserve { display: grid; gap: 6px; }
+.mosaic-reserve-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mosaic-reserve-row small { color: var(--ink-soft); font-weight: 700; }
+.mosaic-colors { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mosaic-colors li { display: flex; align-items: center; gap: 6px; font-size: .85rem; }
+.mosaic-colors li small { margin-left: auto; color: var(--ink-soft); font-weight: 700; }
+.mosaic-colors li.is-done { opacity: .5; }
 .mosaic-slot, .mosaic-reserve-mouse {
   display: flex; align-items: center; gap: 6px; min-height: 42px; border: 2px solid var(--card-line); border-radius: 12px;
-  background: #fffaf0; padding: 6px 8px; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 800;
+  padding: 6px 8px; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 800;
 }
+.mosaic-slot { background: #fffaf0; }
 button.mosaic-slot { cursor: pointer; }
 .mosaic-slot span { margin-left: auto; color: var(--red-dark); font-size: 1.1rem; }
 .mosaic-slot.is-empty { justify-content: center; border-style: dashed; color: var(--ink-soft); }
-.mosaic-reserve-mouse { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; font-size: .72rem; cursor: pointer; }
-.mosaic-reserve-mouse small { color: var(--ink-soft); }
+.mosaic-reserve-mouse { justify-content: center; min-width: 64px; padding: 6px 10px; color: #2b1d12; font-size: .95rem; font-weight: 900; cursor: pointer; }
 .mosaic-reserve-mouse:disabled { cursor: not-allowed; opacity: .45; }
 .mosaic-card .dot { display: inline-block; width: 16px; height: 16px; flex: none; border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
 .mosaic-feedback { border-radius: 12px; padding: 8px 12px; font-weight: 800; text-align: center; }
