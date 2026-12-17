@@ -82,6 +82,7 @@
       heardConversations: [],
       dungeonsCompleted: 0,
       completedDungeons: {},
+      completedMosaics: {},
       dailyQuests: null
     };
   }
@@ -306,6 +307,7 @@
       // Before the port, every completed dungeon was the Arbre à Chat.
       normalized.completedDungeons = normalized.dungeonsCompleted > 0 ? { arbre: normalized.dungeonsCompleted } : {};
     }
+    if (!normalized.completedMosaics || typeof normalized.completedMosaics !== "object") normalized.completedMosaics = {};
     if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
       normalized.dailyQuests = null;
     }

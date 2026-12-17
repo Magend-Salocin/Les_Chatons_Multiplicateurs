@@ -1258,6 +1258,71 @@ p { margin: 0; }
 .about-details a { color: var(--blue-dark); font-weight: 800; }
 .about-back-link { margin-top: 24px; }
 
+/* ---------- Atelier des Mosaïques ---------- */
+
+.scene--workshop { background: linear-gradient(180deg, #f3e1c9 0%, #ead2ae 62%, #b98d5e 62%, #9c7146 100%); }
+.scene--workshop .scene-decor i:nth-child(1) {
+  top: 66px; right: 16px; width: 88px; height: 88px; border: 5px solid #8a5a2b; border-radius: 6px;
+  background: conic-gradient(#e76a61 0 25%, #5798df 0 50%, #f1c84f 0 75%, #63b77b 0);
+  background-size: 50% 50%;
+}
+.place-card--workshop { border-color: #f1d6c3; background: linear-gradient(135deg, #fffaf6, #fbe6d8); box-shadow: 0 4px 0 #e5c3ab; }
+.place-card--workshop .chevron-button { background: #f6d6c2; color: #8a4a22; }
+.place-art--workshop { background: linear-gradient(180deg, #ffe4cf 0 55%, #c49b6c 55%); }
+
+.mosaic-ribbon { padding-top: 10px; }
+.mosaic-card p { line-height: 1.45; }
+.mosaic-level-list { display: grid; gap: 8px; }
+.mosaic-level {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  border: 2px solid var(--card-line); border-radius: 16px; background: #fffaf0; padding: 8px 10px;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.mosaic-level:disabled { cursor: not-allowed; opacity: .6; }
+.mosaic-level.is-done { border-color: #bfe3a8; background: #f3fbec; }
+.mosaic-level-icon { font-size: 1.8rem; text-align: center; }
+.mosaic-level-copy { display: grid; gap: 2px; }
+.mosaic-level-copy small { color: var(--ink-soft); font-weight: 700; }
+
+.mosaic-heading { font-size: 1.2rem; }
+.mosaic-board {
+  display: grid; grid-template-columns: repeat(var(--board-size), 1fr); grid-template-rows: repeat(var(--board-size), 1fr); gap: 2px;
+  width: 100%; aspect-ratio: 1; border-radius: 12px; background: #d9c2a0; padding: 4px;
+}
+.mosaic-cell { position: relative; min-width: 0; min-height: 0; border-radius: 4px; background: #f6ecdc; font-style: normal; }
+.mosaic-cell.is-burrow { background: #c9a97c; }
+.mosaic-cell.is-asked { outline: 3px solid var(--ink); outline-offset: -1px; z-index: 1; }
+.px-R, .mouse-R { background: #e76a61; }
+.px-B, .mouse-B { background: #5798df; }
+.px-G, .mouse-G { background: #63b77b; }
+.px-Y, .mouse-Y { background: #f1c84f; }
+.px-P, .mouse-P { background: #a77ad6; }
+.mosaic-cell.px-R, .mosaic-cell.px-B, .mosaic-cell.px-G, .mosaic-cell.px-Y, .mosaic-cell.px-P { box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); }
+.mosaic-mouse {
+  position: absolute; inset: -2px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%;
+  font-size: clamp(.55rem, 3.4vw, 1rem); line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.35); z-index: 2;
+}
+.mosaic-status { font-weight: 900; text-align: center; }
+.mosaic-subtitle { margin-top: 4px; font-weight: 900; }
+.mosaic-team, .mosaic-reserve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mosaic-reserve { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mosaic-slot, .mosaic-reserve-mouse {
+  display: flex; align-items: center; gap: 6px; min-height: 42px; border: 2px solid var(--card-line); border-radius: 12px;
+  background: #fffaf0; padding: 6px 8px; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 800;
+}
+button.mosaic-slot { cursor: pointer; }
+.mosaic-slot span { margin-left: auto; color: var(--red-dark); font-size: 1.1rem; }
+.mosaic-slot.is-empty { justify-content: center; border-style: dashed; color: var(--ink-soft); }
+.mosaic-reserve-mouse { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; font-size: .72rem; cursor: pointer; }
+.mosaic-reserve-mouse small { color: var(--ink-soft); }
+.mosaic-reserve-mouse:disabled { cursor: not-allowed; opacity: .45; }
+.mosaic-card .dot { display: inline-block; width: 16px; height: 16px; flex: none; border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
+.mosaic-feedback { border-radius: 12px; padding: 8px 12px; font-weight: 800; text-align: center; }
+.mosaic-feedback.is-correct { background: #e6f7da; color: #2e6b16; }
+.mosaic-feedback.is-wrong { background: #fdebd6; color: #8a4a12; }
+.mosaic-reward { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
+.mosaic-total { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.4rem; }
+
 /* ---------- Adaptations ---------- */
 
 @media (max-width: 380px) {

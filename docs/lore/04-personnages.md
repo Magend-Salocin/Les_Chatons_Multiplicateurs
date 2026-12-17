@@ -27,6 +27,11 @@ Atelier de Pelotes. Rêveur, connaît les légendes des Pelotes, étudie les anc
 - « Chaque fil raconte une histoire. »
 - « Il faut parfois savoir démêler les mystères comme les pelotes. »
 
+### Rouille-Poil
+Atelier des Mosaïques, au village. Souris bricoleuse alliée des chatons, lunettes de soudeuse et clé à molette. Dirige vingt petites souris colorées qui délogent les souris du Roi cachées dans les mosaïques (La Grande Dépixelisation). Présentée par Milo, qui étudie les anciens motifs.
+- « Pas toutes les souris sont du côté du Roi ! »
+- « Une souris, une couleur, un pixel à la fois. »
+
 ### Brindille la forgeronne
 Armurerie des Griffes. Pratique, énergique, directe. Préfère montrer qu'expliquer. Respecte les chatons courageux, même quand ils se trompent. Proposé : sa forge utilisait autrefois la chaleur d'une Pelote.
 - « Une bonne armure, c'est mieux qu'une bonne excuse ! »
@@ -96,4 +101,4 @@ Ennemi de l'épave, installé dans la Cabine du Mousse.
 | Mécano Miaou | Inventeur | Collines des Moulins | Collectionne rouages et ressorts | « Tout est une question de rouages… et parfois d'un petit coup de patte ! » |
 | Papi Rabot | Charpentier | Montagnes des Bâtisseurs | Vieux, très calme, parle de ses plans | « Une bonne maison, ça commence par de bonnes mesures ! » |
 
-Personnages des régions futures : Gustave le meunier, Rouille-Poil (souris bricoleuse), les Mulots Tournevis, Sylve la gardienne de la forêt, un renard collectionneur de graines, Maître Rocaille (tailleur de pierre), Flocon (chèvre), les Marmottes bâtisseuses, Octave la pieuvre (extension possible de l'épave).
+Personnages des régions futures : Gustave le meunier, les Mulots Tournevis, Sylve la gardienne de la forêt, un renard collectionneur de graines, Maître Rocaille (tailleur de pierre), Flocon (chèvre), les Marmottes bâtisseuses, Octave la pieuvre (extension possible de l'épave).

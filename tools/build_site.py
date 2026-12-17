@@ -34,6 +34,7 @@ SITE_FILES = [
     "assets/visuel/game/donjon/Salle_ (1).png",
     "assets/visuel/game/donjon/donjon-items-atlas.png",
     "assets/visuel/game/village/*.webp",
+    "assets/visuel/game/village/*.svg",
 ]
 
 

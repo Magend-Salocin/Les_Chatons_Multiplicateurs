@@ -34,8 +34,8 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.png` | 1024 × 640 | Opaque | `village-tavern` | Intégrée |
 | 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.png` | 1024 × 640 | Opaque | `port-tavern` | Intégrée |
 | 6 | Salle de classe | `assets/visuel/game/village/village-classroom.png` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
-| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | 2 sur 4 : `fishmonger`, `yarnshop` |
-| 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | À faire |
+| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
+| 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | Intégrée |
 | 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` | À faire |
 | 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | À faire |
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | À faire |
@@ -131,12 +131,12 @@ Aucun personnage.
 |---|---|
 | `fishmonger` (fait) | La Boutique à Poissons : comptoir en bois couvert de glace pilée et de poissons brillants, potions rouges en fiole sur une étagère, filets au mur, carrelage bleu et blanc. |
 | `yarnshop` (fait) | L'Atelier de Pelotes : étagères remplies de pelotes de toutes les couleurs, rouet, aiguilles à tricoter géantes, présentoir de colliers à pendentif étoile qui scintillent. |
-| `clawsmith` | L'Armurerie des Griffes : forge avec enclume et braises, râtelier de griffes en métal doré, boucliers en carton décorés de pattes, petits casques en forme de poisson. |
-| `harbor` | Le Comptoir du Port, étal amarré dans une épave : planches de bateau, marmite de soupe fumante, coquillages solides empilés, cordages, lumière verte filtrant par la coque. |
+| `clawsmith` (fait) | L'Armurerie des Griffes : forge avec enclume et braises, râtelier de griffes en métal doré, boucliers en carton décorés de pattes, petits casques en forme de poisson. |
+| `harbor` (fait) | Le Comptoir du Port, étal amarré dans une épave : planches de bateau, marmite de soupe fumante, coquillages solides empilés, cordages, lumière verte filtrant par la coque. |
 
 ### 1.8 Marché du Port
 
-Le marché du port (emplacement `port-market`, fichier `port-market.png`) garde le décor CSS tant que cette image n'existe pas.
+Le marché du port (emplacement `port-market`, fichier `port-market.png`) est intégré.
 
 ```text
 Décor de jeu vu de face, format paysage 16:10.

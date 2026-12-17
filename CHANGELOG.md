@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.8.0 — 17 décembre 2026
+
+- Nouveau lieu au village : l'Atelier des Mosaïques, tenu par Rouille-Poil, la souris bricoleuse. Il propose La Grande Dépixelisation, 10 mosaïques à effacer, une par table de 2 à 10, plus un portrait du Roi des Souris en révision.
+- Déroulement d'une mosaïque : le chaton compte les pixels de 3 blocs (une multiplication de la table), choisit 4 souris parmi les 20 de la réserve, puis les regarde travailler. Chaque souris efface seulement sa couleur, ne traverse jamais un pixel et, après chaque pixel, cherche le suivant depuis sa place. En pause, l'équipe peut être changée.
+- Or : 10 + 2 par numéro de mosaïque, +2 par bonne réponse au comptage, +5 si l'équipe n'a jamais été bloquée. Une mosaïque déjà terminée rapporte moitié moins.
+- Décors illustrés pour l'Armurerie des Griffes, le Comptoir du Port et le marché du Port : tous les lieux des deux villages ont maintenant leur image, sauf l'Atelier des Mosaïques.
+- Taverne : conversation « Les souris des mosaïques » après la table de 2, et nouvelle quête du jour « Mosaïque du jour ».
+
 ## 0.7.0 — 16 décembre 2026
 
 - Donjon : en entrant dans une salle, le chaton marche d'abord jusqu'à sa place, puis la salle affiche son action (défi, combat, trésor, table). Les portes sont bloquées pendant la marche.

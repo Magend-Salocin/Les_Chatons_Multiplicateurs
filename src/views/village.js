@@ -19,7 +19,10 @@
     "village-classroom": "village-classroom.webp",
     "village-shop-fishmonger": "shop-fishmonger.webp",
     "village-shop-yarnshop": "shop-yarnshop.webp",
+    "village-shop-clawsmith": "shop-clawsmith.webp",
+    "village-shop-harbor": "shop-harbor.webp",
     "port-square": "port-square.webp",
+    "port-market": "port-market.webp",
     "port-tavern": "port-tavern.webp"
   };
 
@@ -88,6 +91,7 @@
           ariaLabel: claimableCount > 0 ? "Entrer à la taverne. " + claimableLabel(claimableCount) + "." : ""
         })}
         ${village.classroom ? renderPlaceCard({ kind: "classroom", action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
+        ${village.workshop ? renderPlaceCard({ kind: "workshop", action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
         ${travelDestinations(ctx, player).map(renderTravelCard).join("")}
       </nav>`;
   }
@@ -134,6 +138,14 @@
       ${views.quests.renderClassroomWelcome(ctx)}`;
   }
 
+  function renderWorkshop(ctx, player) {
+    const back = ctx.mosaic ? { action: "mosaic-close", label: "Retour aux mosaïques" } : { action: "village-home", label: "Retour au village" };
+    const ribbon = common.renderRibbon(ctx.workshop.name, { icon: "🐭", back: back, id: "village-title" });
+    const speech = ctx.mosaic ? "" : common.renderSpeech(ctx.workshop.portrait, ctx.workshop.keeper, ctx.workshop.greeting, "speech--merchant");
+    return `${ctx.mosaic ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("workshop", ribbon, speech, "village-workshop")}
+      ${views.mosaic.renderWorkshop(ctx, player)}`;
+  }
+
   function renderVillageMap(ctx, claimableCount) {
     const village = ctx.village;
     const location = ctx.state.villageLocation === "shop" ? "market" : ctx.state.villageLocation || "square";
@@ -145,6 +157,7 @@
       { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 },
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
+      village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,
       { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 58, y: 86 }
     ].concat(travelDestinations(ctx, ctx.currentPlayer()).map(function (destination, index) {
       const spot = boatSpots[index] || [88, 70];
@@ -158,7 +171,7 @@
       ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C78 52 84 50 88 46" : ""}"/>
+          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C78 52 84 50 88 46" : ""}${village.workshop ? " M22 76 C12 68 8 60 12 52" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
@@ -192,6 +205,7 @@
     if (location === "shop" || location === "market") return renderMarket(ctx, player);
     if (location === "tavern") return renderTavern(ctx);
     if (location === "classroom" && ctx.village.classroom) return renderClassroom(ctx);
+    if (location === "workshop" && ctx.village.workshop) return renderWorkshop(ctx, player);
     return renderSquare(ctx, player, claimableCount);
   }
 

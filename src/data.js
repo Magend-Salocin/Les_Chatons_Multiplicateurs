@@ -79,7 +79,7 @@
   const villages = [
     {
       id: "chatons", name: "Village des Chatons", shortName: "Village", icon: "🏠", travelIcon: "🏡", dungeonId: "arbre",
-      shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true,
+      shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true, workshop: true,
       marketText: "Poissons, pelotes et équipement.", welcome: "Bonjour !",
       tavern: {
         name: "La Taverne des Pelotes", keeper: "Tavernier Moustache", icon: "🍵",
@@ -103,6 +103,14 @@
     name: "Salle de classe",
     teacher: "Professeure Miaouline",
     portrait: "assets/visuel/game/atlas-metiers/planche-01-haut-droite-mage.png"
+  };
+
+  // La Grande Dépixelisation: the mosaics themselves are in src/mosaic.js.
+  const workshop = {
+    name: "L'Atelier des Mosaïques",
+    keeper: "Rouille-Poil",
+    portrait: "assets/visuel/game/village/rouille-poil.svg",
+    greeting: "Les souris du Roi se cachent dans mes mosaïques. Mes souris alliées vont les déloger, pixel par pixel !"
   };
 
   // Story quests form one chain per village; story and side quests are revealed by a tavern conversation.
@@ -129,6 +137,7 @@
     { id: "daily-dungeon", type: "daily", name: "Exploration du jour", description: "Termine un donjon aujourd'hui.", icon: "🏆", trigger: "complete-dungeon", target: 1, reward: 20 },
     { id: "daily-fights", type: "daily", name: "Petit chasseur", description: "Gagne trois combats dans les donjons.", icon: "⚔️", trigger: "defeat-any", target: 3, reward: 20 },
     { id: "daily-perfect", type: "daily", name: "Sans faute", description: "Réussis une épreuve de table avec 5 bonnes réponses sur 5.", icon: "⭐", trigger: "table-perfect", target: 1, reward: 20 },
+    { id: "daily-mosaic", type: "daily", name: "Mosaïque du jour", description: "Termine une mosaïque à l'Atelier des Mosaïques.", icon: "🐭", trigger: "mosaic-complete", target: 1, reward: 15 },
     { id: "daily-crab", type: "daily", villageId: "port", name: "Pinces en vue", description: "Bats un crabe pinceur dans l'épave.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 15 },
     { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 }
   ];
@@ -214,6 +223,14 @@
       ]
     },
     {
+      id: "mosaic-mice", title: "Les souris des mosaïques", icon: "🐭", unlock: { table: 2 },
+      lines: [
+        { speaker: "Milo le tricoteur", text: "Les anciens motifs de mon atelier sont envahis ! Les souris du Roi ont appris une vieille magie : elles se cachent dans les mosaïques colorées." },
+        { speaker: "Rouille-Poil", text: "Pas toutes les souris sont du côté du Roi ! Moi, j'ai vingt petites souris alliées. Chacune efface les pixels de sa couleur." },
+        { speaker: "Rouille-Poil", text: "Viens à l'Atelier des Mosaïques. Tu comptes les pixels, tu choisis quatre souris, et elles font le ménage. Il y a de l'or à gagner !" }
+      ]
+    },
+    {
       id: "port-welcome", villageId: "port", title: "Le phare éteint", icon: "🗼", unlock: "start", questId: "port-pearl",
       lines: [
         { speaker: "Capitaine Barbe-Grise", text: "Bienvenue au Port des Moustaches, moussaillon ! Tu as vu le phare ? Éteint. Le Capitaine Pince-d'Or a volé la Pelote Étoilée qui le faisait briller." },
@@ -274,6 +291,6 @@
     10: { name: "Maître des Tables", discount: 0.1 }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, quests: quests, conversations: conversations, enemies: enemies, badges: badges };
+  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

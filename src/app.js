@@ -1,8 +1,9 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, quests, conversations, enemies, badges } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges } = window.GameData;
   const rules = window.GameRules;
+  const mosaicRules = window.GameMosaic;
   const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
@@ -10,6 +11,7 @@
   const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
   const LAST_PROFILE_KEY = "chatons-multiplicateurs-last-profile";
   const CAT_WALK_MS = 700;
+  const MOSAIC_TURN_MS = 280;
   const setup = { character: characters[0], view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -29,6 +31,9 @@
   let lastCatLine = "";
   let selectedItemId = null;
   let selectedShopItemId = null;
+  // Mosaic in progress at the Atelier: not saved, leaving the workshop drops it.
+  let mosaic = null;
+  let mosaicTimer = null;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -190,8 +195,9 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    if (["square", "market", "shop", "tavern", "classroom"].indexOf(profile.villageLocation) === -1 ||
-        profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom) {
+    if (["square", "market", "shop", "tavern", "classroom", "workshop"].indexOf(profile.villageLocation) === -1 ||
+        profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom ||
+        profile.villageLocation === "workshop" && !villageById(profile.villageId).workshop) {
       profile.villageLocation = "square";
     }
     if (profile.villageLocation === "shop" && villageById(profile.villageId).shopIds.indexOf(profile.villageShopId) === -1) {
@@ -278,6 +284,7 @@
     selectedShopItemId = null;
     tavernTab = "quests";
     conversationId = null;
+    closeMosaic();
   }
 
   function initialView() {
@@ -372,6 +379,9 @@
       dungeon: state ? (state.area === "dungeon" ? currentDungeon() : dungeons[village.dungeonId]) : null,
       tavern: village.tavern,
       classroom: classroom,
+      workshop: workshop,
+      mosaic: mosaic,
+      mosaicRules: mosaicRules,
       quests: quests,
       enemies: enemies,
       badges: badges,
@@ -874,6 +884,134 @@
     render();
   }
 
+  function pauseMosaic() {
+    if (mosaicTimer) window.clearInterval(mosaicTimer);
+    mosaicTimer = null;
+    if (mosaic) mosaic.running = false;
+  }
+
+  function closeMosaic() {
+    pauseMosaic();
+    mosaic = null;
+  }
+
+  function inWorkshop() {
+    return state && state.area === "village" && state.villageLocation === "workshop" && !state.challenge && !state.winner;
+  }
+
+  function openMosaic(levelId) {
+    const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === levelId; });
+    if (!inWorkshop() || !level || !mosaicRules.levelUnlocked(level, currentPlayer())) return;
+    closeMosaic();
+    mosaic = {
+      levelId: level.id,
+      phase: "count",
+      grid: mosaicRules.createGrid(level),
+      questions: mosaicRules.pickQuestions(level),
+      questionIndex: 0,
+      correct: 0,
+      feedback: null,
+      team: Array(mosaicRules.TEAM_SIZE).fill(null),
+      run: null,
+      running: false,
+      blockedNotice: false,
+      reward: null
+    };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function answerMosaicQuestion(value) {
+    if (!mosaic || mosaic.phase !== "count") return;
+    const question = mosaic.questions[mosaic.questionIndex];
+    const correct = value === question.answer;
+    if (correct) mosaic.correct += 1;
+    mosaic.feedback = { correct: correct, rows: question.rows, columns: question.columns, answer: question.answer };
+    mosaic.questionIndex += 1;
+    if (mosaic.questionIndex >= mosaic.questions.length) mosaic.phase = "team";
+    playEffect(correct ? "achat" : "achat-refuse");
+    render();
+    announce((correct ? "Bravo ! " : "Presque. ") + question.rows + " fois " + question.columns + " égale " + question.answer + ".");
+  }
+
+  function canEditTeam() {
+    return mosaic && (mosaic.phase === "team" || mosaic.phase === "run" && !mosaic.running);
+  }
+
+  function addMouse(color) {
+    if (!canEditTeam() || !mosaicRules.canAddMouse(mosaic.team, color)) return;
+    const slot = mosaic.team.indexOf(null);
+    mosaic.team[slot] = color;
+    if (mosaic.run) mosaic.run.mice[slot] = mosaicRules.createMouse(color, slot);
+    mosaic.blockedNotice = false;
+    render();
+  }
+
+  function removeMouse(slot) {
+    if (!canEditTeam() || !mosaic.team[slot]) return;
+    mosaic.team[slot] = null;
+    if (mosaic.run) mosaic.run.mice[slot] = null;
+    render();
+  }
+
+  function launchMosaic() {
+    if (!mosaic || mosaic.phase !== "team" || !mosaic.team.some(Boolean)) return;
+    const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === mosaic.levelId; });
+    mosaic.run = mosaicRules.createRun(level, mosaic.team);
+    mosaic.phase = "run";
+    mosaic.feedback = null;
+    resumeMosaic();
+  }
+
+  function resumeMosaic() {
+    if (!mosaic || mosaic.phase !== "run" || !mosaic.run.mice.some(Boolean)) return;
+    mosaic.running = true;
+    mosaic.blockedNotice = false;
+    render();
+    mosaicTimer = window.setInterval(mosaicTurn, MOSAIC_TURN_MS);
+  }
+
+  // Each turn redraws only the board and the counter: the Pause button stays under the finger.
+  function mosaicTurn() {
+    const board = app.querySelector("[data-mosaic-board]");
+    const progress = app.querySelector("[data-mosaic-progress]");
+    if (!mosaic || !board || !progress) {
+      pauseMosaic();
+      return;
+    }
+    const result = mosaicRules.stepRun(mosaic.run);
+    if (result.finished) {
+      finishMosaic();
+      return;
+    }
+    if (result.blocked) {
+      pauseMosaic();
+      mosaic.blockedNotice = true;
+      render();
+      announce("Les souris sont bloquées. Change l'équipe pour continuer.");
+      return;
+    }
+    const ctx = createViewContext();
+    board.outerHTML = views.mosaic.renderBoard(ctx);
+    progress.innerHTML = views.mosaic.renderRunProgress(ctx);
+  }
+
+  function finishMosaic() {
+    pauseMosaic();
+    const player = currentPlayer();
+    const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === mosaic.levelId; });
+    const timesCompleted = player.completedMosaics[level.id] || 0;
+    mosaic.reward = mosaicRules.mosaicReward(level, mosaic.correct, mosaic.run.blocked, timesCompleted);
+    mosaic.phase = "result";
+    player.gold += mosaic.reward.gold;
+    player.completedMosaics[level.id] = timesCompleted + 1;
+    logMessage(player.name + " efface la mosaïque « " + level.name + " » et gagne " + mosaic.reward.gold + " pièces.");
+    progressQuests(player, "mosaic-complete");
+    playEffect("victoire");
+    render();
+    announce("Mosaïque terminée ! Tu gagnes " + mosaic.reward.gold + " pièces d'or.");
+  }
+
   function exportSave() {
     if (!state) return;
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1000,6 +1138,32 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "village-workshop") {
+        if (state.area === "village" && currentVillage().workshop && !state.challenge && !state.winner) {
+          state.villageLocation = "workshop";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "mosaic-open") {
+        openMosaic(actionButton.dataset.levelId);
+      } else if (action === "mosaic-close") {
+        closeMosaic();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "mosaic-add") {
+        addMouse(actionButton.dataset.color);
+      } else if (action === "mosaic-remove") {
+        removeMouse(Number(actionButton.dataset.slot));
+      } else if (action === "mosaic-launch") {
+        launchMosaic();
+      } else if (action === "mosaic-toggle") {
+        if (mosaic && mosaic.running) {
+          pauseMosaic();
+          render();
+        } else {
+          resumeMosaic();
+        }
       } else if (action === "village-home") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           state.villageLocation = "square";
@@ -1064,6 +1228,11 @@
     if (event.target.id === "setup-form") {
       event.preventDefault();
       newGame();
+      return;
+    }
+    if (event.target.matches("[data-mosaic-form]")) {
+      event.preventDefault();
+      answerMosaicQuestion(Number(new FormData(event.target).get("answer")));
       return;
     }
     if (event.target.matches("[data-answer-form]")) {

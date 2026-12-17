@@ -7,6 +7,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
+const mosaic = require("../src/mosaic.js");
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const epaveRooms = rules.dungeonRooms(data.rooms, "epave");
 
@@ -291,7 +292,7 @@ test("the shared game header shows gold and health", function () {
 test("the village shows its tabs, places and claimable reward badges", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["common.js", "character.js", "quests.js", "shop.js", "village.js"].forEach(function (file) {
+  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "village.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
   });
   const player = {
@@ -317,6 +318,9 @@ test("the village shows its tabs, places and claimable reward badges", function 
       quests: data.quests,
       tavern: village.tavern,
       classroom: data.classroom,
+      workshop: data.workshop,
+      mosaic: null,
+      mosaicRules: mosaic,
       rules: rules,
       mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
@@ -336,7 +340,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   ["village", "carte", "quests", "cat", "items"].forEach(function (tab) {
     assert.match(villagePage, new RegExp('data-action="mobile-view" data-view="' + tab + '"'));
   });
-  ["village-market", "village-tavern", "village-classroom"].forEach(function (action) {
+  ["village-market", "village-tavern", "village-classroom", "village-workshop"].forEach(function (action) {
     assert.match(villagePage, new RegExp('data-action="' + action + '"'));
   });
 
@@ -363,6 +367,14 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
   assert.match(renderVillage([], "carte"), /data-action="enter-dungeon" style="[^"]*"\s+aria-label/);
   assert.match(renderVillage([], "cat"), /Mon Chaton/);
+  assert.match(renderVillage([], "carte"), /data-action="village-workshop"/);
+  const workshopPage = renderVillage([], "village", "workshop");
+  assert.match(workshopPage, /Rouille-Poil/);
+  assert.equal((workshopPage.match(/data-action="mosaic-open"/g) || []).length, 10);
+  assert.match(workshopPage, /data-level-id="coussin" disabled/, "the first mosaic waits for the table of 2");
+  player.unlockedTables = [2];
+  assert.match(renderVillage([], "village", "workshop"), /data-level-id="coussin" >/);
+  player.unlockedTables = [];
   assert.doesNotMatch(villagePage, /Équipe/);
   assert.match(renderVillage([], "items"), /Ton sac est vide/);
   const shopPage = renderVillage([], "village", "shop");
@@ -630,12 +642,14 @@ test("profiles saved before the tavern update receive the new fields", function 
   delete saved.player.heardConversations;
   delete saved.player.dungeonsCompleted;
   delete saved.player.dailyQuests;
+  delete saved.player.completedMosaics;
   saved.lastDungeonCompletedOn = "2026-12-14";
   const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
   assert.deepEqual(normalized.player.heardConversations, []);
   assert.equal(normalized.player.dungeonsCompleted, 1);
   assert.deepEqual(normalized.player.completedDungeons, { arbre: 1 });
   assert.equal(normalized.player.dailyQuests, null);
+  assert.deepEqual(normalized.player.completedMosaics, {});
   delete saved.villageId;
   delete saved.dungeonId;
   const beforePort = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
@@ -688,4 +702,91 @@ test("dungeons have no shop and a shop left open in a dungeon save is closed", f
   profile.area = "dungeon";
   profile.challenge = { kind: "shop", itemId: null, shopId: "harbor" };
   assert.equal(rules.normalizeSavedGame(profile, data.characters).challenge, null);
+});
+
+test("the ten mosaics fit the board, ask about their table and can be cleared", function () {
+  assert.equal(mosaic.LEVELS.length, 10);
+  assert.equal(new Set(mosaic.LEVELS.map(function (level) { return level.id; })).size, 10);
+  mosaic.LEVELS.forEach(function (level, index) {
+    assert.equal(level.table, index < 9 ? index + 2 : null, level.id + " follows the tables");
+    const cells = new Set();
+    level.blocks.forEach(function (block) {
+      assert.ok(mosaic.COLORS[block[0]], level.id + " uses a known color");
+      for (let r = block[1]; r < block[1] + block[3]; r += 1) {
+        for (let c = block[2]; c < block[2] + block[4]; c += 1) {
+          assert.ok(r < mosaic.MOSAIC_SIZE && c < mosaic.MOSAIC_SIZE, level.id + " stays on the board");
+          assert.ok(!cells.has(r + "," + c), level.id + " has no overlapping blocks");
+          cells.add(r + "," + c);
+        }
+      }
+    });
+    assert.ok(mosaic.askableBlocks(level).length >= mosaic.QUESTION_COUNT, level.id + " has enough counting questions");
+    mosaic.pickQuestions(level, function () { return 0.5; }).forEach(function (question) {
+      assert.equal(question.answer, question.rows * question.columns);
+      if (level.table) assert.ok(question.rows === level.table || question.columns === level.table);
+    });
+
+    // A team with every color clears the mosaic; with five colors, a finished mouse is swapped.
+    const colors = mosaic.levelColors(level);
+    const team = colors.slice(0, mosaic.TEAM_SIZE);
+    while (team.length < mosaic.TEAM_SIZE) team.push(colors[0]);
+    const run = mosaic.createRun(level, team);
+    let result = {};
+    for (let turn = 0; turn < 400 && !result.finished; turn += 1) {
+      result = mosaic.stepRun(run);
+      if (result.blocked) {
+        const slot = run.mice.findIndex(function (mouse) { return mouse.status === "done"; });
+        assert.ok(slot !== -1, level.id + " blocks only when a color is missing");
+        run.mice[slot] = mosaic.createMouse(mosaic.missingColors(run)[0], slot);
+      }
+    }
+    assert.ok(result.finished, level.id + " is cleared");
+    assert.equal(run.blocked, colors.length > mosaic.TEAM_SIZE, level.id + " blocks only with five colors");
+  });
+});
+
+test("a mouse walks to the nearest pixel of its color, removes it and stays there", function () {
+  const level = { id: "test", table: 2, blocks: [["R", 0, 0, 1, 1]] };
+  const run = mosaic.createRun(level, ["R", null, null, null]);
+  assert.deepEqual(mosaic.nextMove(run.grid, run.mice[0]), { action: "move", r: 1, c: 0 });
+  mosaic.stepRun(run);
+  assert.deepEqual(mosaic.nextMove(run.grid, run.mice[0]), { action: "remove", r: 1, c: 1 });
+  assert.ok(mosaic.stepRun(run).finished);
+  assert.deepEqual([run.mice[0].r, run.mice[0].c], [1, 0], "rule A: the mouse stays where it removed its pixel");
+});
+
+test("pixels of any color block the way and a team without the right color is blocked", function () {
+  // A blue pixel inside a red frame: the blue mouse waits, even next to other pixels.
+  const level = { id: "test", table: 3, blocks: [["R", 0, 0, 1, 3], ["R", 1, 0, 1, 1], ["B", 1, 1, 1, 1], ["R", 1, 2, 1, 1], ["R", 2, 0, 1, 3]] };
+  const run = mosaic.createRun(level, ["B", null, null, null]);
+  assert.equal(mosaic.nextMove(run.grid, run.mice[0]).action, "wait");
+  assert.ok(mosaic.stepRun(run).blocked);
+  assert.deepEqual(mosaic.missingColors(run), ["R"]);
+  run.mice[1] = mosaic.createMouse("R", 1);
+  let result = {};
+  for (let turn = 0; turn < 60 && !result.finished; turn += 1) result = mosaic.stepRun(run);
+  assert.ok(result.finished, "a red mouse opens the way for the blue one");
+});
+
+test("mosaic team, unlocks and gold follow the reserve and the tables", function () {
+  assert.equal(Object.keys(mosaic.MOUSE_STOCK).reduce(function (sum, color) { return sum + mosaic.MOUSE_STOCK[color]; }, 0), 20);
+  assert.ok(mosaic.canAddMouse(["P", null, null, null], "P"));
+  assert.ok(!mosaic.canAddMouse(["P", "P", null, null], "P"), "only two purple mice in the reserve");
+  assert.ok(!mosaic.canAddMouse(["R", "R", "R", "R"], "B"), "four mice at most");
+
+  const player = rules.createPlayer(data.characters[0]);
+  const first = mosaic.LEVELS[0];
+  const last = mosaic.LEVELS[9];
+  assert.ok(!mosaic.levelUnlocked(first, player));
+  player.unlockedTables.push(2);
+  assert.ok(mosaic.levelUnlocked(first, player));
+  assert.ok(!mosaic.levelUnlocked(last, player));
+  player.completedMosaics.carte = 1;
+  assert.ok(mosaic.levelUnlocked(last, player));
+
+  assert.deepEqual(mosaic.mosaicReward(first, 3, false, 0), { base: 12, counting: 6, teamwork: 5, replay: false, gold: 23 });
+  assert.equal(mosaic.mosaicReward(first, 3, false, 1).gold, 12, "replays pay half, rounded up");
+  assert.equal(mosaic.mosaicReward(last, 0, true, 0).gold, 30);
+  assert.ok(data.quests.some(function (quest) { return quest.trigger === "mosaic-complete" && quest.type === "daily"; }));
+  assert.ok(fs.existsSync(path.join(__dirname, "..", data.workshop.portrait)));
 });

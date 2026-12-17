@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Grande Dépixelisation — POC</title>
+<style>
+:root{--bg:#f6f2e9;--ink:#28251f;--muted:#777166;--panel:#fffdf8;--line:#e4ddcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1050px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:clamp(25px,4vw,36px);margin:0 0 4px}p{margin:6px 0;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(300px,1fr) 280px;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 18px #3a2c1510}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,620px);aspect-ratio:1;margin:auto}
+.cell{border-radius:5px;background:#eee9df;position:relative;min-width:0;aspect-ratio:1}
+.cell.pixel{box-shadow:inset 0 0 0 1px #00000012}
+.cell.home:after{content:attr(data-mouse);position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(12px,2.4vw,23px);z-index:2}
+.cell.path{outline:2px solid #29251f;outline-offset:-2px}
+.red{background:#e76a61}.blue{background:#5798df}.green{background:#63b77b}.yellow{background:#f1c84f}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;background:#29251f;color:white}
+button.secondary{background:#eae4d8;color:#29251f}button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.stat{background:#f4efe5;border-radius:10px;padding:10px}.stat b{display:block;font-size:22px}
+.mice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.mouse{padding:9px;border:1px solid var(--line);border-radius:10px;display:flex;gap:8px;align-items:center}
+.dot{width:15px;height:15px;border-radius:50%;flex:none}.mouse small{display:block;color:var(--muted)}
+.log{height:150px;overflow:auto;background:#f7f3eb;border-radius:10px;padding:10px;font-size:13px;color:#625c52}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.board{gap:3px}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>La Grande Dépixelisation</h1><p>Prototype jouable · une souris, une couleur, une sortie à la fois.</p></div><div><span id="status">Prêt à jouer</span></div></div>
+<div class="layout">
+<section class="panel">
+  <div id="board" class="board" aria-label="Grille de pixels"></div>
+  <div class="legend">
+    <span><i class="dot red"></i> Rouge</span><span><i class="dot blue"></i> Bleu</span>
+    <span><i class="dot green"></i> Vert</span><span><i class="dot yellow"></i> Jaune</span>
+    <span>🐭 = souris à son camp</span>
+  </div>
+  <div class="controls">
+    <button id="start">Lancer l'équipe</button><button id="step" class="secondary">Un tour</button>
+    <button id="reset" class="secondary">Recommencer</button>
+  </div>
+  <p class="note">Règle testée : une souris rejoint une case vide voisine d'un pixel de sa couleur, l'efface, puis revient à son camp avant sa prochaine sortie. Les pixels de toutes les couleurs bloquent le passage.</p>
+</section>
+<aside class="panel side">
+  <h2 style="font-size:18px;margin:0">L'équipe sélectionnée</h2>
+  <p>4 souris choisies parmi 20 (5 de chaque couleur).</p>
+  <div class="mice" id="mice"></div>
+  <div class="stats">
+    <div class="stat"><b id="remaining">0</b><small>pixels restants</small></div>
+    <div class="stat"><b id="cleared">0</b><small>pixels effacés</small></div>
+  </div>
+  <h3 style="font-size:15px;margin:8px 0">Journal de l'équipe</h3>
+  <div id="log" class="log">Les souris attendent le signal…</div>
+</aside>
+</div>
+</main>
+<script>
+const N=10, colors=['red','blue','green','yellow'];
+const names={red:'Rouge',blue:'Bleu',green:'Vert',yellow:'Jaune'};
+const homes=[{r:0,c:0},{r:0,c:9},{r:9,c:0},{r:9,c:9}];
+let initial=[], grid=[], removed=0, running=false, timer=null, turn=0;
+const board=document.getElementById('board'), logEl=document.getElementById('log');
+function makeLevel(){
+  grid=Array.from({length:N},()=>Array(N).fill(null));
+  // Une mosaïque compacte au centre, avec des couches de couleurs qui se bloquent.
+  const pattern=[
+   '...RRRR...',
+   '..RBBBR...',
+   '.RBBGBBR..',
+   'RBBGGYBBR.',
+   'RBGGYYGBR.',
+   'RBGGYYGBR.',
+   '.RBBGGGBR.',
+   '..RBBBBR..',
+   '...RRRR...',
+   '..........'
+  ];
+  const map={R:'red',B:'blue',G:'green',Y:'yellow'};
+  pattern.forEach((line,r)=>[...line].forEach((ch,c)=>{if(map[ch])grid[r][c]=map[ch]}));
+  // Quelques pixels supplémentaires pour que les quatre couleurs aient une cible.
+  [[2,6,'blue'],[3,5,'green'],[4,4,'yellow'],[5,5,'yellow'],[6,3,'green']].forEach(([r,c,k])=>grid[r][c]=k);
+  initial=grid.map(row=>row.slice()); removed=0;turn=0;
+  logEl.textContent='Les souris attendent le signal…';render();updateStats();
+}
+function render(){
+ board.innerHTML='';
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const el=document.createElement('div');el.className='cell';
+  if(grid[r][c])el.classList.add('pixel',grid[r][c]);
+  const hi=homes.findIndex(h=>h.r===r&&h.c===c);
+  if(hi>=0){el.classList.add('home');el.dataset.mouse='🐭'}
+  board.appendChild(el);
+ }
+}
+function updateStats(){
+ const left=grid.flat().filter(Boolean).length;
+ document.getElementById('remaining').textContent=left;
+ document.getElementById('cleared').textContent=removed;
+ document.getElementById('status').textContent=left===0?'Mosaïque entièrement effacée !':running?'Les souris sont en mission':'Prêt à jouer';
+}
+function addLog(s){logEl.textContent=s+'\n'+logEl.textContent}
+function bfs(start){
+ const q=[start], prev=new Map([[key(start),null]]);
+ while(q.length){const p=q.shift();for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const n={r:p.r+dr,c:p.c+dc},k=key(n);
+  if(n.r<0||n.c<0||n.r>=N||n.c>=N||grid[n.r][n.c]||prev.has(k))continue;
+  prev.set(k,key(p));q.push(n);
+ }}
+ return prev;
+}
+function key(p){return p.r+','+p.c}
+function findTarget(color,home){
+ const prev=bfs(home), candidates=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]===color){
+  // La souris doit atteindre une case vide orthogonalement adjacente au pixel.
+  for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const p={r:r+dr,c:c+dc},k=key(p);
+   if(p.r>=0&&p.c>=0&&p.r<N&&p.c<N&&!grid[p.r][p.c]&&prev.has(k)){
+    let len=0,cur=k;while(prev.get(cur)!==null){len++;cur=prev.get(cur)}
+    candidates.push({r,c,stand:p,len});
+   }
+  }
+ }
+ candidates.sort((a,b)=>a.len-b.len);
+ return candidates[0]||null;
+}
+function oneTurn(){
+ if(grid.flat().every(x=>!x)){stop();addLog('Bravo ! La mosaïque est entièrement effacée.');return}
+ let did=false;
+ for(let i=0;i<4;i++){
+  const color=colors[i],home=homes[i],target=findTarget(color,home);
+  if(target){
+   grid[target.r][target.c]=null;removed++;did=true;
+   addLog('🐭 '+names[color]+' efface un pixel '+names[color].toLowerCase()+' puis rentre à son camp.');
+   break; // une seule sortie / un seul pixel par tour
+  }
+ }
+ if(!did)addLog('Aucune souris ne trouve de pixel de sa couleur accessible. Équipe bloquée !');
+ render();updateStats();
+ if(grid.flat().every(x=>!x)){stop();addLog('Bravo ! La mosaïque est entièrement effacée.')}
+}
+function start(){if(running)return;running=true;updateStats();timer=setInterval(oneTurn,650)}
+function stop(){running=false;if(timer)clearInterval(timer);timer=null;updateStats()}
+document.getElementById('start').onclick=()=>running?stop():start();
+document.getElementById('step').onclick=()=>{stop();oneTurn()};
+document.getElementById('reset').onclick=()=>{stop();makeLevel()};
+document.getElementById('start').addEventListener('click',()=>{document.getElementById('start').textContent=running?'Pause':'Lancer l’équipe';});
+const mice=document.getElementById('mice');
+colors.forEach(c=>{const el=document.createElement('div');el.className='mouse';el.innerHTML='<i class="dot '+c+'"></i><div><b>'+names[c]+'</b><small>1 souris · '+(c==='red'?'5 disponibles':'5 disponibles')+'</small></div>';mice.appendChild(el)});
+makeLevel();
+</script></body></html>
