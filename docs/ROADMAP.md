@@ -1,10 +1,10 @@
 # Feuille de route
 
-Mise à jour le 16 décembre 2026, version 0.4.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 16 décembre 2026, version 0.7.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
-Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec un profil de sauvegarde par chaton.
+Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec un profil de sauvegarde par chaton. Il s'installe sur l'écran d'accueil et se joue hors ligne.
 
 | Domaine | Contenu en jeu |
 |---|---|
@@ -14,7 +14,16 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Six décors de village illustrés ; le reste est en CSS ou en découpes provisoires de l'atlas |
-| Qualité | 37 tests automatisés (`node --test tests/game.test.js`) |
+| Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
+| Qualité | 40 tests automatisés (`node --test tests/game.test.js`) |
+
+## Livré le 16 décembre 2026
+
+| Version | Changements |
+|---|---|
+| 0.5.0 | Jeu installable et jouable hors ligne (PWA). Publication limitée aux fichiers du jeu. Dossier `docs/` rangé et nouvelle feuille de route. [Guide](archive/guide-pwa-hors-ligne-github-pages.md) pour reproduire la PWA sur un autre projet |
+| 0.6.0 | Page À propos : hébergeur GitHub Pages indiqué, cache hors ligne expliqué |
+| 0.7.0 | Le chaton entre dans la salle avant que l'action s'affiche. Plus de boutique dans les donjons. Port ouvert après le premier Arbre à Chat terminé |
 
 ## Jalons
 
@@ -27,9 +36,11 @@ Objectif : une version que des enfants peuvent utiliser sans accompagnement.
 | Tâche | Qui | Critère de fin |
 |---|---|---|
 | Essai sur téléphone réel (Android et iOS si possible) | Humain | Parcours complet sans blocage ni débordement |
+| Installer le jeu sur téléphone et le lancer en mode avion | Humain | Le jeu démarre hors ligne, une nouvelle version arrive au lancement suivant |
 | Séance de jeu avec des enfants de 7 à 10 ans | Humain | Notes sur la difficulté, la lecture des textes et la durée d'une session |
 | Vérifier l'économie avec les donjons refaisables | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
 | Corriger les problèmes relevés | Code | Tests à jour, nouvelle version publiée |
+| Compléter l'adresse postale de la page À propos | Humain | Mentions légales complètes avant diffusion publique |
 
 ### J2. Lore validé et reporté dans le jeu
 
@@ -91,4 +102,7 @@ Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothè
 - Après un K.-O., le chaton garde ses gains et la mission recommence depuis l'entrée (15 décembre 2026).
 - Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0).
 - On avance sur le gameplay ; les images finales remplaceront les emplacements `data-art-slot` plus tard (15 décembre 2026).
-- Hébergement sur GitHub Pages.
+- Hébergement sur GitHub Pages ; seuls les fichiers du jeu sont publiés (16 décembre 2026, version 0.5.0).
+- Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).
+- Pas de boutique dans les donjons : on s'équipe au village (16 décembre 2026, version 0.7.0).
+- Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0).
