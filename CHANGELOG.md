@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.14.0 — 18 décembre 2026
+
+- Lore : toutes les questions ouvertes sont tranchées et reportées dans `docs/lore/`. La vieille chatte s'appelle Mamie Mitaine, le chaton marin Matelot Bigorneau, le vieux mousse de l'Épave Père Hublot. Milo tient l'Atelier des Mosaïques ; Rouille-Poil n'apparaîtra que dans les Collines.
+- Biscotte et Docteur Ronron arrivent au village dès l'arc 1. Papi Rabot vit au village et part ensuite aux Montagnes. Madame Page ouvre une bibliothèque au village après le port.
+- Règles à venir : un passage réussi par jour et par donjon, avec un nouvel essai possible après un K.-O. ; au début, seul le Couloir des Pelotes est ouvert. Le chapitre vers l'Épave s'appellera « Le navire disparu ». Les badges des tables seront accordés pour une chatonne.
+
 ## 0.13.0 — 18 décembre 2026
 
 - Nouveau chaton : on choisit « Un chaton » ou « Une chatonne ». Les dialogues, les quêtes, les costumes et les messages s'accordent : « petite chatonne », « Bravo, héroïne ! », « Sois prudente », « Petite championne des tables », « Gardienne de l'Arbre à Chat », Archère, Chevalière, Voleuse éclaireuse… Le formulaire s'adapte dès le choix, sans effacer le nom tapé.

@@ -32,7 +32,7 @@ Salle de classe. Drôle, enthousiaste, pédagogue. Elle sait que les multiplicat
 
 ### Milo le tricoteur
 
-Atelier au marché. Rêveur, patient, curieux. Connaît les légendes des Pelotes et les motifs anciens, garde de vieilles notes de ses ancêtres. Son grand-père disait que les Pelotes Étoilées étaient les plus merveilleuses de toutes. Il est convaincu qu'elles sont liées aux motifs qui se répètent.
+Atelier au marché et Atelier des Mosaïques, où ses souris alliées effacent les mosaïques envahies (La Grande Dépixelisation). Rêveur, patient, curieux. Connaît les légendes des Pelotes et les motifs anciens, garde de vieilles notes de ses ancêtres. Son grand-père disait que les Pelotes Étoilées étaient les plus merveilleuses de toutes. Il est convaincu qu'elles sont liées aux motifs qui se répètent.
 
 - « Attention où tu mets les pattes, il y a de la laine partout ! »
 - « Une Pelote ne construit pas un pont toute seule ! »
@@ -45,25 +45,25 @@ Forge du village. Pragmatique, courageuse, franche. Sait que les anciens mécani
 - « Une machine, c'est comme une bonne recette : si les quantités ne sont pas bonnes, ça ne fonctionne pas ! »
 - « Il faut toujours réfléchir avant de frapper ! »
 
-### La vieille chatte
+### Mamie Mitaine, la vieille chatte
 
-Cliente de la taverne. Raconte les rumeurs du marché et annonce la Forêt Interdite.
+Cliente de la taverne. Tricote des mitaines et compte toujours ses mailles. Raconte les rumeurs du marché et annonce la Forêt Interdite.
 
 - « Hihi… Si c'est vrai, le Roi des Souris risque de ne pas apprécier. »
 
-### Le chaton marin
+### Matelot Bigorneau, le chaton marin
 
-Messager vers le port. Annonce l'appel de la mer et les anciennes routes maritimes, puis le navire disparu, le Grand Thon.
+Client de la taverne, ancien mousse du Grand Thon, rêve d'être grand navigateur. Messager vers le port. Annonce l'appel de la mer et les anciennes routes maritimes, puis le navire disparu, le Grand Thon.
 
 ### Habitants qui arrivent au fil du jeu
 
-Ils apparaissent progressivement, certains après l'ouverture de nouvelles zones.
+Biscotte et Docteur Ronron sont au village dès l'arc 1. Papi Rabot vit au village ; il entre dans l'histoire à l'ouverture des Collines, puis accompagne le héros aux Montagnes. Madame Page ouvre une petite bibliothèque au village après l'arc 2, y garde les pages retrouvées, puis part à la Grande Bibliothèque pour l'arc 7.
 
 | Nom | Métier | Personnalité | Phrase |
 |---|---|---|---|
 | Biscotte | Boulangère | Prépare petits pains et croquettes au poisson, multiplie ses fournées pour tout le village | « Pour douze petits pains, il faut savoir compter ! » |
 | Docteur Ronron | Apothicaire | Savant un peu distrait, connaît des dizaines de recettes, perd ses notes | « Deux doses de ceci, trois doses de cela… Attends, j'avais noté ça où ? » |
-| Papi Rabot | Charpentier | Vieux chat très calme, construit des meubles, répare les maisons, parle de ses anciens plans | « Une bonne maison, moussaillon, ça commence par de bonnes mesures ! » |
+| Papi Rabot | Charpentier | Vieux chat très calme, construit des meubles, répare les maisons, parle de ses anciens plans | « Une bonne maison, ça commence par de bonnes mesures ! » |
 | Mécano Miaou | Inventeur | Collectionne rouages, ressorts et vieilles machines ; croit qu'on peut réparer les inventions des anciens | « Tout est une question de rouages… et parfois d'un petit coup de patte ! » |
 | Madame Page | Bibliothécaire | Conserve les livres et plans anciens, connaît des histoires sur la Grande Tricoteuse | « Chaque livre contient un secret. Encore faut-il savoir le lire ! » |
 
@@ -79,20 +79,20 @@ Vend ses provisions et prépare sa célèbre soupe. Cherche une perle rare pour 
 
 - « Surtout pas mes cuillères ! »
 
-### Le chaton marin
+### Matelot Bigorneau
 
 Raconte qu'un crabe s'est installé dans une ancienne cabine de bateau, puis qu'un ancien navire a disparu près des récifs.
 
 ## Épave du Grand Thon
 
-- Un vieux mousse qui connaît les histoires du navire.
+- Père Hublot, le vieux mousse : connaît les histoires du navire et regarde la mer à travers un vieux hublot qu'il en a gardé.
 - Octave le Gardien : grande pieuvre installée dans l'épave. Pas mauvaise : elle protège son nouveau refuge. Une fois convaincue que le héros ne veut pas détruire le navire, elle le laisse consulter les anciens documents.
 
 ## Collines des Moulins
 
 - Gustave le meunier : cherche à remettre son moulin en marche.
 - Mécano Miaou : présent dans la région ; ses notes peuvent être trouvées plus tôt.
-- Rouille-Poil : souris bricoleuse qui récupère les pièces mécaniques.
+- Rouille-Poil : souris bricoleuse qui récupère les pièces mécaniques. N'apparaît pas avant cette région.
 - Les Mulots Tournevis : petits ennemis cachés dans les engrenages. Ils récupèrent les pièces des anciens ateliers et construisent de petites inventions, étonnamment bien conçues, pour le Roi des Souris.
 - Le Grand Grincheux : vieux moulinier, boss. Il garde les plans du moulin principal et a peur que les chatons cassent son moulin. Après sa défaite, il montre une salle secrète.
 

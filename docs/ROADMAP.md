@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 18 décembre 2026, version 0.13.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.14.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -49,12 +49,12 @@ Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste dét
 
 | Étape | Tâche | Qui | Critère de fin |
 |---|---|---|---|
-| J2.0 | Trancher Q11, Q14 à Q17 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Plus de question ouverte |
+| J2.0 | Trancher Q11, Q14 à Q17 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Fait le 18 décembre (0.14.0) |
 | J2.1 | Textes : Milo et les pelotes, phare et Pince-d'Or, perle pour la soupe, rumeur du marché et Au-delà de l'Arbre à Chat dites par la vieille chatte, chapeau chapardé, « moussaillon » | Code | Fait en 0.12.0 |
 | J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Fait en 0.13.0 |
-| J2.3 | Règles : port ouvert par la table de 5, donjon réinitialisé chaque jour, Gardien sur trois journées, message de retour après K.-O., sort de l'Atelier des Mosaïques (Q14) | Code | Tests à jour |
-| J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
-| J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « L'appel de la mer » | Code | Arc 2 jouable sans l'Épave |
+| J2.3 | Règles : port ouvert par la table de 5 ; un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; Gardien sur trois journées ; message de retour après K.-O. ; seul le Couloir des Pelotes ouvert avant « La pelote porte-bonheur » ; Milo tient l'Atelier des Mosaïques ; noms Mamie Mitaine et Matelot Bigorneau | Code | Tests à jour |
+| J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges (dont ceux des tables accordés, avec conversion des sauvegardes), partie des Pelotes rendue, Biscotte et Docteur Ronron, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
+| J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « Le navire disparu » ; phare qui montre au loin la Forêt ; bibliothèque de Madame Page au village | Code | Arc 2 jouable sans l'Épave |
 | J2.6 | Carnet du héros et récompenses narratives des tables | Code | Carnet visible, rempli automatiquement |
 | J2.7 | Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers de référence suffisants |
 
@@ -109,7 +109,8 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 - Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).
 - Pas de boutique dans les donjons : on s'équipe au village (16 décembre 2026, version 0.7.0).
 - Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0). Remplacé le 18 décembre : retour à la table de 5.
-- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques (remplacé le 18 décembre : Rouille-Poil vit dans les Collines, voir Q14). Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
+- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques (remplacé le 18 décembre : Rouille-Poil vit dans les Collines, Milo tient l'atelier). Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
 - Mosaïques : les charges de croquettes en multiplications remplacent le comptage avant la partie, et chaque mosaïque cache un portrait. Pas d'échec possible : l'enjeu est de ne gaspiller aucune croquette (17 décembre 2026, version 0.9.0).
 - Mosaïques : défaite si les 4 terriers sont pris par des souris coincées, pour que les mauvais choix comptent. Plus de rappel de souris. Un essai à 2 terriers a été jugé trop dur (18 décembre 2026, version 0.10.0).
 - Les fichiers [b_chronologie.md](lore/b_chronologie.md), [b_scenario.md](lore/b_scenario.md) et [b_ty.md](lore/b_ty.md) sont la référence du lore et l'emportent sur le jeu. Ordre des régions : Port, Épave (arc à part), Collines, Forêt, Montagnes, Bibliothèque. Le donjon se réinitialise chaque jour (18 décembre 2026, version 0.11.0).
+- Plus de question de lore ouverte : noms (Mamie Mitaine, Matelot Bigorneau, Père Hublot), Milo à l'Atelier des Mosaïques, arrivée des nouveaux habitants, un passage réussi par jour avec nouvel essai après un K.-O., badges accordés (18 décembre 2026, version 0.14.0).

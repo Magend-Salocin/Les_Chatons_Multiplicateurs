@@ -40,7 +40,7 @@ Trois lieux principaux :
 - la taverne : histoires et rumeurs, Tavernier Moustache ;
 - la salle de classe : la Professeure Miaouline.
 
-Autres lieux : la forge de Brindille, le puits du village (un des premiers ouvrages anciens à réparer). Des habitants s'ajoutent au fil du jeu : Biscotte, Docteur Ronron, Papi Rabot, Madame Page (voir [04-personnages.md](04-personnages.md)).
+Autres lieux : la forge de Brindille, le puits du village (un des premiers ouvrages anciens à réparer), l'Atelier des Mosaïques de Milo, la boulangerie de Biscotte et l'officine du Docteur Ronron (dès l'arc 1), puis la petite bibliothèque de Madame Page (après l'arc 2). Voir [04-personnages.md](04-personnages.md).
 
 ### L'Arbre à Chat
 
@@ -48,13 +48,13 @@ Immense arbre à la lisière du village. Ses racines forment des passages, ses b
 
 Zones :
 
-1. Le Couloir des Pelotes (entrée).
+1. Le Couloir des Pelotes (entrée). Seule zone ouverte au début ; la quête « La pelote porte-bonheur » ouvre le reste de l'arbre.
 2. Les Galeries des Croquettes.
 3. Les Salles des Multiplications.
 4. Les Mécanismes oubliés : une ancienne machine qui faisait fonctionner une plateforme vers la salle supérieure.
 5. La Salle de la Couronne (salle royale, décorée d'objets brillants).
 
-Les souris reviennent chaque nuit : le donjon retrouve son état initial chaque jour. Un jeune chaton peut s'y faufiler là où les adultes ont échoué : passages étroits, cachettes nombreuses.
+Les souris reviennent chaque nuit : le donjon retrouve son état initial chaque jour. Règle de jeu : un passage réussi par jour, nouvel essai possible le même jour après un K.-O. Un jeune chaton peut s'y faufiler là où les adultes ont échoué : passages étroits, cachettes nombreuses.
 
 ### Le Trésor Royal
 

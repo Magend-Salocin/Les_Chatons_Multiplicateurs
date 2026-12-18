@@ -8,6 +8,7 @@ Chaque réponse est reportée dans le fichier concerné, puis le point est retir
 - Ordre des régions : Village et Arbre à Chat, Port, Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs, Grande Bibliothèque.
 - L'Épave du Grand Thon devient un arc à part après le port, avec Octave pour boss. Pince-d'Or n'y est plus : il a sa propre cachette au port.
 - Les règles de jeu suivent aussi les fichiers b_ : port ouvert par la table de 5, Rouille-Poil dans les Collines, donjons qui se réinitialisent chaque jour.
+- Les incohérences internes à b_scenario sont tranchées dans les réponses ci-dessous. Pour l'arc 1, la « Bible narrative » (chapitres 1 à 7) l'emporte sur le plan général.
 
 Questions de la version précédente réglées par ces fichiers :
 
@@ -17,7 +18,7 @@ Questions de la version précédente réglées par ces fichiers :
 | Q4, souris de l'arbre | Oui : le Roi envoie de nouvelles équipes chaque nuit. L'idée de souris venues pour la chaleur est abandonnée |
 | Q8, réseau des Pelotes | Non : les Pelotes sont confiées à certains lieux importants |
 | Q10, tables | Deux tables par arc à partir du port : 5-6, 6-7, 7-8, 8-9, 9-10, puis révision |
-| Q13, fin du port | Le phare rallumé révèle la route vers la Forêt Interdite et une partie du Livre. Pas d'inscription ni de fête maritime |
+| Q13, fin du port | Le phare rallumé montre au loin la Forêt Interdite (voir Q16) et rapporte une partie du Livre. Pas d'inscription ni de fête maritime |
 
 Décisions antérieures remplacées :
 
@@ -29,25 +30,24 @@ Décisions antérieures remplacées :
 | L'Épave reste le donjon du port | L'Épave est un arc à part |
 | Le passé du Roi est révélé tard | Il le raconte lui-même lors du premier combat |
 | Port ouvert après le premier Arbre à Chat terminé (0.7.0) | Port ouvert par la table de 5 |
-| Rouille-Poil au village dès l'arc 1 (0.8.0) | Rouille-Poil vit dans les Collines |
+| Rouille-Poil au village dès l'arc 1 (0.8.0) | Rouille-Poil vit dans les Collines ; Milo tient l'Atelier des Mosaïques |
 
-## Encore ouvert
+## Réponses du 18 décembre 2026 (après-midi)
 
-**Q11. Noms** de la vieille chatte, du chaton marin et du vieux mousse de l'Épave : à choisir ou à laisser sans nom.
+| Question | Réponse |
+|---|---|
+| Q11, noms | La vieille chatte s'appelle Mamie Mitaine, le chaton marin Matelot Bigorneau, le vieux mousse de l'Épave Père Hublot |
+| Q14, Atelier des Mosaïques | Milo tient l'atelier au village. Rouille-Poil n'apparaît que dans les Collines |
+| Q15, nouveaux habitants | Biscotte et Docteur Ronron au village dès l'arc 1 (« Les recettes oubliées » à l'ouverture du port). Papi Rabot vit au village, apparaît à l'ouverture des Collines avec « Le vieux plan », puis accompagne le héros aux Montagnes. Madame Page ouvre une petite bibliothèque au village après l'arc 2, y garde les pages retrouvées, puis part à la Grande Bibliothèque pour l'arc 7 |
+| Q16, rejouer les donjons | Un passage réussi par jour : un donjon terminé reste fermé jusqu'au lendemain. Après un K.-O., on peut réessayer le même jour |
+| Q16, deux « Appel de la mer » | La conversation du chaton marin qui ouvre le port garde ce titre. Le chapitre de transition vers l'Épave devient « Le navire disparu » |
+| Q16, phare rallumé | Un indice lointain : la lumière du phare éclaire au loin la lisière de la Forêt Interdite. On la voit, on n'y va qu'à l'arc 5 |
+| Q16, Roi vaincu | Le héros récupère une partie des Pelotes ; les autres ont été emportées ailleurs |
+| Q16, première quête | Au début, seul le Couloir des Pelotes est ouvert. « La pelote porte-bonheur » ouvre le reste de l'Arbre à Chat |
+| Q17, « moussaillon » | Réservé à Barbe-Grise. Papi Rabot dit « Une bonne maison, ça commence par de bonnes mesures ! ». « Les provisions du moussaillon » est donnée par Barbe-Grise |
+| Badges des tables | Accordés pour une chatonne (« Apprentie Chatte », « Maîtresse des Tables »), avec conversion des sauvegardes, en même temps que J2.4 |
 
-**Q14. Atelier des Mosaïques.** Rouille-Poil tient l'atelier au village dans le jeu, mais vit dans les Collines selon les fichiers b_. Qui tient l'atelier en attendant les Collines ? Ou l'atelier est-il déplacé dans les Collines ?
-
-**Q15. Arrivée des nouveaux habitants.** b_ty les annonce au village « progressivement ». b_scenario n'en met aucun dans l'arc 1, place la conversation de Docteur Ronron à « l'accès à la nouvelle région », Papi Rabot dans les Montagnes et Madame Page à la Grande Bibliothèque. Quand arrivent Biscotte, Ronron, Papi Rabot et Madame Page, et où ?
-
-**Q16. Incohérences internes à b_scenario.** La « Bible narrative » de l'arc 1 (chapitres 1 à 7) est plus détaillée que le plan général (chapitres 0 à 5) : elle sert de référence pour l'arc 1, sauf avis contraire. Points qui restent ambigus :
-
-- « L'appel de la mer » est à la fois la conversation qui ouvre le port (chaton marin, table de 5) et le chapitre de transition vers l'Épave (chapitre 10). Faut-il renommer l'un des deux ?
-- Le phare rallumé révèle la route vers la Forêt Interdite, mais les deux arcs suivants sont l'Épave et les Collines.
-- Au chapitre 6 de l'arc 1, le Roi « abandonne une Pelote » dans le plan général et laisse « reprendre une partie des Pelotes » dans la bible.
-- « Gardien de l'Arbre à Chat » : terminer le donjon lors de trois journées différentes. Le donjon peut-il encore être refait plusieurs fois dans la même journée ?
-- Chapitre 1 : la quête récompense par l'« accès à l'Arbre à Chat » alors qu'elle se déroule dedans.
-
-**Q17. « Moussaillon ».** Décision du 16 décembre : mot réservé à Barbe-Grise. b_ty le met dans la phrase de Papi Rabot et dans la quête « Les provisions du moussaillon ». On garde la règle ?
+Plus aucune question ouverte.
 
 ## À reporter dans le jeu
 
@@ -61,19 +61,24 @@ Arc 1 :
 - Le Roi raconte son passé pendant le combat ; dialogue de défaite.
 - Trésor Royal : pages du Livre des Multiplications, dialogue de Miaouline.
 - Conversations et quêtes absentes : « Secrets de la forge », « Les paniers de poissons », « Le tableau effacé ».
-- Badges « Petit champion », « Petit mécanicien », « Sauveur du village », « Gardien de l'Arbre à Chat ».
+- Badges « Petit champion », « Petit mécanicien », « Sauveur du village », « Gardien de l'Arbre à Chat », et badges des tables accordés avec conversion des sauvegardes.
+- Le Roi vaincu laisse reprendre une partie des Pelotes.
+- Biscotte et Docteur Ronron au village, avec leurs conversations et quêtes.
 
 Règles de jeu :
 
-- Port ouvert par la table de 5, conversation « L'appel de la mer » du chaton marin.
-- Donjon réinitialisé chaque jour ; « Gardien de l'Arbre à Chat » sur trois journées différentes ; message de retour après un K.-O.
-- Rouille-Poil et l'Atelier des Mosaïques (selon Q14).
+- Port ouvert par la table de 5, conversation « L'appel de la mer » de Matelot Bigorneau.
+- Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; « Gardien de l'Arbre à Chat » sur trois journées différentes ; message de retour après un K.-O.
+- Au début, seul le Couloir des Pelotes est ouvert ; « La pelote porte-bonheur » ouvre le reste de l'Arbre à Chat.
+- Milo tient l'Atelier des Mosaïques ; Rouille-Poil quitte le village.
+- Noms : Mamie Mitaine, Matelot Bigorneau.
 
 Arc 2 et Épave :
 
 - Port : Grotte aux Perles, cabine du Crabe pinceur, nid de la Mouette et cachette de Pince-d'Or deviennent des zones du port, hors de l'Épave.
-- Chapitre de transition « L'appel de la mer » vers l'Épave.
-- L'Épave devient l'arc 3 : trois chapitres, tables 6 et 7, Octave pour boss, vieux mousse.
+- Chapitre de transition « Le navire disparu » vers l'Épave ; le phare rallumé montre au loin la Forêt Interdite.
+- Madame Page ouvre sa bibliothèque au village après l'arc 2.
+- L'Épave devient l'arc 3 : trois chapitres, tables 6 et 7, Octave pour boss, Père Hublot.
 
 Nouveaux systèmes :
 

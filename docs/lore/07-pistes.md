@@ -4,7 +4,7 @@ Idées qui ne figurent pas dans les fichiers de référence (b_). Elles ne font 
 
 ## Les alliés temporaires
 
-Un PNJ aide ponctuellement sans remplacer le héros : le chaton marin en mer, la vieille chatte révèle un passage secret, Milo identifie une pelote, Brindille prête un équipement. Les fichiers b_ ne prévoient que le Roi des Souris comme « allié inattendu ».
+Un PNJ aide ponctuellement sans remplacer le héros : Matelot Bigorneau en mer, Mamie Mitaine révèle un passage secret, Milo identifie une pelote, Brindille prête un équipement. Les fichiers b_ ne prévoient que le Roi des Souris comme « allié inattendu ».
 
 ## Les anciens tricoteurs
 

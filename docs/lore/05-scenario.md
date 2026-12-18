@@ -28,7 +28,7 @@ Fil rouge : les pages du Livre des Multiplications, retrouvées tout au long de 
 
 | Ch. | Titre | Table | Quête (donneur) | Déclenchement | Récompenses |
 |---|---|---|---|---|---|
-| 1 | Un nouveau héros | Découverte | La pelote porte-bonheur (Moustache) | Première conversation avec Moustache | Pièces, accès à l'Arbre à Chat, première entrée du Carnet du héros |
+| 1 | Un nouveau héros | Découverte | La pelote porte-bonheur (Moustache) | Première conversation avec Moustache | Pièces, accès au reste de l'Arbre à Chat (seul le Couloir des Pelotes est ouvert avant), première entrée du Carnet du héros |
 | 2 | Les premières cachettes | 2 | Aucune : conversations « Le chapeau perdu » et « Pourquoi les pelotes brillent » | Première exploration complète | Quête secondaire du chapeau |
 | 3 | Les croquettes disparues | | Les croquettes du jardin (Mina) | Mina arrive en courant sur la place | Croquettes rendues, pièces, accès permanent au Jardin, première victoire contre un boss secondaire |
 | 4 | Le secret de la Professeure | 3 | Petit champion des tables (Miaouline) | Le vieux tableau à moitié effacé | Table de 3, entrée du Carnet, badge « Petit champion » |
@@ -43,7 +43,7 @@ Points clés :
 - Ch. 4 : examiner le tableau, résoudre les multiplications, compléter les inscriptions, revenir voir Miaouline.
 - Ch. 5 : trouver les pièces manquantes, examiner les engrenages, résoudre les multiplications, activer la machine, ouvrir le passage vers la salle supérieure.
 - Ch. 6 : le Roi raconte son passé et l'origine de sa couronne. Vaincu, il laisse reprendre une partie des Pelotes, garde sa couronne et s'enfuit dans une autre partie du royaume.
-- Ch. 7 : terminer l'Arbre à Chat lors de trois journées différentes. Donne un sens narratif à la rejouabilité.
+- Ch. 7 : terminer l'Arbre à Chat lors de trois journées différentes. Donne un sens narratif à la rejouabilité : un passage réussi par jour, nouvel essai possible après un K.-O.
 - Trésor Royal : Miaouline reconnaît des pages du Livre des Multiplications d'Ariane. Chaque page retrouvée fait découvrir un nouveau savoir.
 
 Ordre narratif : Bienvenue au village, la pelote porte-bonheur, les premières cachettes (table de 2), les croquettes disparues, le secret de la Professeure (table de 3), les mécanismes oubliés (table de 4), la couronne du Roi, les pages du Trésor Royal, les souris reviennent (trois jours), au-delà de l'Arbre à Chat.
@@ -54,11 +54,11 @@ Ordre narratif : Bienvenue au village, la pelote porte-bonheur, les premières c
 |---|---|---|---|
 | Le chapeau perdu | Moustache | Première exploration complète | Son chapeau chapardé par une souris. Quête : retrouver le chapeau dans une zone profonde de l'arbre, récompense « Chapeau d'explorateur » (équipement ou collection) |
 | Pourquoi les pelotes brillent | Milo | Niveau 2 | Les Pelotes donnent de l'énergie, mais il faut réfléchir, mesurer et compter pour s'en servir |
-| La rumeur du marché | Vieille chatte, à la taverne | Premier badge | Un petit héros fait reculer les souris et connaît les multiplications ; le Roi n'aime pas les chatons qui réfléchissent |
+| La rumeur du marché | Mamie Mitaine, à la taverne | Premier badge | Un petit héros fait reculer les souris et connaît les multiplications ; le Roi n'aime pas les chatons qui réfléchissent |
 | Secrets de la forge | Brindille | Première Pelote retrouvée | Les forges anciennes utilisaient l'énergie d'une Pelote, mais il fallait connaître les proportions |
 | Les paniers de poissons | Mina | Après la quête des croquettes | Quête : répartir les poissons dans plusieurs paniers (groupes de même taille) |
 | Le tableau effacé | Miaouline | Après le premier chapitre de progression mathématique | Quête : compléter le tableau (révision des tables connues) |
-| Au-delà de l'Arbre à Chat | Vieille chatte, à la taverne | Après « Gardien de l'Arbre à Chat » | D'autres Pelotes ont été emportées ; lumières étranges et constructions sous les racines de la Forêt Interdite |
+| Au-delà de l'Arbre à Chat | Mamie Mitaine, à la taverne | Après « Gardien de l'Arbre à Chat » | D'autres Pelotes ont été emportées ; lumières étranges et constructions sous les racines de la Forêt Interdite |
 
 ## Arc 2 : le Port des Moustaches
 
@@ -67,10 +67,10 @@ Accessible après la maîtrise de la table de 5.
 | Ch. | Titre | Table | Quête | Contenu | Récompenses |
 |---|---|---|---|---|---|
 | 1 | Le phare éteint | 5 | Une perle pour Bernique | Barbe-Grise explique que la Pelote alimentait la grande lanterne. Bernique veut une perle pour une soupe spéciale destinée aux marins. Le héros explore la Grotte aux Perles et découvre les histoires des anciennes routes maritimes. | Accès aux quartiers du port et à la Taverne du Phare |
-| 2 | La cabine du mousse | 6 | Le crabe de la cabine | Le chaton marin : un crabe a pris une ancienne cabine de bateau et des objets des marins. Petite zone de donjon, combat contre le Crabe pinceur. Le carnet trouvé montre que les anciens marins calculaient leurs provisions. | Une page du carnet des navigateurs |
+| 2 | La cabine du mousse | 6 | Le crabe de la cabine | Matelot Bigorneau : un crabe a pris une ancienne cabine de bateau et des objets des marins. Petite zone de donjon, combat contre le Crabe pinceur. Le carnet trouvé montre que les anciens marins calculaient leurs provisions. | Une page du carnet des navigateurs |
 | 3 | La voleuse de cuillères | | La mouette rieuse | Le héros suit la Mouette jusqu'à son nid : cuillères, boutons, bijoux, petits outils. | Les cuillères de Bernique, un objet décoratif |
-| 4 | Le Capitaine Pince-d'Or | | Le phare rallumé | Pince-d'Or a trouvé la Pelote après le grand vol et fait briller son trésor avec. Vaincu, il comprend qu'elle sert mieux au phare. | Phare rallumé, repères maritimes retrouvés, route vers la Forêt Interdite révélée, une partie du Livre des Multiplications |
-| 5 | L'appel de la mer | | Aucune (transition) | Le chaton marin parle d'un navire disparu près des récifs. Barbe-Grise reconnaît le Grand Thon, qui transportait pièces mécaniques et plans d'inventions. | Accès à l'Épave du Grand Thon |
+| 4 | Le Capitaine Pince-d'Or | | Le phare rallumé | Pince-d'Or a trouvé la Pelote après le grand vol et fait briller son trésor avec. Vaincu, il comprend qu'elle sert mieux au phare. | Phare rallumé, repères maritimes retrouvés, la lumière du phare montre au loin la lisière de la Forêt Interdite (indice pour l'arc 5), une partie du Livre des Multiplications |
+| 5 | Le navire disparu | | Aucune (transition) | Matelot Bigorneau parle d'un navire disparu près des récifs. Barbe-Grise reconnaît le Grand Thon, qui transportait pièces mécaniques et plans d'inventions. | Accès à l'Épave du Grand Thon |
 
 ## Arc 3 : l'Épave du Grand Thon
 
@@ -78,7 +78,7 @@ Histoire des inventeurs et artisans qui voyageaient entre les villages.
 
 | Ch. | Titre | Table | Quête | Contenu | Récompenses |
 |---|---|---|---|---|---|
-| 1 | Le navire oublié | 6 | Les caisses du Grand Thon | Retrouver les caisses dispersées (outils, plans, provisions). Un vieux mousse connaît les histoires du navire. | |
+| 1 | Le navire oublié | 6 | Les caisses du Grand Thon | Retrouver les caisses dispersées (outils, plans, provisions). Père Hublot, le vieux mousse, connaît les histoires du navire. | |
 | 2 | Les rouages sous la mer | 7 | Le mécanisme noyé | Retrouver les pièces de la machine qui ouvrait les cales. Plan signé par un inventeur du royaume. | Premier plan complet d'une machine ancienne |
 | 3 | Le Capitaine des profondeurs | | Boss : Octave le Gardien | Montrer à la pieuvre qu'on ne veut pas détruire le navire. Elle laisse consulter les documents. | Plan d'invention, piste vers les Collines des Moulins, informations sur les machines d'Ariane |
 
@@ -135,11 +135,11 @@ Tout le monde éclate de rire. La fin laisse la porte ouverte à de nouvelles av
 
 | Conversation | Personnage | Déclenchement | Découverte |
 |---|---|---|---|
-| L'appel de la mer | Chaton marin | Table de 5 | Le Port des Moustaches |
-| Le message du mousse | Chaton marin | Arrivée au port | Les anciennes routes maritimes |
+| L'appel de la mer | Matelot Bigorneau | Table de 5 | Le Port des Moustaches |
+| Le message du mousse | Matelot Bigorneau | Arrivée au port | Les anciennes routes maritimes |
 | Les motifs de Milo | Milo | Après une nouvelle table | Les motifs répétitifs |
-| Le vieux plan | Papi Rabot | Accès aux Collines | Les méthodes des bâtisseurs |
-| Les recettes oubliées | Docteur Ronron | Accès à la nouvelle région | Les proportions |
+| Le vieux plan | Papi Rabot | Ouverture des Collines | Les méthodes des bâtisseurs |
+| Les recettes oubliées | Docteur Ronron | Ouverture du port | Les proportions |
 | Le moulin silencieux | Gustave | Arrivée aux Collines | Les anciennes machines |
 | Les racines anciennes | Sylve | Entrée dans la forêt | Les constructions naturelles |
 | La lettre d'Ariane | Madame Page | Grande Bibliothèque | Le véritable héritage |
@@ -164,7 +164,7 @@ Chaque personnage a une petite histoire personnelle en plusieurs étapes.
 
 Exemple détaillé, « La potion de trop » : le docteur a une recette de trois doses par fiole et doit en préparer quatre. Deuxième étape avec plusieurs ingrédients. Fin : une grande réserve de Potion de Ronronnement. Récompense possible : potion spéciale, objet cosmétique ou page du Livre des Multiplications.
 
-Autres quêtes de métier : Le puits qui ne tourne plus, Une forge à rallumer, La recette oubliée, Les plans du vieux pont, Les paniers du marché, Le tricot des anciens, Les provisions du moussaillon.
+« Les provisions du moussaillon » est donnée par Barbe-Grise, seul à dire « moussaillon ». Autres quêtes de métier : Le puits qui ne tourne plus, Une forge à rallumer, La recette oubliée, Les plans du vieux pont, Les paniers du marché, Le tricot des anciens, Les provisions du moussaillon.
 
 ## Récompenses narratives des tables
 

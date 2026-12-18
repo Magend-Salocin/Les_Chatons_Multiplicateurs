@@ -71,7 +71,7 @@ Chaque Pelote a une couleur et un pouvoir de légende, sans système de jeu prop
 
 ## Pourquoi les souris reviennent
 
-Le Roi a installé ses souris dans tout l'Arbre à Chat. Chaque nuit, de nouvelles équipes renforcent les cachettes, déplacent les objets et reprennent les passages. Un groupe chassé est remplacé par un autre : le donjon retrouve son état initial chaque jour.
+Le Roi a installé ses souris dans tout l'Arbre à Chat. Chaque nuit, de nouvelles équipes renforcent les cachettes, déplacent les objets et reprennent les passages. Un groupe chassé est remplacé par un autre : le donjon retrouve son état initial chaque jour (en jeu : un passage réussi par jour).
 
 Après un K.-O., le héros ne meurt pas. Les souris le raccompagnent au village, les habitants le soignent, et les souris reprennent les salles explorées pendant ce temps.
 
