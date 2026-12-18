@@ -53,15 +53,7 @@ Décisions antérieures remplacées :
 
 Écarts entre le lore de référence et [src/data.js](../../src/data.js), regroupés par chantier.
 
-Textes seuls :
-
-- « Pourquoi les pelotes brillent » : Milo dit qu'elles brillent quand un chaton devient courageux. Remplacer par le texte de b_scenario (énergie, réfléchir, mesurer, compter).
-- « Le phare éteint » : Barbe-Grise dit que Pince-d'Or a volé la Pelote. Il l'a récupérée après le grand vol. La perle sert à une soupe spéciale.
-- « La rumeur du marché » : dite par la vieille chatte à la taverne, sur le héros qui fait reculer les souris, et non par le chaton marin et Brindille sur les badges.
-- « Au-delà de l'Arbre à Chat » : dite par la vieille chatte, avec les lumières et les constructions sous les racines.
-- « Le chapeau perdu » : chapeau chapardé par une souris.
-- Bernique dit « moussaillon » dans l'accueil du Comptoir du Port (selon Q17).
-- Héros : dialogues au masculin alors que le joueur choisira chaton ou chatonne.
+Textes : faits en version 0.12.0, sauf l'accord des dialogues au masculin alors que le joueur choisira chaton ou chatonne.
 
 Arc 1 :
 

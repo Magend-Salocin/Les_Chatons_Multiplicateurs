@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.12.0 — 18 décembre 2026
+
+- Textes alignés sur le lore de référence. Milo explique que les Pelotes donnent de l'énergie, mais qu'il faut réfléchir, mesurer et compter pour s'en servir. Au port, le Roi des Souris a volé les Pelotes et Pince-d'Or a récupéré celle du phare dans le désordre ; Bernique veut la perle pour sa soupe spéciale des marins.
+- « La rumeur du marché » et « Au-delà de l'Arbre à Chat » sont racontées par la vieille chatte de la taverne. Le chapeau du Tavernier Moustache a été chapardé par une souris. Bernique dit « matelot » : « moussaillon » reste à Barbe-Grise.
+
 ## 0.11.0 — 18 décembre 2026
 
 - Lore : les fichiers b_chronologie, b_scenario et b_ty deviennent la référence. Les fiches thématiques de `docs/lore/` sont réécrites à partir d'eux : chronologie complète, 7 régions dans l'ordre Port, Épave, Collines, Forêt, Montagnes, Bibliothèque, arc 1 en 7 chapitres, légendes, familles de savoir, Carnet du héros.

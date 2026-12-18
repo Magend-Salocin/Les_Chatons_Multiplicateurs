@@ -71,7 +71,7 @@
     { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png", itemIds: ["potion", "fish"] },
     { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png", itemIds: ["yarn", "collar"] },
     { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, petit héros ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["claw", "shield"] },
-    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, moussaillon ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png", itemIds: ["soup", "shell"] }
+    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png", itemIds: ["soup", "shell"] }
   ];
 
   // Each village has its tavern, its shops and its dungeon.
@@ -189,30 +189,32 @@
     {
       id: "lost-hat", title: "Le chapeau perdu", icon: "🎩", unlock: { dungeons: 1 }, questId: "side-hat",
       lines: [
-        { speaker: "Tavernier Moustache", text: "Avant d'ouvrir cette taverne, moi aussi j'étais explorateur. J'ai perdu mon plus beau chapeau dans l'Arbre à Chat." },
-        { speaker: "Tavernier Moustache", text: "Je crois l'avoir laissé sur le Sentier Moussu, derrière les réserves. Si tu le retrouves, je saurai te remercier." }
+        { speaker: "Tavernier Moustache", text: "Avant d'ouvrir cette taverne, moi aussi j'étais explorateur. Une souris m'a chapardé mon plus beau chapeau dans l'Arbre à Chat. Depuis, je porte ce vieux bonnet !" },
+        { speaker: "Tavernier Moustache", text: "Je crois qu'elle l'a caché sur le Sentier Moussu, derrière les réserves. Si tu le retrouves, je saurai te remercier." }
       ]
     },
     {
       id: "shining-yarn", title: "Pourquoi les pelotes brillent", icon: "✨", unlock: { level: 2 }, questId: "side-yarn",
       lines: [
-        { speaker: "Milo le tricoteur", text: "Les Pelotes Étoilées ont été tricotées avec de la lumière d'étoile, il y a très longtemps." },
-        { speaker: "Milo le tricoteur", text: "Chaque fois qu'un chaton grandit et devient plus courageux, elles brillent un tout petit peu plus. Je crois bien qu'elles brillent pour toi en ce moment." },
+        { speaker: "Milo le tricoteur", text: "Tu as déjà vu une Pelote Étoilée briller ? On raconte qu'elles sont faites avec des fils d'étoiles." },
+        { speaker: "Milo le tricoteur", text: "Autrefois, leur énergie éclairait les endroits sombres et faisait tourner des mécanismes. Mais il fallait savoir s'en servir." },
+        { speaker: "Milo le tricoteur", text: "Une Pelote ne construit pas un pont toute seule ! Il faut aussi réfléchir, mesurer et bien compter." },
         { speaker: "Milo le tricoteur", text: "Dis, tu pourrais me rapporter des pelotes du Couloir des Pelotes ? Avec trois, je tricote une écharpe pour toute la taverne." }
       ]
     },
     {
       id: "market-rumor", title: "La rumeur du marché", icon: "🏅", unlock: { badges: 1 },
       lines: [
-        { speaker: "Un chaton marin", text: "Hé, c'est toi qui as gagné un badge ? Au port, on raconte que les badges rendent les griffes plus précises." },
-        { speaker: "Brindille la forgeronne", text: "Ce n'est pas qu'une rumeur ! Badges et bons objets, c'est le meilleur moyen de se préparer contre le Roi des Souris." }
+        { speaker: "Une vieille chatte", text: "Tu sais ce que j'ai entendu au marché ? Un petit héros aurait fait reculer les souris dans l'Arbre à Chat." },
+        { speaker: "Une vieille chatte", text: "Certains disent même qu'il connaît les multiplications ! Hihi… Le Roi des Souris risque de ne pas apprécier. Il n'aime pas beaucoup les chatons qui réfléchissent." }
       ]
     },
     {
       id: "far-lands", title: "Au-delà de l'Arbre à Chat", icon: "🗺️", unlock: { quest: "tree-guardian" },
       lines: [
-        { speaker: "Un chaton marin", text: "L'Arbre à Chat est calme grâce à toi. Mais il paraît que d'autres pelotes ont été emportées loin d'ici, vers la Forêt Interdite." },
-        { speaker: "Tavernier Moustache", text: "Un jour, peut-être, tu partiras les chercher. Pour l'instant, repose-toi : tu l'as bien mérité." }
+        { speaker: "Une vieille chatte", text: "Tu sais, l'Arbre à Chat n'est pas le seul endroit où les Pelotes ont été emportées. On parle d'une vieille forêt, très loin d'ici." },
+        { speaker: "Une vieille chatte", text: "Des voyageurs y ont vu des lumières étranges entre les arbres, et d'anciennes constructions cachées sous les racines." },
+        { speaker: "Une vieille chatte", text: "Peut-être que des Pelotes s'y trouvent encore… Mais elle porte bien son nom : la Forêt Interdite. Sois prudent si tu y vas un jour." }
       ]
     },
     {
@@ -233,9 +235,9 @@
     {
       id: "port-welcome", villageId: "port", title: "Le phare éteint", icon: "🗼", unlock: "start", questId: "port-pearl",
       lines: [
-        { speaker: "Capitaine Barbe-Grise", text: "Bienvenue au Port des Moustaches, moussaillon ! Tu as vu le phare ? Éteint. Le Capitaine Pince-d'Or a volé la Pelote Étoilée qui le faisait briller." },
-        { speaker: "Bernique la marchande", text: "Ce crabe géant se cache dans l'épave du Grand Thon. Ses crabes ont même pris mes perles !" },
-        { speaker: "Capitaine Barbe-Grise", text: "Commence par rapporter une perle à Bernique. Je l'affiche au tableau." }
+        { speaker: "Capitaine Barbe-Grise", text: "Bienvenue au Port des Moustaches, moussaillon ! Tu as vu le phare ? Éteint depuis que le Roi des Souris a volé les Pelotes. Et dans le désordre, le Capitaine Pince-d'Or a récupéré celle du phare !" },
+        { speaker: "Bernique la marchande", text: "Ce crabe géant se cache dans l'épave du Grand Thon. Moi, il me faudrait une perle rare pour ma soupe spéciale des marins." },
+        { speaker: "Capitaine Barbe-Grise", text: "Commence par rapporter une perle à Bernique. Les marins ont besoin de courage. Je l'affiche au tableau." }
       ]
     },
     {
