@@ -1,22 +1,30 @@
 # Lore des Chatons Multiplicateurs
 
-Bible narrative du jeu, rangée par thème. Version de travail du 16 décembre 2026, issue de [brouillon.md](brouillon.md) (brouillon brut, conservé tant que la mise au propre n'est pas validée).
+Bible narrative du jeu. Mise à jour le 18 décembre 2026.
+
+## Référence
+
+Les trois fichiers suivants sont exacts et complets. Ils ne sont pas modifiés. En cas de conflit, ils l'emportent sur les fiches thématiques et sur le jeu.
 
 | Fichier | Contenu |
 |---|---|
-| [01-univers.md](01-univers.md) | Concept, ton, principes à ne jamais perdre |
-| [02-histoire.md](02-histoire.md) | Histoire du royaume, Pelotes Étoilées, chronologie |
+| [b_chronologie.md](b_chronologie.md) | Chronologie officielle, des origines à l'arrivée du héros |
+| [b_ty.md](b_ty.md) | Le savoir oublié : légendes, personnages, familles de savoir, régions, Pelotes |
+| [b_scenario.md](b_scenario.md) | Scénario général des 7 régions, puis bible détaillée du Village et de l'Arbre à Chat |
+
+## Fiches thématiques
+
+Le contenu des fichiers de référence, rangé par thème pour travailler sur le jeu.
+
+| Fichier | Contenu |
+|---|---|
+| [01-univers.md](01-univers.md) | Concept, thème, règles de cohérence et règles narratives |
+| [02-histoire.md](02-histoire.md) | Chronologie, Ariane, Pelotes, Roi des Souris, légendes, mystères |
 | [03-lieux.md](03-lieux.md) | Régions, villages et donjons |
-| [04-personnages.md](04-personnages.md) | Habitants, adversaires, futurs PNJ |
-| [05-scenario.md](05-scenario.md) | Arcs, chapitres, conversations secondaires |
+| [04-personnages.md](04-personnages.md) | Habitants, PNJ des régions, adversaires |
+| [05-scenario.md](05-scenario.md) | Arcs, chapitres, quêtes, conversations, récompenses, Carnet du héros |
 | [06-ecriture.md](06-ecriture.md) | Règles d'écriture des dialogues |
-| [07-pistes.md](07-pistes.md) | Idées non validées pour la suite |
-| [QUESTIONS.md](QUESTIONS.md) | Points à trancher avant de figer le lore |
+| [07-pistes.md](07-pistes.md) | Idées hors référence, non validées |
+| [QUESTIONS.md](QUESTIONS.md) | Points à trancher et écarts entre le lore et le jeu |
 
-## Statuts utilisés
-
-- **En jeu** : déjà présent dans [src/data.js](../../src/data.js). C'est la référence en cas de conflit, sauf décision contraire.
-- **Retenu** : proposé dans le brouillon, cohérent avec le reste, à confirmer.
-- **À trancher (Qn)** : contradiction ou choix ouvert, voir [QUESTIONS.md](QUESTIONS.md).
-
-Le texte exact des conversations reste dans `conversations` de [src/data.js](../../src/data.js). La première proposition de lore, remplacée par ce dossier, est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).
+Le texte exact des conversations en jeu est dans `conversations` de [src/data.js](../../src/data.js). [brouillon.md](brouillon.md) est le brouillon brut d'où viennent les fichiers de référence. La première proposition de lore est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).

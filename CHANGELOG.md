@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.11.0 — 18 décembre 2026
+
+- Lore : les fichiers b_chronologie, b_scenario et b_ty deviennent la référence. Les fiches thématiques de `docs/lore/` sont réécrites à partir d'eux : chronologie complète, 7 régions dans l'ordre Port, Épave, Collines, Forêt, Montagnes, Bibliothèque, arc 1 en 7 chapitres, légendes, familles de savoir, Carnet du héros.
+- Questions réglées : légendes gardées, souris envoyées chaque nuit, pas de réseau de Pelotes, deux tables par arc, fin du port. Décisions remplacées : Pince-d'Or récupère la Pelote du phare après le grand vol, la perle sert à une soupe, l'Épave devient un arc à part, le port s'ouvrira avec la table de 5, Rouille-Poil vit dans les Collines.
+- QUESTIONS.md liste les points encore ouverts et tous les écarts entre le lore et le jeu. La feuille de route remplace J2 par « Aligner le jeu sur le lore », en sept étapes.
+
 ## 0.10.0 — 18 décembre 2026
 
 - Atelier des Mosaïques : on peut perdre. Une souris qui attend garde son terrier ; si les 4 terriers sont pris par des souris coincées, la mosaïque est perdue et peut être retentée. L'ordre des couleurs compte.

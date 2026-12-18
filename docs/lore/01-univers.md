@@ -1,43 +1,67 @@
 # L'univers
 
+Source : [b_ty.md](b_ty.md), [b_chronologie.md](b_chronologie.md) et [b_scenario.md](b_scenario.md).
+
 ## Concept
 
-Une aventure dans un royaume peuplé de chats, de souris et de créatures étonnantes. Le joueur incarne un jeune chaton aventurier qui part du Village des Chatons pour explorer des donjons.
+Une aventure dans un royaume de chats, de souris et de créatures étonnantes, pour les enfants de 7 à 10 ans. Le joueur incarne un jeune chaton qui part du Village des Chatons pour explorer des régions et des donjons.
 
-Le royaume a perdu sa lumière : les Pelotes Étoilées ont été volées. Pour la ramener, le héros explore, combat, aide les habitants et apprend ses tables de multiplication.
+Autrefois, le royaume était le plus ingénieux de tous. Ses habitants savaient construire, fabriquer, cultiver et soigner parce qu'ils avaient appris à observer, compter et multiplier. Les Pelotes Étoilées leur apportaient une énergie extraordinaire ; leur savoir la transformait en merveilles. Depuis que le Roi des Souris a volé les Pelotes, les installations s'arrêtent et le savoir se perd.
 
-Thème central (retenu) : **le savoir est plus précieux quand il est partagé.**
+En retrouvant les Pelotes et les pages du Livre des Multiplications, le héros comprend les plans, les recettes et les mécanismes des anciens. Chaque table apprise ouvre une nouvelle compréhension du monde.
 
-Phrase de référence : « Un petit chaton qui apprend à multiplier peut devenir un grand héros capable de rendre sa lumière à tout un royaume. »
+## Thème
 
-## Les piliers
+Le savoir est plus précieux quand il est partagé. La plus grande richesse du royaume n'a jamais été les Pelotes, mais le savoir partagé entre ses habitants. Les multiplications sont un langage commun qui permet de travailler ensemble.
+
+Phrase de la série : « Avec un peu de savoir, beaucoup d'idées et quelques coups de patte, on peut construire de grandes choses ! »
+
+## Le sens de l'aventure
+
+1. Le héros apprend les tables pour aider les habitants.
+2. Il les utilise pour comprendre les anciennes inventions.
+3. Il découvre les secrets des bâtisseurs, des artisans et des inventeurs.
+4. Il comprend que les multiplications sont un langage commun, pas seulement une matière scolaire.
+
+Le Roi des Souris possède les Pelotes mais ne comprend pas le savoir qui leur donne leur utilité. Il veut toute la puissance pour lui ; les chatons apprennent à la partager.
+
+## Identité du jeu
 
 | Pilier | Contenu |
 |---|---|
-| Aventure | Explorer, trouver des trésors, rencontrer des personnages, accomplir des quêtes. |
-| Progression | Chaque table maîtrisée permet d'aller plus loin dans le royaume. |
-| Savoir des anciens | Les multiplications servent à comprendre les plans, recettes et mécanismes oubliés, et à réveiller les Pelotes. |
-| Mystère | L'histoire de la Grande Tricoteuse et des Pelotes, dévoilée progressivement. |
+| Aventure | Explorer des régions, trouver des trésors, découvrir des donjons |
+| Apprentissage | Apprendre les tables pour comprendre les énigmes et progresser |
+| Personnages | Artisans, inventeurs et habitants attachants |
+| Mystère | L'histoire de la Grande Tricoteuse et des Pelotes |
+| Thème | Le savoir est plus précieux quand il est partagé |
 
-Le jeu ne devient pas un jeu de gestion ou de construction de village : les métiers et la reconstruction passent par l'histoire et les quêtes, pas par un système de ressources. Décidé dans le brouillon (« Non pour le lore à la place des pelotes »).
+Le jeu ne devient pas un jeu de gestion ou de construction : les métiers et la reconstruction passent par l'histoire et les quêtes.
+
+## Règles de cohérence
+
+| Élément | Règle |
+|---|---|
+| Multiplications | Elles existaient avant les Pelotes. Savoir universel, utile à tous les métiers |
+| Pelotes Étoilées | Énergie magique qui aide les inventions. Elles n'expliquent pas tout |
+| Grande Tricoteuse | Elle a transmis les savoirs et découvert les Pelotes |
+| Roi des Souris | Il vole pour posséder, briller et être admiré |
+| Souris | Chapardeuses et malicieuses, pas cruelles |
+| Donjons | Les souris reviennent régulièrement dans leurs cachettes |
+| K.-O. | Le héros retourne au village pour se reposer et se soigner |
+| Progression | Les tables apprises permettent de comprendre de nouveaux savoirs |
+| Réparation du royaume | Elle dépend du retour des Pelotes et de la transmission des connaissances |
+
+## Règles narratives
+
+1. Les Pelotes ne font pas tout : les habitants doivent réfléchir et utiliser leurs connaissances.
+2. Les multiplications sont utiles partout : artisans, marchands, jardiniers, constructeurs, inventeurs.
+3. Le héros n'est pas un élu magique. Il progresse grâce à sa curiosité, son courage et ses apprentissages.
+4. Les ennemis ne sont pas cruels : gourmands, vaniteux, maladroits ou chapardeurs.
+5. Le Roi des Souris reste récurrent : adversaire, rival, voire allié inattendu.
+6. Chaque donjon raconte une histoire, pas seulement une suite de combats et de calculs.
+7. Les quêtes secondaires font découvrir les habitants et leurs métiers sans système de gestion.
+8. Les mystères se dévoilent progressivement.
 
 ## Ton
 
-- Chaleureux et rassurant, jamais inquiétant.
-- Drôle, avec des personnages expressifs.
-- Mystérieux par petites touches.
-- Encourageant, sans jamais humilier le joueur.
-- Vivant : chaque habitant a ses habitudes, ses soucis et ses souvenirs.
-
-Les adversaires sont gourmands, vaniteux, maladroits ou attirés par ce qui brille. Ils ne sont jamais cruels. La plupart des boss protègent quelque chose par peur ou par fierté et changent d'attitude après leur défaite.
-
-## Principes à ne jamais perdre
-
-1. Le joueur est toujours le héros. Les PNJ conseillent et aident ponctuellement, le chaton accomplit les exploits.
-2. Les mathématiques ont un sens dans le monde. Chaque étape pédagogique a une raison dans l'histoire.
-3. Les ennemis restent adaptés aux enfants : agaçants, rusés, prétentieux, jamais cruels.
-4. Un échec n'est jamais une humiliation. Un K.-O. renvoie au village se soigner, sans mort ni punition.
-5. Chaque personnage est reconnaissable à sa façon de parler, même sans son nom.
-6. Le royaume semble vivant.
-7. Les mystères se dévoilent progressivement.
-8. Chaque région apporte des lieux, des personnages et une facette nouvelle de l'histoire des Pelotes et du savoir ancien.
+Humour et tendresse, personnages attachants, antagonistes malicieux plutôt que méchants, dialogues courts et faciles à comprendre. Un échec n'est jamais une humiliation.

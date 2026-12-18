@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 18 décembre 2026, version 0.10.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.11.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -43,16 +43,20 @@ Objectif : une version que des enfants peuvent utiliser sans accompagnement.
 | Corriger les problèmes relevés | Code | Tests à jour, nouvelle version publiée |
 | Compléter l'adresse postale de la page À propos | Humain | Mentions légales complètes avant diffusion publique |
 
-### J2. Lore validé et reporté dans le jeu
+### J2. Aligner le jeu sur le lore de référence
 
-Objectif : figer le lore pour écrire la suite sans contradiction.
+Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste détaillée des écarts dans [QUESTIONS.md](lore/QUESTIONS.md), section « À reporter dans le jeu ». Chaque étape est une version.
 
-| Tâche | Qui | Critère de fin |
-|---|---|---|
-| Trancher Q3, Q4, Q8, Q10, Q11 et Q13 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Plus de question ouverte |
-| Reporter les quatre écarts listés dans [QUESTIONS.md](lore/QUESTIONS.md) (Milo et les calculs, « moussaillon », textes accordés chaton ou chatonne, lanterne temporaire) | Code | Textes de [src/data.js](../src/data.js) alignés |
-| Ajouter les éléments validés absents du jeu : Riton, Ariane, Biscotte et Docteur Ronron au village | Code | Personnages et conversations en jeu |
-| Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers thématiques validés |
+| Étape | Tâche | Qui | Critère de fin |
+|---|---|---|---|
+| J2.0 | Trancher Q11, Q14 à Q17 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Plus de question ouverte |
+| J2.1 | Textes : Milo et les pelotes, phare et Pince-d'Or, perle pour la soupe, rumeur du marché et Au-delà de l'Arbre à Chat dites par la vieille chatte, chapeau chapardé, « moussaillon » | Code | Textes de [src/data.js](../src/data.js) alignés |
+| J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Choix en jeu, test à jour |
+| J2.3 | Règles : port ouvert par la table de 5, donjon réinitialisé chaque jour, Gardien sur trois journées, message de retour après K.-O., sort de l'Atelier des Mosaïques (Q14) | Code | Tests à jour |
+| J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
+| J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « L'appel de la mer » | Code | Arc 2 jouable sans l'Épave |
+| J2.6 | Carnet du héros et récompenses narratives des tables | Code | Carnet visible, rempli automatiquement |
+| J2.7 | Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers de référence suffisants |
 
 ### J3. Visuels
 
@@ -60,41 +64,39 @@ Objectif : remplacer les visuels provisoires. Liste et prompts dans [style/promp
 
 | Tâche | Qui | Critère de fin |
 |---|---|---|
-| Générer les images restantes : vignettes des lieux, PNJ, ennemis, salle de l'Épave, atlas d'objets, trophées | Humain (générateur d'images) | Fichiers aux chemins indiqués |
-| Étendre `ROOM_IMAGE` et `SPRITE_KINDS` de [src/views/dungeon.js](../src/views/dungeon.js) à l'Épave | Code | Chaque donjon a son décor |
+| Générer les images restantes : vignettes des lieux, PNJ, ennemis, salles de l'Épave et du port, atlas d'objets, trophées | Humain (générateur d'images) | Fichiers aux chemins indiqués |
+| Étendre `ROOM_IMAGE` et `SPRITE_KINDS` de [src/views/dungeon.js](../src/views/dungeon.js) aux autres donjons | Code | Chaque donjon a son décor |
 | Brancher chaque image sur son emplacement `data-art-slot` | Code | Plus de découpe provisoire visible |
 
-### J4. Arc 3 : la Forêt Interdite
+### J4. Arc 3 : l'Épave du Grand Thon
 
-Objectif : troisième région, sur le modèle du Port. Dépend de J2 pour la répartition des tables (Q10).
+Objectif : l'Épave devient un arc à part, après le port. Dépend de J2.5.
 
 | Tâche | Qui | Critère de fin |
 |---|---|---|
-| Écrire l'arc : chapitres, conversations, quêtes, PNJ | Humain puis code | Scénario ajouté à [lore/05-scenario.md](lore/05-scenario.md) |
-| Créer le lieu, son accès et sa taverne | Code | Accessible après l'arc 2 |
-| Créer le donjon et le boss, le Gardien Mousseux | Code | Donjon jouable, tables 7 et 8 |
-| Récompense de fin d'arc : une Pelote et une page du Livre des Multiplications | Code | Visible dans le journal |
+| Écrire les dialogues des trois chapitres, du vieux mousse et d'Octave | Humain puis code | Textes dans [src/data.js](../src/data.js) |
+| Réorganiser le donjon : caisses du Grand Thon, mécanisme noyé, Octave | Code | Donjon jouable, tables 6 et 7 |
+| Récompenses : plan d'invention, piste vers les Collines | Code | Visible dans le Carnet |
 
-### J5. Systèmes à définir
+### J5. Arcs 4 à 7
+
+Dans l'ordre : Collines des Moulins (tables 7 et 8, Grand Grincheux), Forêt Interdite (8 et 9, Gardien Mousseux), Montagnes des Bâtisseurs (9 et 10, Rocambole), Grande Bibliothèque (révision, final). Trame dans [05-scenario.md](lore/05-scenario.md).
+
+### J6. Systèmes à définir
 
 Chaque point demande d'abord une décision de conception, puis un document dans `systemes/`.
 
 | Sujet | Question à trancher |
 |---|---|
-| Alliés PNJ temporaires | Quand un PNJ vient-il aider (combat difficile, énigme) et que fait-il ? Pistes dans [lore/07-pistes.md](lore/07-pistes.md) |
-| Métiers | Les métiers restent-ils décoratifs ou donnent-ils un effet ? |
-| Carnet du héros | Faut-il un journal qui se remplit seul (histoires, tables, personnages, Pelotes) ? |
-
-### Plus tard
-
-Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothèque et final avec le Roi des Souris. Ordre et boss dans [lore/05-scenario.md](lore/05-scenario.md).
+| Alliés PNJ temporaires | Quand un PNJ vient-il aider et que fait-il ? Pistes dans [lore/07-pistes.md](lore/07-pistes.md) |
+| Métiers | Les métiers des chatons restent-ils décoratifs ou donnent-ils un effet ? |
 
 ## Ordre conseillé
 
 1. J1, pour tester ce qui existe avant d'ajouter du contenu.
-2. J2 en parallèle, car il ne demande que des décisions et des changements de texte.
-3. J5, au moins les alliés PNJ, pour pouvoir les intégrer dès l'arc 3.
-4. J4.
+2. J2 dans l'ordre des étapes, en parallèle de J1. J2.1 ne dépend d'aucune décision.
+3. J4, puis J5 arc par arc.
+4. J6 avant l'arc 4 pour les alliés PNJ.
 5. J3 au fil de l'eau, quand les images sont prêtes.
 
 ## Décisions déjà prises
@@ -106,7 +108,8 @@ Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothè
 - Hébergement sur GitHub Pages ; seuls les fichiers du jeu sont publiés (16 décembre 2026, version 0.5.0).
 - Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).
 - Pas de boutique dans les donjons : on s'équipe au village (16 décembre 2026, version 0.7.0).
-- Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0).
-- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques. Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
+- Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0). Remplacé le 18 décembre : retour à la table de 5.
+- Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques (remplacé le 18 décembre : Rouille-Poil vit dans les Collines, voir Q14). Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
 - Mosaïques : les charges de croquettes en multiplications remplacent le comptage avant la partie, et chaque mosaïque cache un portrait. Pas d'échec possible : l'enjeu est de ne gaspiller aucune croquette (17 décembre 2026, version 0.9.0).
 - Mosaïques : défaite si les 4 terriers sont pris par des souris coincées, pour que les mauvais choix comptent. Plus de rappel de souris. Un essai à 2 terriers a été jugé trop dur (18 décembre 2026, version 0.10.0).
+- Les fichiers [b_chronologie.md](lore/b_chronologie.md), [b_scenario.md](lore/b_scenario.md) et [b_ty.md](lore/b_ty.md) sont la référence du lore et l'emportent sur le jeu. Ordre des régions : Port, Épave (arc à part), Collines, Forêt, Montagnes, Bibliothèque. Le donjon se réinitialise chaque jour (18 décembre 2026, version 0.11.0).

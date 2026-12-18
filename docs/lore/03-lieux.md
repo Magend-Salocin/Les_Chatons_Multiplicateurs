@@ -1,63 +1,112 @@
 # Les lieux
 
-## Village des Chatons (en jeu)
+Source : [b_scenario.md](b_scenario.md), [b_ty.md](b_ty.md) et [b_chronologie.md](b_chronologie.md). Les écarts avec le jeu actuel sont listés dans [QUESTIONS.md](QUESTIONS.md).
 
-Point de départ et lieu sûr. Les habitants se connaissent tous. On s'y repose, on discute, on s'équipe et on prend les quêtes.
+## Origine des lieux
 
-- La Taverne des Pelotes, tenue par Tavernier Moustache.
-- La salle de classe de la Professeure Miaouline.
-- La Boutique à Poissons de Mina.
-- L'Atelier de Pelotes de Milo.
-- L'Armurerie des Griffes de Brindille.
-- Le marché et la place du village.
+| Lieu | Origine historique |
+|---|---|
+| Village des Chatons | Village d'artisans et de commerçants devenu le cœur du royaume |
+| Arbre à Chat | Immense arbre ancien qui servait de refuge naturel |
+| Jardin des Croquettes | Jardin nourricier entretenu par plusieurs familles |
+| Port des Moustaches | Port construit pour développer les échanges maritimes |
+| Épave du Grand Thon | Ancien navire marchand |
+| Forêt Interdite | Région ancienne aux constructions mystérieuses |
 
-Ambiance : maisons colorées, guirlandes, paniers de laine, poissons suspendus, beaucoup de coussins.
+## Savoir associé à chaque lieu
 
-Validé : la boulangerie de Biscotte et l'officine du Docteur Ronron (dès l'arc 1), puis la bibliothèque de Madame Page (après le port). Proposé : un vieux puits, premier ouvrage ancien à réparer.
+Chaque lieu raconte une facette des mathématiques.
 
-## L'Arbre à Chat (en jeu, premier donjon)
+| Lieu | Savoir découvert | Exemple |
+|---|---|---|
+| Village | Répétition et quantités | Préparer les commandes du marché |
+| Forge | Mesures et matériaux | Fabriquer plusieurs outils identiques |
+| Jardin | Rangées et groupes | Planter les graines régulièrement |
+| Bibliothèque | Suites et motifs | Comprendre les plans anciens |
+| Port | Chargements et provisions | Préparer les cargaisons |
+| Épave | Mécanismes | Remettre en marche les engrenages |
+| Forêt | Organisation et géométrie | Comprendre les constructions des anciens |
+| Montagnes | Mesures et distances | Construire des ponts et des passages |
 
-Arbre gigantesque à la sortie du village, aux branches si larges qu'elles forment des étages. Couloirs remplis de pelotes, passages secrets, salles de souris, cachettes de trésors. Le trône du Roi des Souris est tout en haut.
+## Région 1 : Village des Chatons et Arbre à Chat
 
-Salles en jeu : Couloir des Pelotes, Trésor Royal, Trône du Roi des Souris, Sentier Moussu (où se trouve le chapeau du tavernier).
+### Village des Chatons
 
-**Pourquoi les souris reviennent chaque nuit** : l'arbre a trop d'entrées secrètes pour être gardé. Quand le héros est K.-O. ou rentré au village, les souris réoccupent les salles. Ce n'est pas une punition : l'arbre est juste difficile à garder propre.
+Point de départ, chaleureux, mais qui a perdu une partie de son éclat. La forge chauffe difficilement, le vieux moulin s'arrête parfois. Au centre de la place, une vieille décoration abîmée de la Fête des étoiles représente des Pelotes entourées de petites étoiles.
 
-Le Roi s'étant enfui après sa défaite, il continue d'envoyer des équipes de souris chaque nuit (validé indirectement par Q4, à confirmer). Certaines souris viennent aussi juste pour la chaleur et les réserves, sans lui être fidèles (proposé).
+Trois lieux principaux :
 
-Proposé : d'anciens mécanismes des bâtisseurs, alimentés par les Pelotes, dans les étages.
+- le marché : Mina, Milo et des habitants ;
+- la taverne : histoires et rumeurs, Tavernier Moustache ;
+- la salle de classe : la Professeure Miaouline.
 
-### Jardin des Croquettes (annexe, en jeu)
+Autres lieux : la forge de Brindille, le puits du village (un des premiers ouvrages anciens à réparer). Des habitants s'ajoutent au fil du jeu : Biscotte, Docteur Ronron, Papi Rabot, Madame Page (voir [04-personnages.md](04-personnages.md)).
 
-Derrière l'arbre. Autrefois, on y cultivait des herbes et stockait les croquettes. La Pie chapardeuse y a installé son repaire : croquettes, cuillères, boutons, rubans, objets oubliés.
+### L'Arbre à Chat
 
-### Trésor Royal (en jeu)
+Immense arbre à la lisière du village. Ses racines forment des passages, ses branches abritent des salles et des cachettes. Les souris y ont installé leur royaume et leur quartier général, dans d'anciens passages et mécanismes. Le trône du Roi des Souris est tout en haut, dans les branches les plus difficiles d'accès.
 
-Salle de l'arbre protégée par des mécanismes qui réagissent aux tables. Chaque table maîtrisée ouvre une nouvelle partie : pièces anciennes, objets rares, accessoires, traces de l'histoire des Pelotes.
+Zones :
 
-## Port des Moustaches (en jeu, ouvert après le premier Arbre à Chat terminé)
+1. Le Couloir des Pelotes (entrée).
+2. Les Galeries des Croquettes.
+3. Les Salles des Multiplications.
+4. Les Mécanismes oubliés : une ancienne machine qui faisait fonctionner une plateforme vers la salle supérieure.
+5. La Salle de la Couronne (salle royale, décorée d'objets brillants).
 
-Village de pêcheurs : Taverne du Phare (Capitaine Barbe-Grise), Comptoir du Port (Bernique), bateaux, filets, caisses de poissons, mouettes curieuses. Son grand phare est éteint depuis le vol de sa Pelote : les marins ont peur de naviguer la nuit.
+Les souris reviennent chaque nuit : le donjon retrouve son état initial chaque jour. Un jeune chaton peut s'y faufiler là où les adultes ont échoué : passages étroits, cachettes nombreuses.
 
-## L'Épave du Grand Thon (en jeu, donjon du port)
+### Le Trésor Royal
 
-Navire échoué rempli de caisses, cordages, trésors et cachettes. Repaire du Capitaine Pince-d'Or et de ses crabes.
+Salle secrète derrière la salle du Roi, ouverte après sa défaite. Coffres, pièces, bijoux, vieux livres, traces des anciennes Pelotes et pages du Livre des Multiplications. Il permet de débloquer de nouvelles tables. Récompense d'exploration, pas un lieu de gestion.
 
-Salles en jeu : Grotte aux Perles, Coursive du Navire, Salle des Cartes (épreuves de tables), Nid de Mouettes (pont inférieur), Cabine du Mousse, Cabine du Capitaine.
+### Jardin des Croquettes
 
-**Validé** : l'épave reste le donjon du port. Le brouillon en faisait une région à part ; Octave la pieuvre gardienne et les plans d'inventions transportés par le navire peuvent devenir une extension de ce même donjon plus tard.
+Annexe de l'Arbre à Chat. Anciennes plantations en rangées et espacements précis. La Pie chapardeuse y cache ce qu'elle vole et dérange les réserves du jardin. Accès permanent après la quête des croquettes.
 
-## Forêt Interdite (évoquée seulement)
+## Région 2 : Port des Moustaches
 
-Les habitants disent que d'autres Pelotes y ont disparu. Grands arbres creux, maisons abandonnées, sentiers qui changent de direction, lanternes qui s'allument seules. Doit rester un mystère pour l'instant.
+Accessible après la maîtrise de la table de 5. Ancien village de pêcheurs devenu un grand port : poissonniers, marchands, pêcheurs, artisans des bateaux, tavernes de marins, grand phare. Le phare, alimenté par une Pelote, est éteint : les marins se fient à leur expérience et aux repères naturels.
 
-## Régions de la suite (validées, dans l'ordre)
+Lieux :
 
-| Région | Thème du savoir | Donjon | Boss |
-|---|---|---|---|
-| Forêt Interdite | Jardins, constructions naturelles | Sanctuaire des Racines | Le Gardien Mousseux, créature végétale |
-| Collines des Moulins | Engrenages, inventions | Moulin des Engrenages | Le Grand Grincheux, vieux moulinier |
-| Montagnes des Bâtisseurs | Ponts, pierres, grandes structures | Forteresse des Sommets | Rocambole, bouquetin |
-| Grande Bibliothèque | Héritage de la Grande Tricoteuse | Archives de la Grande Tricoteuse | Final sans vrai combat |
+- le phare et sa grande lanterne ;
+- la Grotte aux Perles ;
+- les quartiers du port et la Taverne du Phare, ouverts après la quête de la perle ;
+- la cabine de bateau occupée par le Crabe pinceur, petite zone de donjon ;
+- le nid de la Mouette rieuse ;
+- la cachette (grotte) du Capitaine Pince-d'Or, que la Pelote du phare fait briller.
 
-Règle pour toute nouvelle région : identité visuelle, histoire locale, PNJ propres, ennemis reconnaissables, un boss, une Pelote ou un mystère, plusieurs chapitres.
+## Région 3 : Épave du Grand Thon
+
+Ancien navire marchand échoué près des récifs, accessible après le phare rallumé. Il transportait des pièces mécaniques et des plans d'inventions entre les villages. Il contient marchandises, outils, mécanismes (engrenages qui ouvraient les cales et déplaçaient les cargaisons) et documents oubliés. Souris et créatures marines ont dérangé les installations. Octave la pieuvre y a élu domicile.
+
+## Région 4 : Collines des Moulins
+
+Ancien centre industriel du royaume, berceau des inventeurs : farine, outils, pièces mécaniques. Les moulins sont arrêtés depuis la disparition des Pelotes, les ailes grincent au vent, les ateliers sont envahis de petites créatures chapardeuses.
+
+Donjon : le Moulin des Engrenages, grand moulin à l'installation alimentée par une Pelote. Roues dentées, mécanismes à remettre en route, salle secrète.
+
+## Région 5 : Forêt Interdite
+
+Région très ancienne. Les premiers bâtisseurs y construisaient avec la nature : arbres qui poussent autour des ruines, chemins qui changent d'apparence, ouvrages cachés sous les racines, ponts de racines, escaliers de pierre. On y voit des lumières étranges entre les arbres. La forêt n'est pas dangereuse, mais il faut respecter ses passages.
+
+Donjon : le Sanctuaire des Racines, construit autour d'un arbre immense. Pelote liée à la croissance et aux jardins.
+
+## Région 6 : Montagnes des Bâtisseurs
+
+Constructions les plus impressionnantes du royaume : ateliers de taille de pierre, ponts suspendus, grandes structures. Ariane s'y serait rendue pour étudier les bâtisseurs.
+
+Lieux : un village suspendu sur plusieurs niveaux (pont effondré, quartier supérieur), une ancienne carrière.
+
+Donjon : la Forteresse des Sommets, dernier grand ouvrage des bâtisseurs, avec sa Pelote.
+
+## Région 7 : Grande Bibliothèque
+
+Le lieu le plus important de l'histoire. Elle conserve les plans, recettes, inventions et récits de toutes les générations. Une salle par famille de savoir, et une salle secrète couverte de dessins, de plans et de symboles d'Ariane.
+
+Donjon : les Archives de la Grande Tricoteuse.
+
+## Règle pour toute nouvelle région
+
+Identité visuelle, histoire locale, PNJ propres, ennemis reconnaissables, un boss, une Pelote ou un mystère, plusieurs chapitres.

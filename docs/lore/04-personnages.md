@@ -1,104 +1,154 @@
 # Les personnages
 
+Source : [b_scenario.md](b_scenario.md), [b_ty.md](b_ty.md) et [b_chronologie.md](b_chronologie.md). Les dialogues complets de première rencontre sont dans [b_scenario.md](b_scenario.md), partie « Bible narrative ».
+
 ## Le héros
 
-Un jeune chaton curieux et courageux, sans pouvoir particulier. Il peut se faufiler là où les adultes ne passent pas et prend le temps de réfléchir avant d'agir. **Validé** : chaton ou chatonne au choix du joueur ; les textes s'accordent selon ce choix. Le jeu ne propose pas encore ce choix et les dialogues actuels sont au masculin (« petit chaton », « héros ») : à adapter dans [src/data.js](../../src/data.js).
+Un jeune chaton qui arrive au village après un long voyage. Pas connu, sans pouvoir particulier, sans trésor. Curieux, courageux, il aime apprendre et prend le temps de réfléchir avant d'agir. Il se faufile là où les adultes ne passent pas. Ce n'est pas un élu magique : il progresse grâce à sa curiosité, son courage et ses apprentissages. Au fil des tables, il devient un artisan du savoir.
 
-## Village des Chatons (en jeu)
+Décision du 16 décembre 2026, maintenue : chaton ou chatonne au choix du joueur, textes accordés.
+
+## Village des Chatons
 
 ### Tavernier Moustache
-Tavernier, donne les quêtes d'histoire. Ancien explorateur chaleureux, un peu nostalgique, dont les récits deviennent de plus en plus incroyables. A perdu son plus beau chapeau dans l'Arbre à Chat.
-- « Par les moustaches du vieux roi ! »
-- « Un bon aventurier ne part jamais sans avoir mangé. »
+
+Taverne. Chaleureux, bavard, un peu nostalgique. Ancien explorateur qui connaît beaucoup de légendes. Une souris lui a chapardé son magnifique chapeau d'explorateur dans l'Arbre à Chat ; depuis, il porte un vieux bonnet. Ses genoux ne lui permettent plus d'y retourner. Donne la première quête et la quête du Gardien.
+
+- « Par mes moustaches ! »
+- « Te revoilà déjà ? Tu sais, les souris ont le sommeil léger. Elles profitent de chaque petite sieste pour tout remettre en désordre ! »
 
 ### Professeure Miaouline
-Salle de classe. Intelligente, drôle, enthousiaste. Sait que les Pelotes réagissent aux calculs justes, sans connaître tous leurs secrets.
-- « Une multiplication, c'est une addition qui a pris un raccourci ! »
-- « Très bien ! Les moustaches du calculateur frémissent ! »
-- « Voyons voir si tes petites cellules grises savent compter ! »
+
+Salle de classe. Drôle, enthousiaste, pédagogue. Elle sait que les multiplications servent bien au-delà de la classe et qu'elles aident à comprendre les énigmes et les secrets des anciens.
+
+- « La multiplication, c'est l'addition qui a pris un raccourci ! »
+- « Pas de panique ! Nous allons faire travailler nos petites cellules grises ! »
 
 ### Mina la poissonnière
-Boutique à Poissons. Généreuse, travailleuse, connaît tout le monde. La Pie lui a volé ses réserves.
-- « Oh, mes pauvres poissons ! »
-- « Tu tombes à pic, petit chaton ! »
+
+Étal de poissons au marché. Généreuse, énergique, un peu râleuse. Se plaint des chapardages de la Pie, qui lui vole poissons et croquettes. Pourrait connaître les anciennes méthodes de conservation des poissons.
+
+- « Si tu la croises, dis-lui que mes poissons ne sont pas un buffet gratuit ! »
 
 ### Milo le tricoteur
-Atelier de Pelotes. Rêveur, connaît les légendes des Pelotes, étudie les anciens motifs. Pense que chaque pelote a sa personnalité et que les fils d'étoile ont une mémoire.
-- « Chaque fil raconte une histoire. »
-- « Il faut parfois savoir démêler les mystères comme les pelotes. »
 
-### Rouille-Poil
-Atelier des Mosaïques, au village. Souris bricoleuse alliée des chatons, lunettes de soudeuse et clé à molette. Dirige des souris colorées, nourries aux croquettes, qui délogent les souris du Roi cachées dans les mosaïques (La Grande Dépixelisation). Présentée par Milo, qui étudie les anciens motifs.
-- « Pas toutes les souris sont du côté du Roi ! »
-- « Une souris, une couleur, un pixel à la fois. »
+Atelier au marché. Rêveur, patient, curieux. Connaît les légendes des Pelotes et les motifs anciens, garde de vieilles notes de ses ancêtres. Son grand-père disait que les Pelotes Étoilées étaient les plus merveilleuses de toutes. Il est convaincu qu'elles sont liées aux motifs qui se répètent.
+
+- « Attention où tu mets les pattes, il y a de la laine partout ! »
+- « Une Pelote ne construit pas un pont toute seule ! »
 
 ### Brindille la forgeronne
-Armurerie des Griffes. Pratique, énergique, directe. Préfère montrer qu'expliquer. Respecte les chatons courageux, même quand ils se trompent. Proposé : sa forge utilisait autrefois la chaleur d'une Pelote.
-- « Une bonne armure, c'est mieux qu'une bonne excuse ! »
-- « Tes griffes sont prêtes ? Alors, au travail ! »
+
+Forge du village. Pragmatique, courageuse, franche. Sait que les anciens mécanismes fonctionnaient mieux autrefois sans savoir les remettre en état. Son grand-père racontait que les forges anciennes utilisaient l'énergie d'une Pelote pour garder une chaleur régulière.
+
+- « Hé ! Attention aux étincelles ! »
+- « Une machine, c'est comme une bonne recette : si les quantités ne sont pas bonnes, ça ne fonctionne pas ! »
+- « Il faut toujours réfléchir avant de frapper ! »
 
 ### La vieille chatte
-Cliente de la taverne. Sait toujours ce qui se passe, se souvient des anciennes histoires, n'en dit jamais tout d'un coup.
-- « Oh, je me souviens d'une histoire à ce sujet... »
-- « Il y a parfois plus de choses sous un coussin qu'on ne le croit. »
+
+Cliente de la taverne. Raconte les rumeurs du marché et annonce la Forêt Interdite.
+
+- « Hihi… Si c'est vrai, le Roi des Souris risque de ne pas apprécier. »
 
 ### Le chaton marin
-Client de la taverne, messager entre les régions. Enthousiaste, exagère un peu, rêve d'être grand navigateur. En jeu : il a été mousse sur le Grand Thon (la Cabine du Mousse était la sienne) et y a caché une bouteille pour sa maman.
-- « Un jour, je naviguerai jusqu'au bout du monde ! »
 
-Nommer la vieille chatte et le chaton marin ? (Q11)
+Messager vers le port. Annonce l'appel de la mer et les anciennes routes maritimes, puis le navire disparu, le Grand Thon.
 
-## Port des Moustaches (en jeu)
+### Habitants qui arrivent au fil du jeu
+
+Ils apparaissent progressivement, certains après l'ouverture de nouvelles zones.
+
+| Nom | Métier | Personnalité | Phrase |
+|---|---|---|---|
+| Biscotte | Boulangère | Prépare petits pains et croquettes au poisson, multiplie ses fournées pour tout le village | « Pour douze petits pains, il faut savoir compter ! » |
+| Docteur Ronron | Apothicaire | Savant un peu distrait, connaît des dizaines de recettes, perd ses notes | « Deux doses de ceci, trois doses de cela… Attends, j'avais noté ça où ? » |
+| Papi Rabot | Charpentier | Vieux chat très calme, construit des meubles, répare les maisons, parle de ses anciens plans | « Une bonne maison, moussaillon, ça commence par de bonnes mesures ! » |
+| Mécano Miaou | Inventeur | Collectionne rouages, ressorts et vieilles machines ; croit qu'on peut réparer les inventions des anciens | « Tout est une question de rouages… et parfois d'un petit coup de patte ! » |
+| Madame Page | Bibliothécaire | Conserve les livres et plans anciens, connaît des histoires sur la Grande Tricoteuse | « Chaque livre contient un secret. Encore faut-il savoir le lire ! » |
+
+## Port des Moustaches
 
 ### Capitaine Barbe-Grise
-Taverne du Phare, donne les quêtes du port. Vieux marin bourru mais protecteur. Prétend ne pas avoir peur du noir mais déteste naviguer sans phare. Appelle tout le monde « moussaillon ».
-- « Par les écailles du grand poisson ! »
-- « Un marin doit toujours garder le cap. »
+
+Issu d'une grande famille de marins. Connaît très bien les eaux du port et veille sur les équipages. Explique que la Pelote alimentait la grande lanterne du phare. Reconnaît le nom du Grand Thon.
 
 ### Bernique la marchande
-Comptoir du Port. Débrouillarde, caractère bien trempé, fait la meilleure soupe du port.
-- « Une bonne soupe, et tout va mieux ! »
-- « Ne fais jamais confiance à un crabe qui porte une couronne. »
 
-**Validé** : « moussaillon » est réservé à Capitaine Barbe-Grise. À retirer des répliques de Bernique en jeu (« Approche, moussaillon ! ») et de Tavernier Moustache.
+Vend ses provisions et prépare sa célèbre soupe. Cherche une perle rare pour une soupe spéciale destinée aux marins. La Mouette lui a volé ses cuillères.
+
+- « Surtout pas mes cuillères ! »
+
+### Le chaton marin
+
+Raconte qu'un crabe s'est installé dans une ancienne cabine de bateau, puis qu'un ancien navire a disparu près des récifs.
+
+## Épave du Grand Thon
+
+- Un vieux mousse qui connaît les histoires du navire.
+- Octave le Gardien : grande pieuvre installée dans l'épave. Pas mauvaise : elle protège son nouveau refuge. Une fois convaincue que le héros ne veut pas détruire le navire, elle le laisse consulter les anciens documents.
+
+## Collines des Moulins
+
+- Gustave le meunier : cherche à remettre son moulin en marche.
+- Mécano Miaou : présent dans la région ; ses notes peuvent être trouvées plus tôt.
+- Rouille-Poil : souris bricoleuse qui récupère les pièces mécaniques.
+- Les Mulots Tournevis : petits ennemis cachés dans les engrenages. Ils récupèrent les pièces des anciens ateliers et construisent de petites inventions, étonnamment bien conçues, pour le Roi des Souris.
+- Le Grand Grincheux : vieux moulinier, boss. Il garde les plans du moulin principal et a peur que les chatons cassent son moulin. Après sa défaite, il montre une salle secrète.
+
+## Forêt Interdite
+
+- Sylve la gardienne : protège les anciens chemins.
+- Un vieux jardinier.
+- Les petites créatures des racines.
+- Un renard collectionneur de graines.
+- Le Gardien Mousseux : créature végétale, boss. Croit que les visiteurs veulent voler ses trésors.
+
+## Montagnes des Bâtisseurs
+
+- Papi Rabot : découvre que les plans du pont ont été dessinés par un célèbre bâtisseur qui connaissait Ariane.
+- Maître Rocaille : vieux tailleur de pierre.
+- Flocon : chèvre des montagnes.
+- Les Marmottes bâtisseuses.
+- Rocambole le Gardien : énorme bouquetin, boss. Croit que le héros veut les plans anciens ; après sa défaite, il révèle l'existence de la Grande Bibliothèque.
+
+## Grande Bibliothèque
+
+Madame Page, Professeure Miaouline, Milo, le Roi des Souris et une mystérieuse gardienne des archives.
 
 ## Adversaires
 
-### Le Roi des Souris (en jeu, boss de l'Arbre à Chat)
-Vaniteux, prétentieux, adore les titres et les cérémonies, déteste qu'on le trouve petit. Veut posséder ce qui brille et être admiré. Faiblesse : un calcul juste fait briller la Pelote de sa couronne.
-- « Silence devant votre majesté ! »
-- « Cette couronne me va parfaitement ! »
+Les ennemis ne sont jamais cruels : gourmands, vaniteux, maladroits ou chapardeurs. La plupart des boss protègent quelque chose et changent d'attitude après leur défaite.
+
+### Le Roi des Souris
+
+Boss de l'Arbre à Chat, puis personnage récurrent. Vaniteux, capricieux, très fier de lui. Voir [02-histoire.md](02-histoire.md) pour son passé (Riton).
+
+- « Halte-là ! Qui ose entrer dans la salle royale ? »
+- « Encore toi ?! Mais comment fais-tu pour toujours trouver mes cachettes ? »
+- « Tu crois que quelques multiplications vont impressionner un roi ? Ma couronne brille bien plus fort que tes petites moustaches ! »
 - « Bon… D'accord… Ce calcul était plutôt impressionnant. Mais je reste le roi, compris ? »
+- « Tu peux reprendre une partie des Pelotes. Mais je garde ma couronne ! Elle me va beaucoup trop bien ! »
 
-Validé : de son vrai nom Riton, souriceau oublié qui rêvait d'être admiré. Battu au chapitre 4, il s'enfuit et revient dans les arcs suivants. Au final, il accepte d'apprendre avec le héros et rejoint la Fête des Étoiles, tout en restant vaniteux.
+### La Pie chapardeuse
 
-### La Pie chapardeuse (en jeu, Jardin des Croquettes)
-Attirée par ce qui brille et ce qui se mange. Collectionne sans savoir pourquoi. Rusée mais facilement distraite.
-- « Je n'ai rien volé ! J'ai juste déplacé les choses ! »
+Boss secondaire du Jardin des Croquettes. Adore ce qui brille et ce qui se mange ; collectionne. Pas méchante : ne sait pas résister à une belle trouvaille.
 
-### Le Capitaine Pince-d'Or (en jeu, boss de l'épave)
-Crabe géant qui se prend pour un roi des mers, couvert d'accessoires dorés, commande une bande de crabes. Possessif plutôt que méchant ; garde la Pelote du phare pour faire briller sa cachette. Facile à distraire avec un objet brillant.
-- « Cette pelote est à moi ! »
-- « Mes pinces sont les plus puissantes de toutes les mers ! »
+- « Cui-cui ! Ces croquettes sont à moi ! »
+- « Vous ne pouvez pas comprendre, je collectionne ! »
 
-Proposé : après sa défaite, il comprend que la Pelote sert mieux au phare et devient peu à peu moins égoïste.
+### Le Crabe pinceur
 
-### La Mouette rieuse (en jeu, Nid de Mouettes)
-Vole tout ce qui brille sans distinguer un trésor d'une cuillère. Rit, se moque, vole même Pince-d'Or.
-- « Hihihi ! Tout ce qui brille est à moi ! »
-- « Une cuillère ! Quel magnifique trésor ! »
+Installé dans une ancienne cabine de bateau au port, avec des objets des marins et un vieux carnet de navigation.
 
-### Le Crabe pinceur (en jeu)
-Ennemi de l'épave, installé dans la Cabine du Mousse.
+### La Mouette rieuse
 
-## Nouveaux PNJ (validés)
+Vole tous les objets brillants : cuillères, boutons, bijoux, petits outils. Pas méchante, elle adore collectionner ce qui brille.
 
-| Nom | Métier | Arrivée | Trait | Phrase |
-|---|---|---|---|---|
-| Biscotte | Boulangère | Village, arc 1 | Doit multiplier ses fournées pour tout le village | « Pour douze petits pains, il faut savoir compter ! » |
-| Docteur Ronron | Apothicaire | Village, arc 1 | Savant distrait, perd ses notes | « Deux doses de ceci, trois doses de cela… Attends, j'avais noté ça où ? » |
-| Madame Page | Bibliothécaire | Village, après le port | Garde les livres anciens et les pages retrouvées du Livre des Multiplications | « Chaque livre contient un secret. Encore faut-il savoir le lire ! » |
-| Mécano Miaou | Inventeur | Collines des Moulins | Collectionne rouages et ressorts | « Tout est une question de rouages… et parfois d'un petit coup de patte ! » |
-| Papi Rabot | Charpentier | Montagnes des Bâtisseurs | Vieux, très calme, parle de ses plans | « Une bonne maison, ça commence par de bonnes mesures ! » |
+### Le Capitaine Pince-d'Or
 
-Personnages des régions futures : Gustave le meunier, les Mulots Tournevis, Sylve la gardienne de la forêt, un renard collectionneur de graines, Maître Rocaille (tailleur de pierre), Flocon (chèvre), les Marmottes bâtisseuses, Octave la pieuvre (extension possible de l'épave).
+Grand crabe. A trouvé la Pelote du phare après le grand vol et s'en sert pour faire briller son trésor ; il trouve sa grotte bien plus jolie ainsi. Il ne comprend pas son importance pour les marins. Après sa défaite, il comprend que la Pelote est plus utile au phare.
+
+### Octave, le Grand Grincheux, le Gardien Mousseux, Rocambole
+
+Boss des régions suivantes, décrits plus haut.
