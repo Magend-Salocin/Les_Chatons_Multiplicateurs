@@ -17,9 +17,9 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | 2 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
 | 3 | Petit champion des tables | Gagner une nouvelle table | 30 pièces |
 | 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
-| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois fois | 60 pièces |
+| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces |
 
-Histoire du Port des Moustaches (taverne du Phare, ouverte après le premier Arbre à Chat terminé) :
+Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 
 | Chapitre | Quête | Objectif | Récompense |
 |---|---|---|---:|

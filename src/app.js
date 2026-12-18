@@ -412,6 +412,7 @@
       selectedShopItemId: selectedShopItemId,
       profiles: setup.view === "setup" ? loadProfiles() : [],
       knockoutNotice: knockoutNotice,
+      dungeonResting: state && setup.view !== "setup" ? dungeonResting() : false,
       currentPlayer: currentPlayer,
       roomById: roomById,
       inventoryCount: inventoryCount,
@@ -585,13 +586,14 @@
     const dungeon = currentDungeon();
     player.dungeonsCompleted += 1;
     player.completedDungeons[dungeon.id] = (player.completedDungeons[dungeon.id] || 0) + 1;
+    player.dungeonsDoneOn[dungeon.id] = today();
     progressQuests(player, "complete-dungeon");
     progressQuests(player, "complete-" + dungeon.id);
     returnToVillage();
     logMessage(dungeon.name + " est terminé. " + player.name + " rentre au village.");
     render();
     window.scrollTo(0, 0);
-    announce("Bravo ! Le donjon est terminé. Tu peux repartir quand tu veux.");
+    announce("Bravo ! Le donjon est terminé. Les souris reviendront cette nuit : tu pourras y retourner demain.");
   }
 
   function returnToVillage() {
@@ -606,6 +608,10 @@
     const dungeon = dungeons[currentVillage().dungeonId];
     // A run paused in another village's dungeon is abandoned.
     const resuming = state.dungeonInProgress && state.dungeonId === dungeon.id;
+    if (!resuming && dungeonResting()) {
+      announce("Tu as déjà terminé " + dungeon.name + " aujourd'hui. Les souris reviennent cette nuit : reviens demain !");
+      return;
+    }
     if (!resuming) rules.startDungeonRun(state, dungeon);
     state.area = "dungeon";
     resetInterface("room");
@@ -613,6 +619,10 @@
     render();
     window.scrollTo(0, 0);
     announce(resuming ? "Tu reprends ton exploration là où tu l'avais laissée." : "Le donjon t'attend. Bonne exploration !");
+  }
+
+  function dungeonResting() {
+    return Boolean(state) && rules.dungeonDoneToday(currentPlayer(), currentVillage().dungeonId, today());
   }
 
   function travelTo(villageId) {
@@ -638,8 +648,8 @@
     state.dungeonInProgress = false;
     returnToVillage();
     knockoutNotice = true;
-    logMessage(player.name + " est K.-O. et rentre au village. La mission est à recommencer depuis l'entrée du donjon.");
-    announce("K.-O. ! Retour au village : la mission recommencera depuis le début.");
+    logMessage(player.name + " est K.-O. et rentre au village. Les souris ont repris leurs cachettes : la mission recommence depuis l'entrée.");
+    announce("Ouille ! Retour au village pour te reposer. Tu pourras repartir depuis l'entrée du donjon.");
   }
 
   function closeChallenge() {

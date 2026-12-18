@@ -192,6 +192,16 @@
     </button>`;
   }
 
+  function lockedHelper(ctx, room) {
+    const reason = ctx.rules.roomLockReason(room, ctx.state);
+    if (reason === "exit") return "La sortie est verrouillée.";
+    if (reason === "quest") {
+      const quest = ctx.quests.find(function (entry) { return entry.id === room.afterQuest; });
+      return "Termine d'abord la quête « " + (quest ? quest.name : room.afterQuest) + " » auprès du Tavernier Moustache.";
+    }
+    return "";
+  }
+
   function roomExits(ctx, room, movableIds) {
     const connected = ctx.rules.connectedRooms(room.id, ctx.rooms);
     return room.doors.map(function (direction) {
@@ -202,8 +212,8 @@
       });
       if (!target || connected.indexOf(target.id) === -1) return "";
       const available = movableIds.indexOf(target.id) !== -1;
-      const locked = target.kind === "victory" && !ctx.state.bossDefeated;
-      const helper = available ? "Tu peux y aller." : locked ? "La sortie est verrouillée." : "Termine le défi en cours avant de sortir.";
+      const locked = !ctx.rules.canEnter(target, ctx.state);
+      const helper = available ? "Tu peux y aller." : locked ? lockedHelper(ctx, target) : "Termine le défi en cours avant de sortir.";
       return `<button class="room-exit room-exit--${direction} ${available ? "available" : ""} ${locked ? "locked" : ""}" type="button" data-room-id="${target.id}" ${available ? "" : "disabled"} aria-label="Porte vers ${escapeHtml(target.name)}. ${helper}">
         <span aria-hidden="true">${locked ? "🔒" : door.arrow}</span>
       </button>`;
@@ -251,11 +261,11 @@
   function renderMapTile(ctx, room, player, movableIds) {
     if (!room) return '<span class="map-tile map-tile--empty" aria-hidden="true"></span>';
     const isCurrent = player.roomId === room.id;
-    const isLocked = room.kind === "victory" && !ctx.state.bossDefeated;
+    const isLocked = !ctx.rules.canEnter(room, ctx.state);
     const isAvailable = movableIds.indexOf(room.id) !== -1;
     const visited = player.visitedRooms.indexOf(room.id) !== -1;
     const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
-    const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " : visited ? "Déjà visitée. " : "";
+    const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " + lockedHelper(ctx, room) + " " : visited ? "Déjà visitée. " : "";
     const label = `${room.name}. ${state}${room.description} Portes : ${directions.join(", ")}.`;
     return `<button class="map-tile map-tile--${roomTone(room)} ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""} ${visited ? "visited" : ""}"
       type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"

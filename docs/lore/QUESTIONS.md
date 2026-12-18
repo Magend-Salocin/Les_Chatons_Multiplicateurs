@@ -65,7 +65,7 @@ Arc 1 :
 - Le Roi vaincu laisse reprendre une partie des Pelotes.
 - Biscotte et Docteur Ronron au village, avec leurs conversations et quêtes.
 
-Règles de jeu :
+Règles de jeu : faites en version 0.15.0.
 
 - Port ouvert par la table de 5, conversation « L'appel de la mer » de Matelot Bigorneau.
 - Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; « Gardien de l'Arbre à Chat » sur trois journées différentes ; message de retour après un K.-O.

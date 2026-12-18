@@ -164,7 +164,7 @@
       titleId: "winner-title",
       title: ctx.dungeon.winnerTitle,
       icon: "🏆",
-      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Tu peux repartir quand tu veux.",
+      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Les souris reviendront cette nuit : tu pourras y retourner demain.",
       buttonLabel: "Rentrer au village",
       action: "continue-adventure"
     });
@@ -173,9 +173,9 @@
   function renderKnockout(ctx) {
     return renderCelebration({
       titleId: "knockout-title",
-      title: "K.-O. !",
+      title: "Ouille ! Une petite pause s'impose !",
       icon: "💫",
-      text: ctx.currentPlayer().name + " rentre au village pour se soigner. La mission recommencera depuis l'entrée du donjon.",
+      text: "Les souris ont déjà repris leurs cachettes. " + ctx.currentPlayer().name + " se repose au village. Tu pourras repartir depuis l'entrée du donjon dès que tu veux.",
       buttonLabel: "D'accord",
       action: "close-knockout"
     });

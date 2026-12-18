@@ -19,15 +19,15 @@
   const rooms = [
     { id: 0, name: "Entrée de l'Arbre", x: 0, y: 0, doors: ["east"], icon: "🌳", kind: "start", description: "Des traces de pattes mènent dans l'arbre à chat." },
     { id: 1, name: "Salle des Griffoirs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🪵", kind: "quiz", description: "Réponds au défi de multiplication pour gagner des pièces." },
-    { id: 2, name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", enemy: "mouse", description: "Une souris voleuse garde les sacs de croquettes." },
+    { id: 2, afterQuest: "find-yarn", name: "Réserve de Nourriture", x: 2, y: 0, doors: ["west", "south"], icon: "🐭", kind: "mouse", enemy: "mouse", description: "Une souris voleuse garde les sacs de croquettes." },
     { id: 3, name: "Couloir des Pelotes", x: 1, y: 1, doors: ["north", "east", "south"], icon: "🧶", kind: "yarn", treasure: { trigger: "find-yarn", name: "une pelote chanceuse" }, description: "Des pelotes colorées sont éparpillées dans le passage." },
-    { id: 4, name: "Salle des Arêtes", x: 2, y: 1, doors: ["north", "west", "east", "south"], icon: "🐟", kind: "passage", description: "Des arêtes de poisson traînent partout : les souris ont fait un festin ici." },
-    { id: 5, name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north", "south"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
-    { id: 6, name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", enemy: "boss", description: "Le Roi des Souris protège la sortie du donjon." },
-    { id: 7, name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" },
-    { id: 8, name: "Sentier Moussu", x: 1, y: 2, doors: ["north", "east"], icon: "🌿", kind: "clearing", visit: { trigger: "find-hat", name: "le chapeau du Tavernier Moustache" }, zone: "Jardin des Croquettes", description: "Un petit sentier mène derrière les réserves de l'arbre." },
-    { id: 9, name: "Pont de Ficelle", x: 2, y: 2, doors: ["north", "west", "east"], icon: "🪢", kind: "bridge", zone: "Jardin des Croquettes", description: "Un pont de ficelle relie les deux coins du jardin." },
-    { id: 10, name: "Jardin des Croquettes", x: 3, y: 2, doors: ["north", "west"], icon: "🐦", kind: "magpie", enemy: "magpie", zone: "Jardin des Croquettes", description: "Une pie chapardeuse garde son tas de croquettes." },
+    { id: 4, afterQuest: "find-yarn", name: "Salle des Arêtes", x: 2, y: 1, doors: ["north", "west", "east", "south"], icon: "🐟", kind: "passage", description: "Des arêtes de poisson traînent partout : les souris ont fait un festin ici." },
+    { id: 5, afterQuest: "find-yarn", name: "Trésor Royal", x: 3, y: 1, doors: ["west", "north", "south"], icon: "🗺️", kind: "quest", description: "Prouve ta maîtrise d'une table et gagne un badge." },
+    { id: 6, afterQuest: "find-yarn", name: "Trône du Roi des Souris", x: 3, y: 0, doors: ["south", "east"], icon: "👑", kind: "boss", enemy: "boss", description: "Le Roi des Souris protège la sortie du donjon." },
+    { id: 7, afterQuest: "find-yarn", name: "Salle de la Victoire", x: 4, y: 0, doors: ["west"], icon: "🏆", kind: "victory", description: "Le royaume est sauvé : fête autour des pelotes retrouvées !" },
+    { id: 8, afterQuest: "find-yarn", name: "Sentier Moussu", x: 1, y: 2, doors: ["north", "east"], icon: "🌿", kind: "clearing", visit: { trigger: "find-hat", name: "le chapeau du Tavernier Moustache" }, zone: "Jardin des Croquettes", description: "Un petit sentier mène derrière les réserves de l'arbre." },
+    { id: 9, afterQuest: "find-yarn", name: "Pont de Ficelle", x: 2, y: 2, doors: ["north", "west", "east"], icon: "🪢", kind: "bridge", zone: "Jardin des Croquettes", description: "Un pont de ficelle relie les deux coins du jardin." },
+    { id: 10, afterQuest: "find-yarn", name: "Jardin des Croquettes", x: 3, y: 2, doors: ["north", "west"], icon: "🐦", kind: "magpie", enemy: "magpie", zone: "Jardin des Croquettes", description: "Une pie chapardeuse garde son tas de croquettes." },
     { id: 20, dungeon: "epave", name: "Passerelle de l'Épave", x: 0, y: 0, doors: ["east"], icon: "⚓", kind: "start", description: "Une vieille passerelle mène dans la coque du Grand Thon." },
     { id: 21, dungeon: "epave", name: "Cale aux Tonneaux", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🛢️", kind: "quiz", description: "Réponds au défi de multiplication pour écarter les tonneaux et gagner des pièces." },
     { id: 22, dungeon: "epave", name: "Cabine du Mousse", x: 2, y: 0, doors: ["west", "south"], icon: "🦀", kind: "fight", enemy: "crab", description: "Un crabe pinceur s'est installé dans la cabine." },
@@ -35,7 +35,7 @@
     { id: 24, dungeon: "epave", name: "Coursive du Navire", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🐚", kind: "passage", description: "Une coursive humide relie les cabines de l'épave." },
     { id: 25, dungeon: "epave", name: "Salle des Cartes", x: 3, y: 1, doors: ["west", "north"], icon: "🧭", kind: "quest", description: "Les cartes du capitaine récompensent ceux qui maîtrisent leurs tables." },
     { id: 26, dungeon: "epave", name: "Nid de Mouettes", x: 1, y: 2, doors: ["north", "east"], icon: "🕊️", kind: "fight", enemy: "seagull", zone: "Pont inférieur", description: "Une mouette rieuse garde son nid rempli d'objets brillants." },
-    { id: 27, dungeon: "epave", name: "Coffre du Capitaine", x: 2, y: 2, doors: ["west"], icon: "🧰", kind: "clearing", visit: { trigger: "find-bottle", name: "la bouteille à la mer du chaton marin" }, zone: "Pont inférieur", description: "Un vieux coffre couvert d'algues dort dans un coin." },
+    { id: 27, dungeon: "epave", name: "Coffre du Capitaine", x: 2, y: 2, doors: ["west"], icon: "🧰", kind: "clearing", visit: { trigger: "find-bottle", name: "la bouteille à la mer de Matelot Bigorneau" }, zone: "Pont inférieur", description: "Un vieux coffre couvert d'algues dort dans un coin." },
     { id: 28, dungeon: "epave", name: "Cabine du Capitaine", x: 3, y: 0, doors: ["south", "east"], icon: "🦞", kind: "boss", enemy: "captain", description: "Le Capitaine Pince-d'Or garde la Pelote Étoilée du phare." },
     { id: 29, dungeon: "epave", name: "Pont du Phare", x: 4, y: 0, doors: ["west"], icon: "🗼", kind: "victory", description: "Avec la Pelote Étoilée, le phare du port peut se rallumer !" }
   ].map(function (room) {
@@ -89,7 +89,7 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "epave",
-      shopIds: ["harbor"], classroom: false, unlock: { dungeon: "arbre", hint: "Termine l'Arbre à Chat pour embarquer.", label: "Après l'Arbre" },
+      shopIds: ["harbor"], classroom: false, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
       marketText: "Soupe chaude et provisions de marin.", welcome: "Ça sent la mer !",
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
@@ -108,9 +108,9 @@
   // La Grande Dépixelisation: the mosaics themselves are in src/mosaic.js.
   const workshop = {
     name: "L'Atelier des Mosaïques",
-    keeper: "Rouille-Poil",
-    portrait: "assets/visuel/game/village/rouille-poil.svg",
-    greeting: "Les souris du Roi se cachent dans mes mosaïques. Mes souris alliées vont les déloger, pixel par pixel !"
+    keeper: "Milo le tricoteur",
+    portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png",
+    greeting: "Les souris du Roi se cachent dans mes anciens motifs. Mes souris alliées vont les déloger, pixel par pixel !"
   };
 
   // Story quests form one chain per village; story and side quests are revealed by a tavern conversation.
@@ -120,7 +120,7 @@
     { id: "garden-croquettes", type: "story", chapter: 2, name: "Les croquettes du jardin", description: "Chasse la Pie chapardeuse du Jardin des Croquettes.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 25 },
     { id: "master-table", type: "story", chapter: 3, name: "{Petit champion|Petite championne} des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
     { id: "mouse-king", type: "story", chapter: 4, name: "{Sauveur|Sauveuse} du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
-    { id: "tree-guardian", type: "story", chapter: 5, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois fois pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
+    { id: "tree-guardian", type: "story", chapter: 5, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
     { id: "port-pearl", type: "story", villageId: "port", chapter: 1, name: "Une perle pour Bernique", description: "Trouve la perle nacrée de la Grotte aux Perles, dans l'épave.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 25 },
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
@@ -150,7 +150,7 @@
       lines: [
         { speaker: "Tavernier Moustache", text: "Tiens, un nouveau visage ! Assieds-toi, {petit chaton|petite chatonne}. Tu as entendu parler des Pelotes Étoilées ?" },
         { speaker: "Tavernier Moustache", text: "Ce sont elles qui gardent le village au chaud et qui brillent pendant la fête des étoiles. Le Roi des Souris les a toutes volées et les a cachées dans l'Arbre à Chat." },
-        { speaker: "Une vieille chatte", text: "Moi, j'ai vu une pelote rouler dans le Couloir des Pelotes. Si quelqu'un la rapportait, ça redonnerait du courage à tout le monde." },
+        { speaker: "Mamie Mitaine", text: "Moi, j'ai vu une pelote rouler dans le Couloir des Pelotes. Si quelqu'un la rapportait, ça redonnerait du courage à tout le monde." },
         { speaker: "Tavernier Moustache", text: "Je l'affiche au tableau. À toi de jouer !" }
       ]
     },
@@ -182,8 +182,8 @@
       id: "every-night", title: "Les souris reviennent chaque nuit", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
       lines: [
         { speaker: "Tavernier Moustache", text: "Bravo, {héros|héroïne} ! Mais j'ai une mauvaise nouvelle : chaque nuit, de nouvelles souris se faufilent dans l'Arbre à Chat." },
-        { speaker: "Une vieille chatte", text: "On a beau le nettoyer, il en revient toujours. Tout est à refaire !" },
-        { speaker: "Tavernier Moustache", text: "Termine le donjon trois fois, et les souris finiront par comprendre qui commande ici." }
+        { speaker: "Mamie Mitaine", text: "On a beau le nettoyer, il en revient toujours. Tout est à refaire !" },
+        { speaker: "Tavernier Moustache", text: "Termine-le trois jours différents, et les souris finiront par comprendre qui commande ici." }
       ]
     },
     {
@@ -205,22 +205,22 @@
     {
       id: "market-rumor", title: "La rumeur du marché", icon: "🏅", unlock: { badges: 1 },
       lines: [
-        { speaker: "Une vieille chatte", text: "Tu sais ce que j'ai entendu au marché ? {Un petit héros|Une petite héroïne} aurait fait reculer les souris dans l'Arbre à Chat." },
-        { speaker: "Une vieille chatte", text: "Certains disent même {qu'il|qu'elle} connaît les multiplications ! Hihi… Le Roi des Souris risque de ne pas apprécier. Il n'aime pas beaucoup les chatons qui réfléchissent." }
+        { speaker: "Mamie Mitaine", text: "Tu sais ce que j'ai entendu au marché ? {Un petit héros|Une petite héroïne} aurait fait reculer les souris dans l'Arbre à Chat." },
+        { speaker: "Mamie Mitaine", text: "Certains disent même {qu'il|qu'elle} connaît les multiplications ! Hihi… Le Roi des Souris risque de ne pas apprécier. Il n'aime pas beaucoup les chatons qui réfléchissent." }
       ]
     },
     {
       id: "far-lands", title: "Au-delà de l'Arbre à Chat", icon: "🗺️", unlock: { quest: "tree-guardian" },
       lines: [
-        { speaker: "Une vieille chatte", text: "Tu sais, l'Arbre à Chat n'est pas le seul endroit où les Pelotes ont été emportées. On parle d'une vieille forêt, très loin d'ici." },
-        { speaker: "Une vieille chatte", text: "Des voyageurs y ont vu des lumières étranges entre les arbres, et d'anciennes constructions cachées sous les racines." },
-        { speaker: "Une vieille chatte", text: "Peut-être que des Pelotes s'y trouvent encore… Mais elle porte bien son nom : la Forêt Interdite. Sois {prudent|prudente} si tu y vas un jour." }
+        { speaker: "Mamie Mitaine", text: "Tu sais, l'Arbre à Chat n'est pas le seul endroit où les Pelotes ont été emportées. On parle d'une vieille forêt, très loin d'ici." },
+        { speaker: "Mamie Mitaine", text: "Des voyageurs y ont vu des lumières étranges entre les arbres, et d'anciennes constructions cachées sous les racines." },
+        { speaker: "Mamie Mitaine", text: "Peut-être que des Pelotes s'y trouvent encore… Mais elle porte bien son nom : la Forêt Interdite. Sois {prudent|prudente} si tu y vas un jour." }
       ]
     },
     {
-      id: "sea-call", title: "L'appel de la mer", icon: "⛵", unlock: { dungeon: "arbre" },
+      id: "sea-call", title: "L'appel de la mer", icon: "⛵", unlock: { table: 5 },
       lines: [
-        { speaker: "Un chaton marin", text: "Tu as chassé le Roi des Souris ? Alors la mer ne te fait pas peur ! Au Port des Moustaches, le phare s'est éteint et personne ne sait compter assez vite pour aider." },
+        { speaker: "Matelot Bigorneau", text: "La table de 5 ? Bravo ! Au port, on compte les cargaisons par paquets de 5. Et là-bas, le phare s'est éteint : les marins ont besoin d'aide." },
         { speaker: "Tavernier Moustache", text: "Le port, hein ? Fais attention aux crabes. Le bateau t'attend : regarde la carte du village." }
       ]
     },
@@ -228,8 +228,8 @@
       id: "mosaic-mice", title: "Les souris des mosaïques", icon: "🐭", unlock: { table: 2 },
       lines: [
         { speaker: "Milo le tricoteur", text: "Les anciens motifs de mon atelier sont envahis ! Les souris du Roi ont appris une vieille magie : elles se cachent dans les mosaïques colorées." },
-        { speaker: "Rouille-Poil", text: "Pas toutes les souris sont du côté du Roi ! Moi, j'ai des souris alliées. Chacune efface les pixels de sa couleur, une croquette par pixel." },
-        { speaker: "Rouille-Poil", text: "Viens à l'Atelier des Mosaïques. Une souris « 2 × 8 » mange 16 croquettes : calcule bien qui envoyer ! Sous chaque mosaïque se cache un portrait, et il y a de l'or à gagner." }
+        { speaker: "Milo le tricoteur", text: "Mais toutes les souris ne sont pas du côté du Roi ! J'ai des souris alliées. Chacune efface les pixels de sa couleur, une croquette par pixel." },
+        { speaker: "Milo le tricoteur", text: "Viens à l'Atelier des Mosaïques. Une souris « 2 × 8 » mange 16 croquettes : calcule bien qui envoyer ! Sous chaque mosaïque se cache un portrait, et il y a de l'or à gagner." }
       ]
     },
     {
@@ -243,7 +243,7 @@
     {
       id: "port-crab", villageId: "port", title: "La cabine du mousse", icon: "🦀", unlock: { quest: "port-pearl" }, questId: "port-crab",
       lines: [
-        { speaker: "Un chaton marin", text: "Un crabe pinceur s'est installé dans la cabine du mousse. C'était ma cabine, quand j'étais petit !" },
+        { speaker: "Matelot Bigorneau", text: "Un crabe pinceur s'est installé dans la cabine du mousse. C'était ma cabine, quand j'étais petit !" },
         { speaker: "Capitaine Barbe-Grise", text: "Les crabes ont peur des chatons qui calculent juste. Va lui montrer de quoi tu es capable." }
       ]
     },
@@ -258,21 +258,21 @@
       id: "port-captain", villageId: "port", title: "Le Capitaine Pince-d'Or", icon: "🦞", unlock: { quest: "port-seagull" }, questId: "port-captain",
       lines: [
         { speaker: "Capitaine Barbe-Grise", text: "Il est temps, moussaillon. Le Capitaine Pince-d'Or garde la Pelote Étoilée dans sa cabine, tout en haut de l'épave." },
-        { speaker: "Un chaton marin", text: "Sa carapace est dure, mais un calcul exact la fait trembler. Prends de la soupe et une bonne coquille !" }
+        { speaker: "Matelot Bigorneau", text: "Sa carapace est dure, mais un calcul exact la fait trembler. Prends de la soupe et une bonne coquille !" }
       ]
     },
     {
       id: "port-bottle", villageId: "port", title: "Le message du mousse", icon: "🍾", unlock: { quest: "port-crab" }, questId: "side-bottle",
       lines: [
-        { speaker: "Un chaton marin", text: "Quand j'étais mousse, j'ai caché une bouteille dans le coffre du capitaine, avec un message pour ma maman." },
-        { speaker: "Un chaton marin", text: "Le coffre est au pont inférieur, après le nid de mouettes. Si tu la retrouves, je te donnerai mes économies." }
+        { speaker: "Matelot Bigorneau", text: "Quand j'étais mousse, j'ai caché une bouteille dans le coffre du capitaine, avec un message pour ma maman." },
+        { speaker: "Matelot Bigorneau", text: "Le coffre est au pont inférieur, après le nid de mouettes. Si tu la retrouves, je te donnerai mes économies." }
       ]
     },
     {
       id: "port-lighthouse", villageId: "port", title: "La lumière du phare", icon: "✨", unlock: { quest: "port-captain" },
       lines: [
         { speaker: "Capitaine Barbe-Grise", text: "Regarde le phare ! Il brille comme jamais. Les bateaux peuvent enfin rentrer la nuit." },
-        { speaker: "Un chaton marin", text: "On raconte que d'autres pelotes sont parties vers la Forêt Interdite… Mais ça, c'est une autre histoire." }
+        { speaker: "Matelot Bigorneau", text: "On raconte que d'autres pelotes sont parties vers la Forêt Interdite… Mais ça, c'est une autre histoire." }
       ]
     }
   ];

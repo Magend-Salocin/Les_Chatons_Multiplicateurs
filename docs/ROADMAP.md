@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 18 décembre 2026, version 0.14.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.15.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -8,15 +8,15 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques) et Port des Moustaches (taverne, boutique), ouvert après le premier Arbre à Chat terminé |
-| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre, donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
+| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques) et Port des Moustaches (taverne, boutique), ouvert par la table de 5 |
+| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Épave du Grand Thon (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. Dans l'Arbre à Chat, seul le chemin du Couloir des Pelotes est ouvert avant la première quête. pièces divisées par deux après le premier passage réussi |
 | Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
 | Mini-jeux | La Grande Dépixelisation : 10 mosaïques (tables 2 à 10 et révision) effacées par des souris colorées chargées de croquettes en multiplications, chacune cachant un portrait, pour gagner de l'or |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 48 tests automatisés (`node --test tests/game.test.js`) |
+| Qualité | 50 tests automatisés (`node --test tests/game.test.js`) |
 
 ## Livré le 16 décembre 2026
 
@@ -39,7 +39,7 @@ Objectif : une version que des enfants peuvent utiliser sans accompagnement.
 | Essai sur téléphone réel (Android et iOS si possible) | Humain | Parcours complet sans blocage ni débordement |
 | Installer le jeu sur téléphone et le lancer en mode avion | Humain | Le jeu démarre hors ligne, une nouvelle version arrive au lancement suivant |
 | Séance de jeu avec des enfants de 7 à 10 ans | Humain | Notes sur la difficulté, la lecture des textes et la durée d'une session |
-| Vérifier l'économie avec les donjons refaisables | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
+| Vérifier l'économie avec un passage réussi par jour | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
 | Corriger les problèmes relevés | Code | Tests à jour, nouvelle version publiée |
 | Compléter l'adresse postale de la page À propos | Humain | Mentions légales complètes avant diffusion publique |
 
@@ -52,7 +52,7 @@ Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste dét
 | J2.0 | Trancher Q11, Q14 à Q17 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Fait le 18 décembre (0.14.0) |
 | J2.1 | Textes : Milo et les pelotes, phare et Pince-d'Or, perle pour la soupe, rumeur du marché et Au-delà de l'Arbre à Chat dites par la vieille chatte, chapeau chapardé, « moussaillon » | Code | Fait en 0.12.0 |
 | J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Fait en 0.13.0 |
-| J2.3 | Règles : port ouvert par la table de 5 ; un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; Gardien sur trois journées ; message de retour après K.-O. ; seul le Couloir des Pelotes ouvert avant « La pelote porte-bonheur » ; Milo tient l'Atelier des Mosaïques ; noms Mamie Mitaine et Matelot Bigorneau | Code | Tests à jour |
+| J2.3 | Règles : port ouvert par la table de 5 ; un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; Gardien sur trois journées ; message de retour après K.-O. ; seul le Couloir des Pelotes ouvert avant « La pelote porte-bonheur » ; Milo tient l'Atelier des Mosaïques ; noms Mamie Mitaine et Matelot Bigorneau | Code | Fait en 0.15.0 |
 | J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges (dont ceux des tables accordés, avec conversion des sauvegardes), partie des Pelotes rendue, Biscotte et Docteur Ronron, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
 | J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « Le navire disparu » ; phare qui montre au loin la Forêt ; bibliothèque de Madame Page au village | Code | Arc 2 jouable sans l'Épave |
 | J2.6 | Carnet du héros et récompenses narratives des tables | Code | Carnet visible, rempli automatiquement |
@@ -103,7 +103,7 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 
 - Jeu solo, un profil par chaton (15 décembre 2026).
 - Après un K.-O., le chaton garde ses gains et la mission recommence depuis l'entrée (15 décembre 2026).
-- Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0).
+- Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0). Remplacé le 18 décembre (0.15.0) : un passage réussi par jour.
 - On avance sur le gameplay ; les images finales remplaceront les emplacements `data-art-slot` plus tard (15 décembre 2026).
 - Hébergement sur GitHub Pages ; seuls les fichiers du jeu sont publiés (16 décembre 2026, version 0.5.0).
 - Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).

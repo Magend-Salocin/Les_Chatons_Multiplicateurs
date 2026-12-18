@@ -97,6 +97,7 @@
       heardConversations: [],
       dungeonsCompleted: 0,
       completedDungeons: {},
+      dungeonsDoneOn: {},
       completedMosaics: {},
       dailyQuests: null
     };
@@ -277,8 +278,22 @@
     return true;
   }
 
+  // A room with afterQuest stays closed until that quest is claimed, or once its dungeon has been completed (older saves).
+  function roomLockReason(room, state) {
+    if (room.kind === "victory" && !state.bossDefeated) return "exit";
+    const player = state.player;
+    if (room.afterQuest && player.completedQuests.indexOf(room.afterQuest) === -1 &&
+        !((player.completedDungeons || {})[room.dungeon || "arbre"] > 0)) return "quest";
+    return null;
+  }
+
   function canEnter(room, state) {
-    return room.kind !== "victory" || state.bossDefeated;
+    return roomLockReason(room, state) === null;
+  }
+
+  // The mice come back every night: a dungeon completed today stays closed until tomorrow.
+  function dungeonDoneToday(player, dungeonId, day) {
+    return (player.dungeonsDoneOn || {})[dungeonId] === day;
   }
 
   function accessibleRooms(player, state, rooms) {
@@ -324,6 +339,7 @@
       normalized.completedDungeons = normalized.dungeonsCompleted > 0 ? { arbre: normalized.dungeonsCompleted } : {};
     }
     if (!normalized.completedMosaics || typeof normalized.completedMosaics !== "object") normalized.completedMosaics = {};
+    if (!normalized.dungeonsDoneOn || typeof normalized.dungeonsDoneOn !== "object") normalized.dungeonsDoneOn = {};
     if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
       normalized.dailyQuests = null;
     }
@@ -402,6 +418,9 @@
     questStatus: questStatus,
     tavernQuests: tavernQuests,
     startDungeonRun: startDungeonRun,
+    roomLockReason: roomLockReason,
+    canEnter: canEnter,
+    dungeonDoneToday: dungeonDoneToday,
     localDateKey: localDateKey,
     isEquipped: isEquipped,
     toggleEquipment: toggleEquipment,

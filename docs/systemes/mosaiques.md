@@ -1,6 +1,6 @@
 # La Grande Dépixelisation
 
-Mini-jeu de l'Atelier des Mosaïques, au Village des Chatons, tenu par Rouille-Poil. Le code fait foi : règles dans [src/mosaic.js](../../src/mosaic.js), écran dans [src/views/mosaic.js](../../src/views/mosaic.js). Prototype d'origine : [poc/depixelisation_poc.html](../poc/depixelisation_poc.html).
+Mini-jeu de l'Atelier des Mosaïques, au Village des Chatons, tenu par Milo le tricoteur. Le code fait foi : règles dans [src/mosaic.js](../../src/mosaic.js), écran dans [src/views/mosaic.js](../../src/views/mosaic.js). Prototype d'origine : [poc/depixelisation_poc.html](../poc/depixelisation_poc.html).
 
 ## Principe
 

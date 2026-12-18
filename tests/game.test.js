@@ -72,10 +72,39 @@ test("each room door points to an adjacent room with a matching door", function 
 test("the victory room stays locked until the mouse king is defeated", function () {
   const player = rules.createPlayer(data.characters[0]);
   player.roomId = 6;
-  const state = { bossDefeated: false };
+  player.completedQuests.push("find-yarn");
+  const state = { bossDefeated: false, player: player };
   assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [5]);
   state.bossDefeated = true;
   assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [5, 7]);
+});
+
+test("only the way to the Couloir des Pelotes is open until the first quest is claimed", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  const state = { bossDefeated: false, player: player };
+  const open = arbreRooms.filter(function (room) { return rules.canEnter(room, state); }).map(function (room) { return room.id; });
+  assert.deepEqual(open, [0, 1, 3]);
+  player.roomId = 1;
+  assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [0, 3]);
+  assert.equal(rules.roomLockReason(arbreRooms.find(function (room) { return room.id === 2; }), state), "quest");
+  player.completedQuests.push("find-yarn");
+  assert.deepEqual(rules.accessibleRooms(player, state, arbreRooms), [0, 2, 3]);
+  const veteran = rules.createPlayer(data.characters[0]);
+  veteran.completedDungeons = { arbre: 2 };
+  assert.ok(rules.canEnter(arbreRooms.find(function (room) { return room.id === 2; }), { player: veteran }), "older saves that finished the tree keep it open");
+  epaveRooms.forEach(function (room) { assert.equal(room.afterQuest, undefined); });
+});
+
+test("a dungeon completed today stays closed until tomorrow", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  assert.ok(!rules.dungeonDoneToday(player, "arbre", "2026-12-18"));
+  player.dungeonsDoneOn.arbre = "2026-12-18";
+  assert.ok(rules.dungeonDoneToday(player, "arbre", "2026-12-18"));
+  assert.ok(!rules.dungeonDoneToday(player, "arbre", "2026-12-19"));
+  assert.ok(!rules.dungeonDoneToday(player, "epave", "2026-12-18"));
+  const older = rules.createProfile("profile-a", data.characters[0]);
+  delete older.player.dungeonsDoneOn;
+  assert.deepEqual(rules.normalizeSavedGame(older, data.characters).player.dungeonsDoneOn, {});
 });
 
 test("each dungeon map has unique in-bounds positions, one entrance, one boss and one exit", function () {
@@ -404,7 +433,8 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "cat"), /Mon Chaton/);
   assert.match(renderVillage([], "carte"), /data-action="village-workshop"/);
   const workshopPage = renderVillage([], "village", "workshop");
-  assert.match(workshopPage, /Rouille-Poil/);
+  assert.match(workshopPage, /Milo le tricoteur/);
+  assert.doesNotMatch(workshopPage, /Rouille-Poil/);
   assert.equal((workshopPage.match(/data-action="mosaic-open"/g) || []).length, 10);
   assert.match(workshopPage, /data-level-id="coussin" disabled/, "the first mosaic waits for the table of 2");
   player.unlockedTables = [2];
@@ -444,10 +474,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
   player.unequipped = [];
   villageShopItemId = null;
 
-  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the Arbre à Chat");
-  assert.match(villagePage, /Termine l'Arbre à Chat pour embarquer/);
+  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
+  assert.match(villagePage, /Réussis l'épreuve de la table de 5 pour embarquer/);
   assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port" style="[^"]*" disabled/);
-  player.completedDungeons = { arbre: 1 };
+  player.unlockedTables = [2, 3, 4, 5];
   assert.match(renderVillage([], "village"), /data-action="travel" data-village-id="port"\s+aria-label|data-action="travel" data-village-id="port">/);
   village = data.villages[1];
   const portPage = renderVillage([], "village");
@@ -526,22 +556,23 @@ test("conversations unlock with progression", function () {
     assert.ok(rules.conversationUnlocked(byId(id), player), id);
   });
   assert.ok(!rules.conversationUnlocked(byId("sea-call"), player));
-  player.unlockedTables.push(2, 3, 4, 5);
-  assert.ok(!rules.conversationUnlocked(byId("sea-call"), player), "tables alone do not open the port");
-  player.completedDungeons = { arbre: 1 };
-  assert.ok(rules.conversationUnlocked(byId("sea-call"), player), "the sailor talks about the port once the Arbre à Chat is completed");
+  player.unlockedTables.push(2, 3, 4);
+  assert.ok(!rules.conversationUnlocked(byId("sea-call"), player));
+  player.unlockedTables.push(5);
+  assert.ok(rules.conversationUnlocked(byId("sea-call"), player), "Matelot Bigorneau talks about the port once the table of 5 is won");
 });
 
-test("the port opens once the Arbre à Chat is completed and offers its daily quests only then", function () {
+test("the port opens with the table of 5 and offers its daily quests only then", function () {
   const player = rules.createPlayer(data.characters[0]);
   const port = data.villages.find(function (village) { return village.id === "port"; });
   const portDaily = data.quests.find(function (quest) { return quest.id === "daily-crab"; });
   assert.ok(!rules.villageUnlocked(port, player));
   assert.ok(!rules.questAvailable(portDaily, player, data.villages));
   assert.ok(rules.questAvailable(data.quests.find(function (quest) { return quest.id === "daily-mouse"; }), player, data.villages));
-  player.unlockedTables = [2, 3, 4, 5, 6, 7, 8, 9, 10];
-  assert.ok(!rules.villageUnlocked(port, player), "tables alone do not open the port");
-  player.completedDungeons = { arbre: 1 };
+  player.completedDungeons = { arbre: 3 };
+  player.unlockedTables = [2, 3, 4];
+  assert.ok(!rules.villageUnlocked(port, player), "completing the tree is not enough");
+  player.unlockedTables.push(5);
   assert.ok(rules.villageUnlocked(port, player));
   assert.ok(rules.questAvailable(portDaily, player, data.villages));
   assert.ok(data.dungeons[port.dungeonId]);

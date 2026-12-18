@@ -158,7 +158,7 @@
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
       village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 58, y: 86 }
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting }
     ].concat(travelDestinations(ctx, ctx.currentPlayer()).map(function (destination, index) {
       const spot = boatSpots[index] || [88, 70];
       return {

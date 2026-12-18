@@ -160,8 +160,8 @@
           : `<button class="chevron-button" type="button" data-action="quest-detail" data-quest-id="${quest.id}" aria-label="Voir la quête ${escapeHtml(quest.name)}">›</button>`}</div>
       </article>`;
     }).join("");
-    const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
-    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>🌳 Partir au donjon</button>`;
+    const locked = ctx.state.challenge || ctx.state.winner || ctx.dungeonResting ? "disabled" : "";
+    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${dungeonButtonLabel(ctx)}</button>`;
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
       ${dungeonButton}
@@ -176,6 +176,10 @@
     </section>`;
   }
 
+  function dungeonButtonLabel(ctx) {
+    return ctx.dungeonResting ? "🌙 Donjon terminé : à demain !" : "🌳 Partir au donjon";
+  }
+
   function renderQuestDetail(ctx, quest) {
     const player = ctx.currentPlayer();
     const status = questStatus(ctx, player, quest);
@@ -184,7 +188,7 @@
       : status.id === "ready"
         ? `<button class="btn btn-green btn-large" type="button" data-action="claim-quest" data-quest-id="${quest.id}">Réclamer la récompense</button>`
         : status.id === "active"
-          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge ? "disabled" : ""}>🌳 Partir au donjon</button>`
+          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.dungeonResting ? "disabled" : ""}>${dungeonButtonLabel(ctx)}</button>`
           : '<button class="btn btn-cream btn-large" type="button" disabled>✓ Quête terminée</button>';
     const statusLabel = { new: "Nouvelle quête", active: "Quête en cours", ready: "Objectif atteint !", done: "Quête terminée" }[status.id];
     return `<section class="quest-detail" aria-labelledby="quest-detail-title">

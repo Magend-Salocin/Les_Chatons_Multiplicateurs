@@ -1,4 +1,4 @@
-// La Grande Dépixelisation: the mice of Rouille-Poil clear a pixel mosaic and uncover a hidden portrait.
+// La Grande Dépixelisation: the allied mice of Milo clear a pixel mosaic and uncover a hidden portrait.
 // Pure rules, shared by the game and the tests.
 (function (root) {
   "use strict";

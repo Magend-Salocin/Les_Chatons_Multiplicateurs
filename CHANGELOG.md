@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.15.0 — 18 décembre 2026
+
+- Port des Moustaches : il ouvre quand la table de 5 est réussie. Matelot Bigorneau l'annonce dans « L'appel de la mer ».
+- Donjons : les souris reviennent chaque nuit. Un donjon terminé reste fermé jusqu'au lendemain (« Donjon terminé : à demain ! »). Après un K.-O., on peut réessayer le même jour. « Gardien de l'Arbre à Chat » se gagne donc sur trois jours différents.
+- Arbre à Chat : au début, seuls l'entrée, la Salle des Griffoirs et le Couloir des Pelotes sont ouverts. Les autres salles portent un cadenas jusqu'à ce que la pelote porte-bonheur soit rapportée au Tavernier Moustache. Les sauvegardes qui ont déjà terminé l'arbre gardent tout ouvert.
+- K.-O. : « Ouille ! Une petite pause s'impose ! Les souris ont déjà repris leurs cachettes. »
+- Milo tient l'Atelier des Mosaïques à la place de Rouille-Poil. La vieille chatte s'appelle Mamie Mitaine et le chaton marin Matelot Bigorneau.
+
 ## 0.14.0 — 18 décembre 2026
 
 - Lore : toutes les questions ouvertes sont tranchées et reportées dans `docs/lore/`. La vieille chatte s'appelle Mamie Mitaine, le chaton marin Matelot Bigorneau, le vieux mousse de l'Épave Père Hublot. Milo tient l'Atelier des Mosaïques ; Rouille-Poil n'apparaîtra que dans les Collines.
