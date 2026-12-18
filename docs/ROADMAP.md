@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 18 décembre 2026, version 0.12.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.13.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -16,7 +16,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 40 tests automatisés (`node --test tests/game.test.js`) |
+| Qualité | 48 tests automatisés (`node --test tests/game.test.js`) |
 
 ## Livré le 16 décembre 2026
 
@@ -51,7 +51,7 @@ Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste dét
 |---|---|---|---|
 | J2.0 | Trancher Q11, Q14 à Q17 de [QUESTIONS.md](lore/QUESTIONS.md) | Humain | Plus de question ouverte |
 | J2.1 | Textes : Milo et les pelotes, phare et Pince-d'Or, perle pour la soupe, rumeur du marché et Au-delà de l'Arbre à Chat dites par la vieille chatte, chapeau chapardé, « moussaillon » | Code | Fait en 0.12.0 |
-| J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Choix en jeu, test à jour |
+| J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Fait en 0.13.0 |
 | J2.3 | Règles : port ouvert par la table de 5, donjon réinitialisé chaque jour, Gardien sur trois journées, message de retour après K.-O., sort de l'Atelier des Mosaïques (Q14) | Code | Tests à jour |
 | J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
 | J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « L'appel de la mer » | Code | Arc 2 jouable sans l'Épave |

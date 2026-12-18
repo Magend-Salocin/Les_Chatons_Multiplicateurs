@@ -150,6 +150,40 @@ test("saved profiles preserve the village classroom location", function () {
   assert.equal(normalized.player.name, "Mimi");
 });
 
+test("texts agree with the kitten chosen for the profile", function () {
+  assert.equal(rules.agree("Bravo, {petit chaton|petite chatonne} !", "chaton"), "Bravo, petit chaton !");
+  assert.equal(rules.agree("Bravo, {petit chaton|petite chatonne} !", "chatonne"), "Bravo, petite chatonne !");
+  assert.equal(rules.agree("Sois {prudent|prudente}, {Archer|Archère}.", "chatonne"), "Sois prudente, Archère.");
+  assert.equal(rules.agree("Pas de marque ici.", "chatonne"), "Pas de marque ici.");
+});
+
+test("a profile keeps its chaton or chatonne choice, older saves become chaton", function () {
+  const chatonne = rules.createProfile("profile-a", data.characters[0], "", false, "chatonne");
+  assert.equal(chatonne.player.gender, "chatonne");
+  assert.equal(chatonne.player.name, "Chatonne 1");
+  assert.equal(rules.createProfile("profile-b", data.characters[0], "Mimi").player.gender, "chaton");
+  const older = JSON.parse(JSON.stringify(chatonne));
+  delete older.player.gender;
+  assert.equal(rules.normalizeSavedGame(older, data.characters).player.gender, "chaton");
+  assert.equal(rules.normalizeSavedGame(JSON.parse(JSON.stringify(chatonne)), data.characters).player.gender, "chatonne");
+});
+
+test("every agreement mark in the game data has a masculine and a feminine form", function () {
+  const texts = [];
+  (function collect(value) {
+    if (typeof value === "string") texts.push(value);
+    else if (value && typeof value === "object") Object.values(value).forEach(collect);
+  })(data);
+  const marked = texts.filter(function (text) { return text.indexOf("{") !== -1; });
+  assert.ok(marked.length > 10);
+  marked.forEach(function (text) {
+    (text.match(/\{[^{}]*\}/g) || []).forEach(function (mark) {
+      assert.equal(mark.split("|").length, 2, text);
+    });
+    assert.doesNotMatch(rules.agree(text, "chatonne"), /[{}|]/, text);
+  });
+});
+
 test("invalid saved profiles are rejected without throwing", function () {
   const valid = rules.createProfile("profile-a", data.characters[0]);
   [

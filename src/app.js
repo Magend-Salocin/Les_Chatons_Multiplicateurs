@@ -13,7 +13,7 @@
   const CAT_WALK_MS = 700;
   // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
-  const setup = { character: characters[0], view: "setup" };
+  const setup = { character: characters[0], gender: "chaton", view: "setup" };
   let state = null;
   let knockoutNotice = false;
   let timerInterval = null;
@@ -143,9 +143,15 @@
     render();
   }
 
+  // Texts mark agreement as {masculine|feminine}; they follow the kitten chosen for the profile.
+  function agreeWithPlayer(text) {
+    const gender = state && setup.view !== "setup" ? state.player.gender : setup.gender;
+    return rules.agree(text, gender);
+  }
+
   function announce(message) {
     announcer.textContent = "";
-    window.setTimeout(function () { announcer.textContent = message; }, 20);
+    window.setTimeout(function () { announcer.textContent = agreeWithPlayer(message); }, 20);
   }
 
   function readProfiles() {
@@ -225,7 +231,7 @@
 
   function newGame() {
     const label = document.getElementById("player-name").value.trim().slice(0, 18);
-    state = rules.createProfile(createProfileId(), setup.character, label, document.getElementById("timed-mode").checked);
+    state = rules.createProfile(createProfileId(), setup.character, label, document.getElementById("timed-mode").checked, setup.gender);
     openProfile(state);
     announce("L'aventure de " + state.player.name + " commence au village.");
   }
@@ -447,7 +453,7 @@
 
   function render() {
     if (state) refreshDailyQuests();
-    app.innerHTML = views.game(createViewContext());
+    app.innerHTML = agreeWithPlayer(views.game(createViewContext()));
     if (window.GameSound) window.GameSound.play(currentMusicTrack());
     if (state && state.combatAnimation) {
       state.combatAnimation = null;
@@ -1222,18 +1228,31 @@
   }
 
   function handleChange(event) {
-    if (event.target.id !== "character-choice") return;
-    const character = characters.find(function (entry) { return entry.id === event.target.value; });
-    if (!character) return;
-    setup.character = character;
-    const form = event.target.closest(".player-config");
+    if (event.target.name === "hero-gender") {
+      setup.gender = event.target.value;
+    } else if (event.target.id === "character-choice") {
+      const character = characters.find(function (entry) { return entry.id === event.target.value; });
+      if (!character) return;
+      setup.character = character;
+    } else {
+      return;
+    }
+    showSetupCharacter(event.target.closest("#setup-form"));
+  }
+
+  // Updates the new-kitten form in place, so the typed name is kept.
+  function showSetupCharacter(form) {
+    const character = setup.character;
     const nameInput = form.querySelector("#player-name");
-    if (nameInput && !nameInput.value) nameInput.placeholder = character.name;
+    nameInput.placeholder = agreeWithPlayer(character.name);
     const jobImage = form.querySelector("[data-job-image]");
     jobImage.src = character.jobImage;
-    jobImage.alt = "Costume de " + character.jobName;
-    form.querySelector("[data-job-name]").textContent = character.jobName;
-    form.querySelector("[data-job-description]").textContent = character.jobDescription;
+    jobImage.alt = agreeWithPlayer("Costume de " + character.jobName);
+    form.querySelector("[data-job-name]").textContent = agreeWithPlayer(character.jobName);
+    form.querySelector("[data-job-description]").textContent = agreeWithPlayer(character.jobDescription);
+    Array.from(form.querySelector("#character-choice").options).forEach(function (option, index) {
+      option.textContent = agreeWithPlayer(characters[index].name + " · " + characters[index].jobName);
+    });
   }
 
   function pokeCharacter(event) {

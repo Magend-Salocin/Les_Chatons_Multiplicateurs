@@ -53,7 +53,7 @@ Décisions antérieures remplacées :
 
 Écarts entre le lore de référence et [src/data.js](../../src/data.js), regroupés par chantier.
 
-Textes : faits en version 0.12.0, sauf l'accord des dialogues au masculin alors que le joueur choisira chaton ou chatonne.
+Textes : faits en version 0.12.0. Choix chaton ou chatonne et textes accordés : faits en version 0.13.0.
 
 Arc 1 :
 

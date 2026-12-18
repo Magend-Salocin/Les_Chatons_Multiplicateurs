@@ -59,6 +59,11 @@
             </div>
           </div>
         </div>
+        <fieldset class="gender-choice">
+          <legend class="field-label">Ton héros ou ton héroïne</legend>
+          <label><input type="radio" name="hero-gender" value="chaton" ${ctx.setup.gender === "chatonne" ? "" : "checked"}> <span>Un chaton</span></label>
+          <label><input type="radio" name="hero-gender" value="chatonne" ${ctx.setup.gender === "chatonne" ? "checked" : ""}> <span>Une chatonne</span></label>
+        </fieldset>
         <label class="timer-option"><input id="timed-mode" type="checkbox"> <span>Défi chrono (facultatif) : 30 s en combat, 15 s au marchandage</span></label>
         <button class="btn btn-orange btn-large" type="submit">🐾 Commencer l'aventure</button>
       </form>

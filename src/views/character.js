@@ -53,7 +53,7 @@
     const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
     const healButtons = renderItemActions(ctx, player);
     return `<section class="cat-view" aria-labelledby="cat-title">
-      ${common.renderRibbon("Mon Chaton", { id: "cat-title" })}
+      ${common.renderRibbon("{Mon Chaton|Ma Chatonne}", { id: "cat-title" })}
       <div class="cat-hero">
         <div class="sunburst" aria-hidden="true"></div>
         <img class="cat-hero-img" src="${escapeHtml(player.jobImage || player.image)}" alt="${escapeHtml(player.name)}, ${escapeHtml(player.jobName || "aventurier")}">
@@ -71,7 +71,7 @@
           <li><span aria-hidden="true">📍</span>${escapeHtml(room ? room.name : "Village")}</li>
           <li><span aria-hidden="true">🏅</span>${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</li>
         </ul>
-        <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "Un chaton prêt à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
+        <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
         ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
       </div>
     </section>`;

@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.13.0 — 18 décembre 2026
+
+- Nouveau chaton : on choisit « Un chaton » ou « Une chatonne ». Les dialogues, les quêtes, les costumes et les messages s'accordent : « petite chatonne », « Bravo, héroïne ! », « Sois prudente », « Petite championne des tables », « Gardienne de l'Arbre à Chat », Archère, Chevalière, Voleuse éclaireuse… Le formulaire s'adapte dès le choix, sans effacer le nom tapé.
+- Les profils existants restent des chatons.
+- Pour écrire un texte accordé, on note `{forme masculine|forme féminine}` dans le texte ; un test vérifie chaque marque.
+
 ## 0.12.0 — 18 décembre 2026
 
 - Textes alignés sur le lore de référence. Milo explique que les Pelotes donnent de l'énergie, mais qu'il faut réfléchir, mesurer et compter pour s'en servir. Au port, le Roi des Souris a volé les Pelotes et Pince-d'Or a récupéré celle du phare dans le désordre ; Bernique veut la perle pour sa soupe spéciale des marins.

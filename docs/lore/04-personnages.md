@@ -6,7 +6,7 @@ Source : [b_scenario.md](b_scenario.md), [b_ty.md](b_ty.md) et [b_chronologie.md
 
 Un jeune chaton qui arrive au village après un long voyage. Pas connu, sans pouvoir particulier, sans trésor. Curieux, courageux, il aime apprendre et prend le temps de réfléchir avant d'agir. Il se faufile là où les adultes ne passent pas. Ce n'est pas un élu magique : il progresse grâce à sa curiosité, son courage et ses apprentissages. Au fil des tables, il devient un artisan du savoir.
 
-Décision du 16 décembre 2026, maintenue : chaton ou chatonne au choix du joueur, textes accordés.
+Décision du 16 décembre 2026, maintenue : chaton ou chatonne au choix du joueur, textes accordés. En jeu depuis la version 0.13.0 : les textes marquent l'accord sous la forme `{petit chaton|petite chatonne}`.
 
 ## Village des Chatons
 

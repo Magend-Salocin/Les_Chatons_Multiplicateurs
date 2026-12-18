@@ -263,7 +263,7 @@
         <div class="classroom-table" aria-label="Table de multiplication par ${table}">${facts}</div>
         <div class="button-row classroom-actions">
           <button class="btn btn-cream" type="button" data-action="back-table-picker">Autre table</button>
-          <button class="btn btn-green" type="button" data-action="start-table-test">${mastered ? "M'entraîner" : "Je suis prêt·e !"}</button>
+          <button class="btn btn-green" type="button" data-action="start-table-test">${mastered ? "M'entraîner" : "Je suis {prêt|prête} !"}</button>
         </div>`;
       return common.modalFrame(ctx, "La table de " + table, description, body, true);
     },

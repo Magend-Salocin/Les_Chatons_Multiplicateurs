@@ -70,7 +70,7 @@
   const POKE_LINES = [
     "Hé, ça chatouille !",
     "Miaou ! On continue l'exploration ?",
-    "Je suis prêt pour la suite, et toi ?",
+    "Je suis {prêt|prête} pour la suite, et toi ?",
     "Tu crois qu'il reste des souris par ici ?"
   ];
 
@@ -277,7 +277,7 @@
       }
     }
     const boss = ctx.rooms.find(function (room) { return room.kind === "boss"; });
-    const hint = state.arrivingRoomId != null ? "Ton chaton entre dans la salle…"
+    const hint = state.arrivingRoomId != null ? "{Ton chaton|Ta chatonne} entre dans la salle…"
       : state.challenge ? "Termine le défi affiché avant de reprendre l'exploration."
       : state.winner ? "Bravo ! Le donjon est terminé."
         : state.bossDefeated && boss ? enemyName(ctx, boss) + " est vaincu ! Trouve la sortie."

@@ -55,10 +55,25 @@
     return total;
   }
 
-  function createPlayer(character, label) {
+  const GENDERS = ["chaton", "chatonne"];
+
+  function normalizeGender(gender) {
+    return GENDERS.indexOf(gender) === -1 ? "chaton" : gender;
+  }
+
+  // Texts mark agreement as {masculine|feminine}, e.g. "{petit chaton|petite chatonne}".
+  function agree(text, gender) {
+    const feminine = gender === "chatonne";
+    return String(text).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, function (match, masculine, femininePart) {
+      return feminine ? femininePart : masculine;
+    });
+  }
+
+  function createPlayer(character, label, gender) {
     return {
       id: character.id,
-      name: label || character.name,
+      name: label || agree(character.name, gender),
+      gender: normalizeGender(gender),
       image: character.image,
       jobName: character.jobName,
       jobImage: character.jobImage,
@@ -207,7 +222,7 @@
     });
   }
 
-  function createProfile(profileId, character, label, timedMode) {
+  function createProfile(profileId, character, label, timedMode, gender) {
     return {
       version: SAVE_VERSION,
       profileId: profileId,
@@ -216,7 +231,7 @@
       dungeonId: "arbre",
       villageLocation: "square",
       villageShopId: null,
-      player: createPlayer(character, label),
+      player: createPlayer(character, label, gender),
       dungeonInProgress: false,
       bossDefeated: false,
       winner: false,
@@ -302,6 +317,7 @@
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
+    normalized.gender = normalizeGender(normalized.gender);
     if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;
     if (!normalized.completedDungeons || typeof normalized.completedDungeons !== "object") {
       // Before the port, every completed dungeon was the Arbre à Chat.
@@ -371,6 +387,7 @@
     connectedRooms: connectedRooms,
     rollAttack: rollAttack,
     rollEnemyAttack: rollEnemyAttack,
+    agree: agree,
     createPlayer: createPlayer,
     createProfile: createProfile,
     nextTable: nextTable,

@@ -2,14 +2,14 @@
   "use strict";
 
   const characters = [
-    { id: "cat-01", name: "Chaton 1", jobName: "Épéiste", jobImage: "planche-01-haut-gauche-epeiste.png", jobDescription: "Aime se lancer dans l'aventure." },
-    { id: "cat-02", name: "Chaton 2", jobName: "Mage", jobImage: "planche-01-haut-droite-mage.png", jobDescription: "Rêve de découvrir les mystères." },
-    { id: "cat-03", name: "Chaton 3", jobName: "Archer", jobImage: "planche-01-bas-gauche-archer.png", jobDescription: "Observe les chemins avant de partir." },
-    { id: "cat-04", name: "Chaton 4", jobName: "Guerrier à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.png", jobDescription: "Toujours prêt à aider ses amis." },
-    { id: "cat-05", name: "Chaton 5", jobName: "Alchimiste", jobImage: "planche-02-haut-gauche-alchimiste.png", jobDescription: "Collectionne fioles et idées." },
-    { id: "cat-06", name: "Chaton 6", jobName: "Clerc", jobImage: "planche-02-haut-droite-clerc.png", jobDescription: "Encourage ses amis à continuer." },
-    { id: "cat-07", name: "Chaton 7", jobName: "Voleur éclaireur", jobImage: "planche-02-bas-gauche-voleur-eclaireur.png", jobDescription: "Repère les passages cachés." },
-    { id: "cat-08", name: "Chaton 8", jobName: "Chevalier", jobImage: "planche-02-bas-droite-chevalier.png", jobDescription: "Protège les pelotes du royaume." }
+    { id: "cat-01", name: "{Chaton|Chatonne} 1", jobName: "Épéiste", jobImage: "planche-01-haut-gauche-epeiste.png", jobDescription: "Aime se lancer dans l'aventure." },
+    { id: "cat-02", name: "{Chaton|Chatonne} 2", jobName: "Mage", jobImage: "planche-01-haut-droite-mage.png", jobDescription: "Rêve de découvrir les mystères." },
+    { id: "cat-03", name: "{Chaton|Chatonne} 3", jobName: "{Archer|Archère}", jobImage: "planche-01-bas-gauche-archer.png", jobDescription: "Observe les chemins avant de partir." },
+    { id: "cat-04", name: "{Chaton|Chatonne} 4", jobName: "{Guerrier|Guerrière} à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.png", jobDescription: "Toujours {prêt|prête} à aider ses amis." },
+    { id: "cat-05", name: "{Chaton|Chatonne} 5", jobName: "Alchimiste", jobImage: "planche-02-haut-gauche-alchimiste.png", jobDescription: "Collectionne fioles et idées." },
+    { id: "cat-06", name: "{Chaton|Chatonne} 6", jobName: "Clerc", jobImage: "planche-02-haut-droite-clerc.png", jobDescription: "Encourage ses amis à continuer." },
+    { id: "cat-07", name: "{Chaton|Chatonne} 7", jobName: "{Voleur éclaireur|Voleuse éclaireuse}", jobImage: "planche-02-bas-gauche-voleur-eclaireur.png", jobDescription: "Repère les passages cachés." },
+    { id: "cat-08", name: "{Chaton|Chatonne} 8", jobName: "{Chevalier|Chevalière}", jobImage: "planche-02-bas-droite-chevalier.png", jobDescription: "Protège les pelotes du royaume." }
   ].map(function (character, index) {
     character.image = "assets/visuel/concept/card/card_player_" + String(index + 1).padStart(2, "0") + ".jpg";
     character.jobImage = "assets/visuel/game/atlas-metiers/" + character.jobImage;
@@ -70,7 +70,7 @@
   const shops = [
     { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png", itemIds: ["potion", "fish"] },
     { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png", itemIds: ["yarn", "collar"] },
-    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, petit héros ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["claw", "shield"] },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["claw", "shield"] },
     { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png", itemIds: ["soup", "shell"] }
   ];
 
@@ -118,9 +118,9 @@
   const quests = [
     { id: "find-yarn", type: "story", chapter: 1, name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 20 },
     { id: "garden-croquettes", type: "story", chapter: 2, name: "Les croquettes du jardin", description: "Chasse la Pie chapardeuse du Jardin des Croquettes.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 25 },
-    { id: "master-table", type: "story", chapter: 3, name: "Petit champion des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
-    { id: "mouse-king", type: "story", chapter: 4, name: "Sauveur du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
-    { id: "tree-guardian", type: "story", chapter: 5, name: "Gardien de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois fois pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
+    { id: "master-table", type: "story", chapter: 3, name: "{Petit champion|Petite championne} des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
+    { id: "mouse-king", type: "story", chapter: 4, name: "{Sauveur|Sauveuse} du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
+    { id: "tree-guardian", type: "story", chapter: 5, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois fois pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
     { id: "port-pearl", type: "story", villageId: "port", chapter: 1, name: "Une perle pour Bernique", description: "Trouve la perle nacrée de la Grotte aux Perles, dans l'épave.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 25 },
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
@@ -146,9 +146,9 @@
   // A conversation with questId reveals that quest on the tavern board. villageId: the tavern where it is heard.
   const conversations = [
     {
-      id: "welcome", title: "Un nouveau héros", icon: "🐾", unlock: "start", questId: "find-yarn",
+      id: "welcome", title: "{Un nouveau héros|Une nouvelle héroïne}", icon: "🐾", unlock: "start", questId: "find-yarn",
       lines: [
-        { speaker: "Tavernier Moustache", text: "Tiens, un nouveau visage ! Assieds-toi, petit chaton. Tu as entendu parler des Pelotes Étoilées ?" },
+        { speaker: "Tavernier Moustache", text: "Tiens, un nouveau visage ! Assieds-toi, {petit chaton|petite chatonne}. Tu as entendu parler des Pelotes Étoilées ?" },
         { speaker: "Tavernier Moustache", text: "Ce sont elles qui gardent le village au chaud et qui brillent pendant la fête des étoiles. Le Roi des Souris les a toutes volées et les a cachées dans l'Arbre à Chat." },
         { speaker: "Une vieille chatte", text: "Moi, j'ai vu une pelote rouler dans le Couloir des Pelotes. Si quelqu'un la rapportait, ça redonnerait du courage à tout le monde." },
         { speaker: "Tavernier Moustache", text: "Je l'affiche au tableau. À toi de jouer !" }
@@ -181,7 +181,7 @@
     {
       id: "every-night", title: "Les souris reviennent chaque nuit", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
       lines: [
-        { speaker: "Tavernier Moustache", text: "Bravo, héros ! Mais j'ai une mauvaise nouvelle : chaque nuit, de nouvelles souris se faufilent dans l'Arbre à Chat." },
+        { speaker: "Tavernier Moustache", text: "Bravo, {héros|héroïne} ! Mais j'ai une mauvaise nouvelle : chaque nuit, de nouvelles souris se faufilent dans l'Arbre à Chat." },
         { speaker: "Une vieille chatte", text: "On a beau le nettoyer, il en revient toujours. Tout est à refaire !" },
         { speaker: "Tavernier Moustache", text: "Termine le donjon trois fois, et les souris finiront par comprendre qui commande ici." }
       ]
@@ -205,8 +205,8 @@
     {
       id: "market-rumor", title: "La rumeur du marché", icon: "🏅", unlock: { badges: 1 },
       lines: [
-        { speaker: "Une vieille chatte", text: "Tu sais ce que j'ai entendu au marché ? Un petit héros aurait fait reculer les souris dans l'Arbre à Chat." },
-        { speaker: "Une vieille chatte", text: "Certains disent même qu'il connaît les multiplications ! Hihi… Le Roi des Souris risque de ne pas apprécier. Il n'aime pas beaucoup les chatons qui réfléchissent." }
+        { speaker: "Une vieille chatte", text: "Tu sais ce que j'ai entendu au marché ? {Un petit héros|Une petite héroïne} aurait fait reculer les souris dans l'Arbre à Chat." },
+        { speaker: "Une vieille chatte", text: "Certains disent même {qu'il|qu'elle} connaît les multiplications ! Hihi… Le Roi des Souris risque de ne pas apprécier. Il n'aime pas beaucoup les chatons qui réfléchissent." }
       ]
     },
     {
@@ -214,7 +214,7 @@
       lines: [
         { speaker: "Une vieille chatte", text: "Tu sais, l'Arbre à Chat n'est pas le seul endroit où les Pelotes ont été emportées. On parle d'une vieille forêt, très loin d'ici." },
         { speaker: "Une vieille chatte", text: "Des voyageurs y ont vu des lumières étranges entre les arbres, et d'anciennes constructions cachées sous les racines." },
-        { speaker: "Une vieille chatte", text: "Peut-être que des Pelotes s'y trouvent encore… Mais elle porte bien son nom : la Forêt Interdite. Sois prudent si tu y vas un jour." }
+        { speaker: "Une vieille chatte", text: "Peut-être que des Pelotes s'y trouvent encore… Mais elle porte bien son nom : la Forêt Interdite. Sois {prudent|prudente} si tu y vas un jour." }
       ]
     },
     {
