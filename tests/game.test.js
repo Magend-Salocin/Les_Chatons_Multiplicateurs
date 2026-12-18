@@ -383,6 +383,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(livePage, /data-action="mosaic-toggle" disabled>Lancer les souris/);
   mosaic.sendMouse(liveMosaic.run, 0);
   assert.match(renderVillage([], "village", "workshop"), /2 × 6 · reste 12 · Prête/);
+  assert.match(renderVillage([], "village", "workshop"), /class="mosaic-mouse is-entering" data-mouse-id="0" style="--r:0;--c:0"><span class="mosaic-mouse-body mouse-R">/);
   liveMosaic = null;
   player.completedMosaics = { coussin: 1 };
   assert.match(renderVillage([], "village", "workshop"), /portrait de Tavernier Moustache/);
@@ -631,9 +632,9 @@ test("the about page shows the latest changelog version and supplied legal conta
   assert.doesNotMatch(homePage, /a-propos\.html/, "no permanent footer under the game");
 });
 
-test("the four music tracks compile with full-length parts", function () {
+test("the five music tracks compile with full-length parts", function () {
   const sound = require("../src/sound/index.js");
-  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique"]);
+  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier"]);
   Object.keys(sound.TRACKS).forEach(function (id) {
     const track = sound.compileTrack(id, sound.TRACKS[id]);
     assert.equal(track.melody.length, track.length);
@@ -727,21 +728,22 @@ function exactMice(run, color, count) {
   return null;
 }
 
-// Plays a mosaic by sending the exact mice color after color; a blocked burrow is recalled and tried later.
+// Plays a mosaic carefully with the exact mice: a mouse goes out only if it can move from its burrow.
 function playExactly(level) {
   const run = mosaic.createRun(level);
   const counts = mosaic.pixelCounts(run.grid);
   const queue = [];
   mosaic.levelColors(level).forEach(function (color) { queue.push.apply(queue, exactMice(run, color, counts[color])); });
   let result = {};
-  for (let turn = 0; turn < 600 && !result.finished; turn += 1) {
-    while (queue.length && mosaic.canSend(run, queue[0])) mosaic.sendMouse(run, queue.shift());
+  for (let turn = 0; turn < 800 && !result.finished && !result.lost; turn += 1) {
+    const slot = run.slots.indexOf(null);
+    const last = mosaic.BOARD_SIZE - 1;
+    const entrance = { r: slot < 2 ? 0 : last, c: slot % 2 ? last : 0 };
+    const ready = queue.findIndex(function (id) {
+      return mosaic.canSend(run, id) && mosaic.nextMove(run.grid, Object.assign({}, run.mice[id], entrance)).action !== "wait";
+    });
+    if (slot !== -1 && ready !== -1) mosaic.sendMouse(run, queue.splice(ready, 1)[0]);
     result = mosaic.stepRun(run);
-    if (result.blocked) {
-      const slot = run.slots.findIndex(function (id) { return id !== null && run.mice[id].status === "wait"; });
-      queue.push(run.slots[slot]);
-      mosaic.recallMouse(run, slot);
-    }
   }
   return { run: run, result: result };
 }
@@ -807,7 +809,7 @@ test("a mouse eats one croquette per pixel and goes home empty or with wasted cr
   let result = {};
   for (let turn = 0; turn < 20 && !result.returned; turn += 1) result = mosaic.stepRun(run);
   assert.equal(run.mice[0].place, "home", "a mouse with no croquette left goes home");
-  assert.ok(result.empty, "nobody is left on the board");
+  assert.ok(result.waiting, "nobody is left on the board: the child must send a mouse");
   assert.equal(mosaic.pixelCounts(run.grid).R, 2);
   assert.ok(mosaic.sendMouse(run, 1));
   for (let turn = 0; turn < 20 && !result.returned; turn += 1) result = mosaic.stepRun(run);
@@ -820,21 +822,25 @@ test("a mouse eats one croquette per pixel and goes home empty or with wasted cr
   assert.deepEqual(mosaic.mosaicReward(level, run, 0).exactColors, ["B"]);
 });
 
-test("pixels of any color block the way and a recalled mouse keeps its croquettes", function () {
+test("pixels of any color block the way and four stuck mice lose the mosaic", function () {
   // A blue pixel inside a red frame: the blue mouse waits, even next to other pixels.
-  const level = { id: "test", table: 3, blocks: [["R", 0, 0, 1, 3], ["R", 1, 0, 1, 1], ["B", 1, 1, 1, 1], ["R", 1, 2, 1, 1], ["R", 2, 0, 1, 3]], reserve: { R: [[2, 4]], B: [[1, 1]] } };
-  const run = mosaic.createRun(level);
-  const blue = run.mice.find(function (mouse) { return mouse.color === "B"; });
-  mosaic.sendMouse(run, blue.id);
-  assert.equal(mosaic.nextMove(run.grid, blue).action, "wait");
-  assert.ok(mosaic.stepRun(run).blocked);
-  assert.ok(run.blocked);
-  assert.ok(mosaic.recallMouse(run, 0));
-  assert.deepEqual([blue.place, blue.left], ["reserve", 1]);
-  run.mice.forEach(function (mouse) { mosaic.sendMouse(run, mouse.id); });
+  const level = { id: "test", table: 3, blocks: [["R", 0, 0, 1, 3], ["R", 1, 0, 1, 1], ["B", 1, 1, 1, 1], ["R", 1, 2, 1, 1], ["R", 2, 0, 1, 3]], reserve: { R: [[2, 4]], B: [[1, 1], [1, 1], [1, 1], [1, 1]] } };
+  const good = mosaic.createRun(level);
+  const blue = good.mice.find(function (mouse) { return mouse.color === "B"; });
+  mosaic.sendMouse(good, blue.id);
+  assert.equal(mosaic.nextMove(good.grid, blue).action, "wait");
+  const waiting = mosaic.stepRun(good);
+  assert.ok(waiting.waiting && !waiting.lost, "one stuck mouse and a free burrow: the child can still send red");
+  mosaic.sendMouse(good, good.mice.find(function (mouse) { return mouse.color === "R"; }).id);
   let result = {};
-  for (let turn = 0; turn < 60 && !result.finished; turn += 1) result = mosaic.stepRun(run);
+  for (let turn = 0; turn < 60 && !result.finished; turn += 1) result = mosaic.stepRun(good);
   assert.ok(result.finished, "the red mouse opens the way for the blue one");
+  assert.deepEqual([result.removed, result.cleared], [1, ["R"]], "the last turn reports the pixel and the finished color");
+
+  const bad = mosaic.createRun(level);
+  bad.mice.filter(function (mouse) { return mouse.color === "B"; }).forEach(function (mouse) { mosaic.sendMouse(bad, mouse.id); });
+  const lost = mosaic.stepRun(bad);
+  assert.ok(lost.lost && bad.lost, "four blue mice take every burrow and are stuck for good");
 });
 
 test("mosaic burrows, unlocks and gold follow the tables", function () {
@@ -853,10 +859,10 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
   player.completedMosaics.carte = 1;
   assert.ok(mosaic.levelUnlocked(last, player));
 
-  const perfect = { waste: {}, blocked: false };
-  assert.deepEqual(mosaic.mosaicReward(first, perfect, 0), { base: 12, exactColors: ["R", "B", "Y"], precision: 6, teamwork: 5, replay: false, gold: 23 });
-  assert.equal(mosaic.mosaicReward(first, perfect, 1).gold, 12, "replays pay half, rounded up");
-  assert.equal(mosaic.mosaicReward(last, { waste: { R: 1, B: 2, G: 3, Y: 4, P: 5 }, blocked: true }, 0).gold, 30);
+  const perfect = { waste: {} };
+  assert.deepEqual(mosaic.mosaicReward(first, perfect, 0), { base: 12, exactColors: ["R", "B", "Y"], precision: 9, replay: false, gold: 21 });
+  assert.equal(mosaic.mosaicReward(first, perfect, 1).gold, 11, "replays pay half, rounded up");
+  assert.equal(mosaic.mosaicReward(last, { waste: { R: 1, B: 2, G: 3, Y: 4, P: 5 } }, 0).gold, 30);
   assert.ok(data.quests.some(function (quest) { return quest.trigger === "mosaic-complete" && quest.type === "daily"; }));
   assert.ok(fs.existsSync(path.join(__dirname, "..", data.workshop.portrait)));
 });

@@ -11,6 +11,7 @@
   const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
   const LAST_PROFILE_KEY = "chatons-multiplicateurs-last-profile";
   const CAT_WALK_MS = 700;
+  // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
   const setup = { character: characters[0], view: "setup" };
   let state = null;
@@ -440,6 +441,7 @@
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
     if (state.area === "dungeon") return "donjon";
     if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
+    if (mobileView === "village" && state.villageLocation === "workshop") return "atelier";
     return "village";
   }
 
@@ -908,17 +910,29 @@
     window.scrollTo(0, 0);
   }
 
-  // Mice can be sent at any time, even while the others work.
-  function sendMosaicMouse(id) {
-    if (!mosaic || mosaic.phase !== "play" || !mosaicRules.sendMouse(mosaic.run, id)) return;
-    mosaic.notice = null;
-    render();
+  // Redraws the board, the counters and the reserve in place: the mice keep gliding.
+  function refreshMosaic() {
+    const board = app.querySelector("[data-mosaic-board]");
+    const progress = app.querySelector("[data-mosaic-progress]");
+    const reserve = app.querySelector("[data-mosaic-reserve]");
+    if (!board || !progress || !reserve) return false;
+    const ctx = createViewContext();
+    views.mosaic.patchBoard(board, ctx);
+    progress.innerHTML = views.mosaic.renderRunProgress(ctx);
+    reserve.innerHTML = views.mosaic.renderReserve(ctx);
+    return true;
   }
 
-  // Recalling a mouse is only possible during a pause, to unblock the board.
-  function recallMosaicMouse(slot) {
-    if (!mosaic || mosaic.phase !== "play" || mosaic.running || !mosaicRules.recallMouse(mosaic.run, slot)) return;
-    render();
+  // Mice can be sent at any time, even while the others work. Sending one after the mice
+  // stopped for lack of a free path restarts them.
+  function sendMosaicMouse(id) {
+    if (!mosaic || mosaic.phase !== "play" || !mosaicRules.sendMouse(mosaic.run, id)) return;
+    playEffect("souris-envoyee");
+    if (mosaic.notice === "waiting") {
+      resumeMosaic();
+      return;
+    }
+    if (!mosaic.running || !refreshMosaic()) render();
   }
 
   function resumeMosaic() {
@@ -929,34 +943,45 @@
     mosaicTimer = window.setInterval(mosaicTurn, MOSAIC_TURN_MS);
   }
 
-  // Each turn redraws only the board and the counter, so the Pause button and the reserve stay
-  // under the finger. A full redraw happens when a mouse goes home and frees a burrow.
   function mosaicTurn() {
-    const board = app.querySelector("[data-mosaic-board]");
-    const progress = app.querySelector("[data-mosaic-progress]");
-    if (!mosaic || !board || !progress) {
+    if (!mosaic || !app.querySelector("[data-mosaic-board]")) {
       pauseMosaic();
       return;
     }
     const result = mosaicRules.stepRun(mosaic.run);
+    playMosaicTurn(result);
     if (result.finished) {
       finishMosaic();
-      return;
-    }
-    if (result.blocked || result.empty) {
+    } else if (result.lost) {
+      loseMosaic();
+    } else if (result.waiting) {
       pauseMosaic();
-      mosaic.notice = result.blocked ? "blocked" : "empty";
+      mosaic.notice = "waiting";
       render();
-      announce(result.blocked ? "Les souris sont bloquées. Rappelle une souris pour continuer." : "Toutes les souris sont rentrées. Envoie la suite.");
-      return;
+      announce("Aucune souris ne peut avancer. Envoie une souris dans le terrier libre.");
+    } else if (!refreshMosaic()) {
+      pauseMosaic();
     }
-    if (result.returned) {
-      render();
-      return;
+  }
+
+  // One sound per turn, not per mouse, so that four mice eating together stay pleasant.
+  function playMosaicTurn(result) {
+    if (result.cleared.length) {
+      playEffect("couleur-finie");
+      const board = app.querySelector("[data-mosaic-board]");
+      const names = result.cleared.map(function (color) { return mosaicRules.COLORS[color].pixels; });
+      if (board && !result.finished) views.mosaic.showToast(board, "Pixels " + names.join(" et ") + " terminés !");
+    } else if (result.removed) {
+      playEffect("pixel");
     }
-    const ctx = createViewContext();
-    board.outerHTML = views.mosaic.renderBoard(ctx);
-    progress.innerHTML = views.mosaic.renderRunProgress(ctx);
+  }
+
+  function loseMosaic() {
+    pauseMosaic();
+    mosaic.phase = "lost";
+    playEffect("defaite");
+    render();
+    announce("Perdu ! Les deux souris sont coincées.");
   }
 
   function finishMosaic() {
@@ -1116,8 +1141,6 @@
         window.scrollTo(0, 0);
       } else if (action === "mosaic-add") {
         sendMosaicMouse(Number(actionButton.dataset.mouseId));
-      } else if (action === "mosaic-remove") {
-        recallMosaicMouse(Number(actionButton.dataset.slot));
       } else if (action === "mosaic-toggle") {
         if (mosaic && mosaic.running) {
           pauseMosaic();

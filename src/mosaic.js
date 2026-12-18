@@ -6,6 +6,7 @@
   const MOSAIC_SIZE = 10;
   // The mosaic sits inside a free ring of burrows: every edge pixel can be reached.
   const BOARD_SIZE = MOSAIC_SIZE + 2;
+  // Four burrows: four mice stuck at the same time lose the mosaic.
   const TEAM_SIZE = 4;
 
   const COLORS = {
@@ -150,7 +151,7 @@
         mice.push({ id: mice.length, color: color, a: factors[0], b: factors[1], left: factors[0] * factors[1], place: "reserve", slot: null, r: null, c: null, status: "ready" });
       });
     });
-    return { levelId: level.id, grid: createGrid(level), mice: mice, slots: Array(TEAM_SIZE).fill(null), waste: {}, turns: 0, blocked: false };
+    return { levelId: level.id, grid: createGrid(level), mice: mice, slots: Array(TEAM_SIZE).fill(null), waste: {}, turns: 0, lost: false };
   }
 
   function boardMice(run) {
@@ -176,15 +177,6 @@
     return true;
   }
 
-  // A recalled mouse goes back to the reserve and keeps its croquettes.
-  function recallMouse(run, slot) {
-    const id = run.slots[slot];
-    if (id === null || id === undefined) return false;
-    run.slots[slot] = null;
-    Object.assign(run.mice[id], { place: "reserve", slot: null, r: null, c: null, status: "ready" });
-    return true;
-  }
-
   // A mouse goes home for good once it has eaten all its croquettes, or when its color is finished:
   // the croquettes it still carries are then wasted.
   function sendHome(run, mouse) {
@@ -197,6 +189,7 @@
   // Rule A: after removing a pixel, the mouse stays where it is and looks for the next one.
   function stepRun(run) {
     let acted = false;
+    const removed = [];
     const active = boardMice(run);
     active.forEach(function (mouse) {
       const move = nextMove(run.grid, mouse);
@@ -204,6 +197,7 @@
       if (move.action === "remove") {
         run.grid[move.r][move.c] = null;
         mouse.left -= 1;
+        removed.push(mouse.color);
       }
       if (move.action === "move") {
         mouse.r = move.r;
@@ -220,10 +214,15 @@
     });
     run.turns += 1;
     const finished = pixelsLeft(run.grid) === 0;
-    const empty = !finished && boardMice(run).length === 0;
-    const blocked = !finished && !empty && !acted;
-    if (blocked) run.blocked = true;
-    return { finished: finished, blocked: blocked, empty: empty, returned: returned };
+    const full = run.slots.indexOf(null) === -1;
+    // Nobody moved: with every burrow taken the mice are stuck for good. With a free burrow,
+    // or once every mouse is home, the game waits for the child to send another mouse.
+    const lost = !finished && !acted && full;
+    const waiting = !finished && !full && (!acted || boardMice(run).length === 0);
+    if (lost) run.lost = true;
+    // Colors whose last pixel was removed during this turn.
+    const cleared = COLOR_ORDER.filter(function (color) { return removed.indexOf(color) !== -1 && !colorLeft(run, color); });
+    return { finished: finished, lost: lost, waiting: waiting, returned: returned, removed: removed.length, cleared: cleared };
   }
 
   // Croquettes of a color still out on the board.
@@ -242,16 +241,15 @@
     return ((player.completedMosaics || {})[previous.id] || 0) > 0;
   }
 
-  // Gold: 10 + 2 per mosaic number, +2 per color cleared without wasting a croquette,
-  // +5 if the team was never blocked. Halved, like dungeon gold, once the mosaic has been completed.
+  // Gold: 10 + 2 per mosaic number, +3 per color cleared without wasting a croquette.
+  // Halved, like dungeon gold, once the mosaic has been completed. A lost mosaic pays nothing.
   function mosaicReward(level, run, timesCompleted) {
     const base = 10 + 2 * levelNumber(level);
     const exactColors = levelColors(level).filter(function (color) { return !run.waste[color]; });
-    const precision = 2 * exactColors.length;
-    const teamwork = run.blocked ? 0 : 5;
-    const total = base + precision + teamwork;
+    const precision = 3 * exactColors.length;
+    const total = base + precision;
     return {
-      base: base, exactColors: exactColors, precision: precision, teamwork: teamwork,
+      base: base, exactColors: exactColors, precision: precision,
       replay: timesCompleted > 0, gold: timesCompleted > 0 ? Math.ceil(total / 2) : total
     };
   }
@@ -272,7 +270,6 @@
     boardMice: boardMice,
     canSend: canSend,
     sendMouse: sendMouse,
-    recallMouse: recallMouse,
     stepRun: stepRun,
     croquettesOut: croquettesOut,
     levelNumber: levelNumber,

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 17 décembre 2026, version 0.9.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.10.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -109,3 +109,4 @@ Arcs 4 à 6 : Collines des Moulins, Montagnes des Bâtisseurs, Grande Bibliothè
 - Le Port des Moustaches ouvre après le premier Arbre à Chat terminé, et non plus avec la table de 5 (16 décembre 2026, version 0.7.0).
 - Rouille-Poil s'installe au village dès l'arc 1 avec l'Atelier des Mosaïques. Après un pixel, une souris reste sur place et cherche le suivant (règle A). (17 décembre 2026, version 0.8.0).
 - Mosaïques : les charges de croquettes en multiplications remplacent le comptage avant la partie, et chaque mosaïque cache un portrait. Pas d'échec possible : l'enjeu est de ne gaspiller aucune croquette (17 décembre 2026, version 0.9.0).
+- Mosaïques : défaite si les 4 terriers sont pris par des souris coincées, pour que les mauvais choix comptent. Plus de rappel de souris. Un essai à 2 terriers a été jugé trop dur (18 décembre 2026, version 0.10.0).

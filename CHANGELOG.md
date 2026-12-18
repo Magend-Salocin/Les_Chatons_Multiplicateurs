@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.10.0 — 18 décembre 2026
+
+- Atelier des Mosaïques : on peut perdre. Une souris qui attend garde son terrier ; si les 4 terriers sont pris par des souris coincées, la mosaïque est perdue et peut être retentée. L'ordre des couleurs compte.
+- Plus de rappel de souris en pause. Quand aucune souris ne peut avancer et qu'un terrier est libre, le jeu attend qu'on envoie une souris, puis repart tout seul.
+- Animations : les souris entrent en rebondissant, glissent d'une case à l'autre en se dandinant, grignotent à chaque pixel, affichent « ? » quand elles attendent et repartent en tourbillonnant avec leur bilan (✓ ou croquettes gaspillées). Les pixels effacés rétrécissent en dévoilant le portrait, un message salue chaque couleur terminée, le portrait se révèle avec un reflet et l'or rebondit. Une mosaïque perdue tremble. Le plateau est mis à jour sur place au lieu d'être redessiné à chaque tour.
+- Musique : nouveau morceau « L'atelier des souris », joué dans l'Atelier des Mosaïques. Air malicieux en la mineur, tic-tac d'horloge et accords de boîte à musique.
+- Sons : un « croc » par tour où un pixel est croqué, une clochette quand une couleur est terminée, un petit cri quand une souris part.
+- Or : +3 par couleur sans croquette gaspillée ; le bonus « jamais bloquées » disparaît, puisqu'être bloqué fait perdre.
+
 ## 0.9.0 — 17 décembre 2026
 
 - Atelier des Mosaïques, réserves de croquettes : chaque souris affiche sa charge en multiplication (« 2 × 8 » = 16 croquettes) et efface un pixel par croquette. Le chaton envoie les souris par 4 terriers, à tout moment, en calculant combien il en faut pour chaque couleur. Ce calcul remplace les 3 questions de comptage.

@@ -12,21 +12,36 @@ Sous chaque mosaïque se cache le portrait d'un habitant. Le chaton envoie des s
 |---|---|
 | Mosaïque | 10 × 10 pixels, entourée d'un anneau de terriers vides où circulent les souris |
 | Réserve | Propre à chaque mosaïque : 2 à 4 souris par couleur, chacune avec sa charge `a × b`, triées de la plus petite à la plus grande |
-| Terriers | 4 au plus sur le plateau. Une souris entre par le coin de son terrier |
+| Terriers | 4 au plus sur le plateau, un par coin de l'anneau. Une souris entre par le coin de son terrier et le garde jusqu'à son retour |
 | Envoi | À tout moment, même pendant que les autres travaillent, s'il reste un terrier libre et des pixels de sa couleur |
 | Déplacement | Automatique, une case par tour, uniquement sur les cases vides. Tout pixel bloque le passage, même de sa couleur |
 | Cible | Le pixel de sa couleur le plus proche par un chemin libre |
 | Action | Un pixel retiré par tour, depuis une case voisine, contre une croquette |
 | Après un pixel | La souris reste sur place et cherche le suivant (règle A) |
 | Retour | Une souris rentre pour de bon quand elle n'a plus de croquette, ou quand sa couleur est terminée. Les croquettes qu'elle porte encore sont alors gaspillées |
-| Plus de souris | Si toutes les souris sont rentrées et qu'il reste des pixels, la partie se met en pause : le chaton envoie la suite |
-| Blocage | Si aucune souris du plateau ne peut agir, la partie se met en pause. Le chaton rappelle une souris qui attend |
-| Rappel | En pause seulement. La souris retourne dans la réserve avec ses croquettes (« reste 5 ») et pourra ressortir |
+| Attente | Si aucune souris ne peut agir et qu'un terrier est libre (ou que toutes les souris sont rentrées), la partie s'arrête. Envoyer une souris la relance |
+| Défaite | Si les 4 terriers sont pris par des souris qui ne peuvent pas agir, elles sont coincées pour de bon : la mosaïque est perdue, sans or, et peut être retentée |
+| Rappel | Impossible : une souris envoyée reste jusqu'à son retour |
 | Victoire | Tous les pixels sont retirés : le portrait apparaît en entier |
 
-Les souris agissent pendant le même tour, l'une après l'autre. Un tour dure 280 ms. Pendant la partie, l'écran indique pour chaque couleur les pixels restants et les croquettes en route, et pour chaque terrier la charge, le reste et l'action de la souris.
+Les souris agissent pendant le même tour, l'une après l'autre. Un tour dure 280 ms : les souris glissent d'une case à l'autre pendant ce temps (transition CSS de même durée). Le plateau est mis à jour sur place, sans être redessiné, pour que les animations ne repartent pas de zéro à chaque tour. Pendant la partie, l'écran indique pour chaque couleur les pixels restants et les croquettes en route, et pour chaque terrier la charge, le reste et l'action de la souris.
 
-On ne peut pas perdre : chaque couleur a assez de croquettes dans sa réserve, et seules les croquettes d'une couleur terminée sont gaspillées. L'enjeu est la précision, récompensée en or.
+Chaque couleur a assez de croquettes dans sa réserve, et seules les croquettes d'une couleur terminée sont gaspillées. On perd donc seulement par un mauvais ordre : envoyer une couleur encore enfermée occupe un terrier. Exemple sur le Coussin : envoyer les 4 souris jaunes au départ fait perdre, car le jaune est entouré de rouge et de bleu.
+
+## Animations et sons
+
+| Moment | Animation | Son |
+|---|---|---|
+| Souris envoyée | Entre en rebondissant par son coin | Petit cri |
+| Déplacement | Glisse d'une case à l'autre en se dandinant | |
+| Pixel effacé | La souris grignote, le pixel rétrécit en tournant et dévoile son morceau de portrait | « Croc », une note de gamme pentatonique au hasard, une fois par tour |
+| Souris qui attend | Bulle « ? » qui flotte, couleurs ternies, terrier orange | |
+| Retour au terrier | Tourbillonne et disparaît avec son bilan : ✓, ou −N croquettes gaspillées en rouge | |
+| Couleur terminée | Message « Pixels rouges terminés ! » sur le plateau | Clochette |
+| Victoire | La grille se referme, un reflet passe sur le portrait, le texte apparaît, l'or rebondit | Fanfare |
+| Défaite | Le plateau tremble | Thème triste |
+
+Le réglage « réduire les animations » du système les coupe toutes. Les sons sont dans [src/sound/effects/mosaique.js](../../src/sound/effects/mosaique.js) et suivent l'interrupteur des effets. L'atelier a sa propre musique, « L'atelier des souris » ([src/sound/soundtracks/atelier.js](../../src/sound/soundtracks/atelier.js)) : air malicieux en la mineur à 118 battements par minute, tic-tac de charleston et accords de boîte à musique sur les contretemps.
 
 ## Portrait caché
 
@@ -52,7 +67,7 @@ Chaque mosaïque est une liste de blocs rectangulaires sans chevauchement. Pour 
 | 6 | La Clochette | 7 | 4 | le Barde | Le jaune est enfermé |
 | 7 | Le Fromage | 8 | 4 | l'Explorateur | Deux zones séparées |
 | 8 | Le Blason du village | 9 | 4 | Brindille la forgeronne | Toutes les couleurs sont des multiples de 9 |
-| 9 | La Carte du Port | 10 | 5 | Bernique la marchande | Le violet est enfermé : l'envoyer trop tôt bloque un terrier |
+| 9 | La Carte du Port | 10 | 5 | Bernique la marchande | Le violet est enfermé : l'envoyer trop tôt occupe un terrier |
 | 10 | Le Portrait du Roi des Souris | Révision | 5 | Capitaine Barbe-Grise | Tables mélangées |
 
 Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le portrait du Roi s'ouvre après la Carte du Port.
@@ -62,11 +77,11 @@ Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor 
 | Part | Montant |
 |---|---|
 | Base | 10 + 2 × numéro de la mosaïque (12 à 30) |
-| Croquettes pile | +2 par couleur terminée sans croquette gaspillée (jusqu'à +10) |
-| Souris jamais bloquées | +5 |
+| Croquettes pile | +3 par couleur terminée sans croquette gaspillée (jusqu'à +15) |
+| Mosaïque perdue | Rien |
 | Mosaïque déjà terminée | Total divisé par deux, arrondi au-dessus, comme l'or des donjons |
 
-Exemple : Le Coussin réussi la première fois avec 2 × 8 + 2 × 8 en rouge, 2 × 8 en bleu, 2 × 4 + 2 × 4 en jaune, sans blocage : 12 + 6 + 5 = 23 pièces. Rejoué : 12 pièces.
+Exemple : Le Coussin réussi la première fois avec 2 × 8 + 2 × 8 en rouge, 2 × 8 en bleu, 2 × 4 + 2 × 4 en jaune, : 12 + 9 = 21 pièces. Rejoué : 11 pièces.
 
 La quête du jour « Mosaïque du jour » (15 pièces) demande de terminer une mosaïque.
 
@@ -76,4 +91,4 @@ La quête du jour « Mosaïque du jour » (15 pièces) demande de terminer une m
 
 ## Vérification automatique
 
-Les tests vérifient pour chaque mosaïque que les blocs ne se chevauchent pas, que le portrait existe, que chaque couleur a une combinaison exacte, que la moitié au moins des souris utilise la table du niveau, et qu'une partie jouée avec les combinaisons exactes se termine sans croquette gaspillée. D'autres tests couvrent les croquettes, le gaspillage, le rappel et le blocage.
+Les tests vérifient pour chaque mosaïque que les blocs ne se chevauchent pas, que le portrait existe, que chaque couleur a une combinaison exacte, que la moitié au moins des souris utilise la table du niveau, et qu'une partie jouée prudemment avec les combinaisons exactes (une souris ne sort que si elle peut avancer) se termine sans croquette gaspillée. D'autres tests couvrent les croquettes, le gaspillage, l'attente et la défaite.

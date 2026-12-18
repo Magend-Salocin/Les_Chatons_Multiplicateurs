@@ -16,8 +16,10 @@
       "./soundtracks/donjon.js",
       "./soundtracks/combat.js",
       "./soundtracks/boutique.js",
+      "./soundtracks/atelier.js",
       "./effects/combat.js",
       "./effects/boutique.js",
+      "./effects/mosaique.js",
       "./effects/voix.js"
     ].forEach(function (file) { require(file); });
   }
