@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.22.0 — 19 décembre 2026
+
+- Notifications en haut de l'écran : achat réussi ou refusé, trésor trouvé, quête accomplie, table gagnée, niveau supérieur, mosaïque terminée, nouvelle mosaïque ouverte. Elles remplacent les petits messages posés sur la mosaïque.
+- Après un achat, le bouton « Acheter » reste grisé 1,5 seconde pour éviter d'acheter deux fois par erreur.
+- Quête accomplie : un son de rappel et une notification disent à quelle taverne et à quel personnage rapporter la quête. Les pastilles de la taverne clignotent tant qu'une récompense attend.
+- Dans le donjon, quand une quête à rendre bloque la suite (la pelote porte-bonheur), le chaton le dit et un bouton « Rentrer voir Tavernier Moustache » apparaît dans la salle.
+- La première mosaïque, le Coussin, s'ouvre dès que la quête de la pelote est rendue.
+
 ## 0.21.0 — 19 décembre 2026
 
 - Cinq nouveaux portraits dans les conversations : Biscotte, Docteur Ronron, Madame Page, Mamie Mitaine et Matelot Bigorneau.

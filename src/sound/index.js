@@ -20,7 +20,8 @@
       "./effects/combat.js",
       "./effects/boutique.js",
       "./effects/mosaique.js",
-      "./effects/voix.js"
+      "./effects/voix.js",
+      "./effects/interface.js"
     ].forEach(function (file) { require(file); });
   }
 

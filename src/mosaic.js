@@ -33,7 +33,7 @@
   // Each color has at least one exact combination, mostly with the table of the mosaic.
   // picture: the portrait hidden under the mosaic.
   const LEVELS = [
-    { id: "coussin", name: "Le Coussin", icon: "🛋️", table: 2,
+    { id: "coussin", name: "Le Coussin", icon: "🛋️", table: 2, afterQuest: "find-yarn",
       picture: { name: "Tavernier Moustache", src: PORTRAITS + "planche-04-haut-droite-tavernier.webp" },
       blocks: [["R", 1, 1, 2, 8], ["B", 3, 1, 4, 2], ["Y", 3, 3, 2, 4], ["Y", 5, 3, 2, 4], ["B", 3, 7, 4, 2], ["R", 7, 1, 2, 8]],
       reserve: { R: [[2, 8], [2, 8], [2, 6], [2, 10]], B: [[2, 8], [2, 5], [2, 3]], Y: [[2, 4], [2, 4], [2, 6], [2, 2]] } },
@@ -234,8 +234,10 @@
     return LEVELS.indexOf(level) + 1;
   }
 
-  // A mosaic opens once its table is won; the revision portrait opens after the ninth mosaic.
+  // A mosaic opens once its table is won, or once its afterQuest is claimed (the first one, so that
+  // a new kitten can play before winning a table); the revision portrait opens after the ninth mosaic.
   function levelUnlocked(level, player) {
+    if (level.afterQuest && (player.completedQuests || []).indexOf(level.afterQuest) !== -1) return true;
     if (level.table) return player.unlockedTables.indexOf(level.table) !== -1;
     const previous = LEVELS[LEVELS.indexOf(level) - 1];
     return ((player.completedMosaics || {})[previous.id] || 0) > 0;

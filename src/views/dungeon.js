@@ -74,6 +74,13 @@
     "Tu crois qu'il reste des souris par ici ?"
   ];
 
+  // A story quest that keeps a room of this dungeon closed and is ready to claim: the kitten must go home.
+  function readyBlockingQuest(ctx, player) {
+    const blockers = ctx.rooms.map(function (room) { return room.afterQuest; }).filter(Boolean);
+    const active = player.activeQuests.find(function (entry) { return entry.readyToClaim && blockers.indexOf(entry.id) !== -1; });
+    return active ? ctx.quests.find(function (quest) { return quest.id === active.id; }) : null;
+  }
+
   function dungeonDialogue(ctx, player, room) {
     const state = ctx.state;
     const roomSeed = room.id + state.log.length + ctx.catChatter;
@@ -114,6 +121,13 @@
       ], state.challenge.index);
     }
     if (state.winner) return "Nous avons sauvé le royaume ! Quelle aventure !";
+    const blockingQuest = !state.challenge && readyBlockingQuest(ctx, player);
+    if (blockingQuest) {
+      return chooseDialogue([
+        "On a réussi « " + blockingQuest.name + " » ! Retournons voir " + ctx.tavern.keeper + " au village pour ouvrir la suite.",
+        "Mission accomplie ! " + ctx.tavern.keeper + " nous attend à la taverne : la suite du donjon s'ouvrira après."
+      ], roomSeed);
+    }
     if (room.kind === "start") {
       return chooseDialogue([
         "Prêts à explorer ? Chaque salle nous réserve une surprise !",
@@ -197,7 +211,7 @@
     if (reason === "exit") return "La sortie est verrouillée.";
     if (reason === "quest") {
       const quest = ctx.quests.find(function (entry) { return entry.id === room.afterQuest; });
-      return "Termine d'abord la quête « " + (quest ? quest.name : room.afterQuest) + " » auprès du Tavernier Moustache.";
+      return "Termine d'abord la quête « " + (quest ? quest.name : room.afterQuest) + " » : " + ctx.tavern.keeper + " t'attend à la taverne.";
     }
     return "";
   }
@@ -229,6 +243,12 @@
     }).join("");
   }
 
+  // The way back is in the menu: when a quest waits at the tavern, the room shows it as a big button.
+  function renderReturnCall(ctx, player) {
+    if (ctx.state.challenge || ctx.state.winner || ctx.state.arrivingRoomId != null || !readyBlockingQuest(ctx, player)) return "";
+    return `<button class="btn btn-green btn-large room-return" type="button" data-action="return-village">🏡 Rentrer voir ${escapeHtml(ctx.tavern.keeper)}</button>`;
+  }
+
   function renderRoomScreen(ctx, player, movableIds) {
     const room = ctx.roomById(player.roomId);
     if (!room) return "";
@@ -254,6 +274,7 @@
           <div><strong>${escapeHtml(activity.title)}</strong><p>${escapeHtml(activity.text)}</p></div>
         </div>
       </article>
+      ${renderReturnCall(ctx, player)}
       ${characterView.renderExploreHint(ctx)}
     </section>`;
   }

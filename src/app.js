@@ -7,6 +7,12 @@
   const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
+  const toastStack = document.getElementById("toasts");
+  // How long a notification stays at the top of the screen.
+  const TOAST_MS = 3600;
+  const TOAST_LIMIT = 3;
+  // After a purchase, the buy button rests a moment so that a double tap does not buy twice.
+  const PURCHASE_COOLDOWN_MS = 1500;
   const LEGACY_SAVE_KEY = "chatons-multiplicateurs-save-v1";
   const PROFILES_KEY = "chatons-multiplicateurs-profiles-v1";
   const LAST_PROFILE_KEY = "chatons-multiplicateurs-last-profile";
@@ -32,6 +38,7 @@
   let lastCatLine = "";
   let selectedItemId = null;
   let selectedShopItemId = null;
+  let shopCooldown = false;
   // Mosaic in progress at the Atelier: not saved, leaving the workshop drops it.
   let mosaic = null;
   let mosaicTimer = null;
@@ -67,11 +74,20 @@
     player.activeQuests = result.activeQuests;
     result.becameReady.forEach(function (questId) {
       const quest = quests.find(function (entry) { return entry.id === questId; });
-      if (quest) {
-        logMessage("Quête terminée : « " + quest.name + " ». Reviens au village réclamer ta récompense !");
-        announce("Bravo ! La quête « " + quest.name + " » est terminée. Reviens au village pour ta récompense.");
-      }
+      if (!quest) return;
+      const hint = questReturnHint(quest);
+      logMessage("Quête terminée : « " + quest.name + " ». " + hint);
+      notify("Quête accomplie : « " + quest.name + " » ! " + hint, { icon: quest.icon, tone: "quest" });
+      playEffect("rappel", 0.5);
     });
+  }
+
+  // Quests are claimed at the tavern of the village whose conversation gave them; daily quests at any tavern.
+  function questReturnHint(quest) {
+    const conversation = conversations.find(function (entry) { return entry.questId === quest.id; });
+    const village = conversation ? villageById(conversation.villageId || "chatons") : currentVillage();
+    const tavern = village.tavern;
+    return "Retourne à " + tavern.name.replace(/^La /, "la ") + " : " + tavern.keeper + " t'attend avec ta récompense.";
   }
 
   // A story chapter accepted after its objective was reached in the current run is ready at once.
@@ -117,6 +133,10 @@
     questReward = { name: quest.name, icon: quest.icon, reward: quest.reward, badgeName: badgeName };
     logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces" + (badgeName ? " et le badge « " + badgeName + " »" : "") + ".");
     announce("Récompense récupérée : " + quest.reward + " pièces !");
+    mosaicRules.LEVELS.filter(function (level) { return level.afterQuest === questId; }).forEach(function (level) {
+      logMessage("Nouvelle mosaïque à l'Atelier : « " + level.name + " ».");
+      notify("Nouvelle mosaïque à l'Atelier : « " + level.name + " » !", { icon: level.icon, tone: "success" });
+    });
     render();
   }
 
@@ -155,6 +175,25 @@
   function announce(message) {
     announcer.textContent = "";
     window.setTimeout(function () { announcer.textContent = agreeWithPlayer(message); }, 20);
+  }
+
+  // A short message at the top of the screen, outside #app so that it survives renders. It is read aloud too.
+  // tone: info, success, warning or quest; a quest message is longer and stays twice as long.
+  function notify(message, options) {
+    const settings = options || {};
+    announce(message);
+    const toast = document.createElement("p");
+    toast.className = "toast toast--" + (settings.tone || "info");
+    if (settings.icon) {
+      const icon = document.createElement("span");
+      icon.className = "toast-icon";
+      icon.textContent = settings.icon;
+      toast.appendChild(icon);
+    }
+    toast.appendChild(document.createTextNode(agreeWithPlayer(message)));
+    toastStack.appendChild(toast);
+    while (toastStack.children.length > TOAST_LIMIT) toastStack.firstChild.remove();
+    window.setTimeout(function () { toast.remove(); }, settings.tone === "quest" ? TOAST_MS * 2 : TOAST_MS);
   }
 
   function readProfiles() {
@@ -335,6 +374,7 @@
       player.maxHp += bonusHp;
       player.hp = Math.min(player.maxHp, player.hp + bonusHp);
       logMessage(player.name + " passe niveau " + player.level + " et gagne " + bonusHp + " PV maximum.");
+      notify("Niveau " + player.level + " ! +" + bonusHp + " PV maximum.", { icon: "⭐", tone: "success" });
     }
   }
 
@@ -425,6 +465,7 @@
       questReward: questReward,
       selectedItemId: selectedItemId,
       selectedShopItemId: selectedShopItemId,
+      shopCooldown: shopCooldown,
       profiles: setup.view === "setup" ? loadProfiles() : [],
       knockoutNotice: knockoutNotice,
       dungeonResting: state && setup.view !== "setup" ? dungeonResting() : false,
@@ -534,6 +575,8 @@
       player.gold += gold;
       player.hp = Math.min(player.maxHp, player.hp + 10);
       logMessage(player.name + " trouve " + room.treasure.name + " : +" + gold + " pièces et +10 PV.");
+      notify("Tu trouves " + room.treasure.name + " ! +" + gold + " pièces et +10 PV.", { icon: room.icon, tone: "success" });
+      playEffect("achat");
       progressQuests(player, room.treasure.trigger);
     } else if (room.kind === "quest" && rules.nextTable(player.unlockedTables) !== null) {
       state.challenge = { kind: "quest-pick" };
@@ -542,6 +585,7 @@
     }
     if (room.visit && isQuestTriggerPending(player, room.visit.trigger)) {
       logMessage(player.name + " trouve " + room.visit.name + " !");
+      notify("Tu trouves " + room.visit.name + " !", { icon: room.icon, tone: "success" });
       progressQuests(player, room.visit.trigger);
     }
   }
@@ -771,7 +815,7 @@
     logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badgeName ? " et badge « " + badgeName + " »" : "") + ".");
     const page = notebookTablePage(challenge.table);
     if (page) logMessage("Nouvelle page dans ton Carnet du héros : « " + page.title + " ».");
-    announce("Épreuve réussie ! Tu gagnes " + reward + " pièces" + (page ? " et une nouvelle page pour ton Carnet." : "."));
+    notify("Table de " + challenge.table + " gagnée ! +" + reward + " pièces" + (page ? " et une page pour ton Carnet." : "."), { icon: "🏅", tone: "success" });
     progressQuests(player, "pass-table-test");
     progressQuests(player, "pass-table-" + challenge.table);
   }
@@ -821,14 +865,15 @@
         ? state.villageShopId
         : null;
     const shop = shops.find(function (entry) { return entry.id === shopId; });
-    if (!item || !shop || shop.itemIds.indexOf(item.id) === -1) return;
+    if (!item || !shop || shop.itemIds.indexOf(item.id) === -1 || shopCooldown) return;
     if (ownsEquipment(player, item)) {
-      announce("Tu possèdes déjà " + item.name + ".");
+      notify("Tu as déjà " + item.name + " dans ton sac.", { icon: item.icon });
       return;
     }
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
     if (player.gold < price) {
       playEffect("achat-refuse");
+      notify("Il te manque " + (price - player.gold) + " pièces pour " + item.name + ".", { icon: "🪙", tone: "warning" });
       return;
     }
     playEffect("marchandage");
@@ -855,7 +900,7 @@
     if (player.gold < total) {
       playEffect("achat-refuse");
       logMessage((answerCorrect ? "Bonne réponse, mais" : "Mauvaise réponse et") + " les " + total + " pièces nécessaires sont hors de portée. Aucun objet acheté.");
-      announce("Tu n'as pas assez de pièces pour cet achat.");
+      notify("Pas assez de pièces : " + item.name + " reste chez le marchand.", { icon: "🪙", tone: "warning" });
       return;
     }
     player.gold -= total;
@@ -863,7 +908,16 @@
     playEffect(answerCorrect ? "achat" : "achat-supplement");
     if (answerCorrect) progressQuests(player, "bargain-success");
     logMessage((answerCorrect ? "Bon marchandage" : "Supplément du marchand") + " : " + item.name + " acheté pour " + total + " pièces.");
-    announce(item.name + " acheté pour " + total + " pièces.");
+    notify("Dans ton sac : " + item.name + " (-" + total + " pièces" + (answerCorrect ? "" : ", supplément du marchand") + ").", { icon: item.icon, tone: "success" });
+    startShopCooldown();
+  }
+
+  function startShopCooldown() {
+    shopCooldown = true;
+    window.setTimeout(function () {
+      shopCooldown = false;
+      if (state && !state.challenge && state.area === "village" && state.villageLocation === "shop") render();
+    }, PURCHASE_COOLDOWN_MS);
   }
 
   function resolveAttack(answerCorrect) {
@@ -1037,9 +1091,8 @@
   function playMosaicTurn(result) {
     if (result.cleared.length) {
       playEffect("couleur-finie");
-      const board = app.querySelector("[data-mosaic-board]");
       const names = result.cleared.map(function (color) { return mosaicRules.COLORS[color].pixels; });
-      if (board && !result.finished) views.mosaic.showToast(board, "Pixels " + names.join(" et ") + " terminés !");
+      if (!result.finished) notify("Pixels " + names.join(" et ") + " terminés !", { icon: "🎨" });
     } else if (result.removed) {
       playEffect("pixel");
     }
@@ -1066,7 +1119,7 @@
     progressQuests(player, "mosaic-complete");
     playEffect("victoire");
     render();
-    announce("Mosaïque terminée ! Tu découvres le portrait de " + level.picture.name + " et gagnes " + mosaic.reward.gold + " pièces d'or.");
+    notify("Mosaïque terminée ! Portrait de " + level.picture.name + " et +" + mosaic.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
   }
 
   function exportSave() {

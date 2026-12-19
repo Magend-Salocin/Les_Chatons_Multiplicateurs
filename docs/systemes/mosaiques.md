@@ -70,7 +70,7 @@ Chaque mosaïque est une liste de blocs rectangulaires sans chevauchement. Pour 
 | 9 | La Carte du Port | 10 | 5 | Bernique la marchande | Le violet est enfermé : l'envoyer trop tôt occupe un terrier |
 | 10 | Le Portrait du Roi des Souris | Révision | 5 | Capitaine Barbe-Grise | Tables mélangées |
 
-Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le portrait du Roi s'ouvre après la Carte du Port.
+Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le Coussin s'ouvre aussi dès que la quête « La pelote porte-bonheur » est rendue, pour qu'un nouveau chaton puisse jouer avant de gagner une table (`afterQuest` dans [src/mosaic.js](../../src/mosaic.js)). Le portrait du Roi s'ouvre après la Carte du Port.
 
 ## Or
 

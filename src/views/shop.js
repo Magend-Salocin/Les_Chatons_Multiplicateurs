@@ -55,7 +55,7 @@
       }).join("")}</div>
       ${selected ? (isOwnedEquipment(ctx, player, selected)
         ? `<button class="btn btn-cream btn-large" type="button" disabled>${escapeHtml(selected.name)} déjà possédé</button>`
-        : `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>`) : ""}
+        : `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice || ctx.shopCooldown ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>`) : ""}
       <p class="hint">Réussis le petit calcul pour payer le prix affiché. En cas d'erreur, le marchand ajoute un supplément.</p>
     </section>`;
   }
@@ -68,7 +68,7 @@
       const body = `
         <div class="shop-list">${shopItems(ctx, shop).map(function (item) {
           const price = itemPrice(ctx, player, item);
-          const unavailable = player.gold < price || isOwnedEquipment(ctx, player, item);
+          const unavailable = player.gold < price || isOwnedEquipment(ctx, player, item) || ctx.shopCooldown;
           return `<button class="shop-row" type="button" data-shop-item="${item.id}" ${unavailable ? "disabled" : ""}>
             <span class="shop-row-icon" aria-hidden="true">${item.icon}</span>
             <span class="shop-row-copy"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description)}</small></span>

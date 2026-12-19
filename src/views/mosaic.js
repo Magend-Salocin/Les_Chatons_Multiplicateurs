@@ -16,6 +16,8 @@
   }
 
   function lockHint(ctx, level) {
+    const quest = level.afterQuest && ctx.quests.find(function (entry) { return entry.id === level.afterQuest; });
+    if (quest) return "Termine la quête « " + quest.name + " » pour l'ouvrir.";
     if (level.table) return "Gagne la table de " + level.table + " pour l'ouvrir.";
     const previous = ctx.mosaicRules.LEVELS[ctx.mosaicRules.LEVELS.indexOf(level) - 1];
     return "Termine « " + previous.name + " » pour l'ouvrir.";
@@ -103,15 +105,6 @@
     const mice = rules.boardMice(run).map(function (mouse) { return renderMouse(mouse, run.turns); }).join("");
     const state = finished ? "is-finished" : mosaic.phase === "lost" ? "is-lost" : "";
     return `<div class="mosaic-board ${state}" data-mosaic-board style="--board-size:${rules.BOARD_SIZE};--picture:url('${level.picture.src}')" role="img" aria-label="${escapeHtml(boardLabel(ctx, run.grid))}">${cells}<div class="mosaic-mice">${mice}</div></div>`;
-  }
-
-  // A short message that floats over the board, for example when a color is finished.
-  function showToast(board, text) {
-    const toast = document.createElement("span");
-    toast.className = "mosaic-toast";
-    toast.textContent = text;
-    board.appendChild(toast);
-    window.setTimeout(function () { toast.remove(); }, 1400);
   }
 
   // Updates the board in place after a turn, so that mice glide and erased pixels pop.
@@ -259,7 +252,6 @@
       return `<section class="panel-card mosaic-card" data-mosaic-live aria-label="Mosaïque en cours">${renderLive(ctx)}</section>`;
     },
     patchBoard: patchBoard,
-    showToast: showToast,
     renderRunProgress: function (ctx) { return renderRunProgress(ctx, ctx.mosaic); },
     renderReserve: function (ctx) { return renderReserve(ctx, ctx.mosaic); }
   };

@@ -1341,6 +1341,53 @@ p { margin: 0; }
 @keyframes mouse-leave { to { opacity: 0; transform: scale(0) rotate(-120deg); } }
 @keyframes tally-up { from { opacity: 0; transform: translate(-50%, 6px); } 30% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -16px); } }
 
+/* The final reveal of the portrait and the shake of a lost mosaic. */
+.mosaic-board.is-finished { gap: 0; }
+.px-R, .mouse-R, .pop-R::after { background: #e76a61; }
+.px-B, .mouse-B, .pop-B::after { background: #5798df; }
+.px-G, .mouse-G, .pop-G::after { background: #63b77b; }
+.px-Y, .mouse-Y, .pop-Y::after { background: #f1c84f; }
+.px-P, .mouse-P, .pop-P::after { background: #a77ad6; }
+.mosaic-cell.px-R, .mosaic-cell.px-B, .mosaic-cell.px-G, .mosaic-cell.px-Y, .mosaic-cell.px-P { box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); }
+/* An erased pixel shrinks away over the portrait piece it uncovers. */
+.mosaic-cell.is-popping::after { content: ""; position: absolute; inset: 0; border-radius: 4px; animation: pixel-pop .26s ease-in forwards; }
+@keyframes pixel-pop { to { opacity: 0; transform: scale(.2) rotate(20deg); } }
+/* Mice layer over the cells (inside the 4px padding): a mouse glides from cell to cell in one turn (MOSAIC_TURN_MS).
+   The outer element moves, enters and leaves; the body inside walks, nibbles or waits. */
+.mosaic-mice { position: absolute; inset: 4px; pointer-events: none; }
+.mosaic-mouse {
+  --step: calc((100% + 2px) / var(--board-size));
+  position: absolute; top: calc(var(--r) * var(--step)); left: calc(var(--c) * var(--step)); z-index: 2;
+  width: calc(var(--step) - 2px); height: calc(var(--step) - 2px); font-style: normal;
+  transition: top .28s linear, left .28s linear;
+}
+.mosaic-mouse-body {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid #fff; border-radius: 50%;
+  font-size: clamp(.55rem, 3.4vw, 1rem); line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+.mosaic-mouse.is-entering { animation: mouse-enter .35s cubic-bezier(.3, 1.6, .5, 1); }
+.mosaic-mouse-body.is-walking { animation: mouse-walk .28s ease-in-out infinite alternate; }
+.mosaic-mouse-body.is-eating-0 { animation: mouse-nibble-0 .28s ease-out; }
+.mosaic-mouse-body.is-eating-1 { animation: mouse-nibble-1 .28s ease-out; }
+.mosaic-mouse-body.is-waiting { filter: saturate(.55); }
+.mosaic-mouse-body.is-waiting::after {
+  content: "?"; position: absolute; top: -55%; right: -40%; border-radius: 999px; background: #fff; padding: 1px 5px;
+  color: #8a4a12; font-size: .7rem; font-weight: 900; box-shadow: 0 1px 2px rgba(0,0,0,.3); animation: wait-bob .8s ease-in-out infinite alternate;
+}
+.mosaic-mouse.is-leaving .mosaic-mouse-body { animation: mouse-leave .45s ease-in forwards; }
+.mosaic-mouse.is-leaving::after {
+  content: attr(data-tally); position: absolute; left: 50%; bottom: 90%; color: #2e6b16; font-size: .85rem; font-weight: 900;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap; animation: tally-up .6s ease-out forwards;
+}
+.mosaic-mouse.is-leaving[data-tally^="−"]::after { color: #b3361f; }
+@keyframes mouse-enter { from { transform: scale(0); } }
+@keyframes mouse-walk { from { rotate: -10deg; } to { rotate: 10deg; } }
+@keyframes mouse-nibble-0 { 50% { transform: scale(1.25); } }
+@keyframes mouse-nibble-1 { 50% { transform: scale(1.25); } }
+@keyframes wait-bob { to { translate: 0 -3px; } }
+@keyframes mouse-leave { to { opacity: 0; transform: scale(0) rotate(-120deg); } }
+@keyframes tally-up { from { opacity: 0; transform: translate(-50%, 6px); } 30% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -16px); } }
+
 /* Messages over the board, the final reveal of the portrait and the shake of a lost mosaic. */
 .mosaic-toast {
   position: absolute; left: 50%; top: 50%; z-index: 3; border-radius: 999px; background: rgba(255, 250, 240, .96); padding: 6px 14px;
@@ -1414,6 +1461,29 @@ button.mosaic-slot { cursor: pointer; }
   .page-shell { min-height: calc(100vh - 32px); margin: 16px auto; border-radius: 32px; overflow: clip; }
   .modal-backdrop { padding: 24px; }
 }
+
+/* Notifications at the top of the screen (purchases, quests, rewards). app.js removes each one after TOAST_MS. */
+.toast-stack {
+  position: fixed; z-index: 60; top: calc(10px + env(safe-area-inset-top)); left: 50%; width: min(440px, calc(100% - 24px));
+  display: grid; gap: 8px; transform: translateX(-50%); pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px; margin: 0; border: 3px solid var(--card-line); border-radius: 18px;
+  background: var(--paper); padding: 10px 14px; color: var(--ink); font-weight: 800; line-height: 1.3;
+  box-shadow: 0 4px 0 var(--card-shadow), 0 8px 18px rgba(74,46,27,.18); animation: toast-in .35s ease-out;
+}
+.toast-icon { flex: 0 0 auto; font-size: 1.5rem; line-height: 1; }
+.toast--success { border-color: var(--green); box-shadow: 0 4px 0 var(--green-dark), 0 8px 18px rgba(74,46,27,.18); }
+.toast--warning { border-color: var(--red); box-shadow: 0 4px 0 var(--red-dark), 0 8px 18px rgba(74,46,27,.18); }
+.toast--quest { border-color: #ffd34d; background: #fff6cf; box-shadow: 0 4px 0 #e3b23c, 0 8px 18px rgba(74,46,27,.18); }
+.toast--quest .toast-icon { animation: toast-ring .6s ease-in-out 2; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes toast-ring { 25% { transform: rotate(-14deg) scale(1.15); } 75% { transform: rotate(14deg) scale(1.15); } }
+
+/* A reward waits at the tavern: its badges call the player. */
+.room-return { margin-top: 12px; animation: exit-pulse 1.6s ease-in-out infinite; }
+.village-place-badge, .map-node-icon .nav-badge, .nav-icon .nav-badge { animation: badge-call 1.6s ease-in-out infinite; }
+@keyframes badge-call { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.25); } 80% { transform: scale(.95); } 90% { transform: scale(1.1); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -381,6 +381,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   let village = data.villages[0];
   let villageShopItemId = null;
   let liveMosaic = null;
+  let shopCooldown = false;
   function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId) {
     player.activeQuests = activeQuests;
     return gameViews.village({
@@ -409,6 +410,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null,
       selectedShopItemId: villageShopItemId,
+      shopCooldown: shopCooldown,
       playerDiscount: function () { return 0; }
     }, player);
   }
@@ -452,7 +454,8 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(workshopPage, /Milo le tricoteur/);
   assert.doesNotMatch(workshopPage, /Rouille-Poil/);
   assert.equal((workshopPage.match(/data-action="mosaic-open"/g) || []).length, 10);
-  assert.match(workshopPage, /data-level-id="coussin" disabled/, "the first mosaic waits for the table of 2");
+  assert.match(workshopPage, /data-level-id="coussin" disabled/, "the first mosaic waits for the yarn quest");
+  assert.match(workshopPage, /Termine la quête « La pelote porte-bonheur » pour l&#39;ouvrir/);
   player.unlockedTables = [2];
   assert.match(renderVillage([], "village", "workshop"), /data-level-id="coussin" >/);
   liveMosaic = { levelId: "coussin", phase: "play", run: mosaic.createRun(mosaic.LEVELS[0]), running: false, notice: null, reward: null };
@@ -476,6 +479,9 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(shopPage, /data-shop-item="potion"[^>]*>Acheter Potion de soin/);
   player.inventory = { potion: 1 };
   assert.match(renderVillage([], "village", "shop"), /data-shop-item="potion"[^>]*>Acheter Potion de soin/, "healing items can be bought again");
+  shopCooldown = true;
+  assert.match(renderVillage([], "village", "shop"), /data-shop-item="potion" disabled>Acheter Potion de soin/, "the button rests just after a purchase");
+  shopCooldown = false;
   village = data.villages[0];
   player.inventory = { collar: 1 };
   player.unequipped = [];
@@ -801,6 +807,45 @@ test("entering a dungeon room shows the walk first, then the room action", funct
   assert.equal(walkMs, Number(walkCss) * 1000, "the delay matches the walk animation");
 });
 
+test("a quest that keeps the dungeon closed sends the kitten back to the tavern", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js", "dungeon.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const village = data.villages[0];
+  const player = rules.createPlayer(data.characters[0]);
+  player.roomId = 3;
+  player.visitedRooms = [0, 1, 3];
+  const state = { area: "dungeon", dungeonId: "arbre", challenge: null, winner: false, arrivingRoomId: null, bossDefeated: false, log: [], player: player };
+  function renderRoom(activeQuests) {
+    player.activeQuests = activeQuests;
+    return gameViews.dungeon({
+      state: state, rooms: arbreRooms, quests: data.quests, tavern: village.tavern, village: village, dungeon: data.dungeons.arbre,
+      rules: rules, mobileView: "room", catChatter: 0, enemies: data.enemies,
+      currentPlayer: function () { return player; },
+      roomById: function (id) { return data.rooms.find(function (room) { return room.id === id; }); }
+    });
+  }
+  const searching = renderRoom([{ id: "find-yarn", progress: 0, readyToClaim: false }]);
+  assert.doesNotMatch(searching, /data-action="return-village"/);
+  assert.match(searching, /Tavernier Moustache t'attend à la taverne/, "a locked door says who opens it");
+  const found = renderRoom([{ id: "find-yarn", progress: 1, readyToClaim: true }]);
+  assert.match(found, /data-action="return-village">🏡 Rentrer voir Tavernier Moustache/);
+  assert.match(found, /room-speech__line">[^<]*Tavernier Moustache/, "the kitten says where to go");
+  assert.doesNotMatch(renderRoom([{ id: "daily-quiz", progress: 1, readyToClaim: true }]), /data-action="return-village"/, "only a blocking quest calls the kitten home");
+});
+
+test("notifications sit outside the rendered game and use a known sound", function () {
+  const homePage = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  assert.match(homePage, /<div id="toasts" class="toast-stack" aria-hidden="true"><\/div>/);
+  assert.match(homePage, /src\/sound\/effects\/interface\.js/);
+  const purchase = source.slice(source.indexOf("function completePurchase("), source.indexOf("function resolveAttack("));
+  assert.match(purchase, /notify\("Dans ton sac/);
+  assert.match(purchase, /startShopCooldown\(\)/);
+});
+
 test("dungeons have no shop and a shop left open in a dungeon save is closed", function () {
   data.rooms.forEach(function (room) {
     assert.notEqual(room.kind, "shop", room.name);
@@ -946,6 +991,11 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
   const player = rules.createPlayer(data.characters[0]);
   const first = mosaic.LEVELS[0];
   const last = mosaic.LEVELS[9];
+  assert.ok(!mosaic.levelUnlocked(first, player));
+  player.completedQuests.push("find-yarn");
+  assert.ok(mosaic.levelUnlocked(first, player), "the first mosaic opens with the yarn quest");
+  assert.ok(!mosaic.levelUnlocked(mosaic.LEVELS[1], player), "the others still wait for their table");
+  player.completedQuests = [];
   assert.ok(!mosaic.levelUnlocked(first, player));
   player.unlockedTables.push(2);
   assert.ok(mosaic.levelUnlocked(first, player));
