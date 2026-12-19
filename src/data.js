@@ -89,7 +89,7 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "crique",
-      shopIds: ["harbor"], classroom: false, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
+      shopIds: ["harbor"], classroom: false, quay: true, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
       marketText: "Soupe chaude et provisions de marin.", welcome: "Ça sent la mer !",
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
@@ -111,6 +111,14 @@
     keeper: "Milo le tricoteur",
     portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png",
     greeting: "Les souris du Roi se cachent dans mes anciens motifs. Mes souris alliées vont les déloger, pixel par pixel !"
+  };
+
+  // La Cargaison de Pelotes, on the port quay: the boats themselves are in src/cargo.js.
+  const quay = {
+    name: "Le Quai de chargement",
+    keeper: "Matelot Bigorneau",
+    portrait: "assets/visuel/game/pnj/pnj-bigorneau.png",
+    greeting: "Ohé, moussaillon ! Les bateaux attendent leurs pelotes. Range-les par couleur dans la cale : quand assez de pelotes se touchent, je les emballe !"
   };
 
   // Story quests form one chain per village; story and side quests are revealed by a tavern conversation.
@@ -182,6 +190,7 @@
     { id: "daily-perfect", type: "daily", name: "Sans faute", description: "Réussis une épreuve de table avec 5 bonnes réponses sur 5.", icon: "⭐", trigger: "table-perfect", target: 1, reward: 20 },
     { id: "daily-mosaic", type: "daily", name: "Mosaïque du jour", description: "Termine une mosaïque à l'Atelier des Mosaïques.", icon: "🐭", trigger: "mosaic-complete", target: 1, reward: 15 },
     { id: "daily-crab", type: "daily", villageId: "port", name: "Pinces en vue", description: "Bats un crabe pinceur dans la crique.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 15 },
+    { id: "daily-cargo", type: "daily", villageId: "port", name: "Cargaison du jour", description: "Remplis la cale d'un bateau au Quai de chargement du port.", icon: "⛵", trigger: "cargo-complete", target: 1, reward: 15 },
     { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 }
   ];
 
@@ -500,6 +509,6 @@
     ] }
   ];
 
-  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quay: quay, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -8,6 +8,7 @@ const vm = require("node:vm");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
 const mosaic = require("../src/mosaic.js");
+const cargo = require("../src/cargo.js");
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -390,7 +391,7 @@ test("the classroom test answers with the paw keypad, without the device keyboar
 test("the village shows its tabs, places and claimable reward badges", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "village.js"].forEach(function (file) {
+  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "cargo.js", "village.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
   });
   const player = {
@@ -402,6 +403,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   let village = data.villages[0];
   let villageShopItemId = null;
   let liveMosaic = null;
+  let liveCargo = null;
   let shopCooldown = false;
   function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId) {
     player.activeQuests = activeQuests;
@@ -422,6 +424,9 @@ test("the village shows its tabs, places and claimable reward badges", function 
       workshop: data.workshop,
       mosaic: liveMosaic,
       mosaicRules: mosaic,
+      quay: data.quay,
+      cargo: liveCargo,
+      cargoRules: cargo,
       rules: rules,
       badges: data.badges,
       mobileView: mobileView || "village",
@@ -525,6 +530,22 @@ test("the village shows its tabs, places and claimable reward badges", function 
   village = data.villages[1];
   const portPage = renderVillage([], "village");
   assert.match(portPage, /Port des Moustaches/);
+  assert.match(portPage, /data-action="village-quay"/, "the port has its quay");
+  assert.doesNotMatch(villagePage, /data-action="village-quay"/, "the village of the kittens has no quay");
+  const quayPage = renderVillage([], "village", "quay");
+  assert.match(quayPage, /Matelot Bigorneau/);
+  assert.match(quayPage, /data-action="cargo-open" data-level-id="barque" >/, "the first boat sails with the table of 5");
+  assert.match(quayPage, /data-level-id="canot" disabled/);
+  liveCargo = { levelId: "barque", phase: "play", run: cargo.createRun(cargo.LEVELS[0], function () { return 0; }), running: false, reward: null };
+  const holdPage = renderVillage([], "village", "quay");
+  assert.match(holdPage, /data-cargo-board/);
+  assert.match(holdPage, /Commande<\/small><b>5 × 3 = 15/);
+  assert.match(holdPage, /data-action="cargo-toggle">Larguer les pelotes !/);
+  assert.match(holdPage, /data-action="cargo-move" data-dx="-1" aria-label="Vers la gauche" disabled/, "the paws wait for the start");
+  liveCargo.phase = "question";
+  liveCargo.run.lots = 5;
+  assert.match(renderVillage([], "village", "quay"), /data-keypad-form/, "the count is typed with the paw keypad");
+  liveCargo = null;
   assert.doesNotMatch(portPage, /data-action="village-classroom"/, "the port has no classroom");
   assert.match(portPage, /data-action="travel" data-village-id="chatons"/);
   assert.match(renderVillage([], "village", "market"), /data-shop-id="harbor"/);
@@ -1101,4 +1122,72 @@ test("every generated portrait and enemy image is on disk", function () {
   files.forEach(function (file) {
     assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file + " is missing");
   });
+});
+
+test("cargo boats follow the port tables and order a multiplication", function () {
+  assert.deepEqual(cargo.LEVELS.map(function (level) { return level.table; }), [5, 6, 7, 8, 9, 10]);
+  cargo.LEVELS.forEach(function (level) {
+    assert.ok(level.lot >= 3 && level.lot <= 5, level.id + " lots fit the hold");
+    assert.ok(level.colors <= cargo.COLOR_ORDER.length, level.id + " uses known colors");
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  assert.deepEqual(player.completedCargo, {});
+  assert.ok(!cargo.levelUnlocked(cargo.LEVELS[0], player));
+  player.unlockedTables = [2, 3, 4, 5];
+  assert.ok(cargo.levelUnlocked(cargo.LEVELS[0], player));
+  assert.ok(!cargo.levelUnlocked(cargo.LEVELS[1], player));
+  assert.deepEqual(cargo.cargoReward(cargo.LEVELS[0], true, 0), { base: 13, bonus: 5, replay: false, gold: 18 });
+  assert.equal(cargo.cargoReward(cargo.LEVELS[0], false, 1).gold, 7, "replays pay half, rounded up");
+  assert.ok(data.quests.some(function (quest) { return quest.trigger === "cargo-complete" && quest.villageId === "port"; }));
+});
+
+test("cargo pairs fall, touch, and are packed by lots", function () {
+  const level = cargo.LEVELS[0];
+  const run = cargo.createRun(level, function () { return 0; });
+  assert.deepEqual(run.piece.colors, ["R", "R"]);
+  assert.ok(!cargo.moveRun(run, -3), "the hold has walls");
+  assert.ok(cargo.moveRun(run, 1));
+  assert.equal(run.piece.c, 3);
+  let result = cargo.dropRun(run);
+  assert.ok(result.locked);
+  assert.equal(run.grid[9][3], "R");
+  assert.equal(run.grid[8][3], "R");
+  assert.equal(result.packed.length, 0, "two balls are not a lot of three");
+  cargo.moveRun(run, 1);
+  result = cargo.dropRun(run);
+  assert.deepEqual(result.packed.map(function (group) { return [group.color, group.size, group.lots, group.chain]; }), [["R", 4, 1, 1]], "four touching red balls make one lot of three");
+  assert.deepEqual(result.packed[0].cells.map(function (cell) { return cell.r + ":" + cell.c; }).sort(), ["6:3", "7:3", "8:3", "9:3"], "the packed balls say where they were, for the pop");
+  assert.equal(run.lots, 1);
+  assert.equal(cargo.ballCount(run.grid), 0);
+  while (!run.finished && !run.lost) cargo.dropRun(run);
+  assert.ok(run.finished, "the order is filled");
+  assert.ok(run.lots >= level.lots);
+  assert.ok(cargo.fallDelay(run) < cargo.fallDelay(cargo.createRun(level)), "the balls fall faster as the boat fills");
+  assert.equal(cargo.fallDelay({ lots: 99 }), 450);
+});
+
+test("a cargo pair turns against the wall, splits when it lands, and a full hold is lost", function () {
+  const level = cargo.LEVELS[0];
+  const run = cargo.createRun(level, function () { return 0; });
+  cargo.moveRun(run, 1);
+  cargo.moveRun(run, 1);
+  cargo.moveRun(run, 1);
+  assert.equal(run.piece.c, 5);
+  assert.ok(cargo.rotateRun(run), "the pair steps aside to turn");
+  assert.deepEqual([run.piece.c, run.piece.o], [4, 1]);
+
+  const grid = cargo.createGrid();
+  grid[3][0] = "B";
+  grid[9][1] = "Y";
+  cargo.settle(grid);
+  assert.equal(grid[9][0], "B", "a ball with nothing under it falls");
+  assert.equal(grid[3][0], null);
+
+  // Red under blue in every pair: one column never makes a group, and overflows after five pairs.
+  let toggle = 0;
+  const overflow = cargo.createRun(level, function () { toggle += 1; return toggle % 2 ? 0 : 0.4; });
+  for (let i = 0; i < 5; i += 1) cargo.dropRun(overflow);
+  assert.ok(overflow.lost, "no room for the next pair: the hold overflows");
+  assert.equal(overflow.piece, null);
+  assert.equal(cargo.stepRun(overflow).locked, false);
 });

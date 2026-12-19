@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.24.0 — 19 décembre 2026
+
+- Nouveau lieu au Port des Moustaches : le Quai de chargement, tenu par Matelot Bigorneau, sur la place et sur la carte.
+- Nouveau mini-jeu, La Cargaison de Pelotes : des paires de pelotes tombent dans la cale ; les pelotes de même couleur qui se touchent forment des lots, qui éclatent et partent sur le bateau. La commande est une multiplication (« 5 lots de 3 pelotes = 5 × 3 »). Commandes en pattes de chat ou aux flèches du clavier, chute lente avec pause.
+- Six bateaux, des tables 5 à 10. Le bateau plein, Bigorneau demande le nombre de pelotes chargées, à taper au clavier de pattes : une bonne réponse donne un bonus d'or.
+- Nouvelle quête du jour au port : « Cargaison du jour ».
+
 ## 0.23.0 — 19 décembre 2026
 
 - Salle de classe : l'épreuve des tables se joue avec un clavier de pattes de chat dans le jeu, au lieu du clavier du téléphone qui cachait un tiers de l'écran. Deux rangées de chiffres, puis retour arrière, effacer et une patte verte avec une coche pour valider. Les chiffres et Entrée du clavier restent utilisables sur ordinateur.

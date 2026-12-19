@@ -8,7 +8,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques) et Port des Moustaches (taverne, boutique), ouvert par la table de 5 |
+| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques) et Port des Moustaches (taverne, boutique, Quai de chargement), ouvert par la table de 5 |
 | Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Crique des Moustaches au port (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. Dans l'Arbre à Chat, seul le chemin du Couloir des Pelotes est ouvert avant la première quête. pièces divisées par deux après le premier passage réussi |
 | Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |

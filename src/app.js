@@ -1,9 +1,10 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
+  const cargoRules = window.GameCargo;
   const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
@@ -44,6 +45,9 @@
   // Mosaic in progress at the Atelier: not saved, leaving the workshop drops it.
   let mosaic = null;
   let mosaicTimer = null;
+  // Boat being loaded at the port quay: not saved either, leaving the quay drops it.
+  let cargo = null;
+  let cargoTimer = null;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -246,7 +250,8 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    if (["square", "market", "shop", "tavern", "classroom", "workshop"].indexOf(profile.villageLocation) === -1 ||
+    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay"].indexOf(profile.villageLocation) === -1 ||
+        profile.villageLocation === "quay" && !villageById(profile.villageId).quay ||
         profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom ||
         profile.villageLocation === "workshop" && !villageById(profile.villageId).workshop) {
       profile.villageLocation = "square";
@@ -336,6 +341,7 @@
     tavernTab = "quests";
     conversationId = null;
     closeMosaic();
+    closeCargo();
   }
 
   function initialView() {
@@ -444,6 +450,9 @@
       workshop: workshop,
       mosaic: mosaic,
       mosaicRules: mosaicRules,
+      quay: quay,
+      cargo: cargo,
+      cargoRules: cargoRules,
       quests: quests,
       enemies: enemies,
       badges: badges,
@@ -507,7 +516,7 @@
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
     if (state.area === "dungeon") return "donjon";
     if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
-    if (mobileView === "village" && state.villageLocation === "workshop") return "atelier";
+    if (mobileView === "village" && (state.villageLocation === "workshop" || state.villageLocation === "quay")) return "atelier";
     return "village";
   }
 
@@ -1128,6 +1137,146 @@
     notify("Mosaïque terminée ! Portrait de " + level.picture.name + " et +" + mosaic.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
   }
 
+  function pauseCargo() {
+    if (cargoTimer) window.clearTimeout(cargoTimer);
+    cargoTimer = null;
+    if (cargo) cargo.running = false;
+  }
+
+  function closeCargo() {
+    pauseCargo();
+    cargo = null;
+  }
+
+  function onQuay() {
+    return state && state.area === "village" && state.villageLocation === "quay" && !state.challenge && !state.winner;
+  }
+
+  function openCargo(levelId) {
+    const level = cargoRules.LEVELS.find(function (entry) { return entry.id === levelId; });
+    if (!onQuay() || !level || !cargoRules.levelUnlocked(level, currentPlayer())) return;
+    closeCargo();
+    cargo = { levelId: level.id, phase: "play", run: cargoRules.createRun(level), running: false, reward: null };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function toggleCargo() {
+    if (!cargo || cargo.phase !== "play") return;
+    if (cargo.running) {
+      pauseCargo();
+      render();
+      return;
+    }
+    cargo.running = true;
+    render();
+    scheduleCargo();
+  }
+
+  function scheduleCargo() {
+    if (cargoTimer) window.clearTimeout(cargoTimer);
+    cargoTimer = window.setTimeout(cargoTick, cargoRules.fallDelay(cargo.run));
+  }
+
+  function cargoTick() {
+    cargoTimer = null;
+    if (!cargo || !cargo.running || !app.querySelector("[data-cargo-board]")) {
+      pauseCargo();
+      return;
+    }
+    applyCargoResult(cargoRules.stepRun(cargo.run));
+  }
+
+  // Moves happen only while the balls fall; the hold is redrawn in place.
+  function cargoAction(action, dx) {
+    if (!cargo || cargo.phase !== "play" || !cargo.running) return;
+    if (action === "drop") {
+      applyCargoResult(cargoRules.dropRun(cargo.run));
+      return;
+    }
+    const moved = action === "rotate" ? cargoRules.rotateRun(cargo.run) : cargoRules.moveRun(cargo.run, dx);
+    if (moved) refreshCargo();
+  }
+
+  function applyCargoResult(result) {
+    if (result.locked) playEffect(result.packed.length ? "couleur-finie" : "pixel");
+    if (result.packed.length) {
+      refreshCargo();
+      const layer = app.querySelector("[data-cargo-pops]");
+      if (layer) views.cargo.showPops(layer, result.packed);
+    }
+    if (result.finished) {
+      // The last lots pop in the hold before the count question.
+      const run = cargo.run;
+      pauseCargo();
+      window.setTimeout(function () {
+        if (cargo && cargo.run === run && cargo.phase === "play") finishCargo();
+      }, views.cargo.POP_MS);
+      return;
+    }
+    if (result.lost) {
+      loseCargo();
+      return;
+    }
+    refreshCargo();
+    if (cargo.running) scheduleCargo();
+  }
+
+  function refreshCargo() {
+    const board = app.querySelector("[data-cargo-board]");
+    if (!board) {
+      pauseCargo();
+      return;
+    }
+    views.cargo.patchBoard(board, app.querySelector("[data-cargo-status]"), createViewContext());
+  }
+
+  function finishCargo() {
+    pauseCargo();
+    cargo.phase = "question";
+    playEffect("victoire");
+    render();
+    announce("Le bateau est plein ! Combien de pelotes as-tu chargées ?");
+  }
+
+  function loseCargo() {
+    pauseCargo();
+    cargo.phase = "lost";
+    playEffect("defaite");
+    render();
+    announce("La cale déborde ! Tu peux réessayer.");
+  }
+
+  // The count of the balls loaded gives a bonus; the boat sails either way.
+  function answerCargo(value) {
+    const player = currentPlayer();
+    const level = cargoRules.LEVELS.find(function (entry) { return entry.id === cargo.levelId; });
+    const timesCompleted = player.completedCargo[level.id] || 0;
+    cargo.reward = cargoRules.cargoReward(level, value === cargo.run.lots * level.lot, timesCompleted);
+    cargo.phase = "result";
+    player.gold += cargo.reward.gold;
+    player.completedCargo[level.id] = timesCompleted + 1;
+    logMessage(level.name + " part du port avec " + cargo.run.lots * level.lot + " pelotes : +" + cargo.reward.gold + " pièces.");
+    progressQuests(player, "cargo-complete");
+    notify(level.name + " lève l'ancre ! +" + cargo.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
+    render();
+  }
+
+  const CARGO_KEYS = {
+    ArrowLeft: function () { cargoAction("move", -1); },
+    ArrowRight: function () { cargoAction("move", 1); },
+    ArrowUp: function () { cargoAction("rotate"); },
+    ArrowDown: function () { cargoAction("drop"); },
+    " ": toggleCargo
+  };
+
+  function handleCargoKeys(event) {
+    if (!cargo || cargo.phase !== "play" || event.ctrlKey || event.metaKey || event.altKey || !CARGO_KEYS[event.key]) return;
+    if (event.target.closest && event.target.closest("button") && event.key === " ") return;
+    event.preventDefault();
+    CARGO_KEYS[event.key]();
+  }
+
   function exportSave() {
     if (!state) return;
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1290,6 +1439,27 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "village-quay") {
+        if (state.area === "village" && currentVillage().quay && !state.challenge && !state.winner) {
+          state.villageLocation = "quay";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "cargo-open") {
+        openCargo(actionButton.dataset.levelId);
+      } else if (action === "cargo-close") {
+        closeCargo();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "cargo-toggle") {
+        toggleCargo();
+      } else if (action === "cargo-move") {
+        cargoAction("move", Number(actionButton.dataset.dx));
+      } else if (action === "cargo-rotate") {
+        cargoAction("rotate");
+      } else if (action === "cargo-drop") {
+        cargoAction("drop");
       } else if (action === "mosaic-open") {
         openMosaic(actionButton.dataset.levelId);
       } else if (action === "mosaic-close") {
@@ -1376,6 +1546,10 @@
     if (event.target.matches("[data-answer-form]")) {
       event.preventDefault();
       if (event.target.elements.answer.value === "") return;
+      if (cargo && cargo.phase === "question") {
+        answerCargo(Number(event.target.elements.answer.value));
+        return;
+      }
       const formData = new FormData(event.target);
       submitAnswer(Number(formData.get("answer")));
     }
@@ -1423,6 +1597,7 @@
   app.addEventListener("submit", handleSubmit);
   app.addEventListener("change", handleChange);
   document.addEventListener("keydown", handleKeypadKeys);
+  document.addEventListener("keydown", handleCargoKeys);
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
     if (settingsOpen) {

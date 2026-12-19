@@ -134,6 +134,11 @@
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
   };
 
+  // A paw button outside the keypad (the cargo controls): attributes, content and an extra class.
+  function renderPawButton(attributes, content, extraClass) {
+    return `<button class="paw-key${extraClass ? " " + extraClass : ""}" type="button" ${attributes}>${PAW_TOES}<span class="paw-pad">${content}</span></button>`;
+  }
+
   function renderPawKey(key, content, label) {
     return `<button class="paw-key${label ? " paw-key--tool" : ""}" type="button" data-keypad-key="${key}"${label ? ` aria-label="${label}"` : ""}>${PAW_TOES}<span class="paw-pad">${content}</span></button>`;
   }
@@ -243,6 +248,7 @@
     modalFrame: modalFrame,
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,
+    renderPawButton: renderPawButton,
     renderCountdown: renderCountdown,
     renderWinner: renderWinner,
     renderKnockout: renderKnockout,

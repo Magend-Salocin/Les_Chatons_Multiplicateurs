@@ -1593,3 +1593,71 @@ button.mosaic-slot { cursor: pointer; }
 .notebook-entries { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .notebook-entries p { margin: 2px 0 0; line-height: 1.4; }
 .notebook-tip { padding: 6px 10px; border-radius: 12px; background: var(--cream); }
+
+/* Quai de chargement (port): the scene, the place card, the hold of yarn balls and the paw controls. */
+.scene--quay { background: linear-gradient(180deg, #a7e0f8 0%, #d9f1fb 48%, #4fb1de 48%, #2f8fc4 70%, #b98552 70%, #a0703f 100%); }
+.scene--quay .scene-decor i:nth-child(1) { top: 16px; right: 22px; width: 46px; height: 46px; border-radius: 50%; background: #ffe68a; box-shadow: 0 0 0 10px rgba(255,230,138,.3); }
+.scene--quay .scene-decor i:nth-child(2) { top: 40%; right: 14%; font-size: 2.4rem; font-style: normal; }
+.scene--quay .scene-decor i:nth-child(2):before { content: "⛵"; }
+.scene--quay .scene-decor i:nth-child(3) { right: 0; bottom: 0; left: 0; height: 30%; background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(90,55,25,.35) 46px 48px); }
+.scene--quay .scene-decor i:nth-child(4) { bottom: 18%; left: 10%; font-size: 1.6rem; font-style: normal; }
+.scene--quay .scene-decor i:nth-child(4):before { content: "📦🧶"; }
+.place-card--quay { border-color: #bfe0f1; background: linear-gradient(135deg, #f6fcff, #dcf0fb); box-shadow: 0 4px 0 #a9cfe3; }
+.place-card--quay .chevron-button { background: #cfe8f6; color: #1f6c96; }
+.place-art--quay { background: linear-gradient(180deg, #bfe8fa 0 50%, #4fb1de 50% 72%, #b98552 72%); }
+
+.cargo-card { padding-bottom: 14px; }
+.cargo-play { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; }
+.cargo-board {
+  --cell: min(34px, calc((100vw - 214px) / var(--cols)));
+  display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-template-rows: repeat(var(--rows), var(--cell));
+  border: 4px solid #8a5a33; border-radius: 12px; padding: 3px;
+  background: repeating-linear-gradient(0deg, #e9c48f 0 calc(var(--cell) - 1px), #d7aa6d calc(var(--cell) - 1px) var(--cell)), #e9c48f;
+  box-shadow: inset 0 3px 8px rgba(74,46,27,.3), 0 4px 0 #6d4424;
+}
+/* Packed balls pop over the hold: a layer with the same grid as the board. */
+.cargo-hold { position: relative; }
+.cargo-pops {
+  position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-template-rows: repeat(var(--rows), var(--cell));
+  --cell: min(34px, calc((100vw - 214px) / var(--cols))); border: 4px solid transparent; padding: 3px; pointer-events: none;
+}
+.cargo-pop { position: relative; display: grid; place-items: center; animation: ball-pop .55s ease-out both; }
+.cargo-pop::after {
+  content: ""; position: absolute; inset: -4px; border: 3px dotted #fff6c8; border-radius: 50%; opacity: 0;
+  animation: pop-ring .55s ease-out both; animation-delay: inherit;
+}
+@keyframes ball-pop { 0% { transform: scale(1); filter: brightness(1); } 35% { transform: scale(1.35); filter: brightness(1.35); opacity: 1; } 100% { transform: scale(.2); opacity: 0; } }
+@keyframes pop-ring { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+.cargo-board.is-lost { animation: board-shake .5s ease-out; }
+.cargo-board.is-full { box-shadow: inset 0 3px 8px rgba(74,46,27,.3), 0 4px 0 #6d4424, 0 0 0 4px rgba(108,198,74,.45); }
+.cargo-cell { display: grid; place-items: center; }
+.cargo-ball {
+  display: block; width: 92%; height: 92%; border-radius: 50%; box-shadow: inset -3px -4px 0 rgba(0,0,0,.18), 0 2px 2px rgba(74,46,27,.3);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 10%, transparent 26%),
+    repeating-linear-gradient(35deg, transparent 0 4px, rgba(0,0,0,.13) 4px 5.5px),
+    repeating-linear-gradient(-55deg, transparent 0 6px, rgba(255,255,255,.18) 6px 7px),
+    var(--ball);
+}
+.cargo-ball.is-falling { outline: 2px dashed rgba(255,255,255,.85); outline-offset: -1px; }
+.ball-R { --ball: #e9564a; }
+.ball-B { --ball: #3e8fe0; }
+.ball-Y { --ball: #f4c430; }
+.ball-G { --ball: #4fb64a; }
+.cargo-side { display: grid; gap: 10px; }
+.cargo-side p { margin: 0; }
+.cargo-order, .cargo-progress { display: grid; gap: 2px; border: 2px solid #f1e0c0; border-radius: 14px; background: #fff; padding: 6px 10px; }
+.cargo-order small, .cargo-progress small, .cargo-next small { color: var(--ink-soft); font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.cargo-order b, .cargo-progress b { font: 800 clamp(1rem, 4.6vw, 1.25rem)/1.1 var(--font-title); white-space: nowrap; }
+.cargo-order span { font-size: .8rem; font-weight: 700; }
+.cargo-progress b { color: var(--green-dark); }
+.cargo-meter .meter-fill { background: linear-gradient(90deg, #8ae063, var(--green)); transition: width .3s; }
+.cargo-next { display: grid; gap: 4px; }
+.cargo-next span { display: flex; width: 34px; flex-direction: column-reverse; gap: 2px; }
+.cargo-next .cargo-ball { width: 30px; height: 30px; }
+.cargo-side .btn { min-height: 48px; }
+.cargo-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 26px 0 6px; }
+.paw-key--game { width: 64px; height: 52px; }
+.paw-key--game .paw-pad svg { width: 28px; height: 28px; stroke-width: 3; }
+.paw-key--game:disabled { opacity: .45; cursor: default; }
+.cargo-card .answer-form--keypad { margin-top: 4px; }
