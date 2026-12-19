@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.23.0 — 19 décembre 2026
+
+- Salle de classe : l'épreuve des tables se joue avec un clavier de pattes de chat dans le jeu, au lieu du clavier du téléphone qui cachait un tiers de l'écran. Deux rangées de chiffres, puis retour arrière, effacer et une patte verte avec une coche pour valider. Les chiffres et Entrée du clavier restent utilisables sur ordinateur.
+- Bonne réponse : bandeau « Bravo ! » avec étoiles, patte verte qui brille et Miaouline qui félicite. Mauvaise réponse : bandeau « Presque ! » avec la bonne réponse, pattes qui rebondissent et Miaouline qui encourage, sans rouge.
+
 ## 0.22.0 — 19 décembre 2026
 
 - Notifications en haut de l'écran : achat réussi ou refusé, trésor trouvé, quête accomplie, table gagnée, niveau supérieur, mosaïque terminée, nouvelle mosaïque ouverte. Elles remplacent les petits messages posés sur la mosaïque.

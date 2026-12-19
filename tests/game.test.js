@@ -374,10 +374,17 @@ test("the classroom test answers with the paw keypad, without the device keyboar
   assert.match(keypad, /inputmode="none" readonly/);
   assert.doesNotMatch(keypad, /autofocus/, "focusing the field would open the device keyboard");
   assert.equal((keypad.match(/data-keypad-key=/g) || []).length, 12);
-  assert.match(keypad, /type="submit" disabled>Répondre/, "an empty answer cannot be sent");
+  assert.match(keypad, /type="submit" disabled aria-label="Répondre">/, "an empty answer cannot be sent");
+  assert.equal((keypad.match(/class="paw-toes"/g) || []).length, 13, "every key and the answer button are paws");
   assert.match(gameViews.common.renderAnswerForm(question, "Vérifier"), /type="number" inputmode="numeric"/, "other challenges keep the usual field");
   const quests = fs.readFileSync(path.join(__dirname, "..", "src", "views", "quests.js"), "utf8");
-  assert.match(quests, /renderAnswerForm\(question, "Répondre", \{ keypad: ctx\.state\.area === "village" \}\)/);
+  assert.match(quests, /const keypad = ctx\.state\.area === "village";/, "the keypad is only tried in the classroom");
+  const bravo = gameViews.common.renderAnswerForm(question, "Valider", { keypad: true, feedback: { correct: true, left: 2, right: 9, answer: 18 } });
+  assert.match(bravo, /Bravo !<\/strong><small>2 × 9 = 18/);
+  assert.match(bravo, /answer-form--keypad is-cheering/);
+  const almost = gameViews.common.renderAnswerForm(question, "Valider", { keypad: true, feedback: { correct: false, left: 2, right: 9, answer: 18 } });
+  assert.match(almost, /Presque !/);
+  assert.match(almost, /answer-form--keypad is-oops/);
 });
 
 test("the village shows its tabs, places and claimable reward badges", function () {

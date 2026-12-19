@@ -5,8 +5,8 @@
   const common = views.common;
   const escapeHtml = common.escapeHtml;
 
-  function renderTeacher(ctx, message) {
-    return `<section class="classroom-teacher" aria-label="${escapeHtml(ctx.classroom.teacher)} parle">
+  function renderTeacher(ctx, message, mood) {
+    return `<section class="classroom-teacher${mood ? " classroom-teacher--" + mood : ""}" aria-label="${escapeHtml(ctx.classroom.teacher)} parle">
       <img src="${escapeHtml(ctx.classroom.portrait)}" alt="">
       <div><strong>${escapeHtml(ctx.classroom.teacher)}</strong><p>${escapeHtml(message)}</p></div>
     </section>`;
@@ -290,9 +290,17 @@
         "Les moustaches en avant ! Tu es à deux doigts de la bonne réponse.",
         "Concentre-toi sur la table, pas sur mon chapeau qui bouge tout seul."
       ];
-      const teacherLine = teacherLines[(challenge.index + challenge.correctCount) % teacherLines.length];
-      const body = `${renderTeacher(ctx, teacherLine)}
-        <p class="test-progress">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${common.renderAnswerForm(question, "Répondre", { keypad: ctx.state.area === "village" })}`;
+      // Right after an answer, Miaouline reacts to it instead of her usual advice.
+      const cheers = ["Magnifique ! Tu l'as au bout des moustaches.", "Exactement ! Même mon chapeau applaudit."];
+      const comforts = ["Ce n'est rien : on apprend aussi en se trompant. La suivante est pour toi !", "Respire et compte tranquillement : tu vas y arriver."];
+      const feedback = ctx.keypadFeedback;
+      const seed = challenge.index + challenge.correctCount;
+      const teacherLine = feedback
+        ? (feedback.correct ? cheers : comforts)[seed % 2]
+        : teacherLines[seed % teacherLines.length];
+      const keypad = ctx.state.area === "village";
+      const body = `${renderTeacher(ctx, teacherLine, feedback ? (feedback.correct ? "cheer" : "comfort") : "")}
+        <p class="test-progress">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${common.renderAnswerForm(question, keypad ? "Valider" : "Répondre", { keypad: keypad, feedback: keypad ? feedback : null })}`;
       const description = mastered
         ? "Entraînement : aucune récompense supplémentaire. Essaie d'obtenir au moins 4 bonnes réponses sur 5."
         : "Atteins 4 bonnes réponses sur 5 pour décrocher un badge et des pièces.";

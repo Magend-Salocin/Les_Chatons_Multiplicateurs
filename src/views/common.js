@@ -125,24 +125,45 @@
       </div>`;
   }
 
-  // Paw keys, in phone order; the last row erases or clears.
-  const KEYPAD_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "back"];
-  const KEYPAD_LABELS = { clear: "Tout effacer", back: "Effacer le dernier chiffre" };
+  // Paw keypad: two rows of five digits, then erase, clear and the green check paw that sends the answer.
+  const KEYPAD_DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+  const PAW_TOES = '<span class="paw-toes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  const PAW_ICONS = {
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 11.5 9 16M4.5 11.5H14a5 5 0 0 1 0 10h-3"/></svg>',
+    clear: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  };
+
+  function renderPawKey(key, content, label) {
+    return `<button class="paw-key${label ? " paw-key--tool" : ""}" type="button" data-keypad-key="${key}"${label ? ` aria-label="${label}"` : ""}>${PAW_TOES}<span class="paw-pad">${content}</span></button>`;
+  }
+
+  // The previous answer, shown once over the next question: a cheer or a gentle "almost".
+  function renderKeypadFeedback(feedback) {
+    const solved = feedback.left + " × " + feedback.right + " = " + feedback.answer;
+    return feedback.correct
+      ? `<p class="keypad-feedback keypad-feedback--bravo" role="status"><span class="keypad-feedback-paw" aria-hidden="true">🐾</span><strong>Bravo !</strong><small>${solved}</small><i class="keypad-stars" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i></p>`
+      : `<p class="keypad-feedback keypad-feedback--almost" role="status"><strong>Presque !</strong><small>${solved}. Essaie la suivante, {petit patounet|petite patounette} !</small></p>`;
+  }
 
   // options.keypad: answer with the in-game paw keypad instead of the device keyboard, which hides a third of a phone screen.
+  // options.feedback: { correct, left, right, answer } of the previous question, to cheer or encourage once.
   function renderAnswerForm(question, actionLabel, options) {
     const equation = `<div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p></div>`;
     if (options && options.keypad) {
-      return `${equation}
-      <form class="answer-form answer-form--keypad" data-answer-form data-keypad-form>
+      const feedback = options.feedback;
+      const mood = feedback ? (feedback.correct ? " is-cheering" : " is-oops") : "";
+      // The feedback floats over the top of the card, so the screen does not grow.
+      return `<div class="math-card math-card--keypad">${feedback ? renderKeypadFeedback(feedback) : ""}<p class="math-equation">${question.left} × ${question.right} = ?</p></div>
+      <form class="answer-form answer-form--keypad${mood}" data-answer-form data-keypad-form>
         <label class="sr-only" for="math-answer">Ta réponse</label>
         <input class="input answer-input" id="math-answer" name="answer" type="text" inputmode="none" readonly autocomplete="off" placeholder="?">
-        <div class="paw-keypad" role="group" aria-label="Pavé de chiffres">${KEYPAD_KEYS.map(function (key) {
-          const label = KEYPAD_LABELS[key];
-          const text = key === "clear" ? "C" : key === "back" ? "⌫" : key;
-          return `<button class="paw-key${label ? " paw-key--tool" : ""}" type="button" data-keypad-key="${key}"${label ? ` aria-label="${label}"` : ""}><span>${text}</span></button>`;
-        }).join("")}</div>
-        <button class="btn btn-orange" type="submit" disabled>${actionLabel}</button>
+        <div class="paw-keypad" role="group" aria-label="Pavé de chiffres">
+          ${KEYPAD_DIGITS.map(function (digit) { return renderPawKey(digit, digit); }).join("")}
+          ${renderPawKey("back", PAW_ICONS.back, "Effacer le dernier chiffre")}
+          ${renderPawKey("clear", PAW_ICONS.clear, "Tout effacer")}
+          <button class="paw-key paw-key--submit" type="submit" disabled aria-label="${actionLabel}">${PAW_TOES}<span class="paw-pad">${PAW_ICONS.check}</span></button>
+        </div>
       </form>`;
     }
     return `${equation}

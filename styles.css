@@ -1100,26 +1100,88 @@ p { margin: 0; }
 }
 .answer-input { min-height: 58px; font: 800 1.6rem/1 var(--font-title); text-align: center; }
 .answer-form .btn { min-height: 54px; font-size: 1.25rem; }
-/* In-game keypad: each key is a paw, a big pad with three toe beans above it. */
-.answer-form--keypad { gap: 10px; }
-.answer-form--keypad .answer-input { caret-color: transparent; cursor: default; }
-.paw-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; padding-top: 8px; }
+/* In-game keypad: each key is a cat paw print, a domed cream pad with four salmon toe beans, on a parchment board. */
+.answer-form--keypad { gap: 8px; }
+.answer-form--keypad .answer-input { min-height: 48px; caret-color: transparent; cursor: default; transition: border-color .2s, box-shadow .2s; }
+.paw-keypad {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 2px; border: 3px solid #d9a865; border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0%, #fff6e2, #f4deb4); padding: 24px 6px 10px; box-shadow: inset 0 2px 6px rgba(168,105,47,.18);
+}
 .paw-key {
-  position: relative; min-height: 50px; border: 3px solid #e8a9a0; border-radius: 48% 48% 42% 42% / 44% 44% 56% 56%;
-  background: radial-gradient(ellipse at 50% 35%, #fff 0 30%, #ffe3dc 100%); padding: 0; color: var(--ink);
-  font: 800 1.6rem/1 var(--font-title); box-shadow: 0 3px 0 #d98f84; cursor: pointer; touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  position: relative; justify-self: center; width: 50px; height: 44px; border: 0; background: none; padding: 0;
+  color: #4a2e1b; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .08s;
 }
-.paw-key::before {
-  content: ""; position: absolute; left: 50%; top: -11px; width: 46px; height: 12px; transform: translateX(-50%); pointer-events: none;
-  background:
-    radial-gradient(ellipse 6px 5px at 8px 8px, #f2a69b 98%, transparent) no-repeat,
-    radial-gradient(ellipse 6px 5px at 23px 5px, #f2a69b 98%, transparent) no-repeat,
-    radial-gradient(ellipse 6px 5px at 38px 8px, #f2a69b 98%, transparent) no-repeat;
+.paw-key:active { transform: translateY(2px) scale(.94); }
+.paw-toes { position: absolute; left: 50%; top: -17px; width: 96%; height: 22px; transform: translateX(-50%); pointer-events: none; }
+.paw-toes i {
+  position: absolute; top: 8px; width: 28%; aspect-ratio: 14 / 16; border: 2px solid #a8692f; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(ellipse 48% 44% at 50% 52%, #f59c8f 92%, #fdf0d8); box-shadow: 0 2px 0 #a8692f;
 }
-.paw-key:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 #d98f84; }
-.paw-key--tool { border-color: var(--card-line); background: var(--cream); box-shadow: 0 3px 0 var(--card-shadow); font-size: 1.3rem; }
-.paw-key--tool::before { display: none; }
+.paw-toes i:nth-child(1) { left: 0; rotate: -18deg; }
+.paw-toes i:nth-child(2) { left: 23%; top: 0; rotate: -6deg; }
+.paw-toes i:nth-child(3) { right: 23%; top: 0; rotate: 6deg; }
+.paw-toes i:nth-child(4) { right: 0; rotate: 18deg; }
+.paw-pad {
+  position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; gap: 6px;
+  border: 2.5px solid #a8692f; border-radius: 48% 48% 44% 44% / 56% 56% 44% 44%;
+  background: radial-gradient(ellipse 70% 60% at 50% 32%, #fffbf2, #f8e6c4 65%, #edcc98);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 rgba(168,105,47,.22), 0 3px 0 #a8692f, 0 5px 7px rgba(74,46,27,.22);
+  font: 800 1.5rem/1 var(--font-title);
+}
+.paw-pad svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.paw-key--tool .paw-pad { color: #7a4a24; }
+
+/* The answer paw: same size, green, with a white check, at the end of the last row. */
+.paw-key--submit { grid-column: 5; color: #fff; }
+.paw-key--submit .paw-toes i { border-color: #2f6d18; background: radial-gradient(ellipse 48% 44% at 50% 52%, #7fd257 92%, #c8f0a6); box-shadow: 0 2px 0 #2f6d18; }
+.paw-key--submit .paw-pad {
+  border-color: #2f6d18; background: radial-gradient(ellipse 70% 60% at 50% 30%, #b5ef8a, #6cc64a 65%, #3f9524);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(30,80,10,.25), 0 3px 0 #2f6d18, 0 5px 7px rgba(74,46,27,.25);
+}
+.paw-key--submit .paw-pad svg { width: 26px; height: 26px; stroke-width: 3.6; }
+.paw-key--submit:disabled { cursor: default; filter: saturate(.3) brightness(1.08); opacity: .75; }
+.paw-key--submit:not(:disabled) { animation: paw-ready .35s ease-out; }
+@keyframes paw-ready { 50% { transform: scale(1.06); } }
+
+/* Feedback of the previous answer: it floats over the top of the card, then fades. */
+.math-card--keypad { position: relative; }
+.keypad-feedback {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(100% - 6px); display: flex; width: max-content; max-width: 100%; align-items: center;
+  flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin: 0; border: 3px solid; border-radius: 18px; padding: 6px 14px;
+  transform: translateX(-50%); pointer-events: none; animation: feedback-life 2.4s ease-out forwards;
+}
+.keypad-feedback strong { font: 800 1.35rem/1 var(--font-title); }
+.keypad-feedback small { font-weight: 800; }
+.keypad-feedback--bravo { border-color: #6cc64a; background: linear-gradient(#f2ffe6, #cdf3aa); color: #2f6d18; box-shadow: 0 3px 0 #4f9f30; }
+.keypad-feedback--almost { border-color: #f1b36f; background: #fff3e2; color: #8a4f1c; box-shadow: 0 3px 0 #e39a4f; animation-duration: 3.2s; }
+.keypad-feedback-paw { font-size: 1.3rem; }
+.keypad-stars b { position: absolute; color: #ffd84d; font-size: 1rem; text-shadow: 0 0 6px #fff; animation: star-twinkle .9s ease-out 2; }
+.keypad-stars b:nth-child(1) { left: -10px; top: -8px; }
+.keypad-stars b:nth-child(2) { right: -8px; top: -10px; animation-delay: .15s; }
+.keypad-stars b:nth-child(3) { left: 12%; bottom: -12px; animation-delay: .3s; }
+.keypad-stars b:nth-child(4) { right: 14%; bottom: -12px; animation-delay: .45s; }
+@keyframes feedback-life { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 20%, 80% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -6px) scale(1); } }
+@keyframes star-twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } }
+
+/* Right answer: the answer paw glows green and the field shines. Wrong answer: the paws bounce, the field turns soft orange. */
+.is-cheering .paw-key--submit { animation: paw-cheer 1.6s ease-out; }
+.is-cheering .paw-key--submit::after { content: "✦ ✦"; position: absolute; inset: -16px -14px auto; color: #ffd84d; font-size: 1rem; letter-spacing: 44px; text-align: center; text-shadow: 0 0 6px #fff; animation: star-twinkle .8s ease-out 2; pointer-events: none; }
+.is-cheering .answer-input { animation: field-cheer 1.2s ease-out; }
+@keyframes paw-cheer {
+  0%, 65% { filter: saturate(1.3) brightness(1.1) drop-shadow(0 0 6px #8be05a) drop-shadow(0 0 14px #c6f7a0); opacity: 1; }
+  15% { transform: scale(1.12); } 35% { transform: scale(1.02); } 50% { transform: scale(1.08); }
+}
+@keyframes field-cheer { 0%, 50% { border-color: #6cc64a; box-shadow: 0 0 0 4px rgba(108,198,74,.25); } }
+.is-oops .paw-keypad > .paw-key:not(.paw-key--submit) { animation: paw-bounce .5s ease-out; }
+.is-oops .paw-keypad > .paw-key:nth-child(even) { animation-delay: .06s; }
+.is-oops .answer-input { border-color: #f1b36f; box-shadow: 0 0 0 4px rgba(241,179,111,.25); }
+@keyframes paw-bounce { 35% { transform: translateY(-5px); } 70% { transform: translateY(1px); } }
+
+/* Miaouline reacts to the answer. */
+.classroom-teacher--cheer img { animation: teacher-hop .6s ease-out 2; }
+.classroom-teacher--comfort img { animation: teacher-nod 1s ease-in-out; }
+@keyframes teacher-hop { 40% { transform: translateY(-8px) rotate(-4deg); } }
+@keyframes teacher-nod { 30% { transform: rotate(-6deg); } 65% { transform: rotate(5deg); } }
 .countdown { display: flex; align-items: center; gap: 9px; margin: 8px 0; }
 .countdown strong { min-width: 42px; text-align: right; }
 .meter { flex: 1; height: 12px; overflow: hidden; border: 2px solid #d8c19a; border-radius: 99px; background: #efe5d3; }
@@ -1506,6 +1568,7 @@ button.mosaic-slot { cursor: pointer; }
 @keyframes badge-call { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.25); } 80% { transform: scale(.95); } 90% { transform: scale(1.1); } }
 
 @media (prefers-reduced-motion: reduce) {
+  .keypad-feedback { animation: none !important; }
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 

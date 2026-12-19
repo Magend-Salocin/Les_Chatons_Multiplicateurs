@@ -39,6 +39,8 @@
   let selectedItemId = null;
   let selectedShopItemId = null;
   let shopCooldown = false;
+  // Result of the last classroom answer, shown once by the paw keypad.
+  let keypadFeedback = null;
   // Mosaic in progress at the Atelier: not saved, leaving the workshop drops it.
   let mosaic = null;
   let mosaicTimer = null;
@@ -466,6 +468,7 @@
       selectedItemId: selectedItemId,
       selectedShopItemId: selectedShopItemId,
       shopCooldown: shopCooldown,
+      keypadFeedback: keypadFeedback,
       profiles: setup.view === "setup" ? loadProfiles() : [],
       knockoutNotice: knockoutNotice,
       dungeonResting: state && setup.view !== "setup" ? dungeonResting() : false,
@@ -511,6 +514,7 @@
   function render() {
     if (state) refreshDailyQuests();
     app.innerHTML = agreeWithPlayer(views.game(createViewContext()));
+    keypadFeedback = null;
     if (window.GameSound) window.GameSound.play(currentMusicTrack());
     if (state && state.combatAnimation) {
       state.combatAnimation = null;
@@ -742,7 +746,9 @@
     } else if (challenge.kind === "errand") {
       answerErrand(challenge, value);
     } else if (challenge.kind === "quest-test") {
-      if (value === challenge.questions[challenge.index].answer) challenge.correctCount += 1;
+      const asked = challenge.questions[challenge.index];
+      if (value === asked.answer) challenge.correctCount += 1;
+      keypadFeedback = { correct: value === asked.answer, left: asked.left, right: asked.right, answer: asked.answer };
       challenge.index += 1;
       if (challenge.index < challenge.questions.length) {
         logMessage("Épreuve de la table de " + challenge.table + " : question " + challenge.index + " sur 5.");
