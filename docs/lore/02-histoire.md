@@ -2,7 +2,7 @@
 
 Source : [b_chronologie.md](b_chronologie.md) et [b_ty.md](b_ty.md).
 
-## Règle de base
+## Règle de base 
 
 Les multiplications existaient avant les Pelotes Étoilées. Elles font partie du savoir-faire et de la vie quotidienne : construire, fabriquer, réparer, cuisiner, soigner, explorer. Les Pelotes apportent une énergie, le savoir permet de bien l'utiliser.
 
