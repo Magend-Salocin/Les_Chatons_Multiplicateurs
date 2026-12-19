@@ -57,6 +57,25 @@
 
   const GENDERS = ["chaton", "chatonne"];
 
+  // Saves before 0.16.0 stored badge names instead of ids.
+  const LEGACY_BADGE_IDS = { "Apprenti Chat": "table-2", "Griffe Affûtée": "table-3", "Esprit Vif": "table-4", "Maître des Tables": "table-10" };
+
+  function tableBadgeId(table) {
+    return "table-" + table;
+  }
+
+  function badgeName(badgeId, badges) {
+    if (badges[badgeId]) return badges[badgeId].name;
+    const table = /^table-(\d+)$/.exec(badgeId);
+    return table ? "Table de " + table[1] + " maîtrisée" : badgeId;
+  }
+
+  function badgeIdFromSave(entry) {
+    if (LEGACY_BADGE_IDS[entry]) return LEGACY_BADGE_IDS[entry];
+    const table = /^Table de (\d+) maîtrisée$/.exec(entry);
+    return table ? tableBadgeId(Number(table[1])) : entry;
+  }
+
   function normalizeGender(gender) {
     return GENDERS.indexOf(gender) === -1 ? "chaton" : gender;
   }
@@ -333,6 +352,7 @@
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
     normalized.gender = normalizeGender(normalized.gender);
+    normalized.badges = normalized.badges.map(badgeIdFromSave).filter(function (id, index, list) { return list.indexOf(id) === index; });
     if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;
     if (!normalized.completedDungeons || typeof normalized.completedDungeons !== "object") {
       // Before the port, every completed dungeon was the Arbre à Chat.
@@ -404,6 +424,8 @@
     rollAttack: rollAttack,
     rollEnemyAttack: rollEnemyAttack,
     agree: agree,
+    tableBadgeId: tableBadgeId,
+    badgeName: badgeName,
     createPlayer: createPlayer,
     createProfile: createProfile,
     nextTable: nextTable,

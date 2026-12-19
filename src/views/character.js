@@ -112,7 +112,7 @@
         ${detail}
         <h2 class="section-title">Badges</h2>
         <div class="chip-row">${player.badges.length
-          ? player.badges.map(function (name) { return `<span class="badge-chip">🏅 ${escapeHtml(name)}</span>`; }).join("")
+          ? player.badges.map(function (badgeId) { return `<span class="badge-chip">🏅 ${escapeHtml(ctx.rules.badgeName(badgeId, ctx.badges))}</span>`; }).join("")
           : '<span class="hint">Aucun badge pour le moment. Réussis une épreuve de table au Trésor Royal.</span>'}</div>
       </div>
     </section>`;

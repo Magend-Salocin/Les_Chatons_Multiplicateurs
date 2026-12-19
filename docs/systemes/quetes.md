@@ -58,10 +58,22 @@ Les quêtes marquées « port » ne sont tirées qu'une fois le Port des Moustac
 
 | Table | Badge | Effet |
 |---|---|---|
-| 2 | Apprenti Chat | +5 PV maximum |
+| 2 | Apprenti Chat (Apprentie Chatte) | +5 PV maximum |
 | 3 | Griffe Affûtée | +1 au dé de critique |
 | 4 | Esprit Vif | Relancer un dé d'attaque une fois par exploration du donjon |
-| 10 | Maître des Tables | -10 % sur le prix affiché en boutique, arrondi à l'entier inférieur (pas sur le supplément de marchandage) |
+| 10 | Maître des Tables (Maîtresse des Tables) | -10 % sur le prix affiché en boutique, arrondi à l'entier inférieur (pas sur le supplément de marchandage) |
+
+Les autres tables donnent le badge « Table de n maîtrisée », sans effet.
+
+**Badges d'histoire.** Sans effet de jeu, gagnés en réclamant certaines quêtes d'histoire.
+
+| Quête | Badge |
+|---|---|
+| Petit champion des tables | Petit champion (Petite championne) |
+| Sauveur du village | Sauveur du village (Sauveuse du village) |
+| Gardien de l'Arbre à Chat | Gardien de l'Arbre à Chat (Gardienne de l'Arbre à Chat) |
+
+Les badges sont enregistrés par identifiant (`table-2`, `champion`…) et affichés accordés au chaton ou à la chatonne. Les noms enregistrés par les sauvegardes d'avant la version 0.16.0 sont convertis au chargement.
 
 La progression est propre à chaque profil de chaton et conservée dans sa sauvegarde.
 

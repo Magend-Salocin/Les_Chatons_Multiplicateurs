@@ -187,7 +187,7 @@
       title: "Quête terminée !",
       icon: reward.icon,
       amount: reward.reward,
-      text: reward.name,
+      text: reward.badgeName ? reward.name + " · Badge « " + reward.badgeName + " »" : reward.name,
       buttonLabel: "Super !",
       action: "close-quest-reward"
     });

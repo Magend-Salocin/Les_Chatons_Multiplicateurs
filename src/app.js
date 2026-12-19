@@ -111,8 +111,9 @@
     player.activeQuests = player.activeQuests.filter(function (entry) { return entry.id !== questId; });
     if (quest.type === "daily") player.dailyQuests.claimed.push(questId);
     else player.completedQuests.push(questId);
-    questReward = { name: quest.name, icon: quest.icon, reward: quest.reward };
-    logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces.");
+    const badgeName = quest.badge ? awardBadge(player, quest.badge) : null;
+    questReward = { name: quest.name, icon: quest.icon, reward: quest.reward, badgeName: badgeName };
+    logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces" + (badgeName ? " et le badge « " + badgeName + " »" : "") + ".");
     announce("Récompense récupérée : " + quest.reward + " pièces !");
     render();
   }
@@ -356,20 +357,30 @@
   }
 
   function hasBadge(player, table) {
-    return player.badges.indexOf(badges[table] && badges[table].name) !== -1;
+    return player.badges.indexOf(rules.tableBadgeId(table)) !== -1;
   }
 
   function playerCritBonus(player) {
     return (isEquipped(player, "collar") ? 1 : 0) +
-      player.badges.reduce(function (total, badgeName) {
-        const badge = Object.keys(badges).map(Number).map(function (table) { return badges[table]; })
-          .find(function (entry) { return entry.name === badgeName; });
-        return total + (badge ? badge.crit || 0 : 0);
+      player.badges.reduce(function (total, badgeId) {
+        return total + (badges[badgeId] && badges[badgeId].crit || 0);
       }, 0);
   }
 
   function playerDiscount(player) {
-    return player.badges.some(function (name) { return name === badges[10].name; }) ? 0.1 : 0;
+    return hasBadge(player, 10) ? 0.1 : 0;
+  }
+
+  // Returns the badge name when it is new, null when the kitten already has it.
+  function awardBadge(player, badgeId) {
+    if (player.badges.indexOf(badgeId) !== -1) return null;
+    player.badges.push(badgeId);
+    const badge = badges[badgeId];
+    if (badge && badge.maxHp) {
+      player.maxHp += badge.maxHp;
+      player.hp = Math.min(player.maxHp, player.hp + badge.maxHp);
+    }
+    return rules.badgeName(badgeId, badges);
   }
 
   function createViewContext() {
@@ -716,15 +727,8 @@
     gainXp(player, 20);
     const reward = challenge.table <= 3 ? 20 : challenge.table <= 6 ? 50 : challenge.table <= 8 ? 80 : 100;
     player.gold += reward;
-    const badge = badges[challenge.table] || { name: "Table de " + challenge.table + " maîtrisée" };
-    if (player.badges.indexOf(badge.name) === -1) {
-      player.badges.push(badge.name);
-      if (badge.maxHp) {
-        player.maxHp += badge.maxHp;
-        player.hp = Math.min(player.maxHp, player.hp + badge.maxHp);
-      }
-    }
-    logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badge ? " et badge « " + badge.name + " »" : "") + ".");
+    const badgeName = awardBadge(player, rules.tableBadgeId(challenge.table));
+    logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badgeName ? " et badge « " + badgeName + " »" : "") + ".");
     announce("Épreuve réussie ! Tu gagnes " + reward + " pièces.");
     progressQuests(player, "pass-table-test");
   }

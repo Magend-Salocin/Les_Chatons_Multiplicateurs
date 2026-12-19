@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.16.0 — 19 décembre 2026
+
+- Badges accordés : une chatonne gagne « Apprentie Chatte » et « Maîtresse des Tables ».
+- Badges d'histoire : « Petit champion » (« Petite championne »), « Sauveur du village » (« Sauveuse du village ») et « Gardien de l'Arbre à Chat » (« Gardienne ») se gagnent en réclamant ces quêtes. L'écran de récompense les annonce.
+- Les badges sont enregistrés par identifiant. Les sauvegardes existantes sont converties au chargement, sans perte.
+
 ## 0.15.0 — 18 décembre 2026
 
 - Port des Moustaches : il ouvre quand la table de 5 est réussie. Matelot Bigorneau l'annonce dans « L'appel de la mer ».

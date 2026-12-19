@@ -167,7 +167,7 @@ test("a former multiplayer save becomes one village profile per kitten", functio
     assert.deepEqual(profile.player.activeQuests, []);
   });
   assert.equal(profiles[0].player.gold, 70);
-  assert.deepEqual(profiles[1].player.badges, ["Apprenti Chat"]);
+  assert.deepEqual(profiles[1].player.badges, ["table-2"], "badge names from older saves become ids");
   assert.equal(legacy.players[0].roomId, 2);
 });
 
@@ -211,6 +211,20 @@ test("every agreement mark in the game data has a masculine and a feminine form"
     });
     assert.doesNotMatch(rules.agree(text, "chatonne"), /[{}|]/, text);
   });
+});
+
+test("badges are saved by id, named for a chaton or a chatonne, and older names are converted", function () {
+  assert.equal(rules.agree(rules.badgeName("table-2", data.badges), "chatonne"), "Apprentie Chatte");
+  assert.equal(rules.agree(rules.badgeName("table-10", data.badges), "chatonne"), "Maîtresse des Tables");
+  assert.equal(rules.badgeName("table-7", data.badges), "Table de 7 maîtrisée");
+  assert.equal(rules.agree(rules.badgeName("guardian", data.badges), "chaton"), "Gardien de l'Arbre à Chat");
+  const saved = rules.createProfile("profile-a", data.characters[0]);
+  saved.player.badges = ["Apprenti Chat", "Table de 7 maîtrisée", "Maître des Tables", "table-2", "savior"];
+  assert.deepEqual(rules.normalizeSavedGame(saved, data.characters).player.badges, ["table-2", "table-7", "table-10", "savior"]);
+  data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
+    assert.ok(data.badges[quest.badge], quest.id);
+  });
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -386,6 +400,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
       mosaic: liveMosaic,
       mosaicRules: mosaic,
       rules: rules,
+      badges: data.badges,
       mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },

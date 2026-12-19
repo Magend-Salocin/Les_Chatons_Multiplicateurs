@@ -118,9 +118,9 @@
   const quests = [
     { id: "find-yarn", type: "story", chapter: 1, name: "La pelote porte-bonheur", description: "Trouve la pelote cachée dans le Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 20 },
     { id: "garden-croquettes", type: "story", chapter: 2, name: "Les croquettes du jardin", description: "Chasse la Pie chapardeuse du Jardin des Croquettes.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 25 },
-    { id: "master-table", type: "story", chapter: 3, name: "{Petit champion|Petite championne} des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30 },
-    { id: "mouse-king", type: "story", chapter: 4, name: "{Sauveur|Sauveuse} du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50 },
-    { id: "tree-guardian", type: "story", chapter: 5, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60 },
+    { id: "master-table", type: "story", chapter: 3, name: "{Petit champion|Petite championne} des tables", description: "Réussis une nouvelle épreuve de table au Trésor Royal ou en classe.", icon: "✖️", trigger: "pass-table-test", target: 1, reward: 30, badge: "champion" },
+    { id: "mouse-king", type: "story", chapter: 4, name: "{Sauveur|Sauveuse} du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50, badge: "savior" },
+    { id: "tree-guardian", type: "story", chapter: 5, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60, badge: "guardian" },
     { id: "port-pearl", type: "story", villageId: "port", chapter: 1, name: "Une perle pour Bernique", description: "Trouve la perle nacrée de la Grotte aux Perles, dans l'épave.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 25 },
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
@@ -286,11 +286,17 @@
     captain: { name: "Capitaine Pince-d'Or", hp: 180, attackDice: 4, attackBonus: 7, reward: 100, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", boss: true }
   };
 
+  // Badges are saved by id. Table badges ("table-n") without an entry are named "Table de n maîtrisée".
+  // Story badges are given by the quest that names them in its badge field.
   const badges = {
-    2: { name: "Apprenti Chat", maxHp: 5 },
-    3: { name: "Griffe Affûtée", crit: 1 },
-    4: { name: "Esprit Vif", reroll: true },
-    10: { name: "Maître des Tables", discount: 0.1 }
+    "table-2": { name: "{Apprenti Chat|Apprentie Chatte}", maxHp: 5 },
+    "table-3": { name: "Griffe Affûtée", crit: 1 },
+    "table-4": { name: "Esprit Vif", reroll: true },
+    "table-10": { name: "{Maître|Maîtresse} des Tables", discount: 0.1 },
+    champion: { name: "{Petit champion|Petite championne}" },
+    mechanic: { name: "{Petit mécanicien|Petite mécanicienne}" },
+    savior: { name: "{Sauveur|Sauveuse} du village" },
+    guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" }
   };
 
   root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges };
