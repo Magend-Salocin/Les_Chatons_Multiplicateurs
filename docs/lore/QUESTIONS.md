@@ -75,5 +75,5 @@ Arc 2 et Épave :
 
 Nouveaux systèmes :
 
-- Carnet du héros (cinq sections, rempli automatiquement).
+- Fait en 0.20.0 : Carnet du héros (cinq sections, rempli automatiquement) et récompenses narratives des tables.
 - Récompenses narratives des tables.

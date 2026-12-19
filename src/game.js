@@ -156,6 +156,27 @@
     return false;
   }
 
+  // A Carnet entry shows once its condition is met; "met" needs a heard conversation where that villager speaks.
+  function notebookEntryReached(when, player, conversations) {
+    if (when.quest) return player.completedQuests.indexOf(when.quest) !== -1;
+    if (when.met) {
+      return conversations.some(function (conversation) {
+        return player.heardConversations.indexOf(conversation.id) !== -1 &&
+          conversation.lines.some(function (line) { return line.speaker === when.met; });
+      });
+    }
+    return unlockReached(when, player);
+  }
+
+  function notebookSections(player, notebook, conversations) {
+    return notebook.map(function (section) {
+      return Object.assign({}, section, {
+        total: section.entries.length,
+        entries: section.entries.filter(function (entry) { return notebookEntryReached(entry.when, player, conversations); })
+      });
+    });
+  }
+
   function villageUnlocked(village, player) {
     return Boolean(village) && (!village.unlock || unlockReached(village.unlock, player));
   }
@@ -424,6 +445,7 @@
   }
 
   const api = {
+    notebookSections: notebookSections,
     rollDie: rollDie,
     createQuestion: createQuestion,
     createTableTest: createTableTest,

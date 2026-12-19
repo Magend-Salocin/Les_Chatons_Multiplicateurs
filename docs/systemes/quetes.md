@@ -51,6 +51,8 @@ Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 
 Les questions sont dans `errand.questions` de chaque quête (`left`, `right` et la phrase de l'habitant). Le déclencheur est `errand-` suivi de l'id de la quête.
 
+**Carnet du héros.** Dans la fiche du chaton, sous la fiche de personnage. Cinq parties repliables : les histoires (un récit par chapitre réclamé), les tables (une page et un conseil de Miaouline par table gagnée), les découvertes (lieux), les personnages (habitants dont on a écouté une conversation, et les boss vaincus) et les Pelotes. Le carnet n'est pas sauvegardé à part : il se calcule à partir de la progression, donc les parties déjà commencées le voient rempli. Les entrées sont dans `notebook` de [src/data.js](../../src/data.js), chacune avec une condition `when` : `{ quest }`, `{ table }`, `{ dungeon }` ou `{ met }`.
+
 **Quêtes du jour.** Chaque jour, trois quêtes sont tirées au hasard parmi la liste ci-dessous. Le tirage dépend du profil et de la date : il ne change pas si on recharge le jeu. Le lendemain, les quêtes du jour non terminées disparaissent ; celles déjà terminées restent à réclamer.
 
 | Quête | Objectif | Récompense |

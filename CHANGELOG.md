@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.20.0 — 19 décembre 2026
+
+- Carnet du héros dans la fiche du chaton : cinq parties qui se remplissent seules (histoires, tables, découvertes, personnages, Pelotes). Les parties déjà commencées le trouvent rempli d'après leur progression.
+- Chaque table gagnée ajoute une page au Carnet (« Le premier cahier des anciens », « Le carnet des navigateurs »…) avec un conseil de Miaouline pour la retenir.
+
 ## 0.19.0 — 19 décembre 2026
 
 - Le donjon du port n'est plus l'Épave du Grand Thon mais la Crique des Moustaches, derrière le port : Grotte aux Perles, vieille cabine de bateau échouée où vit le Crabe pinceur, nid de la Mouette sur la falaise, grotte où Pince-d'Or fait briller son trésor avec la Pelote du phare. L'Épave sera l'arc 3.

@@ -433,6 +433,64 @@
     guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" }
   };
 
-  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges };
+  // Carnet du héros: each entry appears once its condition is met.
+  // when: { quest } claimed, { table } won, { dungeon } completed, { met } a conversation with that speaker heard.
+  const notebook = [
+    { id: "stories", title: "Les histoires", icon: "📖", entries: [
+      { when: { quest: "find-yarn" }, title: "{Un nouveau héros|Une nouvelle héroïne}", text: "J'ai rapporté la pelote porte-bonheur au Tavernier Moustache. Les portes de l'Arbre à Chat se sont ouvertes : mon aventure commence !" },
+      { when: { quest: "first-hideouts" }, title: "Les premières cachettes", text: "Avec la table de 2, j'ai débusqué les souris de leurs premières cachettes." },
+      { when: { quest: "garden-croquettes" }, title: "Les croquettes du jardin", text: "La Pie chapardeuse cachait les croquettes de Mina au Jardin des Croquettes. Elles sont rentrées à la maison." },
+      { when: { quest: "master-table" }, title: "Le secret de la Professeure", text: "J'ai complété le vieux tableau à moitié effacé de Miaouline. Les anciens apprenaient les tables pour tout construire." },
+      { when: { quest: "forgotten-gears" }, title: "Les mécanismes oubliés", text: "Grâce à la table de 4, l'ancienne machine de Brindille tourne de nouveau." },
+      { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "J'ai battu le Roi des Souris. Petit, personne ne le remarquait ; il voulait que tout le monde l'admire. Il a rendu une partie des Pelotes, mais il garde sa couronne." },
+      { when: { quest: "tree-guardian" }, title: "{Gardien|Gardienne} de l'Arbre à Chat", text: "Trois journées dans l'Arbre à Chat : les souris savent maintenant qui veille sur le village." },
+      { when: { quest: "port-pearl" }, title: "Le phare éteint", text: "Au Port des Moustaches, la Pelote du phare a disparu. J'ai rapporté une perle nacrée à Bernique pour sa soupe des marins." },
+      { when: { quest: "port-crab" }, title: "La cabine du mousse", text: "Le Crabe pinceur a quitté la vieille cabine de Matelot Bigorneau. Les anciens marins calculaient leurs provisions pour chaque voyage." },
+      { when: { quest: "port-seagull" }, title: "La voleuse de cuillères", text: "Dans le nid de la Mouette rieuse : des cuillères, des boutons, des bijoux… Bernique a retrouvé ses cuillères." },
+      { when: { quest: "port-captain" }, title: "Le phare rallumé", text: "Pince-d'Or faisait briller son trésor avec la Pelote du phare. Vaincu, il a compris qu'elle était plus utile là-haut. Le phare brille de nouveau !" }
+    ] },
+    { id: "tables", title: "Les tables", icon: "🧮", entries: [
+      { when: { table: 2 }, title: "Table de 2 : le premier cahier des anciens", text: "Un petit cahier où les anciens notaient leurs premiers calculs.", tip: "Multiplier par 2, c'est doubler : 2 × 7, c'est 7 + 7." },
+      { when: { table: 3 }, title: "Table de 3 : les motifs des artisans", text: "Les artisans répétaient leurs motifs par groupes de trois.", tip: "Pour × 3, double puis ajoute encore une fois : 3 × 6 = 12 + 6 = 18." },
+      { when: { table: 4 }, title: "Table de 4 : les plans des premiers mécanismes", text: "Des roues à quatre dents, dessinées avec soin.", tip: "Multiplier par 4, c'est doubler deux fois : 4 × 7 → 14 → 28." },
+      { when: { table: 5 }, title: "Table de 5 : le carnet des navigateurs", text: "Les marins comptaient leurs provisions par paquets de cinq.", tip: "Les résultats de la table de 5 finissent toujours par 0 ou par 5." },
+      { when: { table: 6 }, title: "Table de 6 : les techniques des constructeurs de bateaux", text: "Six planches par rangée, et le bateau tient la mer.", tip: "6 fois, c'est 5 fois plus une fois : 6 × 7 = 35 + 7 = 42." },
+      { when: { table: 7 }, title: "Table de 7 : les secrets des engrenages", text: "Des engrenages qui tournent ensemble, dent après dent.", tip: "Retiens 7 × 8 = 56 : les chiffres 5, 6, 7, 8 se suivent !" },
+      { when: { table: 8 }, title: "Table de 8 : les connaissances des jardiniers anciens", text: "Des rangées de huit plants, bien espacées.", tip: "Multiplier par 8, c'est doubler trois fois : 8 × 6 → 12 → 24 → 48." },
+      { when: { table: 9 }, title: "Table de 9 : les plans des grands bâtisseurs", text: "Les bâtisseurs calculaient chaque pierre de leurs ponts.", tip: "9 fois, c'est 10 fois moins une fois : 9 × 7 = 70 − 7 = 63." },
+      { when: { table: 10 }, title: "Table de 10 : les dernières archives d'Ariane", text: "Quelques lignes de la main d'Ariane, la Grande Tricoteuse.", tip: "Multiplier par 10, c'est ajouter un zéro à droite : 10 × 7 = 70." }
+    ] },
+    { id: "discoveries", title: "Les découvertes", icon: "🗺️", entries: [
+      { when: { quest: "find-yarn" }, title: "L'Arbre à Chat", text: "Un arbre immense plein de salles, de couloirs et de cachettes de souris." },
+      { when: { quest: "garden-croquettes" }, title: "Le Jardin des Croquettes", text: "D'anciennes plantations en rangées bien alignées, au pied de l'arbre." },
+      { when: { quest: "mouse-king" }, title: "Le Trésor Royal", text: "Le trésor du Roi cachait des pages très anciennes du Livre des Multiplications." },
+      { when: { table: 5 }, title: "Le Port des Moustaches", text: "Un grand port de pêcheurs, ses marchands, sa Taverne du Phare et son grand phare." },
+      { when: { dungeon: "crique" }, title: "La Crique des Moustaches", text: "Derrière le port : la Grotte aux Perles, une cabine échouée, la falaise de la Mouette et la grotte de Pince-d'Or." },
+      { when: { quest: "port-captain" }, title: "La lisière de la Forêt Interdite", text: "Depuis le phare rallumé, on aperçoit au loin une forêt sombre. Un jour, peut-être…" },
+      { when: { quest: "port-captain" }, title: "Le Grand Thon", text: "Un navire disparu près des récifs, chargé de pièces mécaniques et de plans d'inventions." }
+    ] },
+    { id: "characters", title: "Les personnages", icon: "🐱", entries: [
+      { when: { met: "Tavernier Moustache" }, title: "Tavernier Moustache", text: "Il tient la taverne du village et connaît toutes les histoires de l'Arbre à Chat." },
+      { when: { met: "Professeure Miaouline" }, title: "Professeure Miaouline", text: "La maîtresse du village. Elle aide à apprendre les tables avec patience." },
+      { when: { met: "Mina la poissonnière" }, title: "Mina la poissonnière", text: "Elle vend du poisson et des potions. La Pie lui volait ses croquettes." },
+      { when: { met: "Brindille la forgeronne" }, title: "Brindille la forgeronne", text: "Elle forge les griffes et les boucliers. Pour elle, il faut toujours réfléchir avant de frapper." },
+      { when: { met: "Milo le tricoteur" }, title: "Milo le tricoteur", text: "Il tricote des pelotes et tient l'Atelier des Mosaïques." },
+      { when: { met: "Mamie Mitaine" }, title: "Mamie Mitaine", text: "La doyenne du village. Elle se souvient du temps où les Pelotes brillaient." },
+      { when: { met: "Biscotte la boulangère" }, title: "Biscotte la boulangère", text: "Elle prépare les petits pains et les croquettes au poisson de tout le village." },
+      { when: { met: "Docteur Ronron" }, title: "Docteur Ronron", text: "L'apothicaire du village, un peu distrait, qui adore les vieilles recettes." },
+      { when: { met: "Madame Page" }, title: "Madame Page", text: "La bibliothécaire. Chaque livre contient un secret ; encore faut-il savoir le lire !" },
+      { when: { met: "Capitaine Barbe-Grise" }, title: "Capitaine Barbe-Grise", text: "Le vieux capitaine du Port des Moustaches. Il connaît tous les navires." },
+      { when: { met: "Bernique la marchande" }, title: "Bernique la marchande", text: "Elle tient le Comptoir du Port et prépare une soupe spéciale pour les marins." },
+      { when: { met: "Matelot Bigorneau" }, title: "Matelot Bigorneau", text: "Un jeune marin qui était mousse autrefois. Il adore les histoires de navires." },
+      { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "Il a volé les Pelotes pour qu'on le remarque enfin. Vaincu, il garde sa couronne et s'est enfui." },
+      { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." }
+    ] },
+    { id: "pelotes", title: "Les Pelotes", icon: "🧶", entries: [
+      { when: { quest: "mouse-king" }, title: "Les Pelotes du village", text: "Une partie des Pelotes Étoilées est rentrée au village. La légende dit que la Grande Tricoteuse les a découvertes et que leur énergie aidait les inventions des anciens." },
+      { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." }
+    ] }
+  ];
+
+  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

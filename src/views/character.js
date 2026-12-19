@@ -49,6 +49,24 @@
     return `<p class="turn-hint">${hint}</p>`;
   }
 
+  function renderNotebook(ctx, player) {
+    const sections = ctx.rules.notebookSections(player, ctx.notebook, ctx.conversations).map(function (section) {
+      const entries = section.entries.length
+        ? `<ul class="notebook-entries">${section.entries.map(function (entry) {
+          return `<li><strong>${escapeHtml(entry.title)}</strong><p>${escapeHtml(entry.text)}</p>${entry.tip ? `<p class="notebook-tip"><span aria-hidden="true">💡</span> Conseil de Miaouline : ${escapeHtml(entry.tip)}</p>` : ""}</li>`;
+        }).join("")}</ul>`
+        : '<p class="hint">Rien pour le moment : continue l\'aventure !</p>';
+      return `<details class="notebook-section">
+        <summary><span aria-hidden="true">${section.icon}</span> ${escapeHtml(section.title)} <small>${section.entries.length} / ${section.total}</small></summary>
+        ${entries}
+      </details>`;
+    }).join("");
+    return `<div class="panel-card notebook" aria-labelledby="notebook-title">
+      <h2 class="section-title" id="notebook-title">Carnet du héros</h2>
+      ${sections}
+    </div>`;
+  }
+
   function renderCat(ctx, player) {
     const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
     const healButtons = renderItemActions(ctx, player);
@@ -74,6 +92,7 @@
         <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
         ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
       </div>
+      ${renderNotebook(ctx, player)}
     </section>`;
   }
 
@@ -139,6 +158,7 @@
     renderItemActions: renderItemActions,
     renderExploreHint: renderExploreHint,
     renderCat: renderCat,
+    renderNotebook: renderNotebook,
     renderBag: renderBag,
     renderJournal: renderJournal,
     logIcon: logIcon

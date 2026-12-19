@@ -385,6 +385,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
     player.activeQuests = activeQuests;
     return gameViews.village({
       conversations: data.conversations,
+      notebook: data.notebook,
       tavernTab: tavernTab || "quests",
       conversationId: conversationId || null,
       state: { area: "village", villageId: village.id, villageLocation: villageLocation || "square", villageShopId: villageShopItemId ? "yarnshop" : village.shopIds[0], player: player, log: [] },
@@ -996,4 +997,29 @@ test("after the lighthouse, the lost ship and the small library open", function 
   });
   const lighthouse = data.conversations.find(function (entry) { return entry.id === "port-lighthouse"; });
   assert.ok(lighthouse.lines.some(function (line) { return /Forêt Interdite/.test(line.text); }));
+});
+
+test("the Carnet du héros fills itself from the progress already saved", function () {
+  const player = rules.createPlayer(data.characters[0], "Plume");
+  const empty = rules.notebookSections(player, data.notebook, data.conversations);
+  assert.deepEqual(empty.map(function (section) { return section.id; }), ["stories", "tables", "discoveries", "characters", "pelotes"]);
+  assert.ok(empty.every(function (section) { return section.entries.length === 0 && section.total > 0; }));
+  player.completedQuests = ["find-yarn", "mouse-king"];
+  player.unlockedTables = [2, 3];
+  player.heardConversations = ["welcome"];
+  const filled = rules.notebookSections(player, data.notebook, data.conversations);
+  const titles = function (id) { return filled.find(function (section) { return section.id === id; }).entries.map(function (entry) { return entry.title; }); };
+  assert.deepEqual(titles("stories"), ["{Un nouveau héros|Une nouvelle héroïne}", "Le Roi des Souris"]);
+  assert.equal(titles("tables").length, 2);
+  assert.ok(titles("characters").includes("Tavernier Moustache"));
+  assert.ok(!titles("characters").includes("Madame Page"));
+  assert.deepEqual(titles("pelotes"), ["Les Pelotes du village"]);
+  const speakers = new Set(data.conversations.flatMap(function (conversation) { return conversation.lines.map(function (line) { return line.speaker; }); }));
+  data.notebook.forEach(function (section) {
+    section.entries.forEach(function (entry) {
+      if (entry.when.met) assert.ok(speakers.has(entry.when.met), entry.when.met + " never speaks");
+      if (entry.when.quest) assert.ok(data.quests.some(function (quest) { return quest.id === entry.when.quest; }), entry.when.quest);
+    });
+  });
+  assert.equal(data.notebook[1].entries.filter(function (entry) { return entry.tip; }).length, 9);
 });

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges, notebook } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const views = window.GameViews;
@@ -405,6 +405,7 @@
       quests: quests,
       enemies: enemies,
       badges: badges,
+      notebook: notebook,
       rules: rules,
       common: views.common,
       combatAnimation: state && state.combatAnimation,
@@ -767,12 +768,19 @@
     player.gold += reward;
     const badgeName = awardBadge(player, rules.tableBadgeId(challenge.table));
     logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badgeName ? " et badge « " + badgeName + " »" : "") + ".");
-    announce("Épreuve réussie ! Tu gagnes " + reward + " pièces.");
+    const page = notebookTablePage(challenge.table);
+    if (page) logMessage("Nouvelle page dans ton Carnet du héros : « " + page.title + " ».");
+    announce("Épreuve réussie ! Tu gagnes " + reward + " pièces" + (page ? " et une nouvelle page pour ton Carnet." : "."));
     progressQuests(player, "pass-table-test");
     progressQuests(player, "pass-table-" + challenge.table);
   }
 
-  function selectQuestTable(table) {
+  function notebookTablePage(table) {
+    const tables = notebook.find(function (section) { return section.id === "tables"; });
+    return tables && tables.entries.find(function (entry) { return entry.when.table === table; });
+  }
+
+    function selectQuestTable(table) {
     if (!state.challenge || !Number.isInteger(table) || table < 1 || table > 10) return;
     if (state.challenge.kind === "classroom-picker" &&
         state.area === "village" && state.villageLocation === "classroom") {

@@ -1431,3 +1431,11 @@ button.mosaic-slot { cursor: pointer; }
 .errand-speech { margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; background: var(--cream); line-height: 1.4; }
 .errand-speech strong { display: block; font-size: .8rem; }
 .errand-retry { margin: 0 0 10px; font-weight: 800; color: #a0522d; }
+
+.notebook { margin-top: 14px; }
+.notebook-section { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
+.notebook-section summary { cursor: pointer; font-weight: 800; list-style-position: inside; }
+.notebook-section summary small { float: right; font-weight: 600; opacity: .7; }
+.notebook-entries { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.notebook-entries p { margin: 2px 0 0; line-height: 1.4; }
+.notebook-tip { padding: 6px 10px; border-radius: 12px; background: var(--cream); }
