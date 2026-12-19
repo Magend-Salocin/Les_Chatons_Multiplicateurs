@@ -77,6 +77,8 @@
   // A story chapter accepted after its objective was reached in the current run is ready at once.
   function storyObjectiveDone(quest, player) {
     if (quest.trigger === "pass-table-test") return player.unlockedTables.length > 0;
+    const table = /^pass-table-(\d+)$/.exec(quest.trigger);
+    if (table) return player.unlockedTables.indexOf(Number(table[1])) !== -1;
     return rooms.some(function (room) {
       const found = room.treasure && room.treasure.trigger === quest.trigger && player.visitedRooms.indexOf(room.id) !== -1;
       const defeated = room.enemy && "defeat-" + room.enemy === quest.trigger &&
@@ -731,6 +733,7 @@
     logMessage("Épreuve réussie : table de " + challenge.table + ", " + challenge.correctCount + "/5, +" + reward + " pièces" + (badgeName ? " et badge « " + badgeName + " »" : "") + ".");
     announce("Épreuve réussie ! Tu gagnes " + reward + " pièces.");
     progressQuests(player, "pass-table-test");
+    progressQuests(player, "pass-table-" + challenge.table);
   }
 
   function selectQuestTable(table) {
@@ -830,7 +833,7 @@
     if (enemy.hp === 0) {
       playEffect(enemy.boss ? "victoire-boss" : "victoire", 0.25);
       state.combatAnimation = "victory";
-      state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon };
+      state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon, defeatLine: enemy.defeatLine || "" };
       const gold = rules.dungeonGold(player, enemy.reward, state.dungeonId);
       player.gold += gold;
       gainXp(player, enemy.boss ? 50 : 10);
@@ -846,6 +849,7 @@
       player.defeatedRooms.push(fight.roomId);
       const rewardDescription = enemy.boss ? enemy.trophyName : rewardItem ? rewardItem.name : "";
       logMessage(enemy.name + " est vaincu ! " + player.name + " gagne " + gold + " pièces" + (rewardDescription ? " et " + rewardDescription : "") + ".");
+      if (enemy.defeatLine) logMessage(enemy.name + " : « " + enemy.defeatLine + " »");
       state.combat = null;
       state.challenge = null;
       announce(enemy.name + " est vaincu !");

@@ -1422,3 +1422,8 @@ button.mosaic-slot { cursor: pointer; }
 .gender-choice legend { width: 100%; margin-bottom: 6px; padding: 0; }
 .gender-choice label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; }
 .gender-choice input { width: 20px; height: 20px; accent-color: var(--green); }
+
+.combat-taunt { margin: 0 0 10px; padding: 8px 12px; border-radius: 14px; background: var(--cream, #fff7e6); font-size: .9rem; line-height: 1.35; }
+.combat-taunt strong { display: block; font-size: .78rem; }
+.combat-victory-quote { display: block; max-width: 30ch; margin-top: 4px; font-style: italic; }
+.combat-victory-toast--quote { animation-duration: 5s; }

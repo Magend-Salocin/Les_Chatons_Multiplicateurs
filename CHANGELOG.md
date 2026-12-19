@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.17.0 — 19 décembre 2026
+
+- Arc 1 en sept chapitres : « Les premières cachettes » (table de 2) et « Les mécanismes oubliés » (table de 4, Brindille et son ancienne machine, badge « Petit mécanicien ») s'ajoutent. « Le secret de la Professeure » demande maintenant la table de 3 pour compléter le vieux tableau. Une quête de table est prête dès que la table est gagnée.
+- Dialogues réécrits d'après la bible narrative : accueil de Moustache, Mina et la Pie, le vieux tableau de Miaouline, le retour des souris chaque nuit.
+- Combat contre le Roi des Souris : il parle à chaque tour et raconte son passé (« Quand j'étais petit, personne ne me remarquait »). Vaincu, il laisse reprendre une partie des Pelotes mais garde sa couronne, et s'enfuit. Pince-d'Or parle aussi pendant le combat.
+- Après le Roi, Miaouline présente les pages du Livre des Multiplications trouvées au Trésor Royal.
+
 ## 0.16.0 — 19 décembre 2026
 
 - Badges accordés : une chatonne gagne « Apprentie Chatte » et « Maîtresse des Tables ».

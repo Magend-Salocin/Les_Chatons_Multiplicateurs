@@ -224,7 +224,7 @@ test("badges are saved by id, named for a chaton or a chatonne, and older names 
   data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
     assert.ok(data.badges[quest.badge], quest.id);
   });
-  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "savior"]);
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "mechanic", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -440,7 +440,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const talkPage = renderVillage([], "village", "tavern", "talk");
   assert.match(talkPage, /data-action="open-conversation" data-conversation-id="welcome"/);
   assert.doesNotMatch(talkPage, /data-conversation-id="garden"/, "locked conversations stay hidden");
-  assert.match(renderVillage([], "village", "tavern", "talk", "welcome"), /Tavernier Moustache.*Pelotes Étoilées/);
+  assert.match(renderVillage([], "village", "tavern", "talk", "welcome"), /Tavernier Moustache.*Couloir des Pelotes/);
   player.heardConversations = ["welcome"];
   assert.match(renderVillage([], "village", "tavern"), /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
@@ -525,7 +525,8 @@ test("tracked quests have unique ids, valid targets, and temporary coin rewards"
     .concat(Object.keys(data.enemies).map(function (key) { return "defeat-" + key; }))
     .concat(Object.keys(data.dungeons).map(function (id) { return "complete-" + id; }))
     .concat(data.rooms.filter(function (room) { return room.treasure; }).map(function (room) { return room.treasure.trigger; }))
-    .concat(data.rooms.filter(function (room) { return room.visit; }).map(function (room) { return room.visit.trigger; }));
+    .concat(data.rooms.filter(function (room) { return room.visit; }).map(function (room) { return room.visit.trigger; }))
+    .concat(/progressQuests\(player, "pass-table-" \+ challenge\.table\)/.test(app) ? [2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (table) { return "pass-table-" + table; }) : []);
   data.quests.forEach(function (quest) {
     assert.ok(emitted.includes(quest.trigger), quest.id + " uses a trigger the game never sends: " + quest.trigger);
   });
@@ -533,7 +534,7 @@ test("tracked quests have unique ids, valid targets, and temporary coin rewards"
     return data.quests.filter(function (quest) { return quest.type === "story" && (quest.villageId || "chatons") === villageId; })
       .map(function (quest) { return quest.chapter; });
   };
-  assert.deepEqual(chapters("chatons"), [1, 2, 3, 4, 5]);
+  assert.deepEqual(chapters("chatons"), [1, 2, 3, 4, 5, 6, 7]);
   assert.deepEqual(chapters("port"), [1, 2, 3, 4]);
   assert.ok(data.quests.filter(function (quest) { return quest.type === "daily" && !quest.villageId; }).length >= 3);
   data.quests.filter(function (quest) { return quest.type === "side"; }).forEach(function (quest) {
@@ -557,13 +558,24 @@ test("each story chapter is revealed by a conversation unlocked by the previous 
   });
 });
 
+test("the first arc has seven chapters, three of them won with the tables of 2, 3 and 4", function () {
+  const arc = data.quests.filter(function (quest) { return quest.type === "story" && !quest.villageId; });
+  assert.deepEqual(arc.map(function (quest) { return quest.chapter; }), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(arc.map(function (quest) { return quest.trigger; }).filter(function (trigger) { return /^pass-table-/.test(trigger); }),
+    ["pass-table-2", "pass-table-3", "pass-table-4"]);
+  const king = data.enemies.boss;
+  assert.ok(king.lines.length >= 3 && /Quand j'étais petit/.test(king.lines.join(" ")), "the king tells his past during the fight");
+  assert.match(king.defeatLine, /je garde ma couronne/);
+  assert.doesNotMatch(king.trophyName, /couronne/, "the king keeps his crown");
+});
+
 test("conversations unlock with progression", function () {
   const player = rules.createPlayer(data.characters[0]);
   const byId = function (id) { return data.conversations.find(function (entry) { return entry.id === id; }); };
   assert.ok(rules.conversationUnlocked(byId("welcome"), player));
   assert.ok(!rules.conversationUnlocked(byId("garden"), player));
   assert.ok(!rules.conversationUnlocked(byId("lost-hat"), player));
-  player.completedQuests.push("find-yarn");
+  player.completedQuests.push("find-yarn", "first-hideouts");
   player.dungeonsCompleted = 1;
   player.level = 2;
   player.badges.push("Apprenti Chat");

@@ -13,11 +13,15 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 
 | Chapitre | Quête | Objectif | Récompense |
 |---|---|---|---:|
-| 1 | La pelote porte-bonheur | Trouver la pelote du Couloir des Pelotes | 20 pièces |
-| 2 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
-| 3 | Petit champion des tables | Gagner une nouvelle table | 30 pièces |
-| 4 | Sauveur du village | Battre le Roi des Souris | 50 pièces |
-| 5 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces |
+| 1 | La pelote porte-bonheur | Trouver la pelote du Couloir des Pelotes (ouvre le reste de l'arbre) | 20 pièces |
+| 2 | Les premières cachettes | Gagner la table de 2 | 25 pièces |
+| 3 | Les croquettes du jardin | Battre la Pie chapardeuse | 25 pièces |
+| 4 | Petit champion des tables | Gagner la table de 3 | 30 pièces et badge |
+| 5 | Les rouages oubliés | Gagner la table de 4 | 40 pièces et badge |
+| 6 | Sauveur du village | Battre le Roi des Souris | 50 pièces et badge |
+| 7 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces et badge |
+
+Une quête qui demande une table est prête dès que la table est gagnée, même avant d'accepter la quête. Après le Roi, la conversation « Les pages du Trésor Royal » de Miaouline présente le Livre des Multiplications.
 
 Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 
@@ -70,6 +74,7 @@ Les autres tables donnent le badge « Table de n maîtrisée », sans effet.
 | Quête | Badge |
 |---|---|
 | Petit champion des tables | Petit champion (Petite championne) |
+| Les rouages oubliés | Petit mécanicien (Petite mécanicienne) |
 | Sauveur du village | Sauveur du village (Sauveuse du village) |
 | Gardien de l'Arbre à Chat | Gardien de l'Arbre à Chat (Gardienne de l'Arbre à Chat) |
 

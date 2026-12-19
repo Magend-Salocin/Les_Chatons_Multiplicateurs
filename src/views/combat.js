@@ -29,7 +29,9 @@
       : (ctx.combatAnimation === "impact" || ctx.combatAnimation === "counter") && ctx.combatResult
         ? `<span class="combat-effect combat-effect--damage" aria-hidden="true">−${ctx.combatResult.damage} PV</span>`
         : "";
+    const enemyLine = enemy.lines && enemy.lines.length ? enemy.lines[(fight.round - 1) % enemy.lines.length] : "";
     const body = `
+      ${enemyLine ? `<p class="combat-taunt"><strong>${escapeHtml(enemy.name)}</strong> « ${escapeHtml(enemyLine)} »</p>` : ""}
       <div class="versus" aria-hidden="true">
         <figure class="combat-figure ${playerAnimation}">
           <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
@@ -57,6 +59,6 @@
   views.combat.renderVictory = function (ctx) {
     const result = ctx.combatResult;
     if (!result) return "";
-    return `<div class="combat-victory-toast" role="status"><span aria-hidden="true">🎉 ${escapeHtml(result.enemyIcon)}</span><strong>Victoire !</strong><small>${escapeHtml(result.enemyName)} est vaincu.</small></div>`;
+    return `<div class="combat-victory-toast${result.defeatLine ? " combat-victory-toast--quote" : ""}" role="status"><span aria-hidden="true">🎉 ${escapeHtml(result.enemyIcon)}</span><strong>Victoire !</strong><small>${escapeHtml(result.enemyName)} est vaincu.</small>${result.defeatLine ? `<small class="combat-victory-quote">« ${escapeHtml(result.defeatLine)} »</small>` : ""}</div>`;
   };
 })(window);

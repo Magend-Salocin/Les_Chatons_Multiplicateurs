@@ -57,12 +57,8 @@ Textes : faits en version 0.12.0. Choix chaton ou chatonne et textes accordés :
 
 Arc 1 :
 
-- Ajouter le chapitre 2 « Les premières cachettes » (table de 2) et le chapitre 5 « Les mécanismes oubliés » (table de 4, Brindille, badge « Petit mécanicien »).
-- Le Roi raconte son passé pendant le combat ; dialogue de défaite.
-- Trésor Royal : pages du Livre des Multiplications, dialogue de Miaouline.
+- Fait en 0.16.0 et 0.17.0 : sept chapitres, passé du Roi pendant le combat et dialogue de défaite, pages du Trésor Royal, badges d'histoire et badges des tables accordés, une partie des Pelotes rendue.
 - Conversations et quêtes absentes : « Secrets de la forge », « Les paniers de poissons », « Le tableau effacé ».
-- Badges « Petit champion », « Petit mécanicien », « Sauveur du village », « Gardien de l'Arbre à Chat », et badges des tables accordés avec conversion des sauvegardes.
-- Le Roi vaincu laisse reprendre une partie des Pelotes.
 - Biscotte et Docteur Ronron au village, avec leurs conversations et quêtes.
 
 Règles de jeu : faites en version 0.15.0.
