@@ -151,15 +151,13 @@
       : `<p class="keypad-feedback keypad-feedback--almost" role="status"><strong>Presque !</strong><small>${solved}. Essaie la suivante, {petit patounet|petite patounette} !</small></p>`;
   }
 
-  // options.keypad: answer with the in-game paw keypad instead of the device keyboard, which hides a third of a phone screen.
+  // Every answer is typed on the in-game paw keypad: the device keyboard would hide a third of a phone screen.
   // options.feedback: { correct, left, right, answer } of the previous question, to cheer or encourage once.
   function renderAnswerForm(question, actionLabel, options) {
-    const equation = `<div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p></div>`;
-    if (options && options.keypad) {
-      const feedback = options.feedback;
-      const mood = feedback ? (feedback.correct ? " is-cheering" : " is-oops") : "";
-      // The feedback floats over the top of the card, so the screen does not grow.
-      return `<div class="math-card math-card--keypad">${feedback ? renderKeypadFeedback(feedback) : ""}<p class="math-equation">${question.left} × ${question.right} = ?</p></div>
+    const feedback = options && options.feedback;
+    const mood = feedback ? (feedback.correct ? " is-cheering" : " is-oops") : "";
+    // The feedback floats over the top of the card, so the screen does not grow.
+    return `<div class="math-card math-card--keypad">${feedback ? renderKeypadFeedback(feedback) : ""}<p class="math-equation">${question.left} × ${question.right} = ?</p></div>
       <form class="answer-form answer-form--keypad${mood}" data-answer-form data-keypad-form>
         <label class="sr-only" for="math-answer">Ta réponse</label>
         <input class="input answer-input" id="math-answer" name="answer" type="text" inputmode="none" readonly autocomplete="off" placeholder="?">
@@ -169,13 +167,6 @@
           ${renderPawKey("clear", PAW_ICONS.clear, "Tout effacer")}
           <button class="paw-key paw-key--submit" type="submit" disabled aria-label="${actionLabel}">${PAW_TOES}<span class="paw-pad">${PAW_ICONS.check}</span></button>
         </div>
-      </form>`;
-    }
-    return `${equation}
-      <form class="answer-form" data-answer-form>
-        <label class="sr-only" for="math-answer">Ta réponse</label>
-        <input class="input answer-input" id="math-answer" name="answer" type="number" inputmode="numeric" step="1" autocomplete="off" required autofocus>
-        <button class="btn btn-orange" type="submit">${actionLabel}</button>
       </form>`;
   }
 

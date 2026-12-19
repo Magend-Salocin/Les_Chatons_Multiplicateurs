@@ -298,9 +298,8 @@
       const teacherLine = feedback
         ? (feedback.correct ? cheers : comforts)[seed % 2]
         : teacherLines[seed % teacherLines.length];
-      const keypad = ctx.state.area === "village";
       const body = `${renderTeacher(ctx, teacherLine, feedback ? (feedback.correct ? "cheer" : "comfort") : "")}
-        <p class="test-progress">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${common.renderAnswerForm(question, keypad ? "Valider" : "Répondre", { keypad: keypad, feedback: keypad ? feedback : null })}`;
+        <p class="test-progress">Question ${challenge.index + 1} sur 5 · Réussites : ${challenge.correctCount}</p>${common.renderAnswerForm(question, "Valider", { feedback: feedback })}`;
       const description = mastered
         ? "Entraînement : aucune récompense supplémentaire. Essaie d'obtenir au moins 4 bonnes réponses sur 5."
         : "Atteins 4 bonnes réponses sur 5 pour décrocher un badge et des pièces.";

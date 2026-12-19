@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.25.0 — 19 décembre 2026
+
+- Le clavier de pattes sert maintenant partout : combat, marchandage, missions des habitants, défis du donjon, épreuve des tables au Trésor Royal et compte final du quai. Le clavier du téléphone ne s'ouvre plus jamais.
+- L'épreuve des tables du Trésor Royal a aussi les bandeaux « Bravo ! » et « Presque ! » et la réaction de Miaouline.
+
 ## 0.24.0 — 19 décembre 2026
 
 - Nouveau lieu au Port des Moustaches : le Quai de chargement, tenu par Matelot Bigorneau, sur la place et sur la carte.

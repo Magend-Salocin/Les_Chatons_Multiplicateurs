@@ -118,7 +118,7 @@
   function renderQuestion(ctx, cargo) {
     const level = levelById(ctx, cargo.levelId);
     return `<p class="mosaic-feedback is-correct mosaic-appear">Le bateau est plein ! Bigorneau demande : combien de pelotes as-tu chargées ? (${plural(cargo.run.lots, "lot", "lots")} de ${level.lot})</p>
-      ${common.renderAnswerForm({ left: cargo.run.lots, right: level.lot }, "Valider", { keypad: true })}`;
+      ${common.renderAnswerForm({ left: cargo.run.lots, right: level.lot }, "Valider")}`;
   }
 
   function renderResult(ctx, cargo) {
