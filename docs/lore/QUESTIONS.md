@@ -70,9 +70,7 @@ Règles de jeu : faites en version 0.15.0.
 
 Arc 2 et Épave :
 
-- Port : Grotte aux Perles, cabine du Crabe pinceur, nid de la Mouette et cachette de Pince-d'Or deviennent des zones du port, hors de l'Épave.
-- Chapitre de transition « Le navire disparu » vers l'Épave ; le phare rallumé montre au loin la Forêt Interdite.
-- Madame Page ouvre sa bibliothèque au village après l'arc 2.
+- Fait en 0.19.0 : le donjon du port devient la Crique des Moustaches (Grotte aux Perles, cabine du Crabe pinceur, nid de la Mouette, grotte de Pince-d'Or) ; conversation « Le navire disparu » ; le phare rallumé montre au loin la Forêt Interdite ; Madame Page ouvre sa petite bibliothèque au village.
 - L'Épave devient l'arc 3 : trois chapitres, tables 6 et 7, Octave pour boss, Père Hublot.
 
 Nouveaux systèmes :

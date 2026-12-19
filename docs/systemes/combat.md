@@ -12,9 +12,9 @@ ________________________________________
 > | Souris voleuse | 30 | 2d6 | 10 pièces + poisson grillé |
 > | Pie chapardeuse | 40 | 1d6 + 8 | 15 pièces + pelote de laine |
 > | Roi des Souris | 150 | 4d6 + 5 | 80 pièces + couronne légendaire |
-> | Crabe pinceur (épave) | 45 | 2d6 + 3 | 15 pièces + poisson grillé |
-> | Mouette rieuse (épave) | 50 | 1d6 + 10 | 18 pièces + soupe de la mer |
-> | Capitaine Pince-d'Or (épave) | 180 | 4d6 + 7 | 100 pièces + Pelote Étoilée du phare |
+> | Crabe pinceur (crique) | 45 | 2d6 + 3 | 15 pièces + poisson grillé |
+> | Mouette rieuse (crique) | 50 | 1d6 + 10 | 18 pièces + soupe de la mer |
+> | Capitaine Pince-d'Or (crique) | 180 | 4d6 + 7 | 100 pièces + Pelote Étoilée du phare |
 >
 > Le tableau de la section 4 et les compétences de boss de la section 5 sont des pistes de conception.
 

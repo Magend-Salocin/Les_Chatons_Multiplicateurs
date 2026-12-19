@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.19.0 — 19 décembre 2026
+
+- Le donjon du port n'est plus l'Épave du Grand Thon mais la Crique des Moustaches, derrière le port : Grotte aux Perles, vieille cabine de bateau échouée où vit le Crabe pinceur, nid de la Mouette sur la falaise, grotte où Pince-d'Or fait briller son trésor avec la Pelote du phare. L'Épave sera l'arc 3.
+- Les sauvegardes passent automatiquement de l'Épave à la Crique, sans perdre de progression.
+- Phare rallumé : sa lumière montre au loin la lisière de la Forêt Interdite, et la grotte de Pince-d'Or cachait une partie du Livre des Multiplications.
+- Nouvelle conversation au port, « Le navire disparu » : Matelot Bigorneau et Barbe-Grise parlent du Grand Thon.
+- Madame Page ouvre une petite bibliothèque au village après l'arc 2 et parle des pages du Livre.
+
 ## 0.18.0 — 19 décembre 2026
 
 - Missions de calcul : un habitant pose trois multiplications tirées de son métier. Une erreur ne coûte rien, la même question revient avec un encouragement.

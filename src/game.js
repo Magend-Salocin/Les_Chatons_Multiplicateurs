@@ -360,6 +360,12 @@
     }
     if (!normalized.completedMosaics || typeof normalized.completedMosaics !== "object") normalized.completedMosaics = {};
     if (!normalized.dungeonsDoneOn || typeof normalized.dungeonsDoneOn !== "object") normalized.dungeonsDoneOn = {};
+    // The port dungeon moved from the Épave to the Crique des Moustaches in 0.19.0.
+    [normalized.completedDungeons, normalized.dungeonsDoneOn].forEach(function (byDungeon) {
+      if (byDungeon.epave === undefined) return;
+      if (byDungeon.crique === undefined) byDungeon.crique = byDungeon.epave;
+      delete byDungeon.epave;
+    });
     if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
       normalized.dailyQuests = null;
     }
@@ -383,6 +389,7 @@
     }
     if (typeof normalized.villageId !== "string") normalized.villageId = "chatons";
     if (typeof normalized.dungeonId !== "string") normalized.dungeonId = "arbre";
+    if (normalized.dungeonId === "epave") normalized.dungeonId = "crique";
     normalized.winner = Boolean(normalized.winner);
     normalized.dungeonInProgress = Boolean(normalized.dungeonInProgress);
     if (!Array.isArray(normalized.log)) normalized.log = [];

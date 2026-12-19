@@ -9,7 +9,7 @@ const data = require("../src/data.js");
 const rules = require("../src/game.js");
 const mosaic = require("../src/mosaic.js");
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
-const epaveRooms = rules.dungeonRooms(data.rooms, "epave");
+const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
 test("the five-question test has matching factors and products", function () {
   const questions = rules.createTableTest(7, function () { return 0.5; });
@@ -39,7 +39,7 @@ test("multiplication factors range from 1 to 10", function () {
 });
 
 test("room doors connect only to reciprocal doors", function () {
-  [arbreRooms, epaveRooms].forEach(function (rooms) {
+  [arbreRooms, criqueRooms].forEach(function (rooms) {
     rooms.forEach(function (room) {
       rules.connectedRooms(room.id, rooms).forEach(function (neighborId) {
         assert.ok(rules.connectedRooms(neighborId, rooms).includes(room.id));
@@ -47,7 +47,7 @@ test("room doors connect only to reciprocal doors", function () {
     });
   });
   assert.deepEqual(rules.connectedRooms(0, arbreRooms), [1]);
-  assert.deepEqual(rules.connectedRooms(20, epaveRooms), [21]);
+  assert.deepEqual(rules.connectedRooms(20, criqueRooms), [21]);
 });
 
 test("each room door points to an adjacent room with a matching door", function () {
@@ -92,7 +92,7 @@ test("only the way to the Couloir des Pelotes is open until the first quest is c
   const veteran = rules.createPlayer(data.characters[0]);
   veteran.completedDungeons = { arbre: 2 };
   assert.ok(rules.canEnter(arbreRooms.find(function (room) { return room.id === 2; }), { player: veteran }), "older saves that finished the tree keep it open");
-  epaveRooms.forEach(function (room) { assert.equal(room.afterQuest, undefined); });
+  criqueRooms.forEach(function (room) { assert.equal(room.afterQuest, undefined); });
 });
 
 test("a dungeon completed today stays closed until tomorrow", function () {
@@ -101,7 +101,7 @@ test("a dungeon completed today stays closed until tomorrow", function () {
   player.dungeonsDoneOn.arbre = "2026-12-18";
   assert.ok(rules.dungeonDoneToday(player, "arbre", "2026-12-18"));
   assert.ok(!rules.dungeonDoneToday(player, "arbre", "2026-12-19"));
-  assert.ok(!rules.dungeonDoneToday(player, "epave", "2026-12-18"));
+  assert.ok(!rules.dungeonDoneToday(player, "crique", "2026-12-18"));
   const older = rules.createProfile("profile-a", data.characters[0]);
   delete older.player.dungeonsDoneOn;
   assert.deepEqual(rules.normalizeSavedGame(older, data.characters).player.dungeonsDoneOn, {});
@@ -139,7 +139,7 @@ test("each dungeon map has unique in-bounds positions, one entrance, one boss an
     assert.equal(reachable.size, rooms.length, "every room of " + dungeonId + " is reachable");
   });
   assert.equal(arbreRooms.length, 11);
-  assert.equal(epaveRooms.length, 10);
+  assert.equal(criqueRooms.length, 10);
 });
 
 test("a former multiplayer save becomes one village profile per kitten", function () {
@@ -261,8 +261,8 @@ test("a new dungeon run restarts from the entrance with every room reset", funct
   assert.equal(profile.bossDefeated, false);
   assert.equal(profile.dungeonInProgress, true);
   assert.equal(profile.player.gold, 120);
-  rules.startDungeonRun(profile, data.dungeons.epave);
-  assert.equal(profile.dungeonId, "epave");
+  rules.startDungeonRun(profile, data.dungeons.crique);
+  assert.equal(profile.dungeonId, "crique");
   assert.equal(profile.player.roomId, 20);
 });
 
@@ -505,7 +505,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(portTalk, /data-conversation-id="port-welcome"/);
   assert.doesNotMatch(portTalk, /data-conversation-id="welcome"/, "each tavern has its own conversations");
   assert.doesNotMatch(renderVillage([], "village", "tavern"), /data-quest-id="find-yarn"/, "village story stays at its own tavern");
-  assert.match(renderVillage([], "carte"), /L(&#39;|')Épave du Grand Thon/);
+  assert.match(renderVillage([], "carte"), /La Crique des Moustaches/);
 });
 
 test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {
@@ -662,7 +662,7 @@ test("dungeon gold is halved once that dungeon has been completed", function () 
   player.completedDungeons.arbre = 1;
   assert.equal(rules.dungeonGold(player, 15, "arbre"), 8);
   assert.equal(rules.dungeonGold(player, 80, "arbre"), 40);
-  assert.equal(rules.dungeonGold(player, 80, "epave"), 80, "the first run of a new dungeon pays in full");
+  assert.equal(rules.dungeonGold(player, 80, "crique"), 80, "the first run of a new dungeon pays in full");
 });
 
 test("each playable kitten has a provisional cosmetic job cutout", function () {
@@ -975,4 +975,25 @@ test("errands are opened by a villager and ask correct multiplications", functio
     assert.equal(conversation.lines[0].speaker, quest.errand.speaker);
   });
   assert.ok(data.conversations.some(function (entry) { return entry.id === "forge-secrets"; }));
+});
+
+test("saves from the Épave move to the Crique des Moustaches", function () {
+  const profile = rules.createProfile("p1", data.characters[0], "Plume", false);
+  profile.player.completedDungeons = { arbre: 2, epave: 1 };
+  profile.player.dungeonsDoneOn = { epave: "2026-12-18" };
+  profile.dungeonId = "epave";
+  const saved = rules.normalizeSavedGame(JSON.parse(JSON.stringify(profile)), data.characters);
+  assert.deepEqual(saved.player.completedDungeons, { arbre: 2, crique: 1 });
+  assert.deepEqual(saved.player.dungeonsDoneOn, { crique: "2026-12-18" });
+  assert.equal(saved.dungeonId, "crique");
+  assert.ok(!JSON.stringify(data.rooms).includes("épave"), "the port dungeon no longer takes place in the Épave");
+});
+
+test("after the lighthouse, the lost ship and the small library open", function () {
+  ["port-lost-ship", "small-library"].forEach(function (id) {
+    const conversation = data.conversations.find(function (entry) { return entry.id === id; });
+    assert.deepEqual(conversation.unlock, { quest: "port-captain" });
+  });
+  const lighthouse = data.conversations.find(function (entry) { return entry.id === "port-lighthouse"; });
+  assert.ok(lighthouse.lines.some(function (line) { return /Forêt Interdite/.test(line.text); }));
 });
