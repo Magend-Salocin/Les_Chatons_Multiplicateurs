@@ -418,6 +418,8 @@
     if (!Array.isArray(normalized.log)) normalized.log = [];
     // Dungeons no longer have shops: a shop left open in a dungeon is closed.
     if (normalized.area === "dungeon" && normalized.challenge && normalized.challenge.kind === "shop") normalized.challenge = null;
+    // The classroom used to open its tables in a window; they are now listed in the classroom itself.
+    if (normalized.challenge && normalized.challenge.kind === "classroom-picker") normalized.challenge = null;
     if (normalized.challenge && normalized.challenge.kind === "shop" && !normalized.challenge.shopId) {
       normalized.challenge = Object.assign({}, normalized.challenge, { shopId: "fishmonger" });
     }

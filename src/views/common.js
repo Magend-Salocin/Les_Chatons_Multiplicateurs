@@ -112,10 +112,10 @@
       </div>`;
   }
 
-  function modalFrame(ctx, title, description, body, wide, closeable) {
+  function modalFrame(ctx, title, description, body, wide, closeable, extraClass) {
     return `
       <div class="modal-backdrop" role="presentation">
-        <section class="modal-card ${wide ? "wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <section class="modal-card ${wide ? "wide" : ""} ${extraClass || ""}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           ${closeable === false ? "" : '<button class="close-button" type="button" data-action="close-modal" aria-label="Fermer le défi">×</button>'}
           <p class="modal-eyebrow">À toi de jouer, ${escapeHtml(ctx.currentPlayer().name)}</p>
           <h2 class="modal-title" id="modal-title">${title}</h2>
@@ -131,12 +131,18 @@
   const PAW_ICONS = {
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 11.5 9 16M4.5 11.5H14a5 5 0 0 1 0 10h-3"/></svg>',
     clear: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>',
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
   };
 
   // A paw button outside the keypad (the cargo controls): attributes, content and an extra class.
   function renderPawButton(attributes, content, extraClass) {
     return `<button class="paw-key${extraClass ? " " + extraClass : ""}" type="button" ${attributes}>${PAW_TOES}<span class="paw-pad">${content}</span></button>`;
+  }
+
+  // A paw print that is not a button, such as a result in the classroom table.
+  function renderPawTile(content, extraClass) {
+    return `<div class="paw-key paw-tile${extraClass ? " " + extraClass : ""}">${PAW_TOES}<span class="paw-pad">${content}</span></div>`;
   }
 
   function renderPawKey(key, content, label) {
@@ -240,6 +246,8 @@
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,
     renderPawButton: renderPawButton,
+    renderPawTile: renderPawTile,
+    pawIcons: PAW_ICONS,
     renderCountdown: renderCountdown,
     renderWinner: renderWinner,
     renderKnockout: renderKnockout,

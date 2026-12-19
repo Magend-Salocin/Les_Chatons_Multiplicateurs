@@ -392,6 +392,44 @@ test("every answer is typed on the paw keypad, without the device keyboard", fun
   assert.match(almost, /answer-form--keypad is-oops/);
 });
 
+test("every classroom table has a lesson: the idea, tricks and results to remember", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "quests.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  for (let table = 1; table <= 10; table += 1) {
+    const lesson = data.lessons[table];
+    assert.ok(lesson && lesson.idea && lesson.story && lesson.joke && lesson.trap, "table " + table + " has its idea, story, joke and trap");
+    assert.ok(lesson.tricks.length >= 2, "table " + table + " has tricks");
+    assert.ok(lesson.remember.length >= 1, "table " + table + " has results to remember");
+    lesson.remember.forEach(function (fact) { assert.equal(fact[0], table, "remembered facts belong to table " + table); });
+  }
+  const player = { name: "Chaton 1", unlockedTables: [] };
+  function lessonPage(tab) {
+    return gameViews.quests.renderTableLesson({
+      classroom: data.classroom, lessons: data.lessons, state: { log: [] }, currentPlayer: function () { return player; }
+    }, { table: 7, tab: tab });
+  }
+  const page = lessonPage();
+  assert.match(page, /lesson-card/);
+  assert.equal((page.match(/data-action="lesson-tab"/g) || []).length, 4, "course, tricks, by heart and the whole table");
+  assert.match(page, /lesson-tab active"[^>]*data-tab="course"/, "the lesson opens on the course");
+  assert.match(page, /Le cours/);
+  assert.doesNotMatch(page, /Les astuces<\/h3>/, "one part at a time");
+  assert.equal((page.match(/class="lesson-group"/g) || []).length, 7, "the course pictures seven bundles of two");
+  assert.match(page, /Une petite histoire/);
+  assert.match(page, /La blague de Miaouline/);
+  assert.match(lessonPage("tricks"), /Les astuces<\/h3>/);
+  assert.match(lessonPage("tricks"), /Le piège/);
+  assert.match(lessonPage("remember"), /Comment les apprendre/);
+  assert.match(lessonPage("remember"), /<b>7 × 8 = 56<\/b>/);
+  assert.equal((lessonPage("table").match(/classroom-fact"/g) || []).length, 10, "the whole table on paw prints");
+  assert.match(lessonPage("unknown"), /lesson-tab active"[^>]*data-tab="course"/);
+  assert.match(page, /paw-key paw-key--start" type="button" data-action="start-table-test"/);
+  assert.match(page, /data-action="start-table-test"/);
+});
+
 test("the village shows its tabs, places and claimable reward badges", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
@@ -425,6 +463,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
       quests: data.quests,
       tavern: village.tavern,
       classroom: data.classroom,
+      lessons: data.lessons,
       workshop: data.workshop,
       mosaic: liveMosaic,
       mosaicRules: mosaic,
@@ -463,6 +502,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
     { id: "find-yarn", progress: 1, readyToClaim: true },
     { id: "master-table", progress: 1, readyToClaim: true }
   ]), /aria-label="Entrer à la taverne\. 2 récompenses à réclamer\."/);
+
+  const classroomPage = renderVillage([], "village", "classroom");
+  assert.equal((classroomPage.match(/data-table="\d+"/g) || []).length, 10, "the classroom lists the ten tables directly");
+  assert.doesNotMatch(classroomPage, /classroom-open/);
 
   const tavernPage = renderVillage([], "village", "tavern");
   assert.match(tavernPage, /Le tableau des quêtes/);

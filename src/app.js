@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
@@ -447,6 +447,7 @@
       dungeon: state ? (state.area === "dungeon" ? currentDungeon() : dungeons[village.dungeonId]) : null,
       tavern: village.tavern,
       classroom: classroom,
+      lessons: lessons,
       workshop: workshop,
       mosaic: mosaic,
       mosaicRules: mosaicRules,
@@ -841,12 +842,12 @@
   }
 
     function selectQuestTable(table) {
-    if (!state.challenge || !Number.isInteger(table) || table < 1 || table > 10) return;
-    if (state.challenge.kind === "classroom-picker" &&
+    if (!Number.isInteger(table) || table < 1 || table > 10) return;
+    if (!state.challenge && !state.winner &&
         state.area === "village" && state.villageLocation === "classroom") {
       state.challenge = { kind: "quest-lesson", table: table };
       render();
-    } else if (state.challenge.kind === "quest-pick" && state.area === "dungeon" &&
+    } else if (state.challenge && state.challenge.kind === "quest-pick" && state.area === "dungeon" &&
         table === rules.nextTable(currentPlayer().unlockedTables)) {
       const questions = rules.createTableTest(table);
       state.challenge = { kind: "quest-test", table: table, questions: questions, index: 0, correctCount: 0 };
@@ -864,10 +865,40 @@
     render();
   }
 
+  // Switching lesson tabs swaps only Miaouline's line, the tabs and the panel, so the window stays open.
+  // The new panel slides in from the side of the tab that was clicked.
+  const LESSON_TAB_ORDER = ["course", "tricks", "remember", "table"];
+  const LESSON_SWAPPED_PARTS = [".classroom-teacher", ".lesson-tabs", ".lesson-part"];
+
+  function selectLessonTab(tab) {
+    if (!state.challenge || state.challenge.kind !== "quest-lesson" || LESSON_TAB_ORDER.indexOf(tab) === -1) return;
+    const previous = LESSON_TAB_ORDER.indexOf(state.challenge.tab || "course");
+    if (LESSON_TAB_ORDER.indexOf(tab) === previous) return;
+    state.challenge.tab = tab;
+    const card = app.querySelector(".lesson-card");
+    if (!card) {
+      render();
+      return;
+    }
+    const next = document.createElement("div");
+    next.innerHTML = agreeWithPlayer(views.game(createViewContext()));
+    const nextCard = next.querySelector(".lesson-card");
+    LESSON_SWAPPED_PARTS.forEach(function (selector) {
+      const current = card.querySelector(selector);
+      const replacement = nextCard && nextCard.querySelector(selector);
+      if (current && replacement) current.replaceWith(replacement);
+    });
+    const panel = card.querySelector(".lesson-part");
+    if (panel) panel.classList.add(LESSON_TAB_ORDER.indexOf(tab) > previous ? "is-from-right" : "is-from-left");
+    const speech = card.querySelector(".classroom-teacher p");
+    if (speech) speech.classList.add("is-new-line");
+    persist();
+  }
+
   function returnToTablePicker() {
     if (!state.challenge || state.challenge.kind !== "quest-lesson" ||
         state.area !== "village" || state.villageLocation !== "classroom") return;
-    state.challenge = { kind: "classroom-picker" };
+    state.challenge = null;
     render();
   }
 
@@ -1483,11 +1514,8 @@
           render();
           window.scrollTo(0, 0);
         }
-      } else if (action === "classroom-open") {
-        if (state.area === "village" && state.villageLocation === "classroom" && !state.challenge && !state.winner) {
-          state.challenge = { kind: "classroom-picker" };
-          render();
-        }
+      } else if (action === "lesson-tab") {
+        selectLessonTab(actionButton.dataset.tab);
       } else if (action === "accept-quest") {
         if (state.area === "village" && !state.challenge && !state.winner) {
           acceptQuest(actionButton.dataset.questId);

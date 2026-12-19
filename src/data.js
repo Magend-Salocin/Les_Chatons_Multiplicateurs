@@ -105,6 +105,135 @@
     portrait: "assets/visuel/game/atlas-metiers/planche-01-haut-droite-mage.png"
   };
 
+  // Classroom lessons, one per table: the idea of the table, tricks to remember it, and its hardest results.
+  // remember: [left, right, hint] with left × right = the result to know by heart.
+  // picture: [bundles, size] pictures the idea as yarn bundles; by default, the table in bundles of 2.
+  // story: the table in a little situation; joke: Miaouline's joke; trap: the classic mistake to avoid.
+  const lessons = {
+    1: {
+      picture: [1, 5],
+      idea: "Multiplier par 1, c'est prendre le nombre une seule fois : il ne change pas.",
+      story: "Griffou a 1 sac de 6 croquettes. 1 × 6 = 6 : un seul sac, toujours 6 croquettes !",
+      joke: "Pourquoi la table de 1 est-elle toujours de bonne humeur ? Parce que rien ne la change !",
+      trap: "Ne confonds pas 1 × 6 et 1 + 6. Fois 1, le nombre ne bouge pas : 6. Plus 1, il avance d'une case : 7.",
+      tricks: [
+        { icon: "🪨", title: "Le nombre ne bouge pas", text: "1 × 8 = 8, 1 × 5 = 5 : le résultat est toujours l'autre nombre." },
+        { icon: "🔄", title: "Dans les deux sens", text: "7 × 1 = 7 aussi : une fois 7, ou 7 fois 1, c'est pareil." }
+      ],
+      remember: [[1, 1, "Le plus petit calcul de toutes les tables."], [1, 10, "Une fois dix, c'est dix."]]
+    },
+    2: {
+      picture: [2, 7],
+      idea: "Multiplier par 2, c'est doubler : prendre le nombre deux fois.",
+      story: "Chaque chaton a 2 oreilles. 7 chatons, c'est 7 + 7 = 14 oreilles qui écoutent la leçon.",
+      joke: "Ma potion préférée ? La potion double : un sort et hop, tout est fois 2 !",
+      trap: "Doubler, ce n'est pas ajouter 2 : 2 × 8 = 16, pas 10.",
+      tricks: [
+        { icon: "👯", title: "Le double", text: "2 × 7, c'est 7 + 7 = 14." },
+        { icon: "🧦", title: "Toujours pair", text: "Les résultats finissent par 0, 2, 4, 6 ou 8." },
+        { icon: "🐾", title: "Compter de 2 en 2", text: "2, 4, 6, 8, 10, 12, 14, 16, 18, 20." }
+      ],
+      remember: [[2, 6, "6 + 6"], [2, 7, "7 + 7"], [2, 8, "8 + 8"], [2, 9, "9 + 9"]]
+    },
+    3: {
+      picture: [3, 4],
+      idea: "Multiplier par 3, c'est prendre le nombre trois fois : 3 × 4 = 4 + 4 + 4.",
+      story: "Trois chatons ont chacun 4 pelotes. Combien de pelotes en tout ? 4 + 4 + 4 = 12.",
+      joke: "Un chat, deux chats, trois chats… mon chapeau compte de 3 en 3 en ronronnant !",
+      trap: "3 × 8 et 3 + 8, ce n'est pas pareil : 24 et 11. Le signe × veut dire « paquets de ».",
+      tricks: [
+        { icon: "➕", title: "Le double, plus une fois", text: "3 × 6 : le double de 6 fait 12, plus 6 encore : 18." },
+        { icon: "🧮", title: "La somme des chiffres", text: "Additionne les chiffres d'un résultat : 18 donne 1 + 8 = 9, 24 donne 2 + 4 = 6. Tu tombes toujours sur 3, 6 ou 9." },
+        { icon: "🐾", title: "Compter de 3 en 3", text: "3, 6, 9, 12, 15, 18, 21, 24, 27, 30." }
+      ],
+      remember: [[3, 7, "Le double de 7 fait 14, plus 7 : 21."], [3, 8, "16 + 8 = 24."], [3, 9, "Juste avant 3 × 10 = 30 : 30 − 3 = 27."]]
+    },
+    4: {
+      picture: [4, 3],
+      idea: "Multiplier par 4, c'est doubler, puis doubler encore.",
+      story: "Un chaton a 4 pattes. 6 chatons, c'est 6 × 4 = 24 pattes qui courent dans la classe !",
+      joke: "Pourquoi le chat aime la table de 4 ? Parce qu'il retombe toujours sur ses 4 pattes !",
+      trap: "Ne t'arrête pas au premier double : 4 × 7, c'est 14 puis encore le double, 28.",
+      tricks: [
+        { icon: "👯", title: "Le double du double", text: "4 × 7 : 7, puis 14, puis 28." },
+        { icon: "✌️", title: "Deux fois la table de 2", text: "4 × 6 = 2 × 6 + 2 × 6 = 12 + 12 = 24." },
+        { icon: "🧦", title: "Toujours pair", text: "Tous les résultats de la table de 4 sont pairs." }
+      ],
+      remember: [[4, 6, "6, puis 12, puis 24."], [4, 7, "7, puis 14, puis 28."], [4, 8, "8, puis 16, puis 32."], [4, 9, "9, puis 18, puis 36."]]
+    },
+    5: {
+      idea: "Multiplier par 5, c'est la moitié de dix fois.",
+      story: "Une patte a 5 griffes. 7 pattes, c'est 7 × 5 = 35 griffes bien taillées.",
+      joke: "Tic-tac, la table de 5 sonne toutes les 5 minutes, comme mon réveil à croquettes !",
+      trap: "5 × 7 finit par 5, et 5 × 8 finit par 0 : regarde si le nombre est pair ou impair.",
+      tricks: [
+        { icon: "🖐️", title: "0 ou 5", text: "Les résultats finissent toujours par 0 ou par 5." },
+        { icon: "✂️", title: "La moitié de dix fois", text: "5 × 8 : 10 × 8 = 80, et la moitié de 80 fait 40." },
+        { icon: "🕒", title: "L'horloge", text: "Sur une horloge, chaque chiffre vaut 5 minutes : la grande aiguille sur le 7, c'est 35 minutes. Donc 5 × 7 = 35." }
+      ],
+      remember: [[5, 6, "La moitié de 60."], [5, 7, "La grande aiguille sur le 7 : 35 minutes."], [5, 9, "La moitié de 90."]]
+    },
+    6: {
+      idea: "Multiplier par 6, c'est 5 fois, plus encore une fois.",
+      story: "Une boîte contient 6 sardines. 7 boîtes, c'est 6 × 7 = 42 sardines : de quoi régaler tout le village !",
+      joke: "La table de 6, c'est la table de 5 avec une croquette en plus. Miam !",
+      trap: "Ne mélange pas 6 × 7 = 42 et 6 × 8 = 48 : 48 se termine par 8, comme dans 6 × 8.",
+      tricks: [
+        { icon: "➕", title: "Cinq fois, plus une", text: "6 × 7 = 5 × 7 + 7 = 35 + 7 = 42." },
+        { icon: "🧦", title: "Avec un nombre pair", text: "6 × 4 = 24, 6 × 6 = 36, 6 × 8 = 48 : le résultat finit par le même chiffre, et devant on met sa moitié." },
+        { icon: "👯", title: "Le double de la table de 3", text: "6 × 7, c'est deux fois 3 × 7 : 21 + 21 = 42." }
+      ],
+      remember: [[6, 7, "35 + 7"], [6, 8, "La moitié de 8, c'est 4, puis 8 : 48."], [6, 9, "60 − 6"]]
+    },
+    7: {
+      idea: "La table de 7 a l'air difficile, mais tu en connais déjà une grande partie grâce aux tables d'avant !",
+      story: "Une semaine a 7 jours. 8 semaines de vacances, c'est 7 × 8 = 56 jours de sieste !",
+      joke: "La table de 7 fait peur ? Pas à moi : j'ai 7 vies… euh, non, 9 vies !",
+      trap: "Attention à 7 × 8 = 56 et 6 × 9 = 54 : ils se ressemblent. Pense à « 5, 6, 7, 8 ».",
+      tricks: [
+        { icon: "➕", title: "Cinq fois, plus deux fois", text: "7 × 6 = 5 × 6 + 2 × 6 = 30 + 12 = 42." },
+        { icon: "🔢", title: "5, 6, 7, 8", text: "56 = 7 × 8 : les chiffres 5, 6, 7, 8 se suivent." },
+        { icon: "🔄", title: "Échanger les nombres", text: "7 × 4 = 4 × 7 = 28 : tu l'as appris dans la table de 4." }
+      ],
+      remember: [[7, 7, "Le carré de 7 : 49, juste avant 50."], [7, 8, "5, 6, 7, 8 : 56."], [7, 9, "70 − 7"]]
+    },
+    8: {
+      idea: "Multiplier par 8, c'est doubler trois fois.",
+      story: "Une pieuvre a 8 bras. 6 pieuvres, c'est 6 × 8 = 48 bras pour attraper les poissons !",
+      joke: "Mon ami le poulpe connaît la table de 8 sur le bout des tentacules.",
+      trap: "8 × 7 = 56, pas 54. Et 8 × 8 = 64 : les deux 8 font 64, comme les cases d'un échiquier.",
+      tricks: [
+        { icon: "👯", title: "Trois doubles", text: "8 × 6 : 6, puis 12, puis 24, puis 48." },
+        { icon: "👯", title: "Le double de la table de 4", text: "8 × 7, c'est deux fois 4 × 7 : 28 + 28 = 56." },
+        { icon: "🧦", title: "Toujours pair", text: "Tous les résultats de la table de 8 sont pairs." }
+      ],
+      remember: [[8, 7, "5, 6, 7, 8 : 56."], [8, 8, "Comme les 64 cases d'un échiquier."], [8, 9, "80 − 8"]]
+    },
+    9: {
+      idea: "Multiplier par 9, c'est dix fois, moins une fois.",
+      story: "Un chat a 9 vies. 7 chats, c'est 70 vies moins 7 : 63 vies de ronronnements.",
+      joke: "Avec 9 vies, j'ai eu le temps d'apprendre la table de 9 par cœur !",
+      trap: "Dix fois, moins UNE fois le nombre : 9 × 7 = 70 − 7, pas 70 − 9.",
+      tricks: [
+        { icon: "➖", title: "Dix fois, moins une", text: "9 × 7 = 70 − 7 = 63." },
+        { icon: "🖐️", title: "Les doigts", text: "Ouvre tes 10 doigts et plie le 7e : il reste 6 doigts à gauche et 3 à droite. 9 × 7 = 63." },
+        { icon: "🧮", title: "La somme fait 9", text: "Les chiffres du résultat font toujours 9 : 6 + 3 = 9. Et le premier chiffre est juste en dessous : 9 × 7 commence par 6." }
+      ],
+      remember: [[9, 7, "70 − 7"], [9, 8, "80 − 8"], [9, 9, "90 − 9"]]
+    },
+    10: {
+      idea: "Multiplier par 10, c'est ajouter un zéro à droite.",
+      story: "10 chatons ont chacun 4 croquettes : 4 dizaines, c'est 40 croquettes.",
+      joke: "La table de 10 est si facile que même mon chapeau la récite en dormant.",
+      trap: "On ajoute un zéro à droite, pas à gauche : 10 × 7 = 70, pas 07.",
+      tricks: [
+        { icon: "0️⃣", title: "Le zéro", text: "10 × 7 = 70, 10 × 3 = 30." },
+        { icon: "📦", title: "Les dizaines", text: "10 × 4, ce sont 4 dizaines : 40." }
+      ],
+      remember: [[10, 10, "Dix dizaines font une centaine : 100."]]
+    }
+  };
+
   // La Grande Dépixelisation: the mosaics themselves are in src/mosaic.js.
   const workshop = {
     name: "L'Atelier des Mosaïques",
@@ -509,6 +638,6 @@
     ] }
   ];
 
-  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quay: quay, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

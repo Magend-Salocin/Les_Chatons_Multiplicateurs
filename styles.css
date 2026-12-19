@@ -839,12 +839,94 @@ p { margin: 0; }
 .classroom-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
 .classroom-fact { border: 2px solid #f1e0c0; border-radius: 12px; background: #fff; padding: 7px 5px; font-size: .95rem; font-weight: 800; text-align: center; }
 .classroom-fact strong { color: #2e7d1a; }
+/* Classroom lesson: a page of the kittens' spellbook. Parchment panels with caramel borders, and paw prints for every result. */
+.lesson-card { background: radial-gradient(circle at 12% 8%, rgba(255,255,255,.7), transparent 40%), linear-gradient(180deg, #fffaf0, #f9e9c8); }
+.lesson-card .modal-title {
+  position: relative; margin: 6px auto 10px; width: fit-content; max-width: 100%; border: 3px solid #b77a3b; border-radius: 16px;
+  background: linear-gradient(180deg, #f6d9a6, #e8bd7c); padding: 6px 44px; color: #4a2e1b;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 3px 0 #8f5a28;
+}
+.lesson-card .modal-title::before, .lesson-card .modal-title::after { content: "🐾"; position: absolute; top: 50%; font-size: 1rem; opacity: .55; transform: translateY(-50%); }
+.lesson-card .modal-title::before { left: 12px; rotate: -20deg; }
+.lesson-card .modal-title::after { right: 12px; rotate: 20deg; }
+.lesson-card .modal-description { position: relative; border: 2px solid #ecd2a2; border-radius: 14px; background: #fffaf0; padding: 7px 12px 7px 34px; text-align: left; }
+.lesson-card .modal-description::before { content: "🐾"; position: absolute; left: 9px; top: 7px; font-size: .9rem; opacity: .6; }
+.lesson-card .classroom-teacher { border: 3px solid #e2bd82; background: #fff8ea; box-shadow: 0 3px 0 #d8ac6b; }
+.lesson-card .classroom-teacher img { border: 2px solid #d9a865; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #fff7df, #f8dfae); }
+.lesson-card .classroom-teacher strong { color: #4a2e1b; }
+
+/* Lesson tabs: four parchment tabs, the open one in gold like the tavern tabs. */
+.lesson-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 10px; border: 3px solid #e2bd82; border-radius: 16px; background: #fff3dc; padding: 4px; box-shadow: 0 3px 0 #d8ac6b; }
+.lesson-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; border: 0; border-radius: 12px; background: transparent; padding: 4px 2px; color: #7a4a24; font: 800 .82rem/1.05 var(--font-title); cursor: pointer; touch-action: manipulation; }
+.lesson-tab span { font-size: 1.15rem; }
+.lesson-tab.active { background: linear-gradient(180deg, #ffd27a, #f6a43c); color: #3e2614; box-shadow: 0 2px 0 #c97a1e; }
+.lesson-part { margin: 0 0 12px; border: 3px solid #e2bd82; border-radius: 18px; background: #fffaf0; padding: 10px 12px; text-align: left; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #d8ac6b; }
+.lesson-part h3 { margin: 0 0 6px; color: #b0571a; font: 800 1.08rem/1.2 var(--font-title); }
+.lesson-text { margin: 2px 0 0; font-weight: 700; line-height: 1.4; }
+.lesson-note { margin: 10px 0 0; border: 2px dashed #e6c48f; border-radius: 12px; background: #fff6e4; padding: 7px 10px; font-size: .9rem; font-weight: 700; line-height: 1.35; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.lesson-note b { display: block; margin-bottom: 2px; color: #7a4a14; text-align: left; }
+.lesson-note--joke { border-style: solid; border-color: #f2b7a8; background: #fff0ec; }
+.lesson-note--trap { border-style: solid; border-color: #f0b36b; background: #fff1dd; }
+
+/* The lesson window stays anchored at the top, so it does not jump when a tab is taller or shorter. */
+.modal-backdrop:has(.lesson-card) { align-items: start; }
+/* Tab change: the new panel slides in from the side of the clicked tab, Miaouline's line fades in. */
+.lesson-part.is-from-right { animation: lesson-from-right .28s ease-out; }
+.lesson-part.is-from-left { animation: lesson-from-left .28s ease-out; }
+.classroom-teacher p.is-new-line { animation: lesson-line .3s ease-out; }
+@keyframes lesson-from-right { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes lesson-from-left { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes lesson-line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.lesson-tab { transition: background-color .2s, color .2s; }
+
+/* The course: the idea, then the table pictured as bundles of two yarn balls. */
+.lesson-picture { margin: 8px 0 0; text-align: center; }
+.lesson-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lesson-group { display: flex; gap: 2px; border: 2px dashed #e0b77a; border-radius: 12px; background: #fff3dc; padding: 3px 5px; }
+.lesson-group i { width: 14px; height: 14px; border: 2px solid #b8574a; border-radius: 50%; background: repeating-linear-gradient(35deg, #f59c8f 0 3px, #e7786a 3px 5px); }
+.lesson-picture figcaption { margin-top: 4px; color: #7a4a24; font-size: .85rem; font-weight: 800; }
+
+/* The tricks: one small card each, with its icon. */
+.lesson-tricks { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lesson-tricks li { overflow: hidden; border: 2px solid #ecd2a2; border-radius: 12px; background: #fff; }
+.lesson-tricks strong { display: flex; align-items: center; gap: 5px; background: #fbe6c2; padding: 5px 8px; color: #7a4a14; font-size: .88rem; font-weight: 800; line-height: 1.15; }
+.lesson-tricks p { margin: 0; padding: 6px 10px 8px; font-size: .9rem; font-weight: 700; line-height: 1.35; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* To learn by heart: the results stand out on soft green labels. */
+.lesson-part--remember { border-color: #f0c766; background: #fff8dc; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #dcae4a; }
+.lesson-remember { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lesson-remember li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.lesson-remember b { border: 2px solid #8cc56a; border-radius: 12px; background: linear-gradient(#f2fbe6, #d9f0c2); padding: 3px 10px; color: #2e6b17; font: 800 1.1rem/1.2 var(--font-title); white-space: nowrap; box-shadow: 0 2px 0 #79ad59; }
+.lesson-remember span { font-size: .9rem; font-weight: 700; }
+
+/* The whole table: each result on a paw print, like the answer keypad. */
+.lesson-part--table .classroom-table { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 4px; margin: 0; padding: 20px 0 4px; }
+.paw-key.paw-tile { width: 100%; max-width: 64px; height: 52px; cursor: default; }
+.paw-tile .paw-pad { flex-direction: column; gap: 1px; font-size: .8rem; }
+.paw-tile .paw-pad span { white-space: nowrap; }
+.paw-tile .paw-pad strong { color: #4a2e1b; font-size: .95rem; }
+
+/* The main action: a big green paw that starts the test. */
+.lesson-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; }
+.paw-key.paw-key--start { width: 160px; height: 66px; color: #fff; }
+.paw-key--start .paw-toes { top: -22px; height: 28px; width: 78%; }
+.paw-key--start .paw-toes i { border-color: #2f6d18; background: radial-gradient(ellipse 48% 44% at 50% 52%, #7fd257 92%, #c8f0a6); box-shadow: 0 2px 0 #2f6d18; }
+.paw-key--start .paw-pad {
+  border-color: #2f6d18; background: radial-gradient(ellipse 70% 60% at 50% 30%, #b5ef8a, #6cc64a 65%, #3f9524);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(30,80,10,.25), 0 4px 0 #2f6d18, 0 6px 9px rgba(74,46,27,.25);
+  font-size: 1rem; line-height: 1.05; text-shadow: 0 1px 0 rgba(30,80,10,.45);
+}
+.paw-key--start .paw-pad span { min-width: 0; text-align: left; white-space: normal; }
+.paw-key--start .paw-pad svg { flex: none; width: 30px; height: 30px; fill: #fff; stroke: none; }
 .classroom-actions { justify-content: space-between; }
 .classroom-actions .btn { flex: 1; }
 .table-select-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .table-select-grid button { display: grid; place-content: center; gap: 1px; min-height: 48px; border: 2px solid var(--card-line); border-radius: 14px; background: #fff; font-weight: 900; box-shadow: 0 3px 0 var(--card-shadow); cursor: pointer; touch-action: manipulation; }
 .table-select-grid small { color: var(--ink-soft); font-size: .78rem; }
 .table-select-grid button:hover:not(:disabled) { background: #fff3d2; }
+.classroom-tables { margin-top: 10px; }
+.classroom-tables button.is-done { border-color: #8cc56a; background: #f2fbe6; }
+.classroom-tables button.is-done small { color: #2e6b17; font-weight: 800; }
 .table-select-grid button:disabled { background: #eee8dd; color: #847866; cursor: not-allowed; }
 .test-progress { margin-bottom: 4px; font-weight: 900; text-align: center; }
 

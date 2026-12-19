@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.26.0 — 19 décembre 2026
+
+- Salle de classe : les tables de 1 à 10 sont listées directement dans la salle, sans fenêtre de choix.
+- Chaque table a une vraie leçon en quatre onglets, commentés par Miaouline : Cours (l'idée, un dessin en paquets de pelotes, une petite histoire et sa blague), Astuces (des méthodes simples et le piège à éviter), Par cœur (les résultats difficiles avec leur moyen de s'en souvenir, et comment les apprendre) et La table (les dix résultats sur des pattes de chat).
+- Changer d'onglet remplace le contenu avec un glissement doux, sans refermer la fenêtre.
+- Nouveau style de leçon façon grimoire : bannière en bois, panneaux parchemin, grosse patte verte « Commencer l'épreuve ».
+- Les textes longs (cours, dialogues, quêtes, journal) sont justifiés, avec coupure des mots.
+
 ## 0.25.0 — 19 décembre 2026
 
 - Le clavier de pattes sert maintenant partout : combat, marchandage, missions des habitants, défis du donjon, épreuve des tables au Trésor Royal et compte final du quai. Le clavier du téléphone ne s'ouvre plus jamais.

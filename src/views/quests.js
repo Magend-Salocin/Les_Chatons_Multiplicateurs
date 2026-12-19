@@ -5,6 +5,80 @@
   const common = views.common;
   const escapeHtml = common.escapeHtml;
 
+  // Lesson tabs, one part at a time so it fits a phone screen: Miaouline comments the open tab.
+  const LESSON_TABS = [
+    { id: "course", icon: "📖", label: "Cours" },
+    { id: "tricks", icon: "💡", label: "Astuces" },
+    { id: "remember", icon: "⭐", label: "Par cœur" },
+    { id: "table", icon: "🐾", label: "La table" }
+  ];
+
+  function lessonTabId(challenge) {
+    return LESSON_TABS.some(function (tab) { return tab.id === challenge.tab; }) ? challenge.tab : "course";
+  }
+
+  function renderLessonTabs(active) {
+    const tabs = LESSON_TABS.map(function (tab) {
+      const selected = tab.id === active;
+      return `<button class="lesson-tab${selected ? " active" : ""}" type="button" role="tab" aria-selected="${selected}" data-action="lesson-tab" data-tab="${tab.id}"><span aria-hidden="true">${tab.icon}</span>${tab.label}</button>`;
+    }).join("");
+    return `<div class="lesson-tabs" role="tablist" aria-label="Parties de la leçon">${tabs}</div>`;
+  }
+
+  function lessonTeacherLine(tab, table, mastered, seed) {
+    if (tab === "tricks") return "Voici mes astuces de mage pour retrouver un résultat quand il s'échappe de ta tête.";
+    if (tab === "remember") return "Ces résultats-là sont les plus coquins : répète-les à voix haute jusqu'à les connaître par cœur.";
+    if (tab === "table") return mastered
+      ? "Toute la table de " + table + ". Tu la connais déjà, mais un petit entraînement ne fait jamais de mal !"
+      : "Voici toute la table de " + table + ". Quand tu te sens {prêt|prête}, lance l'épreuve !";
+    const lines = [
+      "La table de " + table + " ? Facile ! Même mon chapeau de mage la connaît. Commence par le cours.",
+      "Observe bien : cette table est plus facile à retenir que l'endroit où j'ai posé mes lunettes.",
+      "Répète après moi… et évite de multiplier les pauses goûter ! Ensuite, va voir mes astuces."
+    ];
+    return lines[seed % lines.length];
+  }
+
+  function renderLessonPanel(tab, lesson, table) {
+    if (tab === "table") {
+      const facts = Array.from({ length: 10 }, function (_, index) {
+        const factor = index + 1;
+        return common.renderPawTile(`<span>${table} × ${factor}</span><strong>= ${table * factor}</strong>`, "classroom-fact");
+      }).join("");
+      return `<section class="lesson-part lesson-part--table" role="tabpanel"><h3>🐾 Toute la table</h3>
+        <div class="classroom-table" aria-label="Table de multiplication par ${table}">${facts}</div></section>`;
+    }
+    if (!lesson) return "";
+    if (tab === "tricks") {
+      const tricks = lesson.tricks.map(function (trick) {
+        return `<li><strong><span aria-hidden="true">${trick.icon || "💡"}</span>${escapeHtml(trick.title)}</strong><p>${escapeHtml(trick.text)}</p></li>`;
+      }).join("");
+      const trap = lesson.trap ? `<p class="lesson-note lesson-note--trap"><b>⚠️ Le piège</b>${escapeHtml(lesson.trap)}</p>` : "";
+      return `<section class="lesson-part" role="tabpanel"><h3>💡 Les astuces</h3><ul class="lesson-tricks">${tricks}</ul>${trap}</section>`;
+    }
+    if (tab === "remember") {
+      const remember = lesson.remember.map(function (fact) {
+        return `<li><b>${fact[0]} × ${fact[1]} = ${fact[0] * fact[1]}</b><span>${escapeHtml(fact[2])}</span></li>`;
+      }).join("");
+      return `<section class="lesson-part lesson-part--remember" role="tabpanel"><h3>⭐ À retenir par cœur</h3><ul class="lesson-remember">${remember}</ul>
+        <p class="lesson-note"><b>🐾 Comment les apprendre</b>Lis chaque résultat à voix haute trois fois. Ensuite, cache la réponse avec ta patte et essaie de la retrouver. Recommence demain : c'est en révisant souvent qu'on retient pour toujours.</p></section>`;
+    }
+    const story = lesson.story ? `<p class="lesson-note"><b>📜 Une petite histoire</b>${escapeHtml(lesson.story)}</p>` : "";
+    const joke = lesson.joke ? `<p class="lesson-note lesson-note--joke"><b>😸 La blague de Miaouline</b>${escapeHtml(lesson.joke)}</p>` : "";
+    return `<section class="lesson-part lesson-part--course" role="tabpanel"><h3>📖 Le cours</h3><p class="lesson-text">${escapeHtml(lesson.idea)}</p>${renderLessonPicture(lesson.picture || [table, 2])}${story}${joke}</section>`;
+  }
+
+  // The course example pictured as bundles of yarn balls: picture [bundles, size] means bundles × size.
+  function renderLessonPicture(picture) {
+    const bundles = picture[0];
+    const size = picture[1];
+    const bundle = '<span class="lesson-group">' + "<i></i>".repeat(size) + "</span>";
+    const sum = bundles <= 5 ? Array(bundles).fill(size).join(" + ") : bundles + " × " + size;
+    const label = bundles + (bundles === 1 ? " paquet" : " paquets") + " de " + size + " pelotes : " + sum + " = " + bundles * size;
+    const groups = bundle.repeat(bundles);
+    return `<figure class="lesson-picture"><div class="lesson-groups" aria-hidden="true">${groups}</div><figcaption>${label}</figcaption></figure>`;
+  }
+
   function renderTeacher(ctx, message, mood) {
     return `<section class="classroom-teacher${mood ? " classroom-teacher--" + mood : ""}" aria-label="${escapeHtml(ctx.classroom.teacher)} parle">
       <img src="${escapeHtml(ctx.classroom.portrait)}" alt="">
@@ -242,45 +316,34 @@
       }).join("");
       return common.modalFrame(ctx, "Le test des tables", "Les tables se gagnent dans l'ordre. Réussis au moins 4 calculs sur 5 pour gagner un badge et des pièces.", `<div class="table-select-grid">${buttons}</div>`, true);
     },
-    renderClassroomWelcome: function () {
-      return `<section class="panel-card classroom-card" aria-labelledby="classroom-card-title">
-        <h2 class="panel-tab" id="classroom-card-title"><span aria-hidden="true">✖️</span> On révise en s'amusant</h2>
-        <p>La professeure Miaouline t'attend : découvre les tables de 1 à 10, puis entraîne-toi avec une petite épreuve.</p>
-        <button class="btn btn-green btn-large" type="button" data-action="classroom-open">Choisir une table</button>
-      </section>`;
-    },
-    renderClassroomPicker: function (ctx) {
+    renderClassroomWelcome: function (ctx) {
+      const unlocked = ctx.currentPlayer().unlockedTables;
       const buttons = Array.from({ length: 10 }, function (_, index) {
         const table = index + 1;
-        const completed = ctx.currentPlayer().unlockedTables.indexOf(table) !== -1;
-        return `<button type="button" data-table="${table}"><strong>Table de ${table}</strong><small>${completed ? "✓ Réviser" : "Apprendre"}</small></button>`;
+        const completed = unlocked.indexOf(table) !== -1;
+        return `<button class="${completed ? "is-done" : ""}" type="button" data-table="${table}"><strong>Table de ${table}</strong><small>${completed ? "✓ Réviser" : "Apprendre"}</small></button>`;
       }).join("");
-      const body = `${renderTeacher(ctx, "Alors, quelle table allons-nous dompter ? Promis, mon chapeau ne soufflera pas les réponses.")}
-        <div class="table-select-grid">${buttons}</div>`;
-      return common.modalFrame(ctx, "La salle de classe", "Choisis une table à apprendre ou à réviser.", body, true);
+      return `<section class="panel-card classroom-card" aria-labelledby="classroom-card-title">
+        <h2 class="panel-tab" id="classroom-card-title"><span aria-hidden="true">✖️</span> On révise en s'amusant</h2>
+        <p>Choisis une table : la professeure Miaouline t'explique le cours, ses astuces, puis tu t'entraînes avec une petite épreuve.</p>
+        <div class="table-select-grid classroom-tables">${buttons}</div>
+      </section>`;
     },
     renderTableLesson: function (ctx, challenge) {
       const table = challenge.table;
-      const teacherLines = [
-        "La table de " + table + " ? Facile ! Même mon chapeau de mage la connaît.",
-        "Observe bien : ces résultats sont plus faciles à retenir que l'endroit où j'ai posé mes lunettes.",
-        "Répète après moi… et évite de multiplier les pauses goûter !"
-      ];
-      const facts = Array.from({ length: 10 }, function (_, index) {
-        const factor = index + 1;
-        return `<div class="classroom-fact">${table} × ${factor} <strong>= ${table * factor}</strong></div>`;
-      }).join("");
+      const tab = lessonTabId(challenge);
       const mastered = ctx.currentPlayer().unlockedTables.indexOf(table) !== -1;
       const description = mastered
         ? "Cette table est déjà maîtrisée. Une nouvelle épreuve servira d'entraînement, sans récompense supplémentaire."
-        : "Lis la table, puis lance une courte épreuve pour vérifier ce que tu as retenu.";
-      const body = `${renderTeacher(ctx, teacherLines[(table + ctx.state.log.length) % teacherLines.length])}
-        <div class="classroom-table" aria-label="Table de multiplication par ${table}">${facts}</div>
-        <div class="button-row classroom-actions">
+        : "";
+      const body = `${renderTeacher(ctx, lessonTeacherLine(tab, table, mastered, table + ctx.state.log.length))}
+        ${renderLessonTabs(tab)}
+        ${renderLessonPanel(tab, ctx.lessons && ctx.lessons[table], table)}
+        <div class="lesson-actions">
           <button class="btn btn-cream" type="button" data-action="back-table-picker">Autre table</button>
-          <button class="btn btn-green" type="button" data-action="start-table-test">${mastered ? "M'entraîner" : "Je suis {prêt|prête} !"}</button>
+          ${common.renderPawButton('data-action="start-table-test"', common.pawIcons.play + `<span>${mastered ? "M'entraîner" : "Commencer l'épreuve"}</span>`, "paw-key--start")}
         </div>`;
-      return common.modalFrame(ctx, "La table de " + table, description, body, true);
+      return common.modalFrame(ctx, "La table de " + table, description, body, true, true, "lesson-card");
     },
     renderTableTest: function (ctx, challenge) {
       const question = challenge.questions[challenge.index];
