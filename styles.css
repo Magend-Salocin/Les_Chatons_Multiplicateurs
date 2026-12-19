@@ -1427,3 +1427,7 @@ button.mosaic-slot { cursor: pointer; }
 .combat-taunt strong { display: block; font-size: .78rem; }
 .combat-victory-quote { display: block; max-width: 30ch; margin-top: 4px; font-style: italic; }
 .combat-victory-toast--quote { animation-duration: 5s; }
+
+.errand-speech { margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; background: var(--cream); line-height: 1.4; }
+.errand-speech strong { display: block; font-size: .8rem; }
+.errand-retry { margin: 0 0 10px; font-weight: 800; color: #a0522d; }

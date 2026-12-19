@@ -7,6 +7,7 @@
     if (!ctx.state.challenge) return "";
     const challenge = ctx.state.challenge;
     if (challenge.kind === "quiz") return views.quests.renderRoomQuiz(ctx, challenge);
+    if (challenge.kind === "errand") return views.quests.renderErrand(ctx, challenge);
     if (challenge.kind === "quest-pick") return views.quests.renderTablePicker(ctx);
     if (challenge.kind === "classroom-picker") return views.quests.renderClassroomPicker(ctx);
     if (challenge.kind === "quest-lesson") return views.quests.renderTableLesson(ctx, challenge);

@@ -128,6 +128,47 @@
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
     { id: "port-captain", type: "story", villageId: "port", chapter: 4, name: "Le phare rallumé", description: "Bats le Capitaine Pince-d'Or et rapporte la Pelote Étoilée du phare.", icon: "🗼", trigger: "defeat-captain", target: 1, reward: 70 },
     { id: "side-hat", type: "side", name: "Le chapeau du tavernier", description: "Retrouve le chapeau du Tavernier Moustache sur le Sentier Moussu.", icon: "🎩", trigger: "find-hat", target: 1, reward: 30 },
+    // Errands: the villager asks each multiplication in turn; a wrong answer is simply asked again.
+    { id: "side-baskets", type: "side", name: "Les paniers de poissons", description: "Aide Mina à remplir ses paniers pour le marché.", icon: "🧺", trigger: "errand-side-baskets", target: 1, reward: 20,
+      errand: {
+        speaker: "Mina la poissonnière",
+        questions: [
+          { text: "Je mets 2 poissons dans chaque panier. Combien de poissons pour 4 paniers ?", left: 2, right: 4 },
+          { text: "Et pour 7 paniers de 2 poissons ?", left: 2, right: 7 },
+          { text: "Dernier effort : 9 paniers de 2 poissons !", left: 2, right: 9 }
+        ],
+        success: "Mes paniers sont prêts pour le marché ! Tu comptes plus vite que mes clients !"
+      } },
+    { id: "side-board", type: "side", name: "Le tableau effacé", description: "Complète les dernières cases du vieux tableau de Miaouline.", icon: "🧮", trigger: "errand-side-board", target: 1, reward: 20,
+      errand: {
+        speaker: "Professeure Miaouline",
+        questions: [
+          { text: "Première case effacée : 3 groupes de 7.", left: 3, right: 7 },
+          { text: "Deuxième case : 2 groupes de 8.", left: 2, right: 8 },
+          { text: "Dernière case, la plus coriace : 3 groupes de 9.", left: 3, right: 9 }
+        ],
+        success: "Fantastique ! Le tableau est de nouveau complet. Tu viens de faire un grand pas !"
+      } },
+    { id: "side-bread", type: "side", name: "Les fournées de Biscotte", description: "Aide Biscotte à préparer ses fournées pour la fête du village.", icon: "🥖", trigger: "errand-side-bread", target: 1, reward: 25,
+      errand: {
+        speaker: "Biscotte la boulangère",
+        questions: [
+          { text: "Il me faut 3 petits pains pour chaque table, et il y a 8 tables. Combien de petits pains ?", left: 3, right: 8 },
+          { text: "Je cuis 2 plaques de 6 croissants. Combien de croissants ?", left: 2, right: 6 },
+          { text: "Et 5 paniers de 3 croquettes au poisson ?", left: 3, right: 5 }
+        ],
+        success: "Tout est prêt pour la fête ! Pour douze petits pains, il faut savoir compter… et toi, tu sais !"
+      } },
+    { id: "side-potion", type: "side", name: "La potion de trop", description: "Aide Docteur Ronron à préparer sa Potion de Ronronnement.", icon: "🧪", trigger: "errand-side-potion", target: 1, reward: 30,
+      errand: {
+        speaker: "Docteur Ronron",
+        questions: [
+          { text: "La recette indique 3 doses pour une fiole. Pour 4 fioles, combien de doses ?", left: 3, right: 4 },
+          { text: "2 pincées d'herbe à chat par fiole. Pour 5 fioles ?", left: 2, right: 5 },
+          { text: "Et 4 gouttes de miel par fiole, pour 6 fioles ?", left: 4, right: 6 }
+        ],
+        success: "Merveilleux ! Grâce à toi, je n'aurai plus besoin de compter chaque petite dose une par une !"
+      } },
     { id: "side-yarn", type: "side", name: "Des pelotes pour Milo", description: "Trouve la pelote du Couloir des Pelotes lors de trois explorations.", icon: "🧶", trigger: "find-yarn", target: 3, reward: 40 },
     { id: "side-bottle", type: "side", villageId: "port", name: "La bouteille à la mer", description: "Fouille le Coffre du Capitaine, au pont inférieur de l'épave.", icon: "🍾", trigger: "find-bottle", target: 1, reward: 35 },
     { id: "daily-mouse", type: "daily", name: "Chasse aux souris", description: "Bats une souris voleuse dans le donjon.", icon: "🐭", trigger: "defeat-mouse", target: 1, reward: 15 },
@@ -247,6 +288,43 @@
       lines: [
         { speaker: "Matelot Bigorneau", text: "La table de 5 ? Bravo ! Au port, on compte les cargaisons par paquets de 5. Et là-bas, le phare s'est éteint : les marins ont besoin d'aide." },
         { speaker: "Tavernier Moustache", text: "Le port, hein ? Fais attention aux crabes. Le bateau t'attend : regarde la carte du village." }
+      ]
+    },
+    {
+      id: "fish-baskets", title: "Les paniers de poissons", icon: "🧺", unlock: { quest: "garden-croquettes" }, questId: "side-baskets",
+      lines: [
+        { speaker: "Mina la poissonnière", text: "Mes croquettes sont toutes là ! Merci ! J'ai encore besoin d'un petit coup de patte." },
+        { speaker: "Mina la poissonnière", text: "Je dois préparer plusieurs paniers pour le marché, mais je me mélange dans les quantités. Tu pourrais m'aider à compter les poissons ?" }
+      ]
+    },
+    {
+      id: "erased-board", title: "Le tableau effacé", icon: "🧮", unlock: { quest: "master-table" }, questId: "side-board",
+      lines: [
+        { speaker: "Professeure Miaouline", text: "Mon vieux tableau est presque terminé ! Mais il reste quelques cases à compléter." },
+        { speaker: "Professeure Miaouline", text: "Je suis certaine que tu peux m'aider. Allez, à toi de jouer !" }
+      ]
+    },
+    {
+      id: "bakery", title: "Les fournées de Biscotte", icon: "🥖", unlock: { table: 3 }, questId: "side-bread",
+      lines: [
+        { speaker: "Biscotte la boulangère", text: "Bonjour ! Moi, c'est Biscotte, la boulangère. Je prépare les petits pains et les croquettes au poisson de tout le village." },
+        { speaker: "Biscotte la boulangère", text: "Le village organise une grande fête ! Il me faut trois petits pains pour chaque table, et il y a huit tables. Ouille, ça fait beaucoup de pâte !" },
+        { speaker: "Biscotte la boulangère", text: "Tu viens m'aider à compter ?" }
+      ]
+    },
+    {
+      id: "extra-potion", title: "La potion de trop", icon: "🧪", unlock: { table: 4 }, questId: "side-potion",
+      lines: [
+        { speaker: "Docteur Ronron", text: "Bonjour, bonjour ! Docteur Ronron, apothicaire du village. J'ai retrouvé une vieille recette… enfin, je crois." },
+        { speaker: "Docteur Ronron", text: "Deux doses de ceci, trois doses de cela… Attends, j'avais noté ça où ? Il me faudrait quelqu'un qui sait multiplier !" }
+      ]
+    },
+    {
+      id: "forge-secrets", title: "Les secrets de la forge", icon: "🔥", unlock: { quest: "mouse-king" },
+      lines: [
+        { speaker: "Brindille la forgeronne", text: "Cette Pelote me rappelle quelque chose. Mon grand-père racontait que les forges anciennes utilisaient son énergie pour garder une chaleur régulière." },
+        { speaker: "Brindille la forgeronne", text: "Mais même avec cette énergie, il fallait connaître les bonnes proportions. Trop de chaleur, et le métal devient difficile à travailler." },
+        { speaker: "Brindille la forgeronne", text: "Pas assez, et il ne prend pas la bonne forme. Il faut toujours réfléchir avant de frapper !" }
       ]
     },
     {

@@ -187,6 +187,8 @@
       ? `<button class="btn btn-green btn-large" type="button" data-action="accept-quest" data-quest-id="${quest.id}">C'est parti !</button>`
       : status.id === "ready"
         ? `<button class="btn btn-green btn-large" type="button" data-action="claim-quest" data-quest-id="${quest.id}">Réclamer la récompense</button>`
+        : status.id === "active" && quest.errand
+          ? `<button class="btn btn-orange btn-large" type="button" data-action="start-errand" data-quest-id="${quest.id}" ${ctx.state.area === "village" && !ctx.state.challenge ? "" : "disabled"}>🤝 Aider ${escapeHtml(quest.errand.speaker)}</button>`
         : status.id === "active"
           ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.dungeonResting ? "disabled" : ""}>${dungeonButtonLabel(ctx)}</button>`
           : '<button class="btn btn-cream btn-large" type="button" disabled>✓ Quête terminée</button>';
@@ -217,6 +219,15 @@
     unheardCount: unheardCount,
     renderQuestLog: renderQuestLog,
     renderQuestDetail: renderQuestDetail,
+    renderErrand: function (ctx, challenge) {
+      const quest = ctx.quests.find(function (entry) { return entry.id === challenge.questId; });
+      if (!quest || !quest.errand) return "";
+      const question = quest.errand.questions[challenge.index];
+      const count = quest.errand.questions.length;
+      const speech = `<p class="errand-speech"><strong>${escapeHtml(quest.errand.speaker)}</strong>${escapeHtml(question.text)}</p>`;
+      const retry = challenge.retry ? '<p class="errand-retry" role="status">Pas tout à fait ! Mais tu es sur la bonne piste. Essayons encore !</p>' : "";
+      return common.modalFrame(ctx, escapeHtml(quest.name), "Question " + (challenge.index + 1) + " sur " + count, speech + retry + common.renderAnswerForm(question, "Répondre"), false);
+    },
     renderRoomQuiz: function (ctx, challenge) {
       return common.modalFrame(ctx, "Défi multiplication", "Réussis pour gagner 10 pièces. Si tu échoues, tu reviens dans la pièce précédente.", common.renderAnswerForm(challenge.question, "Vérifier"), false);
     },

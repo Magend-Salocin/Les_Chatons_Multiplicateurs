@@ -55,11 +55,10 @@ Plus aucune question ouverte.
 
 Textes : faits en version 0.12.0. Choix chaton ou chatonne et textes accordés : faits en version 0.13.0.
 
-Arc 1 :
+Arc 1 : fait en 0.16.0, 0.17.0 et 0.18.0.
 
-- Fait en 0.16.0 et 0.17.0 : sept chapitres, passé du Roi pendant le combat et dialogue de défaite, pages du Trésor Royal, badges d'histoire et badges des tables accordés, une partie des Pelotes rendue.
-- Conversations et quêtes absentes : « Secrets de la forge », « Les paniers de poissons », « Le tableau effacé ».
-- Biscotte et Docteur Ronron au village, avec leurs conversations et quêtes.
+- Sept chapitres, passé du Roi pendant le combat et dialogue de défaite, pages du Trésor Royal, badges d'histoire et badges des tables accordés, une partie des Pelotes rendue.
+- Missions de calcul « Les paniers de poissons », « Le tableau effacé », « Les fournées de Biscotte », « La potion de trop » ; conversation « Les secrets de la forge ».
 
 Règles de jeu : faites en version 0.15.0.
 

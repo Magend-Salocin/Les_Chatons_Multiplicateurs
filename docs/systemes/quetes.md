@@ -40,6 +40,17 @@ Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 | Des pelotes pour Milo | Pourquoi les pelotes brillent (niveau 2) | Trouver la pelote du Couloir lors de trois explorations | 40 pièces |
 | La bouteille à la mer | Le message du mousse (port, chapitre 2) | Passer par le Coffre du Capitaine | 35 pièces |
 
+**Missions de calcul.** Des quêtes secondaires où un habitant présente sa mission dans une conversation de la taverne. Une fois la quête acceptée, sa fiche affiche « Aider (habitant) ». L'habitant pose trois multiplications tirées de son métier, une à la fois. Une mauvaise réponse n'est pas punie : un encouragement s'affiche et la même question revient. Après la dernière bonne réponse, la quête est prête et la récompense se réclame au tableau.
+
+| Mission | Habitant | Conversation ouverte par | Tables | Récompense |
+|---|---|---|---|---:|
+| Les paniers de poissons | Mina | « Les croquettes du jardin » réclamée | 2 | 20 pièces |
+| Le tableau effacé | Miaouline | « Petit champion des tables » réclamée | 2 et 3 | 20 pièces |
+| Les fournées de Biscotte | Biscotte | Table de 3 gagnée | 2 et 3 | 25 pièces |
+| La potion de trop | Docteur Ronron | Table de 4 gagnée | 2 à 4 | 30 pièces |
+
+Les questions sont dans `errand.questions` de chaque quête (`left`, `right` et la phrase de l'habitant). Le déclencheur est `errand-` suivi de l'id de la quête.
+
 **Quêtes du jour.** Chaque jour, trois quêtes sont tirées au hasard parmi la liste ci-dessous. Le tirage dépend du profil et de la date : il ne change pas si on recharge le jeu. Le lendemain, les quêtes du jour non terminées disparaissent ; celles déjà terminées restent à réclamer.
 
 | Quête | Objectif | Récompense |

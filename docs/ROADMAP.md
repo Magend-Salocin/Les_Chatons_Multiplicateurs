@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 18 décembre 2026, version 0.17.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 18 décembre 2026, version 0.18.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -16,7 +16,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 52 tests automatisés (`node --test tests/game.test.js`) |
+| Qualité | 53 tests automatisés (`node --test tests/game.test.js`) |
 
 ## Livré le 16 décembre 2026
 
@@ -53,7 +53,7 @@ Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste dét
 | J2.1 | Textes : Milo et les pelotes, phare et Pince-d'Or, perle pour la soupe, rumeur du marché et Au-delà de l'Arbre à Chat dites par la vieille chatte, chapeau chapardé, « moussaillon » | Code | Fait en 0.12.0 |
 | J2.2 | Choix chaton ou chatonne au profil, textes accordés | Code | Fait en 0.13.0 |
 | J2.3 | Règles : port ouvert par la table de 5 ; un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. ; Gardien sur trois journées ; message de retour après K.-O. ; seul le Couloir des Pelotes ouvert avant « La pelote porte-bonheur » ; Milo tient l'Atelier des Mosaïques ; noms Mamie Mitaine et Matelot Bigorneau | Code | Fait en 0.15.0 |
-| J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges (dont ceux des tables accordés, avec conversion des sauvegardes), partie des Pelotes rendue, Biscotte et Docteur Ronron, conversations et quêtes secondaires manquantes | Code | Arc 1 conforme à [05-scenario.md](lore/05-scenario.md) |
+| J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges (dont ceux des tables accordés, avec conversion des sauvegardes), partie des Pelotes rendue, Biscotte et Docteur Ronron, conversations et quêtes secondaires manquantes | Code | Fait en 0.16.0, 0.17.0 et 0.18.0 |
 | J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « Le navire disparu » ; phare qui montre au loin la Forêt ; bibliothèque de Madame Page au village | Code | Arc 2 jouable sans l'Épave |
 | J2.6 | Carnet du héros et récompenses narratives des tables | Code | Carnet visible, rempli automatiquement |
 | J2.7 | Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers de référence suffisants |

@@ -526,7 +526,8 @@ test("tracked quests have unique ids, valid targets, and temporary coin rewards"
     .concat(Object.keys(data.dungeons).map(function (id) { return "complete-" + id; }))
     .concat(data.rooms.filter(function (room) { return room.treasure; }).map(function (room) { return room.treasure.trigger; }))
     .concat(data.rooms.filter(function (room) { return room.visit; }).map(function (room) { return room.visit.trigger; }))
-    .concat(/progressQuests\(player, "pass-table-" \+ challenge\.table\)/.test(app) ? [2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (table) { return "pass-table-" + table; }) : []);
+    .concat(/progressQuests\(player, "pass-table-" \+ challenge\.table\)/.test(app) ? [2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (table) { return "pass-table-" + table; }) : [])
+    .concat(/progressQuests\(player, quest\.trigger\)/.test(app) ? data.quests.filter(function (quest) { return quest.errand; }).map(function (quest) { return quest.trigger; }) : []);
   data.quests.forEach(function (quest) {
     assert.ok(emitted.includes(quest.trigger), quest.id + " uses a trigger the game never sends: " + quest.trigger);
   });
@@ -957,4 +958,21 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
   assert.equal(mosaic.mosaicReward(last, { waste: { R: 1, B: 2, G: 3, Y: 4, P: 5 } }, 0).gold, 30);
   assert.ok(data.quests.some(function (quest) { return quest.trigger === "mosaic-complete" && quest.type === "daily"; }));
   assert.ok(fs.existsSync(path.join(__dirname, "..", data.workshop.portrait)));
+});
+
+test("errands are opened by a villager and ask correct multiplications", function () {
+  const errands = data.quests.filter(function (quest) { return quest.errand; });
+  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["side-baskets", "side-board", "side-bread", "side-potion"]);
+  errands.forEach(function (quest) {
+    assert.equal(quest.trigger, "errand-" + quest.id);
+    assert.ok(quest.errand.questions.length >= 3);
+    quest.errand.questions.forEach(function (question) {
+      assert.ok(question.left >= 2 && question.left <= 10 && question.right >= 1 && question.right <= 10);
+      assert.match(question.text, /\?|\.|!/);
+    });
+    const conversation = data.conversations.find(function (entry) { return entry.questId === quest.id; });
+    assert.ok(conversation, quest.id + " needs a conversation");
+    assert.equal(conversation.lines[0].speaker, quest.errand.speaker);
+  });
+  assert.ok(data.conversations.some(function (entry) { return entry.id === "forge-secrets"; }));
 });

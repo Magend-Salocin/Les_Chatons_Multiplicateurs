@@ -693,6 +693,8 @@
       resolveAttack(value === state.combat.attack.total * state.combat.critical);
     } else if (challenge.kind === "shop") {
       completePurchase(value === challenge.question.answer);
+    } else if (challenge.kind === "errand") {
+      answerErrand(challenge, value);
     } else if (challenge.kind === "quest-test") {
       if (value === challenge.questions[challenge.index].answer) challenge.correctCount += 1;
       challenge.index += 1;
@@ -703,6 +705,40 @@
       }
     }
     render();
+  }
+
+  function startErrand(questId) {
+    const quest = quests.find(function (entry) { return entry.id === questId; });
+    const active = currentPlayer().activeQuests.find(function (entry) { return entry.id === questId; });
+    if (!quest || !quest.errand || !active || active.readyToClaim) return;
+    state.challenge = { kind: "errand", questId: questId, index: 0, retry: false };
+    render();
+  }
+
+  // A wrong answer asks the same multiplication again, with a word of encouragement.
+  function answerErrand(challenge, value) {
+    const player = currentPlayer();
+    const quest = quests.find(function (entry) { return entry.id === challenge.questId; });
+    if (!quest || !quest.errand) {
+      state.challenge = null;
+      return;
+    }
+    const question = quest.errand.questions[challenge.index];
+    if (value !== question.left * question.right) {
+      challenge.retry = true;
+      announce("Pas tout à fait ! Mais tu es sur la bonne piste. Essayons encore !");
+      return;
+    }
+    challenge.index += 1;
+    challenge.retry = false;
+    if (challenge.index < quest.errand.questions.length) {
+      announce("Bonne réponse ! Question suivante.");
+      return;
+    }
+    state.challenge = null;
+    gainXp(player, 10);
+    logMessage(quest.errand.speaker + " : « " + quest.errand.success + " »");
+    progressQuests(player, quest.trigger);
   }
 
   function finishQuestTest(challenge) {
@@ -1189,6 +1225,8 @@
         if (state.area === "village" && !state.challenge && !state.winner) {
           acceptQuest(actionButton.dataset.questId);
         }
+      } else if (action === "start-errand") {
+        if (state.area === "village" && !state.challenge && !state.winner) startErrand(actionButton.dataset.questId);
       } else if (action === "claim-quest") {
         if (state.area === "village" && !state.winner) claimQuest(actionButton.dataset.questId);
       } else if (action === "continue-adventure") {
