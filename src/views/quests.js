@@ -114,7 +114,7 @@
 
   function renderConversation(ctx, conversation) {
     const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
-    const portraits = {};
+    const portraits = Object.assign({}, ctx.villagerPortraits);
     ctx.villages.forEach(function (village) { portraits[village.tavern.keeper] = village.tavern.portrait; });
     portraits[ctx.classroom.teacher] = ctx.classroom.portrait;
     portraits[ctx.workshop.keeper] = ctx.workshop.portrait;

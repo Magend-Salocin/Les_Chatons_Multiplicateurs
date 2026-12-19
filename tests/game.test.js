@@ -1023,3 +1023,11 @@ test("the Carnet du héros fills itself from the progress already saved", functi
   });
   assert.equal(data.notebook[1].entries.filter(function (entry) { return entry.tip; }).length, 9);
 });
+
+test("every generated portrait and enemy image is on disk", function () {
+  const files = Object.values(data.villagerPortraits)
+    .concat(Object.values(data.enemies).map(function (enemy) { return enemy.image; }).filter(Boolean));
+  files.forEach(function (file) {
+    assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file + " is missing");
+  });
+});

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 19 décembre 2026, version 0.20.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 19 décembre 2026, version 0.21.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -16,7 +16,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
 | Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 56 tests automatisés (`node --test tests/game.test.js`) |
+| Qualité | 57 tests automatisés (`node --test tests/game.test.js`) |
 
 ## Livré le 16 décembre 2026
 
@@ -64,7 +64,7 @@ Objectif : remplacer les visuels provisoires. Liste et prompts dans [style/promp
 
 | Tâche | Qui | Critère de fin |
 |---|---|---|
-| Générer les images restantes : vignettes des lieux, PNJ, ennemis, salles de l'Épave et du port, atlas d'objets, trophées | Humain (générateur d'images) | Fichiers aux chemins indiqués |
+| Générer les images restantes avec le skill `generer-images` (ChatGPT dans Chrome), dans l'ordre de [style/file-images.md](style/file-images.md) : PNJ, ennemis, marchands, puis vignettes, salles, atlas d'objets, trophées | Code, avec le compte ChatGPT de l'utilisateur | Fichiers aux chemins indiqués |
 | Étendre `ROOM_IMAGE` et `SPRITE_KINDS` de [src/views/dungeon.js](../src/views/dungeon.js) aux autres donjons | Code | Chaque donjon a son décor |
 | Brancher chaque image sur son emplacement `data-art-slot` | Code | Plus de découpe provisoire visible |
 

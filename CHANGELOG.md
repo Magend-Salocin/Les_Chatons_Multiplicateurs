@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.21.0 — 19 décembre 2026
+
+- Cinq nouveaux portraits dans les conversations : Biscotte, Docteur Ronron, Madame Page, Mamie Mitaine et Matelot Bigorneau.
+- L'écran de combat sait afficher une illustration d'ennemi à la place de l'emoji, dès qu'elle existe.
+- Génération des images automatisée : file d'attente des images et skill qui pilote ChatGPT dans Chrome, détoure, enregistre et branche chaque image.
+
 ## 0.20.0 — 19 décembre 2026
 
 - Carnet du héros dans la fiche du chaton : cinq parties qui se remplissent seules (histoires, tables, découvertes, personnages, Pelotes). Les parties déjà commencées le trouvent rempli d'après leur progression.

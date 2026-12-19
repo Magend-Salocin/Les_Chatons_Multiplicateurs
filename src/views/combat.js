@@ -40,7 +40,9 @@
         </figure>
         <span class="versus-mark">VS</span>
         <figure class="combat-figure ${enemyAnimation}">
-          <span class="combat-enemy">${escapeHtml(enemy.icon)}</span>
+          ${enemy.image
+            ? `<img class="combat-enemy combat-enemy--art" src="${escapeHtml(enemy.image)}" alt="">`
+            : `<span class="combat-enemy">${escapeHtml(enemy.icon)}</span>`}
           <figcaption>${escapeHtml(enemy.name)}</figcaption>
           ${ctx.combatAnimation === "impact" || ctx.combatAnimation === "counter" ? combatEffect : ""}
         </figure>

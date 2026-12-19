@@ -433,6 +433,15 @@
     guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" }
   };
 
+  // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
+  const villagerPortraits = {
+    "Biscotte la boulangère": "assets/visuel/game/pnj/pnj-biscotte.png",
+    "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.png",
+    "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.png",
+    "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.png",
+    "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.png"
+  };
+
   // Carnet du héros: each entry appears once its condition is met.
   // when: { quest } claimed, { table } won, { dungeon } completed, { met } a conversation with that speaker heard.
   const notebook = [
@@ -491,6 +500,6 @@
     ] }
   ];
 
-  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook };
+  root.GameData = { characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, workshop: workshop, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

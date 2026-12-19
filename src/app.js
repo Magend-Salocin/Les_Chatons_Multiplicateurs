@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges, notebook } = window.GameData;
+  const { characters, rooms, dungeons, items, shops, villages, classroom, workshop, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const views = window.GameViews;
@@ -406,6 +406,7 @@
       enemies: enemies,
       badges: badges,
       notebook: notebook,
+      villagerPortraits: villagerPortraits,
       rules: rules,
       common: views.common,
       combatAnimation: state && state.combatAnimation,

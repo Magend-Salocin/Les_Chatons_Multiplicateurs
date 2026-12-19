@@ -85,7 +85,10 @@ def detour(src, dst):
     Image.fromarray(out, "RGBA").save(dst, optimize=True)
 
 if __name__ == "__main__":
+    # Optional third argument: file pattern, "planche-*.png" by default.
     src_dir, dst_dir = Path(sys.argv[1]), Path(sys.argv[2])
-    for src in sorted(src_dir.glob("planche-*.png")):
+    pattern = sys.argv[3] if len(sys.argv) > 3 else "planche-*.png"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for src in sorted(src_dir.glob(pattern)):
         detour(src, dst_dir / src.name)
         print(src.name)

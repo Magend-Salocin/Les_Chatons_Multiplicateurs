@@ -37,7 +37,7 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
 | 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | Intégrée |
 | 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` | À faire |
-| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | À faire |
+| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | En cours ([file](file-images.md)) |
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | À faire |
 | 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
 | 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
@@ -184,8 +184,11 @@ Expression accueillante, pose qui invite à entrer dans la boutique ou à discut
 | `pnj-tavernier.png` | Tavernier Moustache : vieux chat roux à grandes moustaches blanches, ancien explorateur, gilet de cuir, torchon sur l'épaule, tête nue (il a perdu son chapeau). |
 | `pnj-professeure.png` | Professeure Miaouline : chatte siamoise souriante pleine d'humour, lunettes rondes, robe violette, baguette de maîtresse en forme de craie. |
 | `pnj-capitaine.png` | Capitaine Barbe-Grise : vieux chat marin bourru mais protecteur, barbe grise touffue, caban bleu marine, casquette de capitaine, pipe éteinte. |
-| `pnj-vieille-chatte.png` | Une vieille chatte observatrice : fourrure blanche un peu ébouriffée, châle tricoté, petites lunettes, assise avec une tasse. |
-| `pnj-chaton-marin.png` | Un jeune chat marin bavard : marinière rayée, bonnet rouge, sac de voyage sur l'épaule, longue-vue à la ceinture. |
+| `pnj-mamie-mitaine.png` | Mamie Mitaine, la doyenne du village, observatrice : vieille chatte à la fourrure blanche un peu ébouriffée, châle tricoté aux couleurs vives, petites lunettes rondes, debout appuyée sur une canne, une tasse de thé fumante dans l'autre patte. |
+| `pnj-bigorneau.png` | Matelot Bigorneau, jeune chat marin bavard : marinière rayée, bonnet rouge, sac de voyage sur l'épaule, longue-vue à la ceinture. |
+| `pnj-docteur-ronron.png` | Docteur Ronron, l'apothicaire : vieux chat gris tigré savant et un peu distrait, petites lunettes sur le bout du nez, blouse verte à grandes poches pleines de fioles, tient un vieux grimoire de recettes d'où dépassent des notes. |
+| `pnj-madame-page.png` | Madame Page, la bibliothécaire : chatte noire élégante aux yeux verts, chignon tenu par un crayon, gilet bordeaux, lunettes en demi-lune au bout d'une chaînette, serre contre elle une pile de vieux livres. |
+| `pnj-biscotte.png` | Biscotte la boulangère : chatte crème et dorée toute ronde et joyeuse, joues farinées, toque blanche et tablier blanc taché de farine, tient une grande plaque de petits pains dorés tout juste sortis du four. |
 
 ## 4. Ennemis
 
