@@ -125,9 +125,27 @@
       </div>`;
   }
 
-  function renderAnswerForm(question, actionLabel) {
-    return `
-      <div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p></div>
+  // Paw keys, in phone order; the last row erases or clears.
+  const KEYPAD_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "back"];
+  const KEYPAD_LABELS = { clear: "Tout effacer", back: "Effacer le dernier chiffre" };
+
+  // options.keypad: answer with the in-game paw keypad instead of the device keyboard, which hides a third of a phone screen.
+  function renderAnswerForm(question, actionLabel, options) {
+    const equation = `<div class="math-card"><p class="math-equation">${question.left} × ${question.right} = ?</p></div>`;
+    if (options && options.keypad) {
+      return `${equation}
+      <form class="answer-form answer-form--keypad" data-answer-form data-keypad-form>
+        <label class="sr-only" for="math-answer">Ta réponse</label>
+        <input class="input answer-input" id="math-answer" name="answer" type="text" inputmode="none" readonly autocomplete="off" placeholder="?">
+        <div class="paw-keypad" role="group" aria-label="Pavé de chiffres">${KEYPAD_KEYS.map(function (key) {
+          const label = KEYPAD_LABELS[key];
+          const text = key === "clear" ? "C" : key === "back" ? "⌫" : key;
+          return `<button class="paw-key${label ? " paw-key--tool" : ""}" type="button" data-keypad-key="${key}"${label ? ` aria-label="${label}"` : ""}><span>${text}</span></button>`;
+        }).join("")}</div>
+        <button class="btn btn-orange" type="submit" disabled>${actionLabel}</button>
+      </form>`;
+    }
+    return `${equation}
       <form class="answer-form" data-answer-form>
         <label class="sr-only" for="math-answer">Ta réponse</label>
         <input class="input answer-input" id="math-answer" name="answer" type="number" inputmode="numeric" step="1" autocomplete="off" required autofocus>

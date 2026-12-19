@@ -366,6 +366,20 @@ test("the shared game header shows gold and health", function () {
   assert.match(header, /data-action="switch-profile"/);
 });
 
+test("the classroom test answers with the paw keypad, without the device keyboard", function () {
+  const gameViews = {};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", "common.js"), "utf8"), { window: { GameViews: gameViews } });
+  const question = { left: 2, right: 3, answer: 6 };
+  const keypad = gameViews.common.renderAnswerForm(question, "Répondre", { keypad: true });
+  assert.match(keypad, /inputmode="none" readonly/);
+  assert.doesNotMatch(keypad, /autofocus/, "focusing the field would open the device keyboard");
+  assert.equal((keypad.match(/data-keypad-key=/g) || []).length, 12);
+  assert.match(keypad, /type="submit" disabled>Répondre/, "an empty answer cannot be sent");
+  assert.match(gameViews.common.renderAnswerForm(question, "Vérifier"), /type="number" inputmode="numeric"/, "other challenges keep the usual field");
+  const quests = fs.readFileSync(path.join(__dirname, "..", "src", "views", "quests.js"), "utf8");
+  assert.match(quests, /renderAnswerForm\(question, "Répondre", \{ keypad: ctx\.state\.area === "village" \}\)/);
+});
+
 test("the village shows its tabs, places and claimable reward badges", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };

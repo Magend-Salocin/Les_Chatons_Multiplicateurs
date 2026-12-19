@@ -1134,7 +1134,36 @@
     announce("Sauvegarde téléchargée.");
   }
 
+  // In-game keypad: the digits are typed into the read-only answer field, without a render.
+  const KEYPAD_MAX_DIGITS = 3;
+
+  function pressKeypad(key) {
+    const form = app.querySelector("[data-keypad-form]");
+    if (!form) return;
+    const input = form.elements.answer;
+    if (key === "back") input.value = input.value.slice(0, -1);
+    else if (key === "clear") input.value = "";
+    else if (/^\d$/.test(key) && input.value.length < KEYPAD_MAX_DIGITS) input.value = input.value === "0" ? key : input.value + key;
+    form.querySelector('[type="submit"]').disabled = input.value === "";
+  }
+
+  function handleKeypadKeys(event) {
+    const form = app.querySelector("[data-keypad-form]");
+    if (!form || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (/^\d$/.test(event.key)) pressKeypad(event.key);
+    else if (event.key === "Backspace") pressKeypad("back");
+    else if (event.key === "Delete") pressKeypad("clear");
+    else if (event.key === "Enter" && form.elements.answer.value !== "") form.requestSubmit();
+    else return;
+    event.preventDefault();
+  }
+
   function handleClick(event) {
+    const keypadKey = event.target.closest("[data-keypad-key]");
+    if (keypadKey) {
+      pressKeypad(keypadKey.dataset.keypadKey);
+      return;
+    }
     const actionButton = event.target.closest("[data-action]");
     if (actionButton) {
       const action = actionButton.dataset.action;
@@ -1340,6 +1369,7 @@
     }
     if (event.target.matches("[data-answer-form]")) {
       event.preventDefault();
+      if (event.target.elements.answer.value === "") return;
       const formData = new FormData(event.target);
       submitAnswer(Number(formData.get("answer")));
     }
@@ -1386,6 +1416,7 @@
   app.addEventListener("click", pokeCharacter);
   app.addEventListener("submit", handleSubmit);
   app.addEventListener("change", handleChange);
+  document.addEventListener("keydown", handleKeypadKeys);
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
     if (settingsOpen) {

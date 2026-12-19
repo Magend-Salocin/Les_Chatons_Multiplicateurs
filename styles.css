@@ -1100,6 +1100,26 @@ p { margin: 0; }
 }
 .answer-input { min-height: 58px; font: 800 1.6rem/1 var(--font-title); text-align: center; }
 .answer-form .btn { min-height: 54px; font-size: 1.25rem; }
+/* In-game keypad: each key is a paw, a big pad with three toe beans above it. */
+.answer-form--keypad { gap: 10px; }
+.answer-form--keypad .answer-input { caret-color: transparent; cursor: default; }
+.paw-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; padding-top: 8px; }
+.paw-key {
+  position: relative; min-height: 50px; border: 3px solid #e8a9a0; border-radius: 48% 48% 42% 42% / 44% 44% 56% 56%;
+  background: radial-gradient(ellipse at 50% 35%, #fff 0 30%, #ffe3dc 100%); padding: 0; color: var(--ink);
+  font: 800 1.6rem/1 var(--font-title); box-shadow: 0 3px 0 #d98f84; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.paw-key::before {
+  content: ""; position: absolute; left: 50%; top: -11px; width: 46px; height: 12px; transform: translateX(-50%); pointer-events: none;
+  background:
+    radial-gradient(ellipse 6px 5px at 8px 8px, #f2a69b 98%, transparent) no-repeat,
+    radial-gradient(ellipse 6px 5px at 23px 5px, #f2a69b 98%, transparent) no-repeat,
+    radial-gradient(ellipse 6px 5px at 38px 8px, #f2a69b 98%, transparent) no-repeat;
+}
+.paw-key:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 #d98f84; }
+.paw-key--tool { border-color: var(--card-line); background: var(--cream); box-shadow: 0 3px 0 var(--card-shadow); font-size: 1.3rem; }
+.paw-key--tool::before { display: none; }
 .countdown { display: flex; align-items: center; gap: 9px; margin: 8px 0; }
 .countdown strong { min-width: 42px; text-align: right; }
 .meter { flex: 1; height: 12px; overflow: hidden; border: 2px solid #d8c19a; border-radius: 99px; background: #efe5d3; }
