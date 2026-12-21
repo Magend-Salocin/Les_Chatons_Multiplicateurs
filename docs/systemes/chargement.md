@@ -1,6 +1,6 @@
 # La Cargaison de Pelotes
 
-Mini-jeu du Quai de chargement, au Port des Moustaches, tenu par Matelot Bigorneau. Le code fait foi : règles dans [src/cargo.js](../../src/cargo.js), écran dans [src/views/cargo.js](../../src/views/cargo.js).
+Mini-jeu du Quai de chargement, au Port des Moustaches, tenu par Matelot Bigorneau. Le code fait foi : règles dans [src/minijeux/cargaison/rules.js](../../src/minijeux/cargaison/rules.js), écran dans [src/minijeux/cargaison/view.js](../../src/minijeux/cargaison/view.js).
 
 ## Principe
 

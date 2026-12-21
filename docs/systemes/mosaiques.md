@@ -1,6 +1,6 @@
 # La Grande Dépixelisation
 
-Mini-jeu de l'Atelier des Mosaïques, au Village des Chatons, tenu par Milo le tricoteur. Le code fait foi : règles dans [src/mosaic.js](../../src/mosaic.js), écran dans [src/views/mosaic.js](../../src/views/mosaic.js). Prototype d'origine : [poc/depixelisation_poc.html](../poc/depixelisation_poc.html).
+Mini-jeu de l'Atelier des Mosaïques, au Village des Chatons, tenu par Milo le tricoteur. Le code fait foi : règles dans [src/minijeux/mosaique/rules.js](../../src/minijeux/mosaique/rules.js), écran dans [src/minijeux/mosaique/view.js](../../src/minijeux/mosaique/view.js). Prototype d'origine : [poc/depixelisation_poc.html](../poc/depixelisation_poc.html).
 
 ## Principe
 
@@ -47,7 +47,7 @@ Le réglage « réduire les animations » du système les coupe toutes. Les sons
 
 Chaque case effacée dévoile sa part du portrait, découpé en 10 × 10 carrés. Les cases sans pixel restent couvertes jusqu'à la fin, pour ne pas révéler le dessin. Une mosaïque terminée affiche son portrait dans la liste des mosaïques.
 
-Les portraits sont des WebP carrés 400 × 400 sur fond crème, fabriqués depuis les découpes de `assets/visuel/game/atlas-metiers` par [tools/mosaic_portraits.py](../../tools/mosaic_portraits.py), qui lit les noms dans `src/mosaic.js`. Après un changement de portrait :
+Les portraits sont des WebP carrés 400 × 400 sur fond crème, fabriqués depuis les découpes de `assets/visuel/game/atlas-metiers` par [tools/mosaic_portraits.py](../../tools/mosaic_portraits.py), qui lit les noms dans `src/minijeux/mosaique/rules.js`. Après un changement de portrait :
 
 ```sh
 python tools/mosaic_portraits.py
@@ -70,7 +70,7 @@ Chaque mosaïque est une liste de blocs rectangulaires sans chevauchement. Pour 
 | 9 | La Carte du Port | 10 | 5 | Bernique la marchande | Le violet est enfermé : l'envoyer trop tôt occupe un terrier |
 | 10 | Le Portrait du Roi des Souris | Révision | 5 | Capitaine Barbe-Grise | Tables mélangées |
 
-Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le Coussin s'ouvre aussi dès que la quête « La pelote porte-bonheur » est rendue, pour qu'un nouveau chaton puisse jouer avant de gagner une table (`afterQuest` dans [src/mosaic.js](../../src/mosaic.js)). Le portrait du Roi s'ouvre après la Carte du Port.
+Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le Coussin s'ouvre aussi dès que la quête « La pelote porte-bonheur » est rendue, pour qu'un nouveau chaton puisse jouer avant de gagner une table (`afterQuest` dans [src/minijeux/mosaique/rules.js](../../src/minijeux/mosaique/rules.js)). Le portrait du Roi s'ouvre après la Carte du Port.
 
 ## Or
 

@@ -7,8 +7,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
-const mosaic = require("../src/mosaic.js");
-const cargo = require("../src/cargo.js");
+const mosaic = require("../src/minijeux/mosaique/rules.js");
+const cargo = require("../src/minijeux/cargaison/rules.js");
+// Scripts needed to render the village, in the order of index.html.
+const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
+  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -377,8 +380,8 @@ test("every answer is typed on the paw keypad, without the device keyboard", fun
   assert.equal((keypad.match(/data-keypad-key=/g) || []).length, 12);
   assert.match(keypad, /type="submit" disabled aria-label="Répondre">/, "an empty answer cannot be sent");
   assert.equal((keypad.match(/class="paw-toes"/g) || []).length, 13, "every key and the answer button are paws");
-  const views = ["combat.js", "quests.js", "shop.js", "cargo.js"].map(function (file) {
-    return fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8");
+  const views = ["views/combat.js", "views/quests.js", "views/shop.js", "minijeux/cargaison/view.js"].map(function (file) {
+    return fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8");
   }).join("\n");
   assert.doesNotMatch(views, /type="number"|inputmode="numeric"/, "no screen opens the device keyboard");
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "..", "src", "views", "common.js"), "utf8"), /type="number"/);
@@ -437,8 +440,8 @@ test("every classroom table has a lesson: the idea, tricks and results to rememb
 test("the village shows its tabs, places and claimable reward badges", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "cargo.js", "village.js"].forEach(function (file) {
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
   });
   const player = {
     name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
@@ -537,7 +540,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "village", "workshop"), /data-level-id="coussin" >/);
   liveMosaic = { levelId: "coussin", phase: "play", run: mosaic.createRun(mosaic.LEVELS[0]), running: false, notice: null, reward: null };
   const livePage = renderVillage([], "village", "workshop");
-  assert.match(livePage, /--picture:url\('assets\/visuel\/game\/mosaiques\/planche-04-haut-droite-tavernier\.webp'\)/);
+  assert.match(livePage, /--picture:url\('src\/minijeux\/mosaique\/images\/planche-04-haut-droite-tavernier\.webp'\)/);
   assert.doesNotMatch(livePage, /is-revealed/, "the portrait stays hidden before the first pixel");
   assert.match(livePage, /data-action="mosaic-add" data-mouse-id="\d+" +aria-label="Envoyer la souris rouge 2 × 8">2 × 8</);
   assert.match(livePage, /data-action="mosaic-toggle" disabled>Lancer les souris/);
@@ -1295,8 +1298,8 @@ test("the Épave du Grand Thon is a village opened by the lit lighthouse, with i
 test("the Épave village renders without a market and with its tavern keeper", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "cargo.js", "village.js"].forEach(function (file) {
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
   });
   const player = rules.createPlayer(data.characters[0]);
   player.unlockedTables = [2, 3, 4, 5];
@@ -1602,4 +1605,39 @@ test("the ally button and banner appear where the ally helps", function () {
     isEquipped: function () { return false; }
   });
   assert.match(room, /Brindille la forgeronne t'accompagne pour ce chapitre/);
+});
+
+test("the card game and the forge open after the Mouse King, from the shops", function () {
+  const miniGames = require("../src/minijeux/launcher.js");
+  const projectRoot = path.join(__dirname, "..");
+  const shop = function (id) { return data.shops.find(function (entry) { return entry.id === id; }); };
+  const player = rules.createPlayer(data.characters[0]);
+  assert.deepEqual(miniGames.gamesForShop(shop("clawsmith"), player), [], "nothing before the end of act 1");
+  player.completedQuests.push("mouse-king");
+  const ids = function (shopId) { return miniGames.gamesForShop(shop(shopId), player).map(function (game) { return game.id; }); };
+  assert.deepEqual(ids("clawsmith"), ["cartes", "forge"], "Brindille offers cards and her forge");
+  data.shops.forEach(function (entry) { assert.ok(ids(entry.id).indexOf("cartes") !== -1, entry.merchant + " plays cards"); });
+  assert.deepEqual(ids("fishmonger"), ["cartes"]);
+  // The service worker serves index.html for a navigation that does not end with .html: the merchant goes after the #.
+  assert.equal(miniGames.pageUrl(miniGames.GAMES[0], shop("harbor")), "src/minijeux/cartes/index.html#Bernique%20la%20marchande");
+  const buildScript = fs.readFileSync(path.join(projectRoot, "tools", "build_site.py"), "utf8");
+  assert.match(buildScript, /"src\/minijeux\/\*\/index\.html"/);
+  assert.match(buildScript, /"src\/minijeux\/\*\*\/\*\.css"/);
+  miniGames.GAMES.forEach(function (game) {
+    const page = fs.readFileSync(path.join(projectRoot, game.page), "utf8");
+    assert.match(page, /href="styles\.css"/);
+    assert.match(page, /src="game\.js"/);
+  });
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["views/common.js", "views/shop.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
+  });
+  const page = gameViews.shop.renderVillageShop({
+    items: data.items, miniGames: miniGames, shopCooldown: false,
+    currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
+    inventoryCount: function () { return 0; }
+  }, shop("clawsmith"));
+  assert.match(page, /data-action="minigame-open" data-game-id="cartes" data-shop-id="clawsmith"/);
+  assert.match(page, /Forger avec Brindille la forgeronne/);
 });

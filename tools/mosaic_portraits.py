@@ -1,7 +1,7 @@
 """Prépare les portraits cachés sous les mosaïques de l'Atelier : WebP carrés 400 × 400 sur fond crème.
 
 Usage : python tools/mosaic_portraits.py
-Lit les portraits nommés dans src/mosaic.js (PORTRAITS + "nom.webp") et les fabrique à partir
+Lit les portraits nommés dans src/minijeux/mosaique/rules.js (PORTRAITS + "nom.webp") et les fabrique à partir
 des découpes assets/visuel/game/atlas-metiers/nom.png. Le carré permet de découper le portrait
 en 10 × 10 cases exactes, une par pixel de la mosaïque.
 """
@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "assets" / "visuel" / "game" / "atlas-metiers"
-TARGETS = ROOT / "assets" / "visuel" / "game" / "mosaiques"
+TARGETS = ROOT / "src" / "minijeux" / "mosaique" / "images"
 SIZE = 400
 MARGIN = 12
 BACKGROUND = (251, 244, 230)
@@ -32,9 +32,9 @@ def square_portrait(source, target):
 
 
 def main():
-    names = re.findall(r'PORTRAITS \+ "([^"]+)\.webp"', (ROOT / "src" / "mosaic.js").read_text(encoding="utf-8"))
+    names = re.findall(r'PORTRAITS \+ "([^"]+)\.webp"', (ROOT / "src" / "minijeux" / "mosaique" / "rules.js").read_text(encoding="utf-8"))
     if not names:
-        sys.exit("Aucun portrait trouvé dans src/mosaic.js")
+        sys.exit("Aucun portrait trouvé dans src/minijeux/mosaique/rules.js")
     TARGETS.mkdir(parents=True, exist_ok=True)
     for name in names:
         square_portrait(SOURCES / f"{name}.png", TARGETS / f"{name}.webp")

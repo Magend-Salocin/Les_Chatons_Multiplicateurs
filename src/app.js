@@ -5,6 +5,7 @@
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
+  const miniGames = window.GameMiniGames;
   const views = window.GameViews;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
@@ -480,6 +481,7 @@
       quay: quay,
       cargo: cargo,
       cargoRules: cargoRules,
+      miniGames: miniGames,
       quests: quests,
       enemies: enemies,
       badges: badges,
@@ -1588,6 +1590,8 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "minigame-open") {
+        miniGames.open(actionButton.dataset.gameId, shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }));
       } else if (action === "cargo-open") {
         openCargo(actionButton.dataset.levelId);
       } else if (action === "cargo-close") {

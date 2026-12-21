@@ -1,0 +1,38 @@
+/* Mini-jeux intégrés (mosaïque, cargaison) : liste des niveaux, bandeau, résultat et animations communes. */
+
+.mosaic-ribbon { padding-top: 10px; }
+.mosaic-card p { line-height: 1.45; }
+.mosaic-level-list { display: grid; gap: 8px; }
+.mosaic-level {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  border: 2px solid var(--card-line); border-radius: 16px; background: #fffaf0; padding: 8px 10px;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.mosaic-level:disabled { cursor: not-allowed; opacity: .6; }
+.mosaic-level.is-done { border-color: #bfe3a8; background: #f3fbec; }
+.mosaic-level-icon { font-size: 1.8rem; text-align: center; }
+.mosaic-level-icon img { display: block; width: 44px; height: 44px; border-radius: 10px; background: #f6ecdc; object-fit: contain; }
+.mosaic-level-copy { display: grid; gap: 2px; }
+.mosaic-level-copy small { color: var(--ink-soft); font-weight: 700; }
+.mosaic-heading { font-size: 1.2rem; }
+@keyframes board-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.mosaic-appear { animation: appear .4s ease-out both; }
+.mosaic-reward.mosaic-appear { animation-delay: .15s; }
+.mosaic-total.mosaic-appear { animation-delay: .3s; }
+.mosaic-total b { display: inline-block; animation: coin-bounce .6s .55s both; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+@keyframes coin-bounce { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.mosaic-feedback { border-radius: 12px; padding: 8px 12px; font-weight: 800; text-align: center; }
+.mosaic-feedback.is-correct { background: #e6f7da; color: #2e6b16; }
+.mosaic-feedback.is-wrong { background: #fdebd6; color: #8a4a12; }
+.mosaic-reward { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
+.mosaic-total { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.4rem; }
+
+/* Mini-jeux autonomes (src/minijeux/launcher.js) : boutons chez le commerçant, page ouverte en plein écran par-dessus le jeu. */
+.shop-minigames { display: grid; gap: 8px; margin-top: 12px; }
+.minigame-overlay {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 8px 8px; background: rgba(48, 30, 18, .88);
+}
+.minigame-close { align-self: flex-start; }
+.minigame-frame { flex: 1; width: 100%; border: 0; border-radius: 16px; background: #fff; }

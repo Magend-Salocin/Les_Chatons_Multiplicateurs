@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.32.0 — 21 décembre 2026
+
+- Deux nouveaux mini-jeux s'ouvrent une fois le Roi des Souris battu et la quête « Sauveur du village » rendue : une partie de cartes, Le royaume des territoires, contre chaque commerçant (bouton dans sa boutique), et La Forge de Brindille à l'Armurerie des Griffes. Ce sont les prototypes jouables tels quels, en plein écran par-dessus le jeu, sans récompense ni sauvegarde. Le design reste à faire.
+- Les mini-jeux sont regroupés dans [src/minijeux/](src/minijeux/README.md), un dossier par jeu avec son code, ses styles et ses images. La mosaïque et la cargaison y ont été déplacées (règles, vue, styles, portraits) ; leurs styles ne sont plus dans styles.css, et un bloc de styles de la mosaïque copié en double a été retiré.
+
 ## 0.31.0 — 21 décembre 2026
 
 - Cinq ennemis ont leur illustration dans l'écran de combat à la place de l'emoji : Souris voleuse, Pie chapardeuse, Roi des Souris, Crabe pinceur et Mouette rieuse. Il reste le Capitaine Pince-d'Or (limite quotidienne de ChatGPT atteinte).

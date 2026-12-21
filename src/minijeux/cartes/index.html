@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Chatons Multiplicateurs — Jeu de conquête</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>🐾 Les Chatons Multiplicateurs</h1><p>Le royaume des territoires — prototype stratégique jouable</p></header>
+<main>
+<section class="panel topbar">
+ <div class="playerbox active" id="pbox0"><div class="playername">🐱 Famille des Chatons</div><div class="resources">🍗 <b id="food0">4</b> · 🏅 <b id="score0">0</b> points · Territoires : <b id="land0">1</b></div></div>
+ <div class="turncenter"><strong id="turnlabel">Tour 1 · Chatons</strong><span class="badge" id="phase">À toi de jouer</span><br><button class="btn primary small" id="endturn">Terminer mon tour</button></div>
+ <div class="playerbox p2" id="pbox1"><div class="playername">🐭 Famille des Souris</div><div class="resources">🍗 <b id="food1">4</b> · 🏅 <b id="score1">0</b> points · Territoires : <b id="land1">1</b></div></div>
+</section>
+<div class="layout">
+ <section class="panel">
+  <div class="maphead"><h2 class="sectiontitle">🗺️ Carte commune du royaume</h2><span class="info">Clique sur un lieu pour le sélectionner.</span></div>
+  <div class="map" id="map">
+   <div class="edge" style="left:19%;top:24%;width:30%;transform:rotate(22deg)"></div>
+   <div class="edge" style="left:19%;top:24%;width:31%;transform:rotate(65deg)"></div>
+   <div class="edge" style="left:49%;top:34%;width:31%;transform:rotate(25deg)"></div>
+   <div class="edge" style="left:49%;top:34%;width:33%;transform:rotate(75deg)"></div>
+   <div class="edge" style="left:50%;top:67%;width:30%;transform:rotate(-5deg)"></div>
+   <div class="edge" style="left:80%;top:51%;width:20%;transform:rotate(95deg)"></div>
+  </div>
+  <div class="scoreboard" style="margin-top:9px"><span>⭐ Objectif : 15 points</span><span>⏳ Maximum : 8 manches</span><span>🔗 Déplacement par chemins reliés</span></div>
+ </section>
+ <aside class="sidecol">
+  <section class="panel territoryinfo">
+   <h2 class="sectiontitle">📍 Territoire sélectionné</h2><div id="territoryDetails" class="info">Sélectionne un territoire sur la carte pour voir ses informations et les actions possibles.</div>
+   <div class="actions" id="territoryActions"></div>
+  </section>
+  <section class="panel">
+   <div class="maphead"><h2 class="sectiontitle">🃏 Ta main</h2><span class="badge" id="handcount">5 cartes</span></div>
+   <div class="info" id="handhelp">Sélectionne une carte, puis choisis un territoire accessible.</div>
+   <div class="hand" id="hand"></div>
+   <div class="actions"><button class="btn small" id="draw">Piocher (1 action)</button><button class="btn small" id="clearselect">Annuler sélection</button></div>
+  </section>
+  <section class="panel">
+   <h2 class="sectiontitle">🧶 Actions de famille</h2>
+   <div class="info">Les capacités demandent une carte de la famille correspondante et parfois un petit calcul.</div>
+   <div class="actions">
+    <button class="btn small" id="mathbonus">🧮 Défi mathématique</button>
+    <button class="btn small" id="rest">🍗 Petite récolte</button>
+   </div>
+   <div class="mathbox" id="mathbox" hidden>
+    <b id="mathquestion">Calcul</b><br><input id="mathanswer" type="number" placeholder="Réponse"><button class="btn small primary" id="submitmath">Valider</button>
+    <div class="info" id="mathresult"></div>
+   </div>
+  </section>
+  <section class="panel">
+   <h2 class="sectiontitle">📜 Journal de partie</h2><div class="log" id="log"></div>
+  </section>
+</aside>
+</div>
+</main>
+<footer>Prototype autonome — les règles, cartes, valeurs et illustrations sont provisoires. Partie locale à deux joueurs sur le même écran.</footer>
+<div id="modalroot"></div>
+<script src="game.js"></script>
+</body>
+</html>

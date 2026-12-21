@@ -1,0 +1,33 @@
+# Mini-jeux
+
+Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de mini-jeux :
+
+| Dossier | Mini-jeu | Sorte | Où on le trouve | Déblocage |
+| --- | --- | --- | --- | --- |
+| [mosaique/](mosaique/) | La Grande Dépixelisation | intégré | Atelier des Mosaïques (Village des Chatons) | par table, voir [règles](../../docs/systemes/mosaiques.md) |
+| [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches) | par table, voir [règles](../../docs/systemes/chargement.md) |
+| [cartes/](cartes/) | Le royaume des territoires (prototype) | autonome | chez chaque commerçant, qui devient l'adversaire | quête « Sauveur du village » rendue (Roi des Souris battu) |
+| [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
+
+## Mini-jeu intégré
+
+Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
+
+- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`).
+- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`).
+- `styles.css` : styles propres. Les classes communes aux deux jeux (liste des niveaux, résultat, animations) sont dans [commun.css](commun.css).
+- La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js).
+
+Chaque fichier est chargé par [index.html](../../index.html).
+
+## Mini-jeu autonome
+
+Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde : elle se joue telle quelle, sans récompense.
+
+Pour en ajouter un :
+
+1. Créer `src/minijeux/<id>/index.html` (+ `styles.css`, `game.js`). La page doit fonctionner seule.
+2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage, boutiques qui le proposent, texte du bouton.
+3. Les fichiers sont publiés par [tools/build_site.py](../../tools/build_site.py) (`src/minijeux/*/index.html`, `**/*.css`, `**/*.js`). Des images éventuelles demandent un motif de plus dans ce script.
+
+Le nom du commerçant passe après le `#` de l'adresse (`cartes/index.html#Brindille%20la%20forgeronne`) : le service worker sert `index.html` pour toute navigation qui ne finit pas par `.html`, un `?` casserait la page.

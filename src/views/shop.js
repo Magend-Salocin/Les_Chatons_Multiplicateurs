@@ -37,6 +37,16 @@
     return common.modalFrame(ctx, "Les marchands du village", "Choisis une boutique pour voir ses objets et leurs prix.", renderVillageShopPicker(ctx), true);
   }
 
+  // Mini-jeux débloqués que ce commerçant propose (src/minijeux/launcher.js).
+  function renderShopMiniGames(ctx, shop, player) {
+    if (!ctx.miniGames) return "";
+    const games = ctx.miniGames.gamesForShop(shop, player);
+    if (!games.length) return "";
+    return `<div class="shop-minigames">${games.map(function (game) {
+      return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-shop-id="${shop.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, shop))}</button>`;
+    }).join("")}</div>`;
+  }
+
   function renderVillageShop(ctx, shop) {
     const player = ctx.currentPlayer();
     const items = shopItems(ctx, shop);
@@ -57,6 +67,7 @@
         ? `<button class="btn btn-cream btn-large" type="button" disabled>${escapeHtml(selected.name)} déjà possédé</button>`
         : `<button class="btn btn-green btn-large" type="button" data-shop-item="${selected.id}" ${player.gold < selectedPrice || ctx.shopCooldown ? "disabled" : ""}>Acheter ${escapeHtml(selected.name)}</button>`) : ""}
       <p class="hint">Réussis le petit calcul pour payer le prix affiché. En cas d'erreur, le marchand ajoute un supplément.</p>
+      ${renderShopMiniGames(ctx, shop, player)}
     </section>`;
   }
 

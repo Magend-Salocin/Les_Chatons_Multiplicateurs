@@ -26,7 +26,7 @@
   ];
   const STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
   // Square portraits made by tools/mosaic_portraits.py from the cutouts of atlas-metiers.
-  const PORTRAITS = "assets/visuel/game/mosaiques/";
+  const PORTRAITS = "src/minijeux/mosaique/images/";
 
   // blocks: [color, row, column, height, width] in mosaic coordinates (0-9), without overlap.
   // reserve: the mice of each color, as [a, b]: a mouse carries a × b croquettes and erases one pixel per croquette.

@@ -331,7 +331,7 @@
     }
   };
 
-  // La Grande Dépixelisation: the mosaics themselves are in src/mosaic.js.
+  // La Grande Dépixelisation: the mosaics themselves are in src/minijeux/mosaique/rules.js.
   const workshop = {
     name: "L'Atelier des Mosaïques",
     keeper: "Milo le tricoteur",
@@ -339,7 +339,7 @@
     greeting: "Les souris du Roi se cachent dans mes anciens motifs. Mes souris alliées vont les déloger, pixel par pixel !"
   };
 
-  // La Cargaison de Pelotes, on the port quay: the boats themselves are in src/cargo.js.
+  // La Cargaison de Pelotes, on the port quay: the boats themselves are in src/minijeux/cargaison/rules.js.
   const quay = {
     name: "Le Quai de chargement",
     keeper: "Matelot Bigorneau",

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Forge de Brindille — Les Chatons Multiplicateurs</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header><div><h1>🐾 La Forge de Brindille</h1><p>Les Chatons Multiplicateurs · Atelier de fabrication</p></div><div class="chip">MISSION : FORGER UN OUTIL</div></header>
+<main>
+<section>
+<div class="stagebar" id="stagebar"></div>
+<div class="scene">
+<h2 id="stageTitle">Bienvenue à la forge !</h2><p class="hint" id="stageHint">Brindille t’attend pour fabriquer un outil solide. Prêt à faire chanter le marteau ?</p>
+<div class="art">
+<div class="tempbox">🌡️ Température : <b id="tempLabel">Froide</b></div>
+<div class="furnace"><div class="flame" id="flame"></div></div><div class="anvil"></div><div class="metal" id="metal"></div><div class="hammer" id="hammer">🔨</div><div class="spark" id="spark">✦ ✧</div><div class="cat">🐱</div><div class="floor"></div>
+</div>
+<div class="controls" id="controls"></div>
+</div>
+</section>
+<aside class="side">
+<div class="panel"><h3>📜 Carnet de Brindille</h3><p id="quote">« Chaque bel ouvrage commence par une bonne préparation ! »</p><p class="note" id="tip">Observe les indications, puis lance-toi.</p></div>
+<div class="panel"><h3>🌡️ État de la pièce</h3><div class="row"><span>Chaleur</span><b id="tempNum">20°</b></div><div class="meter"><div class="fill" id="tempFill" style="width:5%"></div></div><div class="row"><span>Forme obtenue</span><b id="shapeNum">0 %</b></div><div class="meter"><div class="fill" id="shapeFill" style="width:0%"></div></div><div class="row"><span>Qualité</span><b id="qualityNum">—</b></div><div class="meter"><div class="fill" id="qualityFill" style="width:0%"></div></div></div>
+<div class="panel"><h3>🧰 Objectif</h3><p id="objective">Préparer une barre d’acier.</p><p class="note">Conseil : la forge demande de la patience. Une étape après l’autre !</p></div>
+<div class="panel"><h3>⭐ Progression</h3><b id="progress">Étape 1 sur 7</b><p class="note" id="progressNote">La préparation est essentielle.</p></div>
+</aside>
+</main><footer>Prototype jouable · Les gestes sont simplifiés pour le jeu ; la forge réelle nécessite un encadrement et des équipements adaptés.</footer>
+</div>
+<script src="game.js"></script>
+</body></html>
