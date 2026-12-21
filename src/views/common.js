@@ -149,12 +149,14 @@
     return `<button class="paw-key${label ? " paw-key--tool" : ""}" type="button" data-keypad-key="${key}"${label ? ` aria-label="${label}"` : ""}>${PAW_TOES}<span class="paw-pad">${content}</span></button>`;
   }
 
-  // The previous answer, shown once over the next question: a cheer or a gentle "almost".
+  // The previous answer: a cheer or a gentle "almost" with the right result.
+  // feedback.almost replaces the text after a wrong answer (for example when the same question is asked again).
   function renderKeypadFeedback(feedback) {
     const solved = feedback.left + " × " + feedback.right + " = " + feedback.answer;
+    const almost = feedback.almost || solved + ". Essaie la suivante, {petit patounet|petite patounette} !";
     return feedback.correct
       ? `<p class="keypad-feedback keypad-feedback--bravo" role="status"><span class="keypad-feedback-paw" aria-hidden="true">🐾</span><strong>Bravo !</strong><small>${solved}</small><i class="keypad-stars" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i></p>`
-      : `<p class="keypad-feedback keypad-feedback--almost" role="status"><strong>Presque !</strong><small>${solved}. Essaie la suivante, {petit patounet|petite patounette} !</small></p>`;
+      : `<p class="keypad-feedback keypad-feedback--almost" role="status"><strong>Presque !</strong><small>${escapeHtml(almost)}</small></p>`;
   }
 
   // Every answer is typed on the in-game paw keypad: the device keyboard would hide a third of a phone screen.
@@ -245,6 +247,7 @@
     modalFrame: modalFrame,
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,
+    renderKeypadFeedback: renderKeypadFeedback,
     renderPawButton: renderPawButton,
     renderPawTile: renderPawTile,
     pawIcons: PAW_ICONS,

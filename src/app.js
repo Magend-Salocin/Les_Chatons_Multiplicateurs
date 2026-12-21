@@ -202,6 +202,24 @@
     window.setTimeout(function () { toast.remove(); }, settings.tone === "quest" ? TOAST_MS * 2 : TOAST_MS);
   }
 
+  // After an answer typed outside the table test: the same "Bravo !" or "Presque !" banner as in the classroom,
+  // at the top of the screen so it survives the next render. A wrong answer shows the right result,
+  // unless the same question is asked again (almost then replaces the text).
+  const ANSWER_FEEDBACK_MS = 2600;
+
+  function showAnswerFeedback(left, right, value, almost) {
+    const answer = left * right;
+    const feedback = { correct: value === answer, left: left, right: right, answer: answer };
+    if (!feedback.correct) feedback.almost = almost || "La bonne réponse était " + left + " × " + right + " = " + answer + ".";
+    const holder = document.createElement("div");
+    holder.innerHTML = agreeWithPlayer(views.common.renderKeypadFeedback(feedback));
+    const banner = holder.firstElementChild;
+    banner.classList.add("answer-toast");
+    toastStack.appendChild(banner);
+    while (toastStack.children.length > TOAST_LIMIT) toastStack.firstChild.remove();
+    window.setTimeout(function () { banner.remove(); }, ANSWER_FEEDBACK_MS);
+  }
+
   function readProfiles() {
     const saved = window.localStorage.getItem(PROFILES_KEY);
     if (saved) {
@@ -737,6 +755,7 @@
     const player = currentPlayer();
     if (challenge.kind === "quiz") {
       const correct = value === challenge.question.answer;
+      showAnswerFeedback(challenge.question.left, challenge.question.right, value);
       state.challenge = null;
       if (correct) {
         const gold = rules.dungeonGold(player, 10, state.dungeonId);
@@ -750,8 +769,10 @@
         logMessage("Mauvaise réponse : " + player.name + " retourne à la salle précédente.");
       }
     } else if (challenge.kind === "combat") {
+      showAnswerFeedback(state.combat.attack.total, state.combat.critical, value);
       resolveAttack(value === state.combat.attack.total * state.combat.critical);
     } else if (challenge.kind === "shop") {
+      showAnswerFeedback(challenge.question.left, challenge.question.right, value);
       completePurchase(value === challenge.question.answer);
     } else if (challenge.kind === "errand") {
       answerErrand(challenge, value);
@@ -786,6 +807,7 @@
       return;
     }
     const question = quest.errand.questions[challenge.index];
+    showAnswerFeedback(question.left, question.right, value, "Essaie encore, tu es sur la bonne piste !");
     if (value !== question.left * question.right) {
       challenge.retry = true;
       announce("Pas tout à fait ! Mais tu es sur la bonne piste. Essayons encore !");
@@ -1283,6 +1305,7 @@
     const player = currentPlayer();
     const level = cargoRules.LEVELS.find(function (entry) { return entry.id === cargo.levelId; });
     const timesCompleted = player.completedCargo[level.id] || 0;
+    showAnswerFeedback(cargo.run.lots, level.lot, value);
     cargo.reward = cargoRules.cargoReward(level, value === cargo.run.lots * level.lot, timesCompleted);
     cargo.phase = "result";
     player.gold += cargo.reward.gold;

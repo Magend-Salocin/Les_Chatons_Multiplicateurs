@@ -390,6 +390,10 @@ test("every answer is typed on the paw keypad, without the device keyboard", fun
   const almost = gameViews.common.renderAnswerForm(question, "Valider", { feedback: { correct: false, left: 2, right: 9, answer: 18 } });
   assert.match(almost, /Presque !/);
   assert.match(almost, /answer-form--keypad is-oops/);
+  const retry = gameViews.common.renderKeypadFeedback({ correct: false, left: 2, right: 9, answer: 18, almost: "Essaie encore !" });
+  assert.match(retry, /Presque !<\/strong><small>Essaie encore !<\/small>/, "a question asked again does not give its answer away");
+  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  assert.equal((app.match(/showAnswerFeedback\(/g) || []).length, 6, "quiz, combat, bargaining, errands and cargo cheer or show the right result");
 });
 
 test("every classroom table has a lesson: the idea, tricks and results to remember", function () {
