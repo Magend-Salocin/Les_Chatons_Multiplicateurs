@@ -1746,3 +1746,10 @@ button.mosaic-slot { cursor: pointer; }
 .paw-key--game .paw-pad svg { width: 28px; height: 28px; stroke-width: 3; }
 .paw-key--game:disabled { opacity: .45; cursor: default; }
 .cargo-card .answer-form--keypad { margin-top: 4px; }
+
+/* Compétences de métier */
+.skill-button { white-space: normal; }
+.skill-note { margin: 6px 0; padding: 6px 10px; border-radius: 10px; background: rgba(255,244,214,.9); border: 2px solid #e0b860; font-weight: 800; font-size: .9rem; text-align: center; }
+.map-tile--unknown { filter: grayscale(.85) brightness(.9); opacity: .8; cursor: default; }
+.map-tile.revealed { box-shadow: 0 0 0 3px #8e6fd8; }
+.map-reveal { position: absolute; top: -6px; left: -6px; font-size: .9rem; }

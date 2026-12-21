@@ -216,6 +216,12 @@
     return "";
   }
 
+  // The plan shows the room the kitten is in, the rooms already visited, the entrance, and what a skill revealed.
+  function roomKnown(ctx, player, room) {
+    return player.roomId === room.id || player.visitedRooms.indexOf(room.id) !== -1 ||
+      (ctx.state.revealedRooms || []).indexOf(room.id) !== -1 || room.kind === "start";
+  }
+
   function roomExits(ctx, room, movableIds) {
     const connected = ctx.rules.connectedRooms(room.id, ctx.rooms);
     return room.doors.map(function (direction) {
@@ -228,7 +234,7 @@
       const available = movableIds.indexOf(target.id) !== -1;
       const locked = !ctx.rules.canEnter(target, ctx.state);
       const helper = available ? "Tu peux y aller." : locked ? lockedHelper(ctx, target) : "Termine le défi en cours avant de sortir.";
-      return `<button class="room-exit room-exit--${direction} ${available ? "available" : ""} ${locked ? "locked" : ""}" type="button" data-room-id="${target.id}" ${available ? "" : "disabled"} aria-label="Porte vers ${escapeHtml(target.name)}. ${helper}">
+      return `<button class="room-exit room-exit--${direction} ${available ? "available" : ""} ${locked ? "locked" : ""}" type="button" data-room-id="${target.id}" ${available ? "" : "disabled"} aria-label="Porte vers ${roomKnown(ctx, ctx.currentPlayer(), target) ? escapeHtml(target.name) : "une salle inconnue"}. ${helper}">
         <span aria-hidden="true">${locked ? "🔒" : door.arrow}</span>
       </button>`;
     }).join("");
@@ -275,6 +281,8 @@
         </div>
       </article>
       ${renderReturnCall(ctx, player)}
+      ${common.renderAllyBanner(ctx)}
+      ${common.renderAbilityButtons(ctx, ["exploration"])}
       ${characterView.renderExploreHint(ctx)}
     </section>`;
   }
@@ -285,10 +293,21 @@
     const isLocked = !ctx.rules.canEnter(room, ctx.state);
     const isAvailable = movableIds.indexOf(room.id) !== -1;
     const visited = player.visitedRooms.indexOf(room.id) !== -1;
+    const revealed = (ctx.state.revealedRooms || []).indexOf(room.id) !== -1;
+    const known = roomKnown(ctx, player, room);
     const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
-    const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " + lockedHelper(ctx, room) + " " : visited ? "Déjà visitée. " : "";
+    if (!known) {
+      const unknownState = isAvailable ? " Accessible." : isLocked ? " Verrouillée. " + lockedHelper(ctx, room) : "";
+      return `<button class="map-tile map-tile--unknown ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""}" type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"
+        data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="Salle inconnue.${unknownState} Portes : ${directions.join(", ")}.">
+        ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
+        <span class="room-emoji map-tile-object" aria-hidden="true">❓</span>
+        ${isLocked ? '<span class="map-lock" aria-hidden="true">🔒</span>' : ""}
+      </button>`;
+    }
+    const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " + lockedHelper(ctx, room) + " " : visited ? "Déjà visitée. " : revealed ? "Repérée par une compétence. " : "";
     const label = `${room.name}. ${state}${room.description} Portes : ${directions.join(", ")}.`;
-    return `<button class="map-tile map-tile--${roomTone(room)} ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""} ${visited ? "visited" : ""}"
+    return `<button class="map-tile map-tile--${roomTone(room)} ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""} ${visited ? "visited" : ""} ${revealed && !visited ? "revealed" : ""}"
       type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"
       data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
       ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
@@ -296,6 +315,7 @@
       <span class="map-dot" aria-hidden="true"></span>
       ${isCurrent ? '<span class="map-pawn" aria-hidden="true">🐱</span>' : ""}
       ${isLocked ? '<span class="map-lock" aria-hidden="true">🔒</span>' : ""}
+      ${revealed && !visited && !isCurrent ? '<span class="map-reveal" aria-hidden="true">👁️</span>' : ""}
     </button>`;
   }
 
@@ -316,7 +336,7 @@
     return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
       <h2 id="plan-title">Plan : ${escapeHtml(ctx.dungeon.name)}</h2>
       <p class="plan-hint">${hint}</p>
-      <div class="plan-grid" aria-label="Carte complète du donjon">${tiles.join("")}</div>
+      <div class="plan-grid" aria-label="Carte du donjon">${tiles.join("")}</div>
       <ul class="plan-legend" aria-label="Légende">${legend.map(function (entry) {
         return `<li><span class="legend-dot legend-dot--${entry.kind}" aria-hidden="true"></span>${entry.label}</li>`;
       }).join("")}</ul>

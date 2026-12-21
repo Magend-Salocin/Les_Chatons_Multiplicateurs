@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
@@ -120,6 +120,10 @@
       readyToClaim: objectiveAlreadyDone
     });
     logMessage(player.name + " accepte la quête « " + quest.name + " ».");
+    if (allies[questId] && quest.type === "story") {
+      logMessage(allies[questId].joinText);
+      notify(allies[questId].name + " accompagne " + player.name + " pour ce chapitre !", { icon: allies[questId].icon, tone: "success" });
+    }
     announce(objectiveAlreadyDone
       ? "Objectif déjà atteint ! Tu peux réclamer la récompense de " + quest.name + "."
       : "Nouvelle quête : " + quest.name + ".");
@@ -137,6 +141,10 @@
     else player.completedQuests.push(questId);
     const badgeName = quest.badge ? awardBadge(player, quest.badge) : null;
     questReward = { name: quest.name, icon: quest.icon, reward: quest.reward, badgeName: badgeName };
+    if (allies[questId]) {
+      logMessage(allies[questId].leaveText);
+      notify(allies[questId].name + " repart. Merci de son aide !", { icon: allies[questId].icon, tone: "info" });
+    }
     logMessage(player.name + " réclame la récompense de « " + quest.name + " » : +" + quest.reward + " pièces" + (badgeName ? " et le badge « " + badgeName + " »" : "") + ".");
     announce("Récompense récupérée : " + quest.reward + " pièces !");
     mosaicRules.LEVELS.filter(function (level) { return level.afterQuest === questId; }).forEach(function (level) {
@@ -479,6 +487,10 @@
       villagerPortraits: villagerPortraits,
       rules: rules,
       common: views.common,
+      skill: currentSkill(),
+      skillReason: currentSkillReason(),
+      ally: currentAlly(),
+      allyReason: currentAllyReason(),
       combatAnimation: state && state.combatAnimation,
       combatResult: state && state.combatResult,
       roomAnimation: state && state.roomAnimation,
@@ -649,6 +661,10 @@
       rerollUsed: false,
       attack: null,
       critical: null,
+      damageMultiplier: 1,
+      ward: false,
+      hint: null,
+      secondChance: false,
       duration: 30000,
       deadline: state.timedMode ? Date.now() + 30000 : null
     };
@@ -666,6 +682,8 @@
     const rawCrit = Math.min(6, attack.critical + playerCritBonus(player));
     state.combat.attack = attack;
     state.combat.critical = rawCrit;
+    state.combat.hint = null;
+    state.combat.secondChance = false;
     if (state.timedMode) state.combat.deadline = Date.now() + state.combat.duration;
   }
 
@@ -755,6 +773,12 @@
     const player = currentPlayer();
     if (challenge.kind === "quiz") {
       const correct = value === challenge.question.answer;
+      if (!correct && rules.forgiveWrongAnswer(challenge)) {
+        logMessage("La formule secrète protège " + player.name + " : ce n'est pas la bonne réponse, mais rien n'est perdu. Essaie encore !");
+        keypadFeedback = null;
+        render();
+        return;
+      }
       showAnswerFeedback(challenge.question.left, challenge.question.right, value);
       state.challenge = null;
       if (correct) {
@@ -769,8 +793,14 @@
         logMessage("Mauvaise réponse : " + player.name + " retourne à la salle précédente.");
       }
     } else if (challenge.kind === "combat") {
+      const correct = value === state.combat.attack.total * state.combat.critical;
+      if (!correct && rules.forgiveWrongAnswer(state.combat)) {
+        logMessage("La formule secrète protège " + player.name + " : ce n'est pas la bonne réponse, mais le combat continue. Essaie encore !");
+        render();
+        return;
+      }
       showAnswerFeedback(state.combat.attack.total, state.combat.critical, value);
-      resolveAttack(value === state.combat.attack.total * state.combat.critical);
+      resolveAttack(correct);
     } else if (challenge.kind === "shop") {
       showAnswerFeedback(challenge.question.left, challenge.question.right, value);
       completePurchase(value === challenge.question.answer);
@@ -988,15 +1018,17 @@
     }, PURCHASE_COOLDOWN_MS);
   }
 
-  function resolveAttack(answerCorrect) {
+  // fixedDamage is set when a skill strikes without any calculation (Coup de hache).
+  function resolveAttack(answerCorrect, fixedDamage) {
     const player = currentPlayer();
     const fight = state.combat;
     const enemy = fight.enemy;
-    const damage = fight.attack.total * fight.critical;
-    const appliedDamage = answerCorrect ? damage : Math.ceil(damage / 2);
+    const doubled = !fixedDamage && fight.damageMultiplier > 1;
+    const appliedDamage = rules.attackDamage(fight, answerCorrect, fixedDamage);
+    if (!fixedDamage) fight.damageMultiplier = 1;
     enemy.hp = Math.max(0, enemy.hp - appliedDamage);
     playEffect(answerCorrect ? "coup" : "coup-faible");
-    logMessage((answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + " : " + appliedDamage + " PV infligés à " + enemy.name + ".");
+    logMessage((fixedDamage ? "Coup de hache" : answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + (doubled ? " (Estoc : dégâts doublés)" : "") + " : " + appliedDamage + " PV infligés à " + enemy.name + ".");
     if (enemy.hp === 0) {
       playEffect(enemy.boss ? "victoire-boss" : "victoire", 0.25);
       state.combatAnimation = "victory";
@@ -1025,7 +1057,11 @@
     const enemyCounters = !enemy.boss || !answerCorrect;
     state.combatAnimation = enemyCounters ? "counter" : "impact";
     state.combatResult = { damage: appliedDamage };
-    if (enemyCounters) {
+    if (enemyCounters && fight.ward) {
+      fight.ward = false;
+      state.combatAnimation = "impact";
+      logMessage("Le bouclier de pelote arrête la riposte de " + enemy.name + " !");
+    } else if (enemyCounters) {
       let received = rules.rollEnemyAttack(enemy);
       received = Math.max(0, received - playerDefense(player));
       player.hp = Math.max(0, player.hp - received);
@@ -1038,6 +1074,58 @@
     }
     fight.round += 1;
     prepareAttack();
+  }
+
+  function currentSkill() {
+    return state ? rules.skillFor(currentPlayer(), skills) : null;
+  }
+
+  function currentSkillReason() {
+    const skill = currentSkill();
+    return skill ? rules.skillBlockedReason(currentPlayer(), state, skill, currentRooms()) : "none";
+  }
+
+  function currentAlly() {
+    return state ? rules.allyFor(currentPlayer(), quests, allies, state.villageId) : null;
+  }
+
+  function currentAllyReason() {
+    const ally = currentAlly();
+    return ally ? rules.skillBlockedReason(currentPlayer(), state, ally, currentRooms(), "allyUsed") : "none";
+  }
+
+  // Applies a job skill or an ally's help (docs/systemes/metiers.md, docs/systemes/allies.md): once per dungeon run each.
+  function activateAbility(ability, usedFlag, intro) {
+    const player = currentPlayer();
+    const result = rules.applySkill(player, state, ability, currentRooms(), usedFlag);
+    playEffect(result.effect === "heal" ? "soin" : "relance");
+    logMessage(intro);
+    if (result.effect === "heal") {
+      state.combatAnimation = "healing";
+      state.combatResult = { healed: result.healed };
+      logMessage(player.name + " récupère " + result.healed + " PV.");
+    } else if (result.effect === "hint") {
+      logMessage("Indice : " + result.hint);
+    } else if (result.effect === "reveal") {
+      const names = result.revealed.map(function (id) { return roomById(id).name; });
+      logMessage(names.length ? "Salles repérées : " + names.join(", ") + "." : "Aucune salle à repérer.");
+    } else if (result.effect === "fixed-strike") {
+      resolveAttack(true, result.amount);
+    }
+    render();
+    announce(ability.name + " utilisé.");
+  }
+
+  function useSkill() {
+    const skill = currentSkill();
+    if (!skill || currentSkillReason()) return;
+    activateAbility(skill, "skillUsed", currentPlayer().name + " utilise « " + skill.name + " ».");
+  }
+
+  function useAlly() {
+    const ally = currentAlly();
+    if (!ally || currentAllyReason()) return;
+    activateAbility(ally, "allyUsed", ally.name + " vient en aide à " + currentPlayer().name + " : « " + ally.abilityName + " ».");
   }
 
   function useItem(itemId) {
@@ -1557,6 +1645,8 @@
       else if (action === "use-item") useItem(actionButton.dataset.item);
       else if (action === "toggle-equip") toggleEquipment(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
+      else if (action === "use-skill") useSkill();
+      else if (action === "use-ally") useAlly();
       else if (action === "save") exportSave();
       else if (action === "switch-profile") showProfiles();
       return;

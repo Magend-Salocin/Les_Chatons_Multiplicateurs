@@ -74,9 +74,9 @@ Objectif : l'Épave devient un arc à part, après le port. Dépend de J2.5.
 
 | Tâche | Qui | Critère de fin |
 |---|---|---|
-| Écrire les dialogues des trois chapitres, du vieux mousse et d'Octave | Humain puis code | Textes dans [src/data.js](../src/data.js) |
-| Réorganiser le donjon : caisses du Grand Thon, mécanisme noyé, Octave | Code | Donjon jouable, tables 6 et 7 |
-| Récompenses : plan d'invention, piste vers les Collines | Code | Visible dans le Carnet |
+| Écrire les dialogues des trois chapitres, du vieux mousse et d'Octave | Humain puis code | Textes provisoires en place dans [src/data.js](../src/data.js) (0.27.0) : à relire ou réécrire |
+| Réorganiser le donjon : caisses du Grand Thon, mécanisme noyé, Octave | Code | Fait en 0.27.0 : village « Épave du Grand Thon » (ouvert par le phare rallumé), donjon `grand-thon` de 10 salles, chapitres des tables 6 et 7 puis Octave |
+| Récompenses : plan d'invention, piste vers les Collines | Code | Entrées du Carnet faites en 0.27.0. Récompense d'objet d'Octave encore provisoire |
 
 ### J5. Arcs 4 à 7
 
@@ -88,8 +88,8 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 
 | Sujet | Question à trancher |
 |---|---|
-| Alliés PNJ temporaires | Quand un PNJ vient-il aider et que fait-il ? Pistes dans [lore/07-pistes.md](lore/07-pistes.md) |
-| Métiers | Les métiers des chatons restent-ils décoratifs ou donnent-ils un effet ? |
+| Alliés PNJ temporaires | Fait en 0.30.0 : 8 alliés sur des chapitres précis, une aide par passage du donjon ([allies.md](systemes/allies.md)). Textes d'arrivée et de départ provisoires, à relire |
+| Métiers | Fait en 0.29.0 : une compétence active par métier, une fois par passage du donjon, rôles variés ([metiers.md](systemes/metiers.md)). Le Plan a désormais un brouillard. Reste à valider les valeurs et le brouillard au test avec des enfants |
 
 ## Ordre conseillé
 
@@ -114,3 +114,5 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 - Mosaïques : défaite si les 4 terriers sont pris par des souris coincées, pour que les mauvais choix comptent. Plus de rappel de souris. Un essai à 2 terriers a été jugé trop dur (18 décembre 2026, version 0.10.0).
 - Les fichiers [b_chronologie.md](lore/b_chronologie.md), [b_scenario.md](lore/b_scenario.md) et [b_ty.md](lore/b_ty.md) sont la référence du lore et l'emportent sur le jeu. Ordre des régions : Port, Épave (arc à part), Collines, Forêt, Montagnes, Bibliothèque. Le donjon se réinitialise chaque jour (18 décembre 2026, version 0.11.0).
 - Plus de question de lore ouverte : noms (Mamie Mitaine, Matelot Bigorneau, Père Hublot), Milo à l'Atelier des Mosaïques, arrivée des nouveaux habitants, un passage réussi par jour avec nouvel essai après un K.-O., badges accordés (18 décembre 2026, version 0.14.0).
+- Épave du Grand Thon : un village à part sur la carte, ouvert par le phare rallumé, pas un second donjon du Port (19 décembre 2026, version 0.27.0).
+- Alliés PNJ : combat, calculs et exploration. Métiers : une compétence active par métier (19 décembre 2026).

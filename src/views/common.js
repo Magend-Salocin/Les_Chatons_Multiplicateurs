@@ -178,6 +178,49 @@
       </form>`;
   }
 
+  // The job skill button, shown only where the skill applies (contexts: combat, calcul, exploration).
+  function renderSkillButton(ctx, contexts) {
+    const skill = ctx.skill;
+    if (!skill || contexts.indexOf(skill.context) === -1) return "";
+    const reason = ctx.skillReason;
+    const note = reason === "used" ? " · déjà utilisée" : reason === "nothing" ? " · rien à repérer" : reason === "full" ? " · PV au maximum" : "";
+    return `<button class="btn btn-green btn-small skill-button" type="button" data-action="use-skill" ${reason ? "disabled" : ""} title="${escapeHtml(skill.description)}">${skill.icon} ${escapeHtml(skill.name)}${note}</button>`;
+  }
+
+  function reasonNote(reason) {
+    return reason === "used" ? " · déjà utilisé" : reason === "nothing" ? " · rien à repérer" : reason === "full" ? " · PV au maximum" : "";
+  }
+
+  // The ally's help button, shown where it applies, like the job skill.
+  function renderAllyButton(ctx, contexts) {
+    const ally = ctx.ally;
+    if (!ally || contexts.indexOf(ally.context) === -1) return "";
+    const reason = ctx.allyReason;
+    return `<button class="btn btn-cream btn-small skill-button" type="button" data-action="use-ally" ${reason ? "disabled" : ""} title="${escapeHtml(ally.description)}">${ally.icon} ${escapeHtml(ally.name)} : ${escapeHtml(ally.abilityName)}${reasonNote(reason)}</button>`;
+  }
+
+  // Job skill and ally buttons side by side.
+  function renderAbilityButtons(ctx, contexts) {
+    const buttons = renderSkillButton(ctx, contexts) + renderAllyButton(ctx, contexts);
+    return buttons ? `<div class="chip-row chip-row--center">${buttons}</div>` : "";
+  }
+
+  // Reminder that an ally walks with the kitten for the chapter.
+  function renderAllyBanner(ctx) {
+    return ctx.ally ? `<p class="skill-note" role="status">🤝 ${escapeHtml(ctx.ally.name)} t'accompagne pour ce chapitre.</p>` : "";
+  }
+
+  // What a skill has armed or revealed on the current calculation.
+  function renderSkillNotes(holder) {
+    if (!holder) return "";
+    const notes = [];
+    if (holder.hint) notes.push("✨ " + holder.hint);
+    if (holder.damageMultiplier > 1) notes.push("🗡️ Prochain coup : dégâts doublés");
+    if (holder.ward) notes.push("🛡️ Bouclier prêt : la prochaine riposte sera annulée");
+    if (holder.secondChance) notes.push("🧪 Formule secrète : une erreur ne coûtera rien");
+    return notes.length ? `<p class="skill-note" role="status">${notes.map(escapeHtml).join("<br>")}</p>` : "";
+  }
+
   function renderCountdown(challenge) {
     if (!challenge.deadline || !challenge.duration) return "";
     const remaining = Math.max(0, challenge.deadline - Date.now());
@@ -252,6 +295,11 @@
     renderPawTile: renderPawTile,
     pawIcons: PAW_ICONS,
     renderCountdown: renderCountdown,
+    renderSkillButton: renderSkillButton,
+    renderSkillNotes: renderSkillNotes,
+    renderAllyButton: renderAllyButton,
+    renderAbilityButtons: renderAbilityButtons,
+    renderAllyBanner: renderAllyBanner,
     renderWinner: renderWinner,
     renderKnockout: renderKnockout,
     renderQuestReward: renderQuestReward
