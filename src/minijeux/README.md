@@ -9,6 +9,8 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cartes/](cartes/) | Le royaume des territoires (prototype) | autonome | chez chaque commerçant, qui devient l'adversaire | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
 
+Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
+
 ## Mini-jeu intégré
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :

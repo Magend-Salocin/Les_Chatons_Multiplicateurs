@@ -1,0 +1,215 @@
+// Captures d'écran des mini-jeux, au format téléphone, dans src/minijeux/screenshots/.
+// Usage : node tools/capture_minijeux.js
+// Le script sert le dépôt sur un port libre, lance Chrome (ou Edge) sans fenêtre et prépare un profil de test
+// (toutes les tables et la quête du Roi des Souris rendues). Il ne touche pas aux sauvegardes du navigateur habituel.
+"use strict";
+
+const fs = require("node:fs");
+const http = require("node:http");
+const os = require("node:os");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const OUT = path.join(ROOT, "src", "minijeux", "screenshots");
+const PHONE = { width: 430, height: 932, deviceScaleFactor: 2, mobile: true };
+const DESKTOP = { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false };
+const BROWSERS = [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome"
+];
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json", ".webmanifest": "application/manifest+json" };
+
+const wait = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+
+function serve() {
+  const server = http.createServer(function (request, response) {
+    const file = path.join(ROOT, decodeURIComponent(new URL(request.url, "http://x").pathname));
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+    fs.createReadStream(file).pipe(response);
+  });
+  return new Promise(function (resolve) { server.listen(0, "127.0.0.1", function () { resolve(server); }); });
+}
+
+async function launchBrowser() {
+  const executable = BROWSERS.find(function (file) { return fs.existsSync(file); });
+  if (!executable) throw new Error("Chrome ou Edge introuvable.");
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "capture-minijeux-"));
+  const child = spawn(executable, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profileDir, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  const portFile = path.join(profileDir, "DevToolsActivePort");
+  for (let i = 0; i < 100 && !fs.existsSync(portFile); i += 1) await wait(100);
+  const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
+  const targets = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+  const page = targets.find(function (target) { return target.type === "page"; });
+  return { child: child, profileDir: profileDir, wsUrl: page.webSocketDebuggerUrl };
+}
+
+// Minimal DevTools protocol client: send(method, params) and wait for page loads.
+function connect(wsUrl) {
+  const socket = new WebSocket(wsUrl);
+  let nextId = 1;
+  const pending = new Map();
+  const loadWaiters = [];
+  socket.addEventListener("message", function (event) {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      const { resolve, reject } = pending.get(message.id);
+      pending.delete(message.id);
+      if (message.error) reject(new Error(message.error.message));
+      else resolve(message.result);
+    } else if (message.method === "Page.loadEventFired") {
+      loadWaiters.splice(0).forEach(function (resolve) { resolve(); });
+    }
+  });
+  function send(method, params) {
+    const id = nextId++;
+    socket.send(JSON.stringify({ id: id, method: method, params: params || {} }));
+    return new Promise(function (resolve, reject) { pending.set(id, { resolve: resolve, reject: reject }); });
+  }
+  return new Promise(function (resolve) {
+    socket.addEventListener("open", function () {
+      resolve({
+        send: send,
+        close: function () { socket.close(); },
+        loaded: function () { return new Promise(function (done) { loadWaiters.push(done); }); }
+      });
+    });
+  });
+}
+
+async function main() {
+  fs.mkdirSync(OUT, { recursive: true });
+  const server = await serve();
+  const base = "http://127.0.0.1:" + server.address().port + "/";
+  const browser = await launchBrowser();
+  const cdp = await connect(browser.wsUrl);
+  await cdp.send("Page.enable");
+
+  async function evaluate(expression) {
+    const result = await cdp.send("Runtime.evaluate", { expression: expression, awaitPromise: true, returnByValue: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception ? result.exceptionDetails.exception.description : result.exceptionDetails.text);
+    return result.result.value;
+  }
+
+  async function navigate(url) {
+    const loaded = cdp.loaded();
+    await cdp.send("Page.navigate", { url: url });
+    await loaded;
+  }
+
+  // Through a blank page: a URL that differs only after the # would not reload the page.
+  async function open(url, screen) {
+    device = screen;
+    await cdp.send("Emulation.setDeviceMetricsOverride", device);
+    await navigate("about:blank");
+    await navigate(base + url);
+    await wait(700);
+  }
+
+  let device = PHONE;
+
+  // fullPage: the screen grows to the height of the page, so that fixed bars (tabs at the bottom) stay at the bottom.
+  async function shot(name, fullPage) {
+    if (fullPage) {
+      const metrics = await cdp.send("Page.getLayoutMetrics");
+      const height = Math.max(device.height, Math.ceil(metrics.cssContentSize.height));
+      await cdp.send("Emulation.setDeviceMetricsOverride", Object.assign({}, device, { height: height }));
+      await wait(300);
+    }
+    const image = await cdp.send("Page.captureScreenshot", { format: "png" });
+    fs.writeFileSync(path.join(OUT, name + ".png"), Buffer.from(image.data, "base64"));
+    if (fullPage) await cdp.send("Emulation.setDeviceMetricsOverride", device);
+    console.log("  " + name + ".png");
+  }
+
+  // Test kitten: every table won and every story chapter claimed. place: { villageId, villageLocation, villageShopId }.
+  async function openGameAt(place) {
+    await open("index.html", PHONE);
+    await evaluate(`(function () {
+      const profile = GameRules.createProfile("capture", GameData.characters[0], "Capture", false, "chaton");
+      profile.player.unlockedTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      profile.player.completedQuests = GameData.quests.filter(function (quest) { return quest.type === "story"; }).map(function (quest) { return quest.id; });
+      profile.player.gold = 120;
+      Object.assign(profile, ${JSON.stringify(place)});
+      localStorage.setItem("chatons-multiplicateurs-profiles-v1", JSON.stringify([profile]));
+      localStorage.setItem("chatons-multiplicateurs-last-profile", profile.profileId);
+    })()`);
+    await open("index.html", PHONE);
+  }
+
+  const click = function (selector) { return evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`); };
+
+  console.log("Mosaïque");
+  await openGameAt({ villageId: "chatons", villageLocation: "workshop" });
+  await shot("mosaique-1-liste", true);
+  await click('[data-action="mosaic-open"][data-level-id="coussin"]');
+  await wait(400);
+  await shot("mosaique-2-plateau", true);
+  await evaluate(`Array.from(document.querySelectorAll('[data-action="mosaic-add"]')).slice(0, 4).forEach(function (button) { button.click(); })`);
+  await click('[data-action="mosaic-toggle"]');
+  await wait(2500);
+  await shot("mosaique-3-en-jeu", true);
+
+  console.log("Cargaison");
+  await openGameAt({ villageId: "port", villageLocation: "quay" });
+  await shot("cargaison-1-liste", true);
+  await click('[data-action="cargo-open"][data-level-id="barque"]');
+  await wait(400);
+  await click('[data-action="cargo-toggle"]');
+  await evaluate(`new Promise(function (resolve) {
+    let moves = 0;
+    const timer = setInterval(function () {
+      const key = ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowRight", "ArrowDown"][moves % 5];
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: key, bubbles: true }));
+      if (++moves > 30) { clearInterval(timer); resolve(); }
+    }, 220);
+  })`);
+  await shot("cargaison-2-cale", true);
+
+  console.log("Jeu de cartes et forge depuis la boutique");
+  await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });
+  await shot("boutique-boutons-minijeux", true);
+  await click('[data-action="minigame-open"][data-game-id="cartes"]');
+  await wait(1200);
+  await shot("cartes-1-dans-le-jeu", false);
+
+  console.log("Jeu de cartes");
+  for (const [suffix, device] of [["telephone", PHONE], ["ordinateur", DESKTOP]]) {
+    await open("src/minijeux/cartes/index.html#" + encodeURIComponent("Brindille la forgeronne"), device);
+    await shot("cartes-2-debut-" + suffix, true);
+    await evaluate(`selectedCard = 0; mode = "play"; render()`);
+    await shot("cartes-3-carte-choisie-" + suffix, true);
+  }
+
+  console.log("Forge");
+  for (const [suffix, device] of [["telephone", PHONE], ["ordinateur", DESKTOP]]) {
+    await open("src/minijeux/forge/index.html", device);
+    await shot("forge-1-accueil-" + suffix, true);
+    await evaluate(`setStage(2); temp = 560; update()`);
+    await shot("forge-2-chauffe-" + suffix, true);
+    await evaluate(`temp = 820; setStage(3); shape = 45; hits = 4; goodHits = 2; update(); render()`);
+    await shot("forge-3-martelage-" + suffix, true);
+    await evaluate(`setStage(7); finish = 60; render()`);
+    await shot("forge-4-finition-" + suffix, true);
+    await evaluate(`quality = 78; finalCheck()`);
+    await shot("forge-5-resultat-" + suffix, true);
+  }
+
+  cdp.close();
+  browser.child.kill();
+  server.close();
+  await wait(500);
+  fs.rmSync(browser.profileDir, { recursive: true, force: true, maxRetries: 5 });
+  console.log("Captures dans " + path.relative(ROOT, OUT));
+}
+
+main().catch(function (error) {
+  console.error(error);
+  process.exit(1);
+});
