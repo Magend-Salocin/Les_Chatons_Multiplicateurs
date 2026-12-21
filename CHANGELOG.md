@@ -7,6 +7,32 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.30.0 — 20 décembre 2026
+
+- Huit alliés PNJ accompagnent certains chapitres : Madame Page, Biscotte, Mamie Mitaine et Brindille au Village des Chatons, Matelot Bigorneau, Mina et le Capitaine Barbe-Grise au Port, Père Hublot à l'Épave.
+- Un allié arrive quand le chapitre est accepté à la taverne et repart quand la récompense est réclamée. Il aide une fois par passage du donjon : soin, coup sans calcul, indice, seconde chance ou salles révélées, selon son rôle.
+- Un bouton à son nom apparaît à côté de celui de la compétence de métier, et un bandeau rappelle qui t'accompagne dans la salle.
+- Textes d'arrivée et de départ provisoires, à relire.
+
+## 0.29.0 — 19 décembre 2026
+
+- Chaque chaton a maintenant la compétence de son métier, utilisable une fois par passage du donjon : Estoc (épéiste), Coup de hache (guerrier), Bouclier de pelote (chevalier), Ronron guérisseur (clerc), Éclair de lumière (mage), Formule secrète (alchimiste), Passage secret (voleur éclaireur) et Vue lointaine (archer).
+- Un bouton apparaît là où la compétence sert : dans le combat, dans le défi d'une salle (mage et alchimiste) ou dans la salle (exploration). Il se grise une fois la compétence employée.
+- Le Plan du donjon est maintenant couvert d'un brouillard : une salle non visitée apparaît avec un « ❓ » jusqu'à ce qu'on l'ait vue ou qu'une compétence l'ait révélée.
+- Les anciennes sauvegardes reçoivent l'identifiant de métier et une compétence disponible.
+
+## 0.28.0 — 19 décembre 2026
+
+- Nouveaux documents de conception : [compétences de métier](docs/systemes/metiers.md) (8 compétences actives, une fois par passage du donjon) et [alliés PNJ temporaires](docs/systemes/allies.md) (un allié à la fois, à un chapitre précis). Pas encore dans le jeu.
+
+## 0.27.0 — 19 décembre 2026
+
+- Nouveau lieu sur la carte : l'Épave du Grand Thon, un village qui s'ouvre une fois le phare du port rallumé. Père Hublot, le vieux mousse, tient la Cabane du Hublot (sans marché, on s'équipe ailleurs).
+- Donjon de l'Épave (10 salles) avec Octave le Gardien en boss. Arc 3 en trois chapitres : « Les caisses du Grand Thon » (table de 6), « Le mécanisme noyé » (table de 7) et « Le Capitaine des profondeurs » (Octave). Le fond du navire s'ouvre chapitre après chapitre.
+- Le Carnet s'enrichit de l'épave, du plan de la machine, d'une piste vers les Collines des Moulins, de Père Hublot et d'Octave.
+- Un village sans boutique n'affiche plus de marché.
+- Textes, répliques d'Octave et récompenses de cet arc provisoires, à relire avec l'équipe. Les images restent à créer.
+
 ## 0.26.0 — 19 décembre 2026
 
 - Salle de classe : les tables de 1 à 10 sont listées directement dans la salle, sans fenêtre de choix.

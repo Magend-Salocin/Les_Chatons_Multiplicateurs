@@ -17,6 +17,7 @@
     const enemy = fight.enemy;
     const rerollButton = ctx.hasBadge(player, 4) && !player.rerollUsed
       ? '<button class="btn btn-blue btn-small" type="button" data-action="reroll-attack">🎲 Relancer un dé</button>' : "";
+    const abilityButtons = views.common.renderAbilityButtons(ctx, ["combat", "calcul"]);
     const healButtons = views.character.renderItemActions(ctx, player);
     const playerAnimation = ctx.combatAnimation === "start" ? "combat-figure--enter-player"
       : ctx.combatAnimation === "counter" ? "combat-figure--counter"
@@ -53,6 +54,8 @@
       </div>
       ${views.common.renderCountdown(fight)}
       <p class="combat-dice">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ×${fight.critical}</p>
+      ${views.common.renderSkillNotes(fight)}
+      ${abilityButtons}
       ${rerollButton || healButtons ? `<div class="chip-row chip-row--center">${rerollButton}${healButtons}</div>` : ""}
       ${views.common.renderAnswerForm({ left: fight.attack.total, right: fight.critical }, "Infliger les dégâts")}`;
     return views.common.modalFrame(ctx, "Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Combien de dégâts donnes-tu ?`, body, false, false);

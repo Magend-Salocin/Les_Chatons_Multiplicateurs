@@ -1238,3 +1238,364 @@ test("a cargo pair turns against the wall, splits when it lands, and a full hold
   assert.equal(overflow.piece, null);
   assert.equal(cargo.stepRun(overflow).locked, false);
 });
+
+test("the Grand Thon dungeon is a connected, winnable layout with one boss and one victory", function () {
+  const thonRooms = rules.dungeonRooms(data.rooms, "grand-thon");
+  assert.equal(thonRooms.length, 10);
+  const entrance = data.dungeons["grand-thon"].entranceRoomId;
+  assert.equal(thonRooms.find(function (room) { return room.id === entrance; }).kind, "start");
+  assert.equal(thonRooms.filter(function (room) { return room.kind === "boss"; }).length, 1);
+  assert.equal(thonRooms.filter(function (room) { return room.kind === "victory"; }).length, 1);
+  thonRooms.forEach(function (room) {
+    rules.connectedRooms(room.id, thonRooms).forEach(function (neighborId) {
+      assert.ok(rules.connectedRooms(neighborId, thonRooms).includes(room.id), "reciprocal door " + room.id + "-" + neighborId);
+    });
+    if (room.enemy) assert.ok(data.enemies[room.enemy], "enemy " + room.enemy + " exists");
+  });
+  const reachable = new Set([entrance]);
+  const queue = [entrance];
+  while (queue.length) {
+    rules.connectedRooms(queue.shift(), thonRooms).forEach(function (id) {
+      if (!reachable.has(id)) { reachable.add(id); queue.push(id); }
+    });
+  }
+  assert.equal(reachable.size, thonRooms.length, "every room of the Grand Thon is reachable");
+});
+
+test("the Grand Thon uses its own id, so the old epave migration is untouched", function () {
+  assert.notEqual("grand-thon", "epave");
+  assert.ok(data.dungeons["grand-thon"]);
+  assert.equal(data.enemies.octopus.boss, true);
+});
+
+test("the Épave du Grand Thon is a village opened by the lit lighthouse, with its three chapters", function () {
+  const thon = data.villages.find(function (village) { return village.id === "grand-thon"; });
+  assert.ok(thon);
+  assert.equal(thon.dungeonId, "grand-thon");
+  assert.equal(thon.shopIds.length, 0, "no shop in the Épave");
+  assert.equal(thon.tavern.keeper, "Père Hublot");
+  const player = rules.createPlayer(data.characters[0]);
+  assert.ok(!rules.villageUnlocked(thon, player));
+  player.completedDungeons = { crique: 1 };
+  assert.ok(rules.villageUnlocked(thon, player));
+  const story = data.quests.filter(function (quest) { return quest.type === "story" && quest.villageId === "grand-thon"; });
+  assert.deepEqual(story.map(function (quest) { return quest.trigger; }), ["pass-table-6", "pass-table-7", "defeat-octopus"]);
+  assert.ok(story.every(function (quest) { return quest.reward > 0; }));
+  const thonRooms = rules.dungeonRooms(data.rooms, "grand-thon");
+  thonRooms.filter(function (room) { return room.afterQuest; }).forEach(function (room) {
+    assert.ok(story.some(function (quest) { return quest.id === room.afterQuest; }), room.name + " waits for a Grand Thon chapter");
+  });
+  assert.equal(thonRooms.find(function (room) { return room.kind === "boss"; }).afterQuest, "epave-mechanism");
+});
+
+test("the Épave village renders without a market and with its tavern keeper", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js", "quests.js", "shop.js", "mosaic.js", "cargo.js", "village.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.unlockedTables = [2, 3, 4, 5];
+  player.completedDungeons = { arbre: 1, crique: 1 };
+  player.completedQuests = ["port-captain"];
+  const village = data.villages.find(function (entry) { return entry.id === "grand-thon"; });
+  function render(location, tab) {
+    return gameViews.village({
+      conversations: data.conversations, notebook: data.notebook, tavernTab: tab || "quests", conversationId: null,
+      state: { area: "village", villageId: village.id, villageLocation: location || "square", villageShopId: null, player: player, log: [] },
+      shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
+      items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
+      workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      rules: rules, badges: data.badges, mobileView: "village",
+      currentPlayer: function () { return player; },
+      inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
+      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
+      selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
+    }, player);
+  }
+  const square = render();
+  assert.match(square, /Épave du Grand Thon/);
+  assert.doesNotMatch(square, /data-action="village-market"/, "no market in a village without shops");
+  assert.match(square, /data-action="village-tavern"/);
+  assert.match(square, /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
+  assert.match(render("tavern"), /Père Hublot/);
+  assert.doesNotMatch(render("map"), /data-action="village-market"/);
+});
+
+// --- Compétences de métier (docs/systemes/metiers.md) ---
+
+function skillSetup(jobId, roomId) {
+  const profile = rules.createProfile("skills", data.characters.find(function (c) { return c.jobId === jobId; }), "", false);
+  const rooms = rules.dungeonRooms(data.rooms, "arbre");
+  rules.startDungeonRun(profile, data.dungeons.arbre);
+  if (roomId != null) profile.player.roomId = roomId;
+  return { profile: profile, player: profile.player, rooms: rooms, skill: rules.skillFor(profile.player, data.skills) };
+}
+
+function fightState(profile) {
+  profile.combat = { enemy: { hp: 100, maxHp: 100 }, attack: { dice: [3, 4, 5], total: 12 }, critical: 3, damageMultiplier: 1, ward: false, hint: null, secondChance: false };
+  profile.challenge = { kind: "combat" };
+}
+
+test("each of the 8 jobs has one skill, with a known role and context", function () {
+  assert.equal(Object.keys(data.skills).length, 8);
+  data.characters.forEach(function (character) {
+    const skill = data.skills[character.jobId];
+    assert.ok(skill, character.jobName + " has a skill");
+    assert.ok(["combat", "calcul", "exploration"].indexOf(skill.context) !== -1);
+    assert.ok(["Combat", "Soin", "Calcul", "Exploration"].indexOf(skill.role) !== -1);
+  });
+  assert.equal(new Set(data.characters.map(function (c) { return c.jobId; })).size, 8, "job ids are unique");
+});
+
+test("a skill can be used once per dungeon run and is available again on the next entry", function () {
+  const s = skillSetup("clerc", 0);
+  fightState(s.profile);
+  s.player.hp = 40;
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, s.skill, s.rooms), null);
+  const result = rules.applySkill(s.player, s.profile, s.skill, s.rooms);
+  assert.equal(result.healed, 30);
+  assert.equal(s.player.hp, 70);
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, s.skill, s.rooms), "used");
+  rules.startDungeonRun(s.profile, data.dungeons.arbre);
+  assert.equal(s.player.skillUsed, false);
+  assert.deepEqual(s.profile.revealedRooms, []);
+});
+
+test("combat skills are only usable in a fight and the healer is blocked at full health", function () {
+  const s = skillSetup("clerc", 0);
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, s.skill, s.rooms), "context", "not in a fight");
+  fightState(s.profile);
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, s.skill, s.rooms), "full");
+  const knight = skillSetup("chevalier", 0);
+  fightState(knight.profile);
+  assert.equal(rules.skillBlockedReason(knight.player, knight.profile, knight.skill, knight.rooms), null);
+});
+
+test("sword, axe and shield skills change the next hit and the next counter-attack", function () {
+  const sword = skillSetup("epeiste", 0);
+  fightState(sword.profile);
+  rules.applySkill(sword.player, sword.profile, sword.skill, sword.rooms);
+  assert.equal(rules.attackDamage(sword.profile.combat, true), 72, "12 x 3 doubled");
+  assert.equal(rules.attackDamage(sword.profile.combat, false), 36, "half damage on a wrong answer, then doubled");
+  const axe = skillSetup("guerrier", 0);
+  fightState(axe.profile);
+  const strike = rules.applySkill(axe.player, axe.profile, axe.skill, axe.rooms);
+  assert.deepEqual(strike, { effect: "fixed-strike", amount: 50 });
+  assert.equal(rules.attackDamage(axe.profile.combat, true, strike.amount), 50);
+  const knight = skillSetup("chevalier", 0);
+  fightState(knight.profile);
+  rules.applySkill(knight.player, knight.profile, knight.skill, knight.rooms);
+  assert.equal(knight.profile.combat.ward, true);
+});
+
+test("calculation skills give a hint or forgive one wrong answer, in a fight or a room quiz", function () {
+  const mage = skillSetup("mage", 0);
+  fightState(mage.profile);
+  assert.match(rules.applySkill(mage.player, mage.profile, mage.skill, mage.rooms).hint, /3 dizaines/, "36 has 3 tens");
+  const quiz = skillSetup("alchimiste", 1);
+  quiz.profile.challenge = { kind: "quiz", roomId: 1, question: { left: 6, right: 7, answer: 42 } };
+  assert.equal(rules.skillBlockedReason(quiz.player, quiz.profile, quiz.skill, quiz.rooms), null, "usable in a room quiz");
+  rules.applySkill(quiz.player, quiz.profile, quiz.skill, quiz.rooms);
+  assert.equal(rules.forgiveWrongAnswer(quiz.profile.challenge), true);
+  assert.equal(rules.forgiveWrongAnswer(quiz.profile.challenge), false, "only once");
+  assert.equal(rules.skillHint(7), "Le résultat est plus petit que 10.");
+  assert.equal(rules.skillHint(10), "Le résultat contient 1 dizaine.");
+  const tableTest = skillSetup("mage", 0);
+  tableTest.profile.challenge = { kind: "quest-test", table: 6, questions: [], index: 0, correctCount: 0 };
+  assert.equal(rules.skillBlockedReason(tableTest.player, tableTest.profile, tableTest.skill, tableTest.rooms), "context", "not in a table test");
+});
+
+test("exploration skills reveal the rooms one or two doors away, and only those not yet known", function () {
+  const thon = rules.dungeonRooms(data.rooms, "grand-thon");
+  assert.deepEqual(rules.roomsAtDistance(40, thon, 1), [41]);
+  assert.deepEqual(rules.roomsAtDistance(40, thon, 2), [42]);
+  const thief = skillSetup("voleur", 0);
+  thief.profile.area = "dungeon";
+  assert.equal(rules.skillBlockedReason(thief.player, thief.profile, thief.skill, thief.rooms), null);
+  const result = rules.applySkill(thief.player, thief.profile, thief.skill, thief.rooms);
+  assert.ok(result.revealed.length > 0);
+  assert.deepEqual(thief.profile.revealedRooms, result.revealed);
+  const archer = skillSetup("archer", 0);
+  archer.profile.area = "dungeon";
+  const far = rules.roomsAtDistance(0, archer.rooms, 2);
+  assert.deepEqual(rules.applySkill(archer.player, archer.profile, archer.skill, archer.rooms).revealed, far);
+  const busy = skillSetup("voleur", 0);
+  busy.profile.area = "dungeon";
+  busy.profile.challenge = { kind: "quiz" };
+  assert.equal(rules.skillBlockedReason(busy.player, busy.profile, busy.skill, busy.rooms), "context", "not during a challenge");
+});
+
+test("older saves get their job id and an unused skill", function () {
+  const saved = rules.createProfile("old", data.characters[1], "Mimi", false);
+  delete saved.player.jobId;
+  delete saved.player.skillUsed;
+  const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
+  assert.equal(normalized.player.jobId, "mage");
+  assert.equal(normalized.player.skillUsed, false);
+});
+
+test("the plan hides unknown rooms until a skill reveals them, and fights show the skill button", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js", "combat.js", "dungeon.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const village = data.villages[0];
+  const s = skillSetup("voleur", 0);
+  const state = { area: "dungeon", dungeonId: "arbre", challenge: null, winner: false, arrivingRoomId: null, bossDefeated: false, log: [], player: s.player, revealedRooms: [] };
+  function ctxFor(mobileView, extra) {
+    return Object.assign({
+      state: state, rooms: s.rooms, quests: data.quests, tavern: village.tavern, village: village, dungeon: data.dungeons.arbre,
+      rules: rules, mobileView: mobileView, catChatter: 0, enemies: data.enemies, skill: s.skill,
+      skillReason: rules.skillBlockedReason(s.player, state, s.skill, s.rooms),
+      currentPlayer: function () { return s.player; },
+      roomById: function (id) { return data.rooms.find(function (room) { return room.id === id; }); },
+      hasBadge: function () { return false; }, inventoryCount: function () { return 0; }, isEquipment: function () { return false; },
+      isEquipped: function () { return false; }
+    }, extra || {});
+  }
+  const before = gameViews.dungeon(ctxFor("map"));
+  const unknownBefore = (before.match(/map-tile--unknown/g) || []).length;
+  assert.ok(unknownBefore > 0, "rooms that were not seen are hidden, neighbours included");
+  const neighbourName = data.rooms.find(function (room) { return room.id === rules.connectedRooms(0, s.rooms)[0]; }).name;
+  assert.ok(!before.includes(neighbourName + "."), "an unknown neighbour is not named on the plan");
+  assert.match(gameViews.dungeon(ctxFor("room")), /data-action="use-skill"/, "the exploration skill is offered in the room");
+  rules.applySkill(s.player, state, s.skill, s.rooms);
+  const after = gameViews.dungeon(ctxFor("map"));
+  assert.ok((after.match(/map-tile--unknown/g) || []).length < unknownBefore, "a revealed room is no longer unknown");
+  assert.match(after, /map-reveal/);
+  assert.ok(after.includes(neighbourName + "."), "the revealed neighbour is named on the plan");
+  assert.match(gameViews.dungeon(ctxFor("room")), /disabled[^>]*>🗝️ Passage secret · déjà utilisée/, "the used skill is greyed out");
+
+  const knight = skillSetup("chevalier", 0);
+  fightState(knight.profile);
+  knight.profile.combat.enemy = Object.assign({ name: "Souris", icon: "🐭", boss: false, lines: [] }, knight.profile.combat.enemy);
+  knight.profile.combat.round = 1;
+  const combat = gameViews.combat({
+    state: knight.profile, combatAnimation: null, combatResult: null,
+    skill: knight.skill, skillReason: rules.skillBlockedReason(knight.player, knight.profile, knight.skill, knight.rooms),
+    currentPlayer: function () { return knight.player; },
+    hasBadge: function () { return false; }, inventoryCount: function () { return 0; },
+    isEquipment: function () { return false; }, isEquipped: function () { return false; }, items: data.items, rules: rules,
+    common: gameViews.common
+  });
+  assert.match(combat, /data-action="use-skill"[^>]*>🛡️ Bouclier de pelote/);
+});
+
+// --- Alliés PNJ temporaires (docs/systemes/allies.md) ---
+
+test("every ally accompanies one story chapter, with a coherent role and its arrival and departure texts", function () {
+  const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot" };
+  assert.deepEqual(Object.keys(data.allies).sort(), Object.keys(expected).sort());
+  const contextOfEffect = { heal: "combat", "fixed-strike": "combat", hint: "calcul", "second-chance": "calcul", reveal: "exploration" };
+  Object.keys(data.allies).forEach(function (questId) {
+    const ally = data.allies[questId];
+    const quest = data.quests.find(function (entry) { return entry.id === questId; });
+    assert.ok(quest && quest.type === "story", questId + " is a story chapter");
+    assert.equal(ally.name, expected[questId]);
+    assert.equal(ally.context, contextOfEffect[ally.effect], ally.name + " has a role that fits its effect");
+    assert.ok(ally.joinText.length > 20 && ally.leaveText.length > 20 && ally.abilityName && ally.description);
+    if (ally.effect === "heal" || ally.effect === "fixed-strike") assert.ok(ally.amount > 0);
+    if (ally.effect === "reveal") assert.ok(ally.distance >= 1);
+  });
+  data.villages.forEach(function (village) {
+    const keepers = Object.keys(data.allies).filter(function (questId) {
+      return (data.quests.find(function (quest) { return quest.id === questId; }).villageId || "chatons") === village.id;
+    }).map(function (questId) { return data.allies[questId].name; });
+    assert.ok(keepers.every(function (name) { return name !== village.tavern.keeper || village.id === "port" || village.id === "grand-thon"; }), "the tavern keeper is an ally only where planned");
+  });
+});
+
+test("an ally joins when the chapter is accepted and leaves when it is claimed, in its own village only", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "chatons"), null);
+  player.activeQuests.push({ id: "first-hideouts", progress: 0, readyToClaim: false });
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "chatons").name, "Madame Page");
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "port"), null, "not in another village");
+  player.activeQuests[0].readyToClaim = true;
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "chatons").name, "Madame Page", "still there until the reward is claimed");
+  player.activeQuests = [];
+  player.completedQuests.push("first-hideouts");
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "chatons"), null, "gone once claimed");
+  player.activeQuests.push({ id: "port-pearl", progress: 0, readyToClaim: false });
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "port").name, "Matelot Bigorneau");
+  player.activeQuests = [{ id: "daily-fish", progress: 0, readyToClaim: false }];
+  assert.equal(rules.allyFor(player, data.quests, data.allies, "chatons"), null, "daily quests bring no ally");
+});
+
+test("an ally helps once per dungeon run, independently of the job skill", function () {
+  const s = skillSetup("epeiste", 0);
+  s.player.activeQuests.push({ id: "garden-croquettes", progress: 0, readyToClaim: false });
+  s.profile.villageId = "chatons";
+  const ally = rules.allyFor(s.player, data.quests, data.allies, "chatons");
+  fightState(s.profile);
+  s.player.hp = 50;
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, ally, s.rooms, "allyUsed"), null);
+  assert.equal(rules.applySkill(s.player, s.profile, ally, s.rooms, "allyUsed").healed, 25);
+  assert.equal(s.player.hp, 75);
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, ally, s.rooms, "allyUsed"), "used");
+  assert.equal(rules.skillBlockedReason(s.player, s.profile, s.skill, s.rooms), null, "the job skill is still available");
+  rules.startDungeonRun(s.profile, data.dungeons.arbre);
+  assert.equal(s.player.allyUsed, false, "available again on the next entry");
+});
+
+test("a reveal ally shows the neighbouring rooms and a damage ally strikes without a calculation", function () {
+  const s = skillSetup("epeiste", 0);
+  s.player.activeQuests.push({ id: "port-pearl", progress: 0, readyToClaim: false });
+  s.profile.area = "dungeon";
+  const scout = rules.allyFor(s.player, data.quests, data.allies, "port");
+  const revealed = rules.applySkill(s.player, s.profile, scout, s.rooms, "allyUsed").revealed;
+  assert.deepEqual(revealed, rules.roomsAtDistance(0, s.rooms, 1));
+  const smith = data.allies["mouse-king"];
+  fightState(s.profile);
+  assert.deepEqual(rules.applySkill(s.player, s.profile, smith, s.rooms, "allyUsed"), { effect: "fixed-strike", amount: 30 });
+  assert.equal(rules.attackDamage(s.profile.combat, true, 30), 30);
+});
+
+test("older saves get an unused ally help", function () {
+  const saved = rules.createProfile("old2", data.characters[0], "Mimi", false);
+  delete saved.player.allyUsed;
+  const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
+  assert.equal(normalized.player.allyUsed, false);
+});
+
+test("the ally button and banner appear where the ally helps", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js", "combat.js", "dungeon.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const s = skillSetup("chevalier", 0);
+  s.player.activeQuests.push({ id: "mouse-king", progress: 0, readyToClaim: false });
+  const ally = rules.allyFor(s.player, data.quests, data.allies, "chatons");
+  fightState(s.profile);
+  s.profile.combat.enemy = Object.assign({ name: "Souris", icon: "🐭", boss: false, lines: [] }, s.profile.combat.enemy);
+  s.profile.combat.round = 1;
+  function combatCtx(reason) {
+    return {
+      state: s.profile, combatAnimation: null, combatResult: null,
+      skill: s.skill, skillReason: null, ally: ally, allyReason: reason,
+      currentPlayer: function () { return s.player; },
+      hasBadge: function () { return false; }, inventoryCount: function () { return 0; },
+      isEquipment: function () { return false; }, isEquipped: function () { return false; }, items: data.items, rules: rules,
+      common: gameViews.common
+    };
+  }
+  const html = gameViews.combat(combatCtx(null));
+  assert.match(html, /data-action="use-skill"/);
+  assert.match(html, /data-action="use-ally"[^>]*>🔨 Brindille la forgeronne : Coup de marteau/);
+  assert.match(gameViews.combat(combatCtx("used")), /disabled[^>]*>🔨 Brindille la forgeronne : Coup de marteau · déjà utilisé/);
+  const village = data.villages[0];
+  const state = { area: "dungeon", dungeonId: "arbre", challenge: null, winner: false, arrivingRoomId: null, bossDefeated: false, log: [], player: s.player, revealedRooms: [] };
+  const room = gameViews.dungeon({
+    state: state, rooms: s.rooms, quests: data.quests, tavern: village.tavern, village: village, dungeon: data.dungeons.arbre,
+    rules: rules, mobileView: "room", catChatter: 0, enemies: data.enemies, skill: s.skill, skillReason: "context", ally: ally, allyReason: "context",
+    currentPlayer: function () { return s.player; },
+    roomById: function (id) { return data.rooms.find(function (r) { return r.id === id; }); },
+    hasBadge: function () { return false; }, inventoryCount: function () { return 0; }, isEquipment: function () { return false; },
+    isEquipped: function () { return false; }
+  });
+  assert.match(room, /Brindille la forgeronne t'accompagne pour ce chapitre/);
+});

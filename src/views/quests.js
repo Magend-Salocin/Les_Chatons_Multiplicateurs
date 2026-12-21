@@ -303,7 +303,7 @@
       return common.modalFrame(ctx, escapeHtml(quest.name), "Question " + (challenge.index + 1) + " sur " + count, speech + retry + common.renderAnswerForm(question, "Répondre"), false);
     },
     renderRoomQuiz: function (ctx, challenge) {
-      return common.modalFrame(ctx, "Défi multiplication", "Réussis pour gagner 10 pièces. Si tu échoues, tu reviens dans la pièce précédente.", common.renderAnswerForm(challenge.question, "Vérifier"), false);
+      return common.modalFrame(ctx, "Défi multiplication", "Réussis pour gagner 10 pièces. Si tu échoues, tu reviens dans la pièce précédente.", common.renderSkillNotes(challenge) + common.renderAbilityButtons(ctx, ["calcul"]) + common.renderAnswerForm(challenge.question, "Vérifier"), false);
     },
     renderTablePicker: function (ctx) {
       const unlocked = ctx.currentPlayer().unlockedTables;

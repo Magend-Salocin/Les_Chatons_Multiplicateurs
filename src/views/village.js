@@ -79,7 +79,7 @@
     const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
     return `${renderScene("village", ribbon, speech, sceneSlot(ctx, "square"))}
       <nav class="place-list" aria-label="Lieux du village">
-        ${renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText })}
+        ${village.shopIds.length ? renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
         ${renderPlaceCard({
           kind: "tavern",
           action: "village-tavern",
@@ -163,7 +163,7 @@
     const boatSpots = village.classroom ? [[88, 46]] : [[72, 56]];
     const places = [
       { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 76 },
-      { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 },
+      village.shopIds.length ? { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 } : null,
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
       village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,

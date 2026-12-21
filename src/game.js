@@ -94,9 +94,12 @@
       name: label || agree(character.name, gender),
       gender: normalizeGender(gender),
       image: character.image,
+      jobId: character.jobId,
       jobName: character.jobName,
       jobImage: character.jobImage,
       jobDescription: character.jobDescription,
+      skillUsed: false,
+      allyUsed: false,
       hp: 100,
       maxHp: 100,
       gold: 50,
@@ -294,11 +297,120 @@
     player.visitedRooms = [];
     player.defeatedRooms = [];
     player.rerollUsed = false;
+    player.skillUsed = false;
+    player.allyUsed = false;
+    state.revealedRooms = [];
     state.bossDefeated = false;
     state.winner = false;
     state.combat = null;
     state.challenge = null;
     state.dungeonInProgress = true;
+  }
+
+  // --- Compétences de métier (docs/systemes/metiers.md) ---
+
+  function skillFor(player, skills) {
+    return (player && skills && skills[player.jobId]) || null;
+  }
+
+  // The temporary ally of the village: the one whose chapter quest is accepted and not yet claimed.
+  // A chapter belongs to the village of its quest ("chatons" when the quest names none).
+  function allyFor(player, quests, allies, villageId) {
+    if (!player || !allies) return null;
+    const active = player.activeQuests.find(function (entry) {
+      const quest = quests.find(function (candidate) { return candidate.id === entry.id; });
+      return allies[entry.id] && quest && (quest.villageId || "chatons") === villageId;
+    });
+    return active ? allies[active.id] : null;
+  }
+
+  // Rooms exactly `distance` doors away from roomId, following the doors of the dungeon.
+  function roomsAtDistance(roomId, rooms, distance) {
+    const seen = { [roomId]: 0 };
+    const queue = [roomId];
+    while (queue.length) {
+      const current = queue.shift();
+      if (seen[current] >= distance) continue;
+      connectedRooms(current, rooms).forEach(function (id) {
+        if (seen[id] === undefined) { seen[id] = seen[current] + 1; queue.push(id); }
+      });
+    }
+    return Object.keys(seen).map(Number).filter(function (id) { return seen[id] === distance; });
+  }
+
+  // Rooms a reveal skill would still show: not visited, not already revealed.
+  function revealableRooms(player, state, skill, rooms) {
+    const known = (state.revealedRooms || []).concat(player.visitedRooms);
+    return roomsAtDistance(player.roomId, rooms, skill.distance || 1).filter(function (id) { return known.indexOf(id) === -1; });
+  }
+
+  // Why the skill cannot be used now: null when it can, otherwise "none", "used", "context", "full" or "nothing".
+  // usedFlag names the player flag that records the use: "skillUsed" for a job skill, "allyUsed" for an ally.
+  function skillBlockedReason(player, state, skill, rooms, usedFlag) {
+    if (!skill) return "none";
+    if (player[usedFlag || "skillUsed"]) return "used";
+    const challenge = state.challenge;
+    const inCombat = Boolean(state.combat) && Boolean(challenge) && challenge.kind === "combat";
+    if (skill.context === "combat") {
+      if (!inCombat) return "context";
+      return skill.effect === "heal" && player.hp >= player.maxHp ? "full" : null;
+    }
+    if (skill.context === "calcul") return inCombat || (challenge && challenge.kind === "quiz") ? null : "context";
+    if (skill.context === "exploration") {
+      if (state.area !== "dungeon" || challenge || state.winner || state.arrivingRoomId != null) return "context";
+      return revealableRooms(player, state, skill, rooms).length ? null : "nothing";
+    }
+    return "context";
+  }
+
+  function skillHint(answer) {
+    const tens = Math.floor(answer / 10);
+    if (tens === 0) return "Le résultat est plus petit que 10.";
+    return "Le résultat contient " + tens + (tens === 1 ? " dizaine." : " dizaines.");
+  }
+
+  // Applies the state change of a skill (the caller has checked skillBlockedReason). The fixed strike is
+  // resolved by the caller, which owns the combat flow. Returns what happened so the caller can announce it.
+  function applySkill(player, state, skill, rooms, usedFlag) {
+    const fight = state.combat;
+    const challenge = state.challenge;
+    player[usedFlag || "skillUsed"] = true;
+    if (skill.effect === "double-strike") {
+      fight.damageMultiplier = 2;
+    } else if (skill.effect === "ward") {
+      fight.ward = true;
+    } else if (skill.effect === "heal") {
+      const healed = Math.min(skill.amount, player.maxHp - player.hp);
+      player.hp += healed;
+      return { effect: "heal", healed: healed };
+    } else if (skill.effect === "hint") {
+      const answer = fight && challenge.kind === "combat" ? fight.attack.total * fight.critical : challenge.question.answer;
+      const hint = skillHint(answer);
+      (fight && challenge.kind === "combat" ? fight : challenge).hint = hint;
+      return { effect: "hint", hint: hint };
+    } else if (skill.effect === "second-chance") {
+      (fight && challenge.kind === "combat" ? fight : challenge).secondChance = true;
+    } else if (skill.effect === "reveal") {
+      const revealed = revealableRooms(player, state, skill, rooms);
+      state.revealedRooms = (state.revealedRooms || []).concat(revealed);
+      return { effect: "reveal", revealed: revealed };
+    } else if (skill.effect === "fixed-strike") {
+      return { effect: "fixed-strike", amount: skill.amount };
+    }
+    return { effect: skill.effect };
+  }
+
+  // A wrong answer is forgiven once when the secret formula is armed on this calculation.
+  function forgiveWrongAnswer(holder) {
+    if (!holder || !holder.secondChance) return false;
+    holder.secondChance = false;
+    return true;
+  }
+
+  function attackDamage(fight, answerCorrect, fixedDamage) {
+    if (fixedDamage) return fixedDamage;
+    const damage = fight.attack.total * fight.critical;
+    return (answerCorrect ? damage : Math.ceil(damage / 2)) * (fight.damageMultiplier || 1);
   }
 
   function localDateKey(date) {
@@ -380,6 +492,8 @@
       // Before the port, every completed dungeon was the Arbre à Chat.
       normalized.completedDungeons = normalized.dungeonsCompleted > 0 ? { arbre: normalized.dungeonsCompleted } : {};
     }
+    normalized.skillUsed = Boolean(normalized.skillUsed);
+    normalized.allyUsed = Boolean(normalized.allyUsed);
     if (!normalized.completedMosaics || typeof normalized.completedMosaics !== "object") normalized.completedMosaics = {};
     if (!normalized.completedCargo || typeof normalized.completedCargo !== "object") normalized.completedCargo = {};
     if (!normalized.dungeonsDoneOn || typeof normalized.dungeonsDoneOn !== "object") normalized.dungeonsDoneOn = {};
@@ -395,6 +509,7 @@
     const character = characters.find(function (entry) { return entry.id === normalized.id; });
     if (character) {
       normalized.image = character.image;
+      normalized.jobId = character.jobId;
       normalized.jobName = character.jobName;
       normalized.jobImage = character.jobImage;
       normalized.jobDescription = character.jobDescription;
@@ -473,6 +588,15 @@
     questStatus: questStatus,
     tavernQuests: tavernQuests,
     startDungeonRun: startDungeonRun,
+    skillFor: skillFor,
+    allyFor: allyFor,
+    roomsAtDistance: roomsAtDistance,
+    revealableRooms: revealableRooms,
+    skillBlockedReason: skillBlockedReason,
+    skillHint: skillHint,
+    applySkill: applySkill,
+    forgiveWrongAnswer: forgiveWrongAnswer,
+    attackDamage: attackDamage,
     roomLockReason: roomLockReason,
     canEnter: canEnter,
     dungeonDoneToday: dungeonDoneToday,
