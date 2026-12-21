@@ -19,7 +19,7 @@
 /* Plateau : les chemins en SVG dessous, les lieux en boutons placés en % par-dessus. */
 .cards-board {
   position: relative; aspect-ratio: 5 / 6; border: 3px solid #c9dcb7; border-radius: 18px; overflow: hidden;
-  background: radial-gradient(ellipse at 80% 55%, #f6e6b4 0 14%, transparent 15%), linear-gradient(160deg, #dff0d2, #cfe7e2 60%, #efe6c6);
+  background: radial-gradient(ellipse at 80% 83%, #f6e6b4 0 16%, transparent 17%), linear-gradient(160deg, #dff0d2, #cfe7e2 60%, #efe6c6);
 }
 .cards-paths { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cards-paths line { stroke: #b48e62; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 9; vector-effect: non-scaling-stroke; }
@@ -39,6 +39,13 @@
 .cards-place-icon { font-size: 1.35rem; line-height: 1; }
 .cards-place-name { font-size: .72rem; font-weight: 900; }
 .cards-place-stats { color: var(--ink-soft); font-size: .62rem; font-weight: 800; }
+.cards-preview { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 3px; border-radius: 8px; background: #fff; padding: 1px 6px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.cards-preview b { font-size: .85rem; }
+.cards-preview small { color: var(--green-dark); }
+.cards-preview em { flex-basis: 100%; text-align: center; color: var(--ink-soft); font-size: .62rem; font-style: normal; font-weight: 900; text-transform: uppercase; }
+.cards-preview.is-take { background: var(--green); color: #fff; }
+.cards-preview.is-take small, .cards-preview.is-take em { color: #fff; }
+.cards-preview.is-maybe { background: #fff1b8; }
 .cards-place-units { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 1em; }
 .cards-presence { border-radius: 8px; padding: 0 4px; font-size: .66rem; font-style: normal; white-space: nowrap; }
 .cards-presence b { font-size: .75rem; }
@@ -62,6 +69,7 @@
 .cards-cost { position: absolute; top: 4px; right: 4px; border-radius: 10px; background: #ffe7a6; padding: 1px 6px; font-size: .7rem; font-weight: 900; }
 .cards-hand-card.is-too-dear .cards-cost { background: #fdd; color: var(--red-dark); }
 .cards-power { color: #7d5fa6; font-size: .68rem; font-weight: 900; }
+.cards-inf { position: absolute; top: 4px; left: 4px; border-radius: 10px; background: #e9defa; padding: 1px 6px; color: #5b3f86; font-size: .7rem; font-weight: 900; }
 
 .cards-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cards-actions .btn { flex: 1 1 auto; min-height: 44px; }

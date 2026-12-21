@@ -23,7 +23,7 @@
     return `<div class="cards-side cards-side--${who} ${active ? "is-active" : ""}">
       <strong><span aria-hidden="true">${side.icon}</span> ${escapeHtml(side.short)}</strong>
       <span><b>${stats.score}</b> pts</span>
-      <small>${stats.food} 🍗 · ${stats.hand.length} cartes</small>
+      <small>${stats.food} 🍗</small>
     </div>`;
   }
 
@@ -60,6 +60,22 @@
       names[1].name + " " + ctx.cardsRules.influence(ctx.cards.match, info.id, 1) + ".";
   }
 
+  // Carte choisie : ce que donnerait le coup sur ce lieu (influence avant → après / défense) et s'il le prend.
+  function renderPreview(ctx, info) {
+    const cards = ctx.cards;
+    const look = ctx.cardsRules.preview(cards.match, 0, cards.match.players[0].hand[cards.selectedCard], info.id);
+    const bonus = look.bonus ? ` <small>(+${look.bonus})</small>` : "";
+    const verdict = look.takes ? "pris !" : look.takesWithBonus ? "pris si juste" : "";
+    return `<span class="cards-preview ${look.takes ? "is-take" : look.takesWithBonus ? "is-maybe" : ""}" aria-hidden="true">${look.before} → <b>${look.after}</b>${bonus} / ${look.def}${verdict ? `<em>${verdict}</em>` : ""}</span>`;
+  }
+
+  function previewLabel(ctx, info) {
+    const cards = ctx.cards;
+    const look = ctx.cardsRules.preview(cards.match, 0, cards.match.players[0].hand[cards.selectedCard], info.id);
+    return " Avec cette carte : " + look.before + " devient " + look.after + (look.bonus ? ", " + (look.after + look.bonus) + " avec une bonne réponse" : "") +
+      ", pour une défense de " + look.def + "." + (look.takes ? " Le lieu serait pris." : look.takesWithBonus ? " Le lieu serait pris avec une bonne réponse." : "");
+  }
+
   function renderPlace(ctx, info, open) {
     const rules = ctx.cardsRules;
     const cards = ctx.cards;
@@ -70,15 +86,16 @@
     if (open) classes.push("is-target");
     if (cards.selectedPlace === info.id) classes.push("is-selected");
     if (cards.flash === info.id) classes.push("is-flash");
+    const preview = open && cards.selectedCard !== null;
     const present = function (who) { return place.units.some(function (unit) { return unit.owner === who; }); };
     const presence = [0, 1].filter(present).map(function (who) {
       return `<i class="cards-presence cards-presence--${who}">${names[who].icon} <b>${rules.influence(cards.match, info.id, who)}</b></i>`;
     }).join("");
     return `<button class="${classes.join(" ")}" type="button" data-action="cards-place" data-place-id="${info.id}"
-      style="left:${info.x}%;top:${info.y}%" aria-label="${escapeHtml(placeLabel(ctx, info, place))}" aria-pressed="${cards.selectedPlace === info.id}">
+      style="left:${info.x}%;top:${info.y}%" aria-label="${escapeHtml(placeLabel(ctx, info, place) + (preview ? previewLabel(ctx, info) : ""))}" aria-pressed="${cards.selectedPlace === info.id}">
       <span class="cards-place-icon" aria-hidden="true">${info.icon}</span>
       <span class="cards-place-name">${escapeHtml(info.short)}</span>
-      <span class="cards-place-stats" aria-hidden="true">⭐${info.pts} · déf. ${info.def}</span>
+      ${preview ? renderPreview(ctx, info) : `<span class="cards-place-stats" aria-hidden="true">⭐${info.pts} · déf. ${info.def}</span>`}
       <span class="cards-place-units" aria-hidden="true">${presence}</span>
     </button>`;
   }
@@ -105,7 +122,7 @@
     if (cards.phase === "merchant") return sides(ctx)[1].short + " joue son tour…";
     if (cards.notice) return cards.notice;
     if (cards.selectedCard !== null) {
-      return targets(ctx).length ? "Touche un lieu qui brille pour y poser " + rules.card(match.players[0].hand[cards.selectedCard]).name + "."
+      return targets(ctx).length ? "Touche un lieu qui brille pour y poser " + rules.card(match.players[0].hand[cards.selectedCard]).name + ". Chaque lieu montre ton influence avant → après, sur sa défense."
         : "Aucun lieu à portée pour cette carte. Déplace un chat ou choisis-en une autre.";
     }
     if (cards.moveFrom) return "Touche un lieu voisin qui brille pour y envoyer ton chat.";
@@ -124,10 +141,11 @@
       const tooDear = side.food < def.cost;
       return `<button class="cards-hand-card ${chosen ? "is-chosen" : ""} ${tooDear ? "is-too-dear" : ""}" type="button" data-action="cards-card" data-card-index="${index}"
         aria-pressed="${chosen}" ${canAct && !tooDear ? "" : "disabled"}>
+        <span class="cards-inf" title="Influence">💪 ${def.inf}</span>
         <span class="cards-cost">${def.cost} 🍗</span>
         <span class="cards-art" aria-hidden="true">${def.icon}</span>
         <strong>${escapeHtml(def.name)}</strong>
-        <span class="cards-power">${def.family} · influence ${def.inf}</span>
+        <span class="cards-power">${def.family} ${escapeHtml(rules.FAMILIES[def.family].name)}</span>
         <small>${escapeHtml(def.text)}</small>
       </button>`;
     }).join("")}</div>`;
@@ -145,7 +163,6 @@
     }).join("");
     return `<div class="cards-actions">
       <span class="cards-pips" aria-label="Actions restantes : ${side.actions}">${pips}</span>
-      <button class="btn btn-cream btn-small" type="button" data-action="cards-draw" ${canAct && side.hand.length < rules.HAND_MAX ? "" : "disabled"}>Piocher</button>
       <button class="btn btn-cream btn-small" type="button" data-action="cards-harvest" ${canAct ? "" : "disabled"} title="Un calcul : juste, +${rules.HARVEST_RIGHT} croquettes ; sinon +${rules.HARVEST_WRONG}.">🍗 Récolter</button>
       <button class="btn ${canAct ? "btn-cream" : "btn-green"} btn-small" type="button" data-action="cards-end" ${mine ? "" : "disabled"}>Finir mon tour</button>
     </div>`;

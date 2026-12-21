@@ -1509,8 +1509,7 @@
     if (!cards || cards.phase !== "play" || cards.match.current !== 0) return;
     clearCardsChoice();
     cards.selectedPlace = null;
-    if (kind === "draw") cardsRules.draw(cards.match, 0);
-    else if (kind === "harvest") cardsRules.harvest(cards.match, 0, currentPlayer().unlockedTables);
+    if (kind === "harvest") cardsRules.harvest(cards.match, 0, currentPlayer().unlockedTables);
     else if (kind === "end") {
       const result = cardsRules.endTurn(cards.match);
       if (!result) return;
@@ -1765,8 +1764,6 @@
         cardsSelectCard(Number(actionButton.dataset.cardIndex));
       } else if (action === "cards-move") {
         cardsMovePick(Number(actionButton.dataset.unitIndex));
-      } else if (action === "cards-draw") {
-        cardsAction("draw");
       } else if (action === "cards-harvest") {
         cardsAction("harvest");
       } else if (action === "cards-end") {

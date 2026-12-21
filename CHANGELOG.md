@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.34.0 — 21 décembre 2026
+
+- Le royaume des territoires se joue plus vite : 5 lieux au lieu de 7, 10 points pour gagner au lieu de 15, 6 manches au plus. Une partie dure environ 5 minutes.
+- Un seul effet par famille de cartes : + donne une croquette et × deux d'influence sur une bonne réponse, − affaiblit le chat adverse le plus fort, ÷ va jusqu'à deux chemins. Les cartes ne diffèrent plus que par leur coût et leur influence ; le Roi des Souris et le Capitaine Pince-d'Or quittent le paquet.
+- Plus d'action « Piocher » : la main se remplit seule à 5 cartes au début de chaque tour. Il reste trois choix : poser une carte, déplacer un chat, récolter.
+- Une carte choisie, chaque lieu à portée montre ce qu'elle donnerait (« 2 → 4 (+2) / 2 ») : en vert si le lieu serait pris, en jaune s'il le serait avec une bonne réponse. Le commerçant s'appuie sur le même calcul.
+
 ## 0.33.0 — 21 décembre 2026
 
 - Le jeu de cartes, Le royaume des territoires, est branché au jeu : il s'ouvre dans la boutique, au style du jeu, et non plus dans une page à part. Le commerçant est joué par l'ordinateur, une action à la fois, et ses prises de lieux s'affichent en notification.

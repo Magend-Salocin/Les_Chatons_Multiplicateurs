@@ -1656,36 +1656,41 @@ function seeded(seed) {
 
 test("a card match starts with five cards each and both families in the village", function () {
   const match = cards.createMatch(seeded(7));
-  assert.equal(match.players[0].hand.length, 5);
-  assert.equal(match.players[1].hand.length, 5);
+  assert.equal(match.players[0].hand.length, cards.HAND_SIZE);
+  assert.equal(match.players[1].hand.length, cards.HAND_SIZE);
   assert.equal(match.players[0].actions, cards.ACTIONS_PER_TURN);
+  assert.equal(cards.TERRITORIES.length, 5);
   assert.equal(cards.territory(match, "village").owner, null, "2 against 2: nobody holds the village");
   assert.deepEqual(cards.reachable(match, 0), ["village", "jardin", "arbre"]);
+  assert.deepEqual(cards.reachable(match, 0, "capitaine"), ["village", "port", "jardin", "arbre", "tresor"], "the ÷ family goes two paths away");
   cards.PATHS.forEach(function (pathEnds) {
     assert.ok(cards.territoryInfo(pathEnds[0]) && cards.territoryInfo(pathEnds[1]), pathEnds.join("-") + " joins two places");
   });
-  cards.CARDS.forEach(function (entry) { assert.ok(entry.text, entry.id + " says what it does"); });
+  cards.CARDS.forEach(function (entry) {
+    assert.equal(entry.text, cards.FAMILIES[entry.family].text, entry.id + " does what its family does");
+  });
 });
 
 test("a card placed past the defence takes the place, and held places score at the end of the round", function () {
   const match = cards.createMatch(seeded(3));
   const side = match.players[0];
-  side.hand = ["brindille", "milo"];
+  side.hand = ["divina", "grisette"];
   side.food = 10;
+  assert.deepEqual(cards.preview(match, 0, "divina", "jardin"), { before: 0, after: 3, bonus: 0, def: 5, enemyBefore: 0, enemyAfter: 0, takes: false, takesWithBonus: false });
   const played = cards.playCard(match, 0, 0, "jardin");
   assert.equal(played.kind, "play");
-  assert.equal(side.food, 7, "Brindille costs 3");
+  assert.equal(side.food, 7, "Divina costs 3");
   assert.equal(cards.territory(match, "jardin").owner, null, "3 is under the garden's defence of 5");
-  assert.equal(cards.playCard(match, 0, 0, "tresor"), null, "the treasure is too far");
+  assert.equal(cards.playCard(match, 0, 0, "tresor"), null, "out of reach");
+  assert.equal(cards.preview(match, 0, "grisette", "jardin").takes, true, "the preview says the place would be taken");
   const second = cards.playCard(match, 0, 0, "jardin");
-  assert.equal(cards.influence(match, "jardin", 0), 6, "3 + 2 + 1 for two cats of the + family");
+  assert.equal(cards.influence(match, "jardin", 0), 5);
   assert.ok(second.captured);
   assert.equal(cards.territory(match, "jardin").owner, 0);
   assert.equal(side.actions, 0);
   assert.equal(cards.canAct(match, 0), false);
   cards.endTurn(match);
   assert.equal(match.current, 1);
-  match.players[1].hand = [];
   match.players[1].food = 0;
   const result = cards.endTurn(match);
   assert.deepEqual(result.scored, [3, 0]);
@@ -1693,6 +1698,15 @@ test("a card placed past the defence takes the place, and held places score at t
   assert.equal(match.round, 2);
   assert.equal(cards.income(match, 0), 4, "2 a turn, +2 for the garden");
   assert.equal(side.food, 10 - 3 - 2 + 4);
+  assert.equal(side.hand.length, cards.HAND_SIZE, "the hand fills up again at the start of the turn");
+});
+
+test("the preview counts the × bonus and the − weakening", function () {
+  const match = cards.createMatch(seeded(9));
+  const boost = cards.preview(match, 0, "miaouline", "village");
+  assert.deepEqual([boost.before, boost.after, boost.bonus, boost.takes, boost.takesWithBonus], [2, 5, 2, true, true]);
+  const weaken = cards.preview(match, 0, "grisette", "village");
+  assert.deepEqual([weaken.enemyBefore, weaken.enemyAfter, weaken.takes], [2, 1, true]);
 });
 
 test("a card bonus and the harvest wait for the answer on the paw keypad", function () {
