@@ -1431,7 +1431,7 @@
     const shop = shops.find(function (entry) { return entry.id === shopId; });
     if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer())) return;
     closeCards();
-    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, flash: null, notice: null, reward: 0 };
+    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, flash: null, notice: null, merchantTakes: [], reward: 0 };
     render();
     window.scrollTo(0, 0);
   }
@@ -1455,7 +1455,8 @@
       }, CARDS_FLASH_MS);
     }
     if (event && event.captured) {
-      notify((event.who === 0 ? "Tu prends " : cards.shop.merchant.split(" ")[0] + " prend ") + cardsRules.territoryInfo(event.place).name + " !", { icon: cardsRules.territoryInfo(event.place).icon, tone: event.who === 0 ? "success" : "warning" });
+      if (event.who === 0) notify("Tu prends " + cardsRules.territoryInfo(event.place).name + " !", { icon: cardsRules.territoryInfo(event.place).icon, tone: "success" });
+      else cards.merchantTakes.push(event.place);
     }
     if (cards.match.over) finishCards();
     render();
@@ -1523,6 +1524,16 @@
     render();
   }
 
+  // The merchant's captures are told in a single message at the end of its turn.
+  function tellMerchantTakes() {
+    const places = cards.merchantTakes.filter(function (id, index, all) { return all.indexOf(id) === index; }).map(cardsRules.territoryInfo);
+    cards.merchantTakes = [];
+    if (!places.length) return;
+    const names = places.map(function (place) { return place.name; });
+    const list = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " et " + names[names.length - 1];
+    notify(cards.shop.merchant.split(" ")[0] + " prend " + list + " !", { icon: places.length === 1 ? places[0].icon : "🗺️", tone: "warning" });
+  }
+
   function scheduleMerchant() {
     if (cardsTimer) window.clearTimeout(cardsTimer);
     cardsTimer = window.setTimeout(merchantTick, CARDS_MERCHANT_MS);
@@ -1533,6 +1544,7 @@
     if (!cards || cards.phase !== "merchant") return;
     const event = cardsRules.merchantStep(cards.match);
     if (!event || event.kind === "end") {
+      tellMerchantTakes();
       if (event && event.result && event.result.scored) {
         const scored = event.result.scored;
         announce("Fin de manche : +" + scored[0] + " points pour toi, +" + scored[1] + " pour " + cards.shop.merchant + ".");
@@ -1556,6 +1568,7 @@
   function finishCards() {
     if (cardsTimer) window.clearTimeout(cardsTimer);
     cardsTimer = null;
+    tellMerchantTakes();
     cards.phase = "result";
     const player = currentPlayer();
     const shopId = cards.shop.id;

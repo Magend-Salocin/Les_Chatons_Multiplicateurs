@@ -93,14 +93,14 @@
     return { left: pool[Math.floor(random() * pool.length)], right: 1 + Math.floor(random() * 10) };
   }
 
+  // Paquet vide et défausse vide : le joueur reçoit un nouveau jeu des 12 cartes, pour ne jamais rester sans main.
   function refillHand(match, who) {
     const side = match.players[who];
     while (side.hand.length < HAND_SIZE) {
       if (!side.deck.length) {
-        side.deck = shuffle(side.discard, match.random);
+        side.deck = shuffle(side.discard.length ? side.discard : DECK.slice(), match.random);
         side.discard = [];
       }
-      if (!side.deck.length) return;
       side.hand.push(side.deck.pop());
     }
   }

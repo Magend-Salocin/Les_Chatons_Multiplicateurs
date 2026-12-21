@@ -1,6 +1,6 @@
 # Captures des mini-jeux
 
-État au 21 décembre 2026 (version 0.34.0). Format téléphone (430 × 932, plein écran de la page) ; la forge a aussi une version ordinateur (1440 × 900). Le jeu de cartes vit dans la colonne du jeu, identique sur ordinateur.
+État au 21 décembre 2026 (version 0.35.0). Format téléphone (430 × 932, plein écran de la page) ; la forge a aussi une version ordinateur (1440 × 900). Le jeu de cartes vit dans la colonne du jeu, identique sur ordinateur.
 
 Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chrome ou Edge requis, aucune installation). Les fichiers sont remplacés.
 
@@ -22,7 +22,7 @@ Jeu de cartes (intégré en 0.33.0) :
 
 - Pas encore d'illustrations : cartes et lieux en emoji.
 - La main défile à l'horizontale : la troisième carte est coupée, rien d'autre n'indique qu'on peut faire défiler.
-- Sur un tour du commerçant, deux notifications peuvent se suivre et masquer le haut de l'écran.
+- Les prises du commerçant sont annoncées en une seule notification à la fin de son tour (capture 4).
 
 Forge (prototype brut) :
 

@@ -19,7 +19,7 @@ Les calculs se tapent au clavier de pattes et reprennent les tables gagnées par
 | Poser une carte | Coûte ses croquettes et 1 action. Lieux à portée : ceux où l'on a un chat ou que l'on tient, et leurs voisins |
 | Déplacer | 1 action, un chat vers un lieu voisin |
 | Récolter | 1 action, puis un calcul : juste, +3 croquettes ; faux, +1 |
-| Main | Remplie à 5 cartes au début de chaque tour. Pioche vide : la défausse est mélangée |
+| Main | Remplie à 5 cartes au début de chaque tour. Pioche vide : la défausse est mélangée ; défausse vide aussi : un nouveau jeu des 12 cartes |
 | Influence | Somme des chats présents et de leurs bonus |
 | Prise | Un lieu change de camp quand un joueur atteint sa défense et dépasse l'adversaire. Il reste tenu si les chats partent |
 | Revenu | Au début de son tour : 2 croquettes + la production des lieux tenus (10 au plus) |
@@ -27,7 +27,7 @@ Les calculs se tapent au clavier de pattes et reprennent les tables gagnées par
 
 ## Cartes
 
-Un seul effet par famille : la famille dit ce que fait la carte. Les cartes ne diffèrent que par leur coût et leur influence (2, 3 ou 4 ; le coût égale l'influence). Chaque joueur a deux exemplaires des 12 cartes.
+Un seul effet par famille : la famille dit ce que fait la carte. Les cartes ne diffèrent que par leur coût et leur influence (2, 3 ou 4 ; le coût égale l'influence). Chaque joueur a deux exemplaires des 12 cartes. Fiche de chaque carte : [cartes-catalogue.md](cartes-catalogue.md).
 
 | Famille | Effet | Cartes |
 |---|---|---|
@@ -38,7 +38,7 @@ Un seul effet par famille : la famille dit ce que fait la carte. Les cartes ne d
 
 ## Le commerçant
 
-Il joue seul, une action toutes les 0,9 s pour que l'on voie ses coups. Il pose la carte qui prend un lieu ou s'en approche le plus (il s'appuie sur le même aperçu que le chaton) ; 3 fois sur 10 il joue un coup au hasard, et il réussit ses calculs 6 fois sur 10. Sinon il récolte. Sur 300 parties simulées, un joueur qui cherche à prendre des lieux gagne environ 2 fois sur 3, un joueur qui pose au hasard moins d'une fois sur 10.
+Il joue seul, une action toutes les 0,9 s pour que l'on voie ses coups. Ses prises sont annoncées en une seule notification à la fin de son tour. Il pose la carte qui prend un lieu ou s'en approche le plus (il s'appuie sur le même aperçu que le chaton) ; 3 fois sur 10 il joue un coup au hasard, et il réussit ses calculs 6 fois sur 10. Sinon il récolte. Sur 300 parties simulées, un joueur qui cherche à prendre des lieux gagne environ 2 fois sur 3, un joueur qui pose au hasard moins d'une fois sur 10.
 
 ## Récompense
 

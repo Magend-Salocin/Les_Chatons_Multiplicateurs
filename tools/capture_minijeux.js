@@ -196,7 +196,8 @@ async function main() {
   })()`);
   await wait(300);
   await click('[data-action="cards-end"]');
-  await wait(1500);
+  // End of the merchant's turn: its captures are told in one message.
+  await wait(3200);
   await shot("cartes-4-tour-du-commercant", true);
 
   console.log("Forge");

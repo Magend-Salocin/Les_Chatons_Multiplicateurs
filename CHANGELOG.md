@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.35.0 — 21 décembre 2026
+
+- Pendant le tour du commerçant, ses prises de lieux sont annoncées en une seule notification à la fin de son tour (« Brindille prend Port et Jardin ! ») au lieu d'une par coup : elles ne cachent plus le haut de l'écran.
+- Un joueur sans carte en pioche ni en défausse reçoit un nouveau jeu des 12 cartes : la main n'est jamais vide.
+- Nouveau catalogue des cartes ([docs/systemes/cartes-catalogue.md](docs/systemes/cartes-catalogue.md)) : les 12 cartes, leurs familles, le paquet de 24 cartes et les cartes qui suffisent à prendre chaque lieu.
+
 ## 0.34.0 — 21 décembre 2026
 
 - Le royaume des territoires se joue plus vite : 5 lieux au lieu de 7, 10 points pour gagner au lieu de 15, 6 manches au plus. Une partie dure environ 5 minutes.

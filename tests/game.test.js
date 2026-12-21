@@ -1654,6 +1654,18 @@ function seeded(seed) {
   };
 }
 
+test("a side with no cards left gets a fresh set of the twelve cards", function () {
+  const match = cards.createMatch(seeded(5));
+  const merchant = match.players[1];
+  merchant.deck = [];
+  merchant.discard = [];
+  merchant.hand = [];
+  cards.endTurn(match);
+  assert.equal(match.current, 1);
+  assert.equal(merchant.hand.length, cards.HAND_SIZE);
+  merchant.hand.forEach(function (id) { assert.ok(cards.card(id), id + " is a real card"); });
+});
+
 test("a card match starts with five cards each and both families in the village", function () {
   const match = cards.createMatch(seeded(7));
   assert.equal(match.players[0].hand.length, cards.HAND_SIZE);
