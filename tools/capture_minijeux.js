@@ -172,20 +172,32 @@ async function main() {
   })`);
   await shot("cargaison-2-cale", true);
 
-  console.log("Jeu de cartes et forge depuis la boutique");
+  console.log("Mini-jeux de la boutique et jeu de cartes");
   await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });
   await shot("boutique-boutons-minijeux", true);
-  await click('[data-action="minigame-open"][data-game-id="cartes"]');
-  await wait(1200);
-  await shot("cartes-1-dans-le-jeu", false);
-
-  console.log("Jeu de cartes");
-  for (const [suffix, device] of [["telephone", PHONE], ["ordinateur", DESKTOP]]) {
-    await open("src/minijeux/cartes/index.html#" + encodeURIComponent("Brindille la forgeronne"), device);
-    await shot("cartes-2-debut-" + suffix, true);
-    await evaluate(`selectedCard = 0; mode = "play"; render()`);
-    await shot("cartes-3-carte-choisie-" + suffix, true);
-  }
+  await click('[data-action="cards-open"]');
+  await wait(400);
+  await shot("cartes-1-debut", true);
+  // A card whose bonus asks a calculation, placed on the first place that lights up.
+  await evaluate(`(function () {
+    const hand = Array.from(document.querySelectorAll('[data-action="cards-card"]:not([disabled])'));
+    (hand.find(function (button) { return /Bonne réponse/.test(button.textContent); }) || hand[0]).click();
+  })()`);
+  await wait(300);
+  await shot("cartes-2-carte-choisie", true);
+  await click(".cards-place.is-target");
+  await wait(400);
+  await shot("cartes-3-calcul", true);
+  await evaluate(`(function () {
+    const form = document.querySelector("[data-keypad-form]");
+    if (!form) return;
+    form.elements.answer.value = "1";
+    form.requestSubmit();
+  })()`);
+  await wait(300);
+  await click('[data-action="cards-end"]');
+  await wait(1500);
+  await shot("cartes-4-tour-du-commercant", true);
 
   console.log("Forge");
   for (const [suffix, device] of [["telephone", PHONE], ["ordinateur", DESKTOP]]) {

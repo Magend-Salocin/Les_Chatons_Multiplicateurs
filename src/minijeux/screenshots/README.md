@@ -1,6 +1,6 @@
 # Captures des mini-jeux
 
-État au 21 décembre 2026 (version 0.32.0). Format téléphone (430 × 932, plein écran de la page) ; le jeu de cartes et la forge ont aussi une version ordinateur (1440 × 900).
+État au 21 décembre 2026 (version 0.33.0). Format téléphone (430 × 932, plein écran de la page) ; la forge a aussi une version ordinateur (1440 × 900). Le jeu de cartes vit dans la colonne du jeu, identique sur ordinateur.
 
 Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chrome ou Edge requis, aucune installation). Les fichiers sont remplacés.
 
@@ -8,28 +8,21 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | --- | --- |
 | Mosaïque | `mosaique-1-liste`, `mosaique-2-plateau`, `mosaique-3-en-jeu` |
 | Cargaison | `cargaison-1-liste`, `cargaison-2-cale` |
-| Accès depuis la boutique | `boutique-boutons-minijeux`, `cartes-1-dans-le-jeu` (fenêtre par-dessus le jeu) |
-| Jeu de cartes | `cartes-2-debut-*`, `cartes-3-carte-choisie-*` |
+| Accès depuis la boutique | `boutique-boutons-minijeux` |
+| Jeu de cartes | `cartes-1-debut`, `cartes-2-carte-choisie`, `cartes-3-calcul`, `cartes-4-tour-du-commercant` |
 | Forge | `forge-1-accueil-*` à `forge-5-resultat-*` |
 
 ## Ce qui ressort des captures
 
 Mosaïque et cargaison : intégrées au style du jeu, rien de bloquant.
 
-Accès depuis la boutique :
+Accès depuis la boutique : un titre « Mini-jeux » et une ligne d'explication pour le jeu de cartes.
 
-- Les deux boutons arrivent sous la boutique, sans titre ni explication : on ne voit pas qu'il s'agit de mini-jeux.
-- L'icône 🃏 du jeu de cartes s'affiche mal (petit carré) sur Windows.
+Jeu de cartes (intégré en 0.33.0) :
 
-Jeu de cartes (prototype brut) :
-
-- Style à part (polices, couleurs, en-tête « Les Chatons Multiplicateurs ») : il ne ressemble pas encore au jeu.
-- Sur téléphone, la carte du royaume est trop étroite : le Port des Moustaches et le Trésor Royal se chevauchent, les chemins sont cachés.
-- La page est très longue sur téléphone (carte, territoire, main, actions et journal empilés).
-- Le commerçant garde l'icône 🐭 de la Famille des Souris.
-- Les défis de calcul et les déplacements passent par des fenêtres `prompt()` du navigateur, pas par le clavier de pattes.
-- Partie à deux joueurs sur le même écran : pas encore d'adversaire joué par l'ordinateur.
-- Ni récompense, ni sauvegarde.
+- Pas encore d'illustrations : cartes et lieux en emoji.
+- La main défile à l'horizontale : la troisième carte est coupée, rien d'autre n'indique qu'on peut faire défiler.
+- Sur un tour du commerçant, deux notifications peuvent se suivre et masquer le haut de l'écran.
 
 Forge (prototype brut) :
 

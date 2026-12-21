@@ -7,10 +7,6 @@
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
   const GAMES = [
     {
-      id: "cartes", name: "Le royaume des territoires", icon: "🃏", page: "src/minijeux/cartes/index.html",
-      unlockQuest: "mouse-king", shopIds: "all", versusMerchant: true, label: "Jouer aux cartes avec {merchant}"
-    },
-    {
       id: "forge", name: "La Forge de Brindille", icon: "🔥", page: "src/minijeux/forge/index.html",
       unlockQuest: "mouse-king", shopIds: ["clawsmith"], label: "Forger avec {merchant}"
     }

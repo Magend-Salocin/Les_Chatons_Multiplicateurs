@@ -3,7 +3,7 @@
 | Dossier ou fichier | Contenu | Statut |
 |---|---|---|
 | [ROADMAP.md](ROADMAP.md) | Feuille de route : état actuel et jalons à venir | À jour |
-| [systemes/](systemes/) | Règles de référence ([regles-de-reference.md](systemes/regles-de-reference.md)), combat, marchandage, quêtes, personnage, [mosaïques](systemes/mosaiques.md), [chargement](systemes/chargement.md), [compétences de métier](systemes/metiers.md), [alliés PNJ](systemes/allies.md) | Référence |
+| [systemes/](systemes/) | Règles de référence ([regles-de-reference.md](systemes/regles-de-reference.md)), combat, marchandage, quêtes, personnage, [mosaïques](systemes/mosaiques.md), [chargement](systemes/chargement.md), [cartes](systemes/cartes.md), [compétences de métier](systemes/metiers.md), [alliés PNJ](systemes/allies.md) | Référence |
 | [donjon/](donjon/) | Système de donjon, carte des salles, affichage d'une salle | Référence |
 | [lore/](lore/) | Bible narrative et questions ouvertes ([QUESTIONS.md](lore/QUESTIONS.md)) | En cours de validation |
 | [style/](style/) | Direction artistique et [prompts des images](style/prompts-images.md) à produire | Référence |

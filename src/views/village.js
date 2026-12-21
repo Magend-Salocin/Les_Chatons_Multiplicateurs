@@ -105,6 +105,10 @@
   }
 
   function renderShop(ctx, shop) {
+    if (ctx.cards) {
+      const gameRibbon = common.renderRibbon("Partie de cartes", { icon: "🗺️", back: { action: "cards-close", label: "Quitter la partie" }, id: "village-title" });
+      return `<div class="mosaic-ribbon">${gameRibbon}</div>${views.cards.renderMatch(ctx)}`;
+    }
     const ribbon = common.renderRibbon(shop.name, { icon: shop.icon, back: { action: "village-market", label: "Retour au marché" }, id: "village-title" });
     const speech = common.renderSpeech(shop.portrait, shop.merchant, shop.greeting, "speech--merchant");
     return `${renderScene("market", ribbon, speech, "village-shop-" + shop.id)}

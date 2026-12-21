@@ -9,9 +9,10 @@ const data = require("../src/data.js");
 const rules = require("../src/game.js");
 const mosaic = require("../src/minijeux/mosaique/rules.js");
 const cargo = require("../src/minijeux/cargaison/rules.js");
+const cards = require("../src/minijeux/cartes/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
-  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "views/village.js"];
+  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/cartes/view.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -380,7 +381,7 @@ test("every answer is typed on the paw keypad, without the device keyboard", fun
   assert.equal((keypad.match(/data-keypad-key=/g) || []).length, 12);
   assert.match(keypad, /type="submit" disabled aria-label="Répondre">/, "an empty answer cannot be sent");
   assert.equal((keypad.match(/class="paw-toes"/g) || []).length, 13, "every key and the answer button are paws");
-  const views = ["views/combat.js", "views/quests.js", "views/shop.js", "minijeux/cargaison/view.js"].map(function (file) {
+  const views = ["views/combat.js", "views/quests.js", "views/shop.js", "minijeux/cargaison/view.js", "minijeux/cartes/view.js"].map(function (file) {
     return fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8");
   }).join("\n");
   assert.doesNotMatch(views, /type="number"|inputmode="numeric"/, "no screen opens the device keyboard");
@@ -396,7 +397,7 @@ test("every answer is typed on the paw keypad, without the device keyboard", fun
   const retry = gameViews.common.renderKeypadFeedback({ correct: false, left: 2, right: 9, answer: 18, almost: "Essaie encore !" });
   assert.match(retry, /Presque !<\/strong><small>Essaie encore !<\/small>/, "a question asked again does not give its answer away");
   const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
-  assert.equal((app.match(/showAnswerFeedback\(/g) || []).length, 6, "quiz, combat, bargaining, errands and cargo cheer or show the right result");
+  assert.equal((app.match(/showAnswerFeedback\(/g) || []).length, 7, "quiz, combat, bargaining, errands, cargo and cards cheer or show the right result");
 });
 
 test("every classroom table has a lesson: the idea, tricks and results to remember", function () {
@@ -1613,13 +1614,11 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   const shop = function (id) { return data.shops.find(function (entry) { return entry.id === id; }); };
   const player = rules.createPlayer(data.characters[0]);
   assert.deepEqual(miniGames.gamesForShop(shop("clawsmith"), player), [], "nothing before the end of act 1");
+  assert.equal(cards.unlocked(player), false);
   player.completedQuests.push("mouse-king");
-  const ids = function (shopId) { return miniGames.gamesForShop(shop(shopId), player).map(function (game) { return game.id; }); };
-  assert.deepEqual(ids("clawsmith"), ["cartes", "forge"], "Brindille offers cards and her forge");
-  data.shops.forEach(function (entry) { assert.ok(ids(entry.id).indexOf("cartes") !== -1, entry.merchant + " plays cards"); });
-  assert.deepEqual(ids("fishmonger"), ["cartes"]);
-  // The service worker serves index.html for a navigation that does not end with .html: the merchant goes after the #.
-  assert.equal(miniGames.pageUrl(miniGames.GAMES[0], shop("harbor")), "src/minijeux/cartes/index.html#Bernique%20la%20marchande");
+  assert.equal(cards.unlocked(player), true);
+  assert.deepEqual(miniGames.gamesForShop(shop("clawsmith"), player).map(function (game) { return game.id; }), ["forge"]);
+  assert.deepEqual(miniGames.gamesForShop(shop("fishmonger"), player), []);
   const buildScript = fs.readFileSync(path.join(projectRoot, "tools", "build_site.py"), "utf8");
   assert.match(buildScript, /"src\/minijeux\/\*\/index\.html"/);
   assert.match(buildScript, /"src\/minijeux\/\*\*\/\*\.css"/);
@@ -1628,16 +1627,114 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     assert.match(page, /href="styles\.css"/);
     assert.match(page, /src="game\.js"/);
   });
+  const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
+  ["src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {
+    assert.ok(homePage.includes('"' + file + '"'), file + " is loaded by the game");
+  });
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["views/common.js", "views/shop.js"].forEach(function (file) {
+  ["views/common.js", "views/shop.js", "minijeux/cartes/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
   });
   const page = gameViews.shop.renderVillageShop({
-    items: data.items, miniGames: miniGames, shopCooldown: false,
+    items: data.items, miniGames: miniGames, cardsRules: cards, shopCooldown: false,
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
     inventoryCount: function () { return 0; }
   }, shop("clawsmith"));
-  assert.match(page, /data-action="minigame-open" data-game-id="cartes" data-shop-id="clawsmith"/);
+  assert.match(page, /data-action="cards-open" data-shop-id="clawsmith"/);
   assert.match(page, /Forger avec Brindille la forgeronne/);
+});
+
+// Same sequence on every run: a seeded generator.
+function seeded(seed) {
+  let value = seed;
+  return function () {
+    value = (value * 16807) % 2147483647;
+    return (value - 1) / 2147483646;
+  };
+}
+
+test("a card match starts with five cards each and both families in the village", function () {
+  const match = cards.createMatch(seeded(7));
+  assert.equal(match.players[0].hand.length, 5);
+  assert.equal(match.players[1].hand.length, 5);
+  assert.equal(match.players[0].actions, cards.ACTIONS_PER_TURN);
+  assert.equal(cards.territory(match, "village").owner, null, "2 against 2: nobody holds the village");
+  assert.deepEqual(cards.reachable(match, 0), ["village", "jardin", "arbre"]);
+  cards.PATHS.forEach(function (pathEnds) {
+    assert.ok(cards.territoryInfo(pathEnds[0]) && cards.territoryInfo(pathEnds[1]), pathEnds.join("-") + " joins two places");
+  });
+  cards.CARDS.forEach(function (entry) { assert.ok(entry.text, entry.id + " says what it does"); });
+});
+
+test("a card placed past the defence takes the place, and held places score at the end of the round", function () {
+  const match = cards.createMatch(seeded(3));
+  const side = match.players[0];
+  side.hand = ["brindille", "milo"];
+  side.food = 10;
+  const played = cards.playCard(match, 0, 0, "jardin");
+  assert.equal(played.kind, "play");
+  assert.equal(side.food, 7, "Brindille costs 3");
+  assert.equal(cards.territory(match, "jardin").owner, null, "3 is under the garden's defence of 5");
+  assert.equal(cards.playCard(match, 0, 0, "tresor"), null, "the treasure is too far");
+  const second = cards.playCard(match, 0, 0, "jardin");
+  assert.equal(cards.influence(match, "jardin", 0), 6, "3 + 2 + 1 for two cats of the + family");
+  assert.ok(second.captured);
+  assert.equal(cards.territory(match, "jardin").owner, 0);
+  assert.equal(side.actions, 0);
+  assert.equal(cards.canAct(match, 0), false);
+  cards.endTurn(match);
+  assert.equal(match.current, 1);
+  match.players[1].hand = [];
+  match.players[1].food = 0;
+  const result = cards.endTurn(match);
+  assert.deepEqual(result.scored, [3, 0]);
+  assert.equal(side.score, 3);
+  assert.equal(match.round, 2);
+  assert.equal(cards.income(match, 0), 4, "2 a turn, +2 for the garden");
+  assert.equal(side.food, 10 - 3 - 2 + 4);
+});
+
+test("a card bonus and the harvest wait for the answer on the paw keypad", function () {
+  const match = cards.createMatch(seeded(5));
+  const side = match.players[0];
+  side.hand = ["mina"];
+  side.food = 2;
+  cards.playCard(match, 0, 0, "village", [7]);
+  assert.equal(match.pending.kind, "card");
+  assert.equal(match.pending.question.left, 7, "questions come from the kitten's tables");
+  assert.equal(cards.canAct(match, 0), false, "nothing else until the answer");
+  const question = match.pending.question;
+  assert.equal(cards.answerPending(match, question.left * question.right).correct, true);
+  assert.equal(side.food, 1, "2 − 2 + 1");
+  cards.harvest(match, 0, [4]);
+  assert.equal(cards.answerPending(match, -1).correct, false);
+  assert.equal(side.food, 1 + cards.HARVEST_WRONG);
+});
+
+test("the merchant always finishes its turn and every match ends", function () {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const random = seeded(seed);
+    const match = cards.createMatch(random);
+    let steps = 0;
+    while (!match.over) {
+      steps += 1;
+      assert.ok(steps < 400, "seed " + seed + " ends");
+      if (match.current === 0) {
+        if (!cards.harvest(match, 0)) cards.endTurn(match);
+        if (match.pending) cards.answerPending(match, match.pending.question.left * match.pending.question.right);
+      } else {
+        cards.merchantStep(match);
+      }
+    }
+    assert.ok(match.round <= cards.ROUNDS + 1);
+  }
+});
+
+test("only a win against the merchant pays, less after the first one", function () {
+  assert.equal(cards.reward({ winner: 0 }, 0), 15);
+  assert.equal(cards.reward({ winner: 0 }, 2), 6);
+  assert.equal(cards.reward({ winner: 1 }, 0), 0);
+  assert.equal(cards.reward({ winner: null }, 0), 0);
+  assert.deepEqual(rules.createPlayer(data.characters[0]).cardWins, {});
 });

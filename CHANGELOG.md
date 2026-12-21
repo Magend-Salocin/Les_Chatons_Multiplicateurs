@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.33.0 — 21 décembre 2026
+
+- Le jeu de cartes, Le royaume des territoires, est branché au jeu : il s'ouvre dans la boutique, au style du jeu, et non plus dans une page à part. Le commerçant est joué par l'ordinateur, une action à la fois, et ses prises de lieux s'affichent en notification.
+- Une seule façon de jouer, au toucher : choisir une carte, puis un lieu qui brille ; toucher un lieu pour déplacer ses chats. Une ligne dit toujours quoi faire. Les fenêtres du navigateur pour les calculs et les déplacements ont disparu : les calculs passent par le clavier de pattes et reprennent les tables du chaton.
+- Plateau redessiné pour le téléphone (les lieux ne se chevauchent plus, les chemins sont visibles), main en rangée qui défile, journal réduit aux trois derniers coups.
+- Les effets des cartes font ce qu'ils annoncent ; la récolte demande un calcul (juste : +3 croquettes, sinon +1) et remplace le défi mathématique, qui rapportait moins que la récolte gratuite.
+- Une victoire rapporte 15 pièces la première fois contre un commerçant, 6 ensuite. Règles dans [docs/systemes/cartes.md](docs/systemes/cartes.md).
+- Les mini-jeux de la boutique ont un titre « Mini-jeux » et une ligne d'explication.
+
 ## 0.32.0 — 21 décembre 2026
 
 - Deux nouveaux mini-jeux s'ouvrent une fois le Roi des Souris battu et la quête « Sauveur du village » rendue : une partie de cartes, Le royaume des territoires, contre chaque commerçant (bouton dans sa boutique), et La Forge de Brindille à l'Armurerie des Griffes. Ce sont les prototypes jouables tels quels, en plein écran par-dessus le jeu, sans récompense ni sauvegarde. Le design reste à faire.

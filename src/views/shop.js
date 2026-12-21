@@ -37,12 +37,12 @@
     return common.modalFrame(ctx, "Les marchands du village", "Choisis une boutique pour voir ses objets et leurs prix.", renderVillageShopPicker(ctx), true);
   }
 
-  // Mini-jeux débloqués que ce commerçant propose (src/minijeux/launcher.js).
+  // Mini-jeux de ce commerçant : la partie de cartes (src/minijeux/cartes/) et les jeux autonomes (src/minijeux/launcher.js).
   function renderShopMiniGames(ctx, shop, player) {
-    if (!ctx.miniGames) return "";
-    const games = ctx.miniGames.gamesForShop(shop, player);
-    if (!games.length) return "";
-    return `<div class="shop-minigames">${games.map(function (game) {
+    const cards = views.cards ? views.cards.renderInvite(ctx, shop) : "";
+    const games = ctx.miniGames ? ctx.miniGames.gamesForShop(shop, player) : [];
+    if (!cards && !games.length) return "";
+    return `<div class="shop-minigames"><h3>Mini-jeux</h3>${cards}${games.map(function (game) {
       return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-shop-id="${shop.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, shop))}</button>`;
     }).join("")}</div>`;
   }

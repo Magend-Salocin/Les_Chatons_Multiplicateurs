@@ -5,6 +5,7 @@
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
+  const cardsRules = window.GameCards;
   const miniGames = window.GameMiniGames;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -49,6 +50,9 @@
   // Boat being loaded at the port quay: not saved either, leaving the quay drops it.
   let cargo = null;
   let cargoTimer = null;
+  // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
+  let cards = null;
+  let cardsTimer = null;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -369,6 +373,7 @@
     conversationId = null;
     closeMosaic();
     closeCargo();
+    closeCards();
   }
 
   function initialView() {
@@ -481,6 +486,8 @@
       quay: quay,
       cargo: cargo,
       cargoRules: cargoRules,
+      cards: cards,
+      cardsRules: cardsRules,
       miniGames: miniGames,
       quests: quests,
       enemies: enemies,
@@ -1406,6 +1413,162 @@
     render();
   }
 
+  // Card match: the merchant plays one action per tick, so the kitten sees each move on the board.
+  const CARDS_MERCHANT_MS = 900;
+  const CARDS_FLASH_MS = 1200;
+
+  function inShop() {
+    return state && state.area === "village" && state.villageLocation === "shop" && !state.challenge && !state.winner;
+  }
+
+  function closeCards() {
+    if (cardsTimer) window.clearTimeout(cardsTimer);
+    cardsTimer = null;
+    cards = null;
+  }
+
+  function openCards(shopId) {
+    const shop = shops.find(function (entry) { return entry.id === shopId; });
+    if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer())) return;
+    closeCards();
+    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, flash: null, notice: null, reward: 0 };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function clearCardsChoice() {
+    cards.selectedCard = null;
+    cards.moveFrom = null;
+    cards.notice = null;
+  }
+
+  // After each move: flash the place, then the end of the match or the merchant's turn.
+  function afterCardsMove(event) {
+    if (event && event.place) {
+      cards.flash = event.place;
+      const flashed = cards;
+      window.setTimeout(function () {
+        if (cards !== flashed || cards.flash !== event.place) return;
+        cards.flash = null;
+        const tile = app.querySelector('[data-place-id="' + event.place + '"]');
+        if (tile) tile.classList.remove("is-flash");
+      }, CARDS_FLASH_MS);
+    }
+    if (event && event.captured) {
+      notify((event.who === 0 ? "Tu prends " : cards.shop.merchant.split(" ")[0] + " prend ") + cardsRules.territoryInfo(event.place).name + " !", { icon: cardsRules.territoryInfo(event.place).icon, tone: event.who === 0 ? "success" : "warning" });
+    }
+    if (cards.match.over) finishCards();
+    render();
+  }
+
+  function cardsPlace(placeId) {
+    if (!cards || cards.phase !== "play" || cards.match.pending || cards.match.current !== 0) return;
+    const match = cards.match;
+    if (cards.selectedCard !== null) {
+      if (cardsRules.canPlay(match, 0, cards.selectedCard, placeId)) {
+        const event = cardsRules.playCard(match, 0, cards.selectedCard, placeId, currentPlayer().unlockedTables);
+        clearCardsChoice();
+        cards.selectedPlace = null;
+        afterCardsMove(event);
+        return;
+      }
+      cards.notice = "Ce lieu est trop loin : pose la carte sur un lieu qui brille.";
+      render();
+      return;
+    }
+    if (cards.moveFrom && cardsRules.neighbours(cards.moveFrom.place).indexOf(placeId) !== -1) {
+      const event = cardsRules.moveUnit(match, 0, cards.moveFrom.place, cards.moveFrom.unitIndex, placeId);
+      clearCardsChoice();
+      cards.selectedPlace = placeId;
+      afterCardsMove(event);
+      return;
+    }
+    clearCardsChoice();
+    cards.selectedPlace = cards.selectedPlace === placeId ? null : placeId;
+    render();
+  }
+
+  function cardsSelectCard(index) {
+    if (!cards || cards.phase !== "play" || !cardsRules.canAct(cards.match, 0)) return;
+    const again = cards.selectedCard === index;
+    clearCardsChoice();
+    cards.selectedPlace = null;
+    cards.selectedCard = again ? null : index;
+    render();
+  }
+
+  function cardsMovePick(unitIndex) {
+    if (!cards || cards.phase !== "play" || !cards.selectedPlace || !cardsRules.canAct(cards.match, 0)) return;
+    const again = cards.moveFrom && cards.moveFrom.unitIndex === unitIndex;
+    clearCardsChoice();
+    cards.moveFrom = again ? null : { place: cards.selectedPlace, unitIndex: unitIndex };
+    render();
+  }
+
+  function cardsAction(kind) {
+    if (!cards || cards.phase !== "play" || cards.match.current !== 0) return;
+    clearCardsChoice();
+    cards.selectedPlace = null;
+    if (kind === "draw") cardsRules.draw(cards.match, 0);
+    else if (kind === "harvest") cardsRules.harvest(cards.match, 0, currentPlayer().unlockedTables);
+    else if (kind === "end") {
+      const result = cardsRules.endTurn(cards.match);
+      if (!result) return;
+      if (cards.match.over) {
+        finishCards();
+      } else {
+        cards.phase = "merchant";
+        scheduleMerchant();
+      }
+    }
+    render();
+  }
+
+  function scheduleMerchant() {
+    if (cardsTimer) window.clearTimeout(cardsTimer);
+    cardsTimer = window.setTimeout(merchantTick, CARDS_MERCHANT_MS);
+  }
+
+  function merchantTick() {
+    cardsTimer = null;
+    if (!cards || cards.phase !== "merchant") return;
+    const event = cardsRules.merchantStep(cards.match);
+    if (!event || event.kind === "end") {
+      if (event && event.result && event.result.scored) {
+        const scored = event.result.scored;
+        announce("Fin de manche : +" + scored[0] + " points pour toi, +" + scored[1] + " pour " + cards.shop.merchant + ".");
+      }
+      if (cards.match.over) finishCards();
+      else cards.phase = "play";
+      render();
+      return;
+    }
+    afterCardsMove(event);
+    if (cards && cards.phase === "merchant") scheduleMerchant();
+  }
+
+  function answerCards(value) {
+    const pending = cards.match.pending;
+    showAnswerFeedback(pending.question.left, pending.question.right, value);
+    const result = cardsRules.answerPending(cards.match, value);
+    afterCardsMove(result && result.captured ? { who: 0, place: pending.place, captured: true } : null);
+  }
+
+  function finishCards() {
+    if (cardsTimer) window.clearTimeout(cardsTimer);
+    cardsTimer = null;
+    cards.phase = "result";
+    const player = currentPlayer();
+    const shopId = cards.shop.id;
+    const wins = player.cardWins[shopId] || 0;
+    cards.reward = cardsRules.reward(cards.match, wins);
+    if (cards.match.winner !== 0) return;
+    player.cardWins[shopId] = wins + 1;
+    player.gold += cards.reward;
+    logMessage(player.name + " gagne la partie de cartes contre " + cards.shop.merchant + " : +" + cards.reward + " pièces.");
+    notify("Partie gagnée contre " + cards.shop.merchant + " ! +" + cards.reward + " pièces.", { icon: "🗺️", tone: "success" });
+  }
+
   const CARGO_KEYS = {
     ArrowLeft: function () { cargoAction("move", -1); },
     ArrowRight: function () { cargoAction("move", 1); },
@@ -1590,6 +1753,24 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "cards-open") {
+        openCards(actionButton.dataset.shopId);
+      } else if (action === "cards-close") {
+        closeCards();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "cards-place") {
+        cardsPlace(actionButton.dataset.placeId);
+      } else if (action === "cards-card") {
+        cardsSelectCard(Number(actionButton.dataset.cardIndex));
+      } else if (action === "cards-move") {
+        cardsMovePick(Number(actionButton.dataset.unitIndex));
+      } else if (action === "cards-draw") {
+        cardsAction("draw");
+      } else if (action === "cards-harvest") {
+        cardsAction("harvest");
+      } else if (action === "cards-end") {
+        cardsAction("end");
       } else if (action === "minigame-open") {
         miniGames.open(actionButton.dataset.gameId, shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }));
       } else if (action === "cargo-open") {
@@ -1691,6 +1872,10 @@
     if (event.target.matches("[data-answer-form]")) {
       event.preventDefault();
       if (event.target.elements.answer.value === "") return;
+      if (cards && cards.match.pending) {
+        answerCards(Number(event.target.elements.answer.value));
+        return;
+      }
       if (cargo && cargo.phase === "question") {
         answerCargo(Number(event.target.elements.answer.value));
         return;
