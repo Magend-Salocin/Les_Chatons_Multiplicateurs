@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.31.0 — 21 décembre 2026
+
+- Cinq ennemis ont leur illustration dans l'écran de combat à la place de l'emoji : Souris voleuse, Pie chapardeuse, Roi des Souris, Crabe pinceur et Mouette rieuse. Il reste le Capitaine Pince-d'Or (limite quotidienne de ChatGPT atteinte).
+- Après une réponse au quiz, au combat ou à la boutique, un bandeau indique si elle est juste et rappelle la bonne opération sinon. Avec la Formule secrète, il n'apparaît qu'une fois la seconde chance passée.
+
 ## 0.30.0 — 20 décembre 2026
 
 - Huit alliés PNJ accompagnent certains chapitres : Madame Page, Biscotte, Mamie Mitaine et Brindille au Village des Chatons, Matelot Bigorneau, Mina et le Capitaine Barbe-Grise au Port, Père Hublot à l'Épave.

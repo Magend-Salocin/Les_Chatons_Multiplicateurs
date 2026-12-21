@@ -14,11 +14,11 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 
 ## Ennemis
 
-- [ ] `ennemis/mouse.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.mouse.image`
-- [ ] `ennemis/magpie.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.magpie.image`
-- [ ] `ennemis/boss.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.boss.image`
-- [ ] `ennemis/crab.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.crab.image`
-- [ ] `ennemis/seagull.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.seagull.image`
+- [x] `ennemis/mouse.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.mouse.image`
+- [x] `ennemis/magpie.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.magpie.image`
+- [x] `ennemis/boss.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.boss.image`
+- [x] `ennemis/crab.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.crab.image`
+- [x] `ennemis/seagull.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.seagull.image`
 - [ ] `ennemis/captain.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.captain.image`
 
 ## Marchands et habitants déjà illustrés par une découpe de l'atlas

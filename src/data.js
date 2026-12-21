@@ -668,10 +668,10 @@
   ];
 
   const enemies = {
-    mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", boss: false },
-    magpie: { name: "Pie chapardeuse", hp: 40, attackDice: 1, attackBonus: 8, reward: 15, rewardItem: "yarn", icon: "🐦", boss: false },
+    mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", image: "assets/visuel/game/ennemis/mouse.png", boss: false },
+    magpie: { name: "Pie chapardeuse", hp: 40, attackDice: 1, attackBonus: 8, reward: 15, rewardItem: "yarn", icon: "🐦", image: "assets/visuel/game/ennemis/magpie.png", boss: false },
     boss: {
-      name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 80, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", boss: true,
+      name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 80, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
       // One line per combat round, in order, then they repeat.
       lines: [
         "Halte-là ! Qui ose entrer dans la salle royale ? Regarde comme ma couronne brille !",
@@ -681,8 +681,8 @@
       ],
       defeatLine: "Noooon ! Les chatons qui connaissent les multiplications sont redoutables ! Bon… reprends une partie des Pelotes. Mais je garde ma couronne !"
     },
-    crab: { name: "Crabe pinceur", hp: 45, attackDice: 2, attackBonus: 3, reward: 15, rewardItem: "fish", icon: "🦀", boss: false },
-    seagull: { name: "Mouette rieuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 18, rewardItem: "soup", icon: "🕊️", boss: false },
+    crab: { name: "Crabe pinceur", hp: 45, attackDice: 2, attackBonus: 3, reward: 15, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.png", boss: false },
+    seagull: { name: "Mouette rieuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 18, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.png", boss: false },
     captain: { name: "Capitaine Pince-d'Or", hp: 180, attackDice: 4, attackBonus: 7, reward: 100, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", boss: true,
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."

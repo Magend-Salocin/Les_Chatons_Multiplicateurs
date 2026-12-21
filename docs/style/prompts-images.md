@@ -38,7 +38,7 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | Intégrée |
 | 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` | À faire |
 | 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | En cours ([file](file-images.md)) |
-| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | À faire |
+| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | En cours ([file](file-images.md)) |
 | 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
 | 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
 | 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
