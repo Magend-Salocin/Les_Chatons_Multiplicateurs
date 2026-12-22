@@ -154,10 +154,10 @@
   ];
 
   const shops = [
-    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png", itemIds: ["potion", "fish"] },
-    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png", itemIds: ["yarn", "collar"] },
-    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["claw", "shield"] },
-    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png", itemIds: ["soup", "shell"] }
+    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.png", itemIds: ["potion", "fish"] },
+    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.png", itemIds: ["yarn", "collar"] },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.png", itemIds: ["claw", "shield"] },
+    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.png", itemIds: ["soup", "shell"] }
   ];
 
   // Each village has its tavern, its shops and its dungeon.
@@ -335,7 +335,7 @@
   const workshop = {
     name: "L'Atelier des Mosaïques",
     keeper: "Milo le tricoteur",
-    portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-gauche-barde.png",
+    portrait: "assets/visuel/game/pnj/merchant-yarnshop.png",
     greeting: "Les souris du Roi se cachent dans mes anciens motifs. Mes souris alliées vont les déloger, pixel par pixel !"
   };
 
@@ -683,7 +683,7 @@
     },
     crab: { name: "Crabe pinceur", hp: 45, attackDice: 2, attackBonus: 3, reward: 15, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.png", boss: false },
     seagull: { name: "Mouette rieuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 18, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.png", boss: false },
-    captain: { name: "Capitaine Pince-d'Or", hp: 180, attackDice: 4, attackBonus: 7, reward: 100, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", boss: true,
+    captain: { name: "Capitaine Pince-d'Or", hp: 180, attackDice: 4, attackBonus: 7, reward: 100, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", image: "assets/visuel/game/ennemis/captain.png", boss: true,
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."
     },

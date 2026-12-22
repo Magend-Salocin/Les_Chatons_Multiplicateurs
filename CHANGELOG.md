@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.36.0 — 22 décembre 2026
+
+- Le Capitaine Pince-d'Or a son illustration en combat, comme les autres ennemis.
+- Les quatre marchands ont un portrait dessiné à leur image : Mina la poissonnière, Milo le tricoteur (aussi à l'Atelier des Mosaïques), Brindille la forgeronne et Bernique la marchande. Ils remplacent les découpes provisoires de l'atlas des métiers.
+
 ## 0.35.0 — 21 décembre 2026
 
 - Pendant le tour du commerçant, ses prises de lieux sont annoncées en une seule notification à la fin de son tour (« Brindille prend Port et Jardin ! ») au lieu d'une par coup : elles ne cachent plus le haut de l'écran.

@@ -19,14 +19,14 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 - [x] `ennemis/boss.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.boss.image`
 - [x] `ennemis/crab.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.crab.image`
 - [x] `ennemis/seagull.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.seagull.image`
-- [ ] `ennemis/captain.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.captain.image`
+- [x] `ennemis/captain.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.captain.image`
 
 ## Marchands et habitants déjà illustrés par une découpe de l'atlas
 
-- [ ] `pnj/merchant-fishmonger.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de la boutique `fishmonger`
-- [ ] `pnj/merchant-yarnshop.png` | 3 | planche-03-bas-gauche-barde.png | `portrait` de `yarnshop` et de l'atelier
-- [ ] `pnj/merchant-clawsmith.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de `clawsmith`
-- [ ] `pnj/merchant-harbor.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de `harbor`
+- [x] `pnj/merchant-fishmonger.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de la boutique `fishmonger`
+- [x] `pnj/merchant-yarnshop.png` | 3 | planche-03-bas-gauche-barde.png | `portrait` de `yarnshop` et de l'atelier
+- [x] `pnj/merchant-clawsmith.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de `clawsmith`
+- [x] `pnj/merchant-harbor.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de `harbor`
 - [ ] `pnj/pnj-tavernier.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de la taverne des chatons
 - [ ] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
 - [ ] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port
