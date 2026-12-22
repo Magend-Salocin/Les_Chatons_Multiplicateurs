@@ -577,11 +577,13 @@ test("the village shows its tabs, places and claimable reward badges", function 
   player.unequipped = [];
   villageShopItemId = null;
 
-  assert.match(villagePage, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
-  assert.match(villagePage, /Réussis l'épreuve de la table de 5 pour embarquer/);
-  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port" style="[^"]*" disabled/);
+  assert.doesNotMatch(villagePage, /data-action="travel"/, "trips start from the map, not from the square");
+  const lockedMap = renderVillage([], "carte");
+  assert.match(lockedMap, /data-action="show-trips"/, "one travel sign on the map");
+  assert.match(lockedMap, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
+  assert.match(lockedMap, /Réussis l'épreuve de la table de 5 pour embarquer/);
   player.unlockedTables = [2, 3, 4, 5];
-  assert.match(renderVillage([], "village"), /data-action="travel" data-village-id="port"\s+aria-label|data-action="travel" data-village-id="port">/);
+  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port">[\s\S]*Partir pour Port des Moustaches/);
   village = data.villages[1];
   const portPage = renderVillage([], "village");
   assert.match(portPage, /Port des Moustaches/);
@@ -602,7 +604,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "village", "quay"), /data-keypad-form/, "the count is typed with the paw keypad");
   liveCargo = null;
   assert.doesNotMatch(portPage, /data-action="village-classroom"/, "the port has no classroom");
-  assert.match(portPage, /data-action="travel" data-village-id="chatons"/);
+  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="chatons"/);
   assert.match(renderVillage([], "village", "market"), /data-shop-id="harbor"/);
   assert.doesNotMatch(renderVillage([], "village", "market"), /data-shop-id="fishmonger"/);
   const portTalk = renderVillage([], "village", "tavern", "talk");
@@ -1307,14 +1309,14 @@ test("the Épave village renders without a market and with its tavern keeper", f
   player.completedDungeons = { arbre: 1, crique: 1 };
   player.completedQuests = ["port-captain"];
   const village = data.villages.find(function (entry) { return entry.id === "grand-thon"; });
-  function render(location, tab) {
+  function render(location, tab, mobileView) {
     return gameViews.village({
       conversations: data.conversations, notebook: data.notebook, tavernTab: tab || "quests", conversationId: null,
       state: { area: "village", villageId: village.id, villageLocation: location || "square", villageShopId: null, player: player, log: [] },
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
       workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
-      rules: rules, badges: data.badges, mobileView: "village",
+      rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
       isEquipment: function (item) { return item.effect !== "heal"; },
@@ -1326,7 +1328,7 @@ test("the Épave village renders without a market and with its tavern keeper", f
   assert.match(square, /Épave du Grand Thon/);
   assert.doesNotMatch(square, /data-action="village-market"/, "no market in a village without shops");
   assert.match(square, /data-action="village-tavern"/);
-  assert.match(square, /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
+  assert.match(render("square", null, "carte"), /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
   assert.match(render("tavern"), /Père Hublot/);
   assert.doesNotMatch(render("map"), /data-action="village-market"/);
 });

@@ -1742,6 +1742,9 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "show-trips") {
+        const trips = document.getElementById("map-trips");
+        if (trips) trips.scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (action === "travel") {
         travelTo(actionButton.dataset.villageId);
       } else if (action === "village-classroom") {

@@ -52,7 +52,7 @@
     </button>`;
   }
 
-  // Other villages, reached by boat: locked ones say which table opens them.
+  // Other villages, reached by boat from the map (Carte tab): locked ones say what opens them.
   function travelDestinations(ctx, player) {
     return ctx.villages.filter(function (village) { return village.id !== ctx.village.id; }).map(function (village) {
       return { village: village, open: ctx.rules.villageUnlocked(village, player) };
@@ -93,7 +93,6 @@
         ${village.classroom ? renderPlaceCard({ kind: "classroom", action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
         ${village.workshop ? renderPlaceCard({ kind: "workshop", action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
         ${village.quay ? renderPlaceCard({ kind: "quay", action: "village-quay", icon: "⛵", detail: "🧶", title: ctx.quay.name, text: "Charge les pelotes sur les bateaux avec Bigorneau." }) : ""}
-        ${travelDestinations(ctx, player).map(renderTravelCard).join("")}
       </nav>`;
   }
 
@@ -163,8 +162,9 @@
     const village = ctx.village;
     const location = ctx.state.villageLocation === "shop" ? "market" : ctx.state.villageLocation || "square";
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
-    // Without a classroom, the boat to the other village takes its spot on the map.
-    const boatSpots = village.classroom ? [[88, 46]] : [[72, 56]];
+    // A single boat on the map leads to the list of trips, under the map.
+    const boatSpot = village.classroom ? [84, 74] : [72, 56];
+    const destinations = travelDestinations(ctx, ctx.currentPlayer());
     const places = [
       { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 76 },
       village.shopIds.length ? { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 } : null,
@@ -172,27 +172,20 @@
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
       village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,
       village.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: "Le Quai", x: 12, y: 52 } : null,
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting }
-    ].concat(travelDestinations(ctx, ctx.currentPlayer()).map(function (destination, index) {
-      const spot = boatSpots[index] || [88, 70];
-      return {
-        id: "travel", action: "travel", villageId: destination.village.id, x: spot[0], y: spot[1], disabled: !destination.open,
-        icon: destination.open ? destination.village.travelIcon : "🔒",
-        label: destination.open ? destination.village.shortName : destination.village.unlock.label
-      };
-    })).filter(Boolean);
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting },
+      destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: boatSpot[0], y: boatSpot[1] } : null
+    ].filter(Boolean);
     return `<section class="village-map-view" aria-labelledby="map-title">
       ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C78 52 84 50 88 46" : ""}${village.workshop || village.quay ? " M22 76 C12 68 8 60 12 52" : ""}"/>
+          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${village.workshop || village.quay ? " M22 76 C12 68 8 60 12 52" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
           const here = place.id === location;
-          const disabled = place.disabled ? "disabled" : place.id === "dungeon" || place.id === "travel" ? locked : "";
-          const target = place.villageId ? ` data-village-id="${place.villageId}"` : "";
-          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}"${target} style="left:${place.x}%;top:${place.y}%" ${disabled} aria-label="${escapeHtml(place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
+          const disabled = place.disabled ? "disabled" : place.id === "dungeon" ? locked : "";
+          return `<button class="map-node map-node--${place.id} ${here ? "is-here" : ""}" type="button" data-action="${place.action}" style="left:${place.x}%;top:${place.y}%" ${disabled} aria-label="${escapeHtml(place.ariaLabel || place.label)}${here ? ", tu es ici" : ""}${place.badge ? ", " + claimableLabel(place.badge) : ""}">
             <span class="map-node-icon" aria-hidden="true">${place.icon}${place.badge ? `<i class="nav-badge">${place.badge}</i>` : ""}</span>
             <span class="map-node-label" aria-hidden="true">${escapeHtml(place.label)}</span>
             ${here ? '<span class="map-node-here" aria-hidden="true">🐱</span>' : ""}
@@ -200,6 +193,10 @@
         }).join("")}
       </div>
       <p class="map-caption">Touche un lieu pour t'y rendre. ${escapeHtml(ctx.dungeon.name)} mène au donjon.</p>
+      ${destinations.length ? `<nav class="place-list map-trips" id="map-trips" aria-labelledby="map-trips-title">
+        <h2 class="map-trips-title" id="map-trips-title">🧭 Voyager</h2>
+        ${destinations.map(renderTravelCard).join("")}
+      </nav>` : ""}
     </section>`;
   }
 

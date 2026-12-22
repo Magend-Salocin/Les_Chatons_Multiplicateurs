@@ -762,6 +762,9 @@ p { margin: 0; }
 .map-node.is-here .map-node-icon { border-color: #ffd43b; box-shadow: 0 0 0 4px rgba(255,212,59,.45), 0 4px 0 rgba(74,46,27,.25); }
 .map-node-here { position: absolute; top: -16px; left: -12px; font-size: 1.5rem; animation: character-bob 1.6s ease-in-out infinite; }
 .map-caption { color: var(--ink-soft); font-size: .88rem; font-weight: 800; text-align: center; }
+.map-node--travel .map-node-label { border-color: #6aa8d8; background: #e8f4ff; }
+.map-trips { scroll-margin-top: 90px; }
+.map-trips-title { margin: 0; font: 800 1.15rem/1.2 var(--font-title); }
 
 /* ---------- Équipe ---------- */
 
