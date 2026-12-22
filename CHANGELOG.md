@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.38.0 — 22 décembre 2026
+
+- Pendant le calcul d'un achat en boutique, le bouton « Jouer aux cartes » est grisé au lieu de ne rien faire quand on le touche.
+
 ## 0.37.0 — 22 décembre 2026
 
 - Les voyages entre villages partent de la carte, plus de la place du village. Un symbole « Voyager » sur la carte mène à la liste des destinations, juste en dessous ; une destination fermée dit ce qui l'ouvre (table de 5, phare rallumé).

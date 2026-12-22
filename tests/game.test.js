@@ -1638,12 +1638,15 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   ["views/common.js", "views/shop.js", "minijeux/cartes/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
   });
-  const page = gameViews.shop.renderVillageShop({
-    items: data.items, miniGames: miniGames, cardsRules: cards, shopCooldown: false,
+  const shopContext = {
+    items: data.items, miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
     inventoryCount: function () { return 0; }
-  }, shop("clawsmith"));
-  assert.match(page, /data-action="cards-open" data-shop-id="clawsmith"/);
+  };
+  const page = gameViews.shop.renderVillageShop(shopContext, shop("clawsmith"));
+  assert.match(page, /data-action="cards-open" data-shop-id="clawsmith">/);
+  shopContext.state.challenge = { kind: "shop" };
+  assert.match(gameViews.shop.renderVillageShop(shopContext, shop("clawsmith")), /data-action="cards-open" data-shop-id="clawsmith" disabled/, "no card game during a purchase calculation");
   assert.match(page, /Forger avec Brindille la forgeronne/);
 });
 

@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 22 décembre 2026, version 0.37.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 22 décembre 2026, version 0.38.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
