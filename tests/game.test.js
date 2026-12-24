@@ -229,7 +229,7 @@ test("badges are saved by id, named for a chaton or a chatonne, and older names 
   data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
     assert.ok(data.badges[quest.badge], quest.id);
   });
-  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "mechanic", "savior"]);
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["bibliotheque-heritage", "champion", "guardian", "mechanic", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -1117,7 +1117,7 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
 
 test("errands are opened by a villager and ask correct multiplications", function () {
   const errands = data.quests.filter(function (quest) { return quest.errand; });
-  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["side-baskets", "side-board", "side-bread", "side-potion"]);
+  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["bibliotheque-review", "side-baskets", "side-board", "side-bread", "side-potion"]);
   errands.forEach(function (quest) {
     assert.equal(quest.trigger, "errand-" + quest.id);
     assert.ok(quest.errand.questions.length >= 3);
@@ -1773,4 +1773,133 @@ test("only a win against the merchant pays, less after the first one", function 
   assert.equal(cards.reward({ winner: 1 }, 0), 0);
   assert.equal(cards.reward({ winner: null }, 0), 0);
   assert.deepEqual(rules.createPlayer(data.characters[0]).cardWins, {});
+});
+
+// --- Arc 7 : la Grande Bibliothèque ---
+
+const bibliothequeRooms = rules.dungeonRooms(data.rooms, "bibliotheque-archives");
+
+test("a review quiz room draws only its own tables, other quiz rooms keep 1 to 10", function () {
+  const review = bibliothequeRooms.filter(function (room) { return room.kind === "quiz"; });
+  assert.ok(review.length >= 2);
+  review.forEach(function (room) { assert.deepEqual(room.quizTables, [2, 3, 4, 5, 6, 7, 8, 9, 10]); });
+  const drawn = new Set();
+  for (let step = 0; step < 9; step += 1) {
+    drawn.add(rules.quizTable(review[0], function () { return step / 9; }));
+  }
+  assert.deepEqual(Array.from(drawn).sort(function (a, b) { return a - b; }), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(rules.quizTable(arbreRooms.find(function (room) { return room.kind === "quiz"; }), function () { return 0; }), 1);
+  assert.equal(rules.quizTable(arbreRooms.find(function (room) { return room.kind === "quiz"; }), function () { return 0.99; }), 10);
+  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  assert.match(app, /rules\.createQuestion\(rules\.quizTable\(room\)\)/);
+});
+
+test("the Grande Bibliothèque dungeon uses rooms 120 to 129 and leads chapter by chapter to the Mouse King", function () {
+  assert.equal(bibliothequeRooms.length, 10);
+  bibliothequeRooms.forEach(function (room) { assert.ok(room.id >= 120 && room.id <= 129, room.name); });
+  assert.equal(data.dungeons["bibliotheque-archives"].entranceRoomId, 120);
+  const byKind = function (kind) { return bibliothequeRooms.filter(function (room) { return room.kind === kind; }); };
+  assert.equal(byKind("treasure").length, 3, "three pages to find for the first chapter");
+  assert.ok(byKind("treasure").every(function (room) { return room.treasure.trigger === "bibliotheque-find-page"; }));
+  const boss = byKind("boss")[0];
+  assert.equal(boss.enemy, "mouse-king-final");
+  assert.equal(boss.afterQuest, "bibliotheque-secret");
+  const player = rules.createPlayer(data.characters[0]);
+  const state = { bossDefeated: false, player: player };
+  const open = function () { return bibliothequeRooms.filter(function (room) { return rules.canEnter(room, state); }).map(function (room) { return room.id; }); };
+  assert.deepEqual(open(), [120, 121, 122, 123, 124, 125]);
+  player.completedQuests.push("bibliotheque-pages");
+  assert.ok(open().includes(126) && !open().includes(127), "the bookworm opens with the second chapter");
+  player.completedQuests.push("bibliotheque-book");
+  assert.ok(open().includes(127) && !open().includes(128), "the secret room opens with the third chapter");
+  player.completedQuests.push("bibliotheque-secret");
+  assert.ok(open().includes(128));
+  assert.ok(!open().includes(129), "the exit waits for the Mouse King");
+  state.bossDefeated = true;
+  assert.ok(open().includes(129));
+});
+
+test("the Grande Bibliothèque opens after the Montagnes des Bâtisseurs, with four chapters and a final badge", function () {
+  const library = data.villages.find(function (village) { return village.id === "bibliotheque"; });
+  assert.equal(library.dungeonId, "bibliotheque-archives");
+  assert.deepEqual(library.shopIds, []);
+  assert.equal(library.tavern.keeper, "Dame Sépia");
+  assert.equal(library.unlock.dungeon, "montagnes-ouvrages");
+  const player = rules.createPlayer(data.characters[0]);
+  const daily = data.quests.find(function (quest) { return quest.id === "bibliotheque-daily-worm"; });
+  assert.ok(!rules.villageUnlocked(library, player));
+  assert.ok(!rules.questAvailable(daily, player, data.villages));
+  player.completedDungeons = { "montagnes-ouvrages": 1 };
+  assert.ok(rules.villageUnlocked(library, player));
+  assert.ok(rules.questAvailable(daily, player, data.villages));
+  const story = data.quests.filter(function (quest) { return quest.type === "story" && quest.villageId === "bibliotheque"; });
+  assert.deepEqual(story.map(function (quest) { return quest.id; }), ["bibliotheque-pages", "bibliotheque-book", "bibliotheque-secret", "bibliotheque-boss"]);
+  assert.deepEqual(story.map(function (quest) { return quest.trigger; }), ["bibliotheque-find-page", "defeat-bookworm", "bibliotheque-find-letter", "defeat-mouse-king-final"]);
+  const final = story[3];
+  assert.equal(rules.agree(rules.badgeName(final.badge, data.badges), "chatonne"), "Héritière d'Ariane");
+  data.quests.filter(function (quest) { return /^bibliotheque-/.test(quest.id); }).forEach(function (quest) {
+    assert.equal(quest.villageId, "bibliotheque", quest.id);
+  });
+  assert.ok(data.rooms.some(function (room) { return room.visit && room.visit.trigger === "bibliotheque-find-recipes"; }));
+});
+
+test("the letter of Ariane, the Mouse King's change of heart and the Fête des étoiles end the adventure", function () {
+  const byId = function (id) { return data.conversations.find(function (entry) { return entry.id === id; }); };
+  const letter = byId("bibliotheque-letter");
+  assert.equal(letter.title, "La lettre d'Ariane");
+  assert.equal(letter.lines[0].speaker, "Madame Page");
+  assert.ok(letter.lines.some(function (line) { return /Le plus beau des savoirs est celui que l'on transmet/.test(line.text); }));
+  assert.ok(letter.lines.some(function (line) { return /artisans, les marchands, les jardiniers, les pêcheurs et les enfants/.test(line.text); }));
+  const feast = byId("bibliotheque-fete");
+  assert.equal(feast.villageId, undefined, "the feast is told at the village of the kittens");
+  assert.deepEqual(feast.unlock, { quest: "bibliotheque-boss" });
+  assert.ok(feast.lines.some(function (line) { return line.speaker === "Roi des Souris" && /participer/.test(line.text); }));
+  const king = data.enemies["mouse-king-final"];
+  assert.ok(king.boss && king.lines.length >= 3);
+  assert.match(king.defeatLine, /m'apprendre/);
+  assert.equal(data.enemies.boss.name, king.name, "the same Mouse King comes back");
+  assert.match(data.enemies.boss.defeatLine, /je garde ma couronne/, "the first king is unchanged");
+  data.conversations.filter(function (entry) { return /^bibliotheque-/.test(entry.id); }).forEach(function (conversation) {
+    conversation.lines.forEach(function (line) { assert.doesNotMatch(line.text, /—/, conversation.id); });
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.completedQuests = ["bibliotheque-pages", "bibliotheque-book", "bibliotheque-secret", "bibliotheque-boss"];
+  player.completedDungeons = { "bibliotheque-archives": 1 };
+  assert.ok(rules.conversationUnlocked(feast, player));
+  const sections = rules.notebookSections(player, data.notebook, data.conversations);
+  const titles = function (id) { return sections.find(function (section) { return section.id === id; }).entries.map(function (entry) { return entry.title; }); };
+  assert.ok(titles("stories").includes("La Fête des étoiles"));
+  assert.ok(titles("discoveries").includes("La Grande Bibliothèque"));
+  assert.ok(titles("pelotes").includes("La Pelote Argentée"));
+});
+
+test("the Grande Bibliothèque renders without a market and with its keeper", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.unlockedTables = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  player.completedDungeons = { arbre: 1, crique: 1, "grand-thon": 1, "montagnes-ouvrages": 1 };
+  const village = data.villages.find(function (entry) { return entry.id === "bibliotheque"; });
+  function render(location) {
+    return gameViews.village({
+      conversations: data.conversations, notebook: data.notebook, tavernTab: "quests", conversationId: null,
+      state: { area: "village", villageId: village.id, villageLocation: location, villageShopId: null, player: player, log: [] },
+      shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
+      items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
+      workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      rules: rules, badges: data.badges, mobileView: "village",
+      currentPlayer: function () { return player; },
+      inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
+      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
+      selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
+    }, player);
+  }
+  const square = render("square");
+  assert.match(square, /La Grande Bibliothèque/);
+  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(render("tavern"), /Dame Sépia/);
 });

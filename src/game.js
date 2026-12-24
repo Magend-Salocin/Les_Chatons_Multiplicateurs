@@ -145,6 +145,13 @@
     return mastered[rollDie(mastered.length, random) - 1];
   }
 
+  // A quiz room draws its table from room.quizTables (a review of several tables), or from 1 to 10 by default.
+  function quizTable(room, random) {
+    const tables = room && room.quizTables;
+    if (!tables || !tables.length) return rollDie(10, random);
+    return tables[rollDie(tables.length, random) - 1];
+  }
+
   // Gold found in a dungeon is halved once the kitten has completed that dungeon at least once.
   function dungeonGold(player, amount, dungeonId) {
     return (player.completedDungeons[dungeonId || "arbre"] || 0) > 0 ? Math.ceil(amount / 2) : amount;
@@ -580,6 +587,7 @@
     createProfile: createProfile,
     nextTable: nextTable,
     bargainTable: bargainTable,
+    quizTable: quizTable,
     dungeonGold: dungeonGold,
     villageUnlocked: villageUnlocked,
     questAvailable: questAvailable,
