@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.39.0 — 24 décembre 2026
+
+- Le Tavernier Moustache, la Professeure Miaouline et le Capitaine Barbe-Grise ont leur propre portrait, distinct des chatons jouables.
+
 ## 0.38.0 — 22 décembre 2026
 
 - Pendant le calcul d'un achat en boutique, le bouton « Jouer aux cartes » est grisé au lieu de ne rien faire quand on le touche.

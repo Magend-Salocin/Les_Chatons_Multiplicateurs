@@ -27,6 +27,6 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 - [x] `pnj/merchant-yarnshop.png` | 3 | planche-03-bas-gauche-barde.png | `portrait` de `yarnshop` et de l'atelier
 - [x] `pnj/merchant-clawsmith.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de `clawsmith`
 - [x] `pnj/merchant-harbor.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de `harbor`
-- [ ] `pnj/pnj-tavernier.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de la taverne des chatons
-- [ ] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
-- [ ] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port
+- [x] `pnj/pnj-tavernier.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de la taverne des chatons
+- [x] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
+- [x] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port

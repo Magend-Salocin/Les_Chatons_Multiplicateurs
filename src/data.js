@@ -170,7 +170,7 @@
       tavern: {
         name: "La Taverne des Pelotes", keeper: "Tavernier Moustache", icon: "🍵",
         greeting: "Les voyageurs y racontent leurs aventures et affichent des quêtes.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-droite-tavernier.png"
+        portrait: "assets/visuel/game/pnj/pnj-tavernier.png"
       }
     },
     {
@@ -180,7 +180,7 @@
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
         greeting: "Ici, les marins racontent leurs voyages et cherchent de l'aide.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-03-haut-droite-pirate.png"
+        portrait: "assets/visuel/game/pnj/pnj-capitaine.png"
       }
     },
     {
@@ -199,7 +199,7 @@
   const classroom = {
     name: "Salle de classe",
     teacher: "Professeure Miaouline",
-    portrait: "assets/visuel/game/atlas-metiers/planche-01-haut-droite-mage.png"
+    portrait: "assets/visuel/game/pnj/pnj-professeure.png"
   };
 
   // Classroom lessons, one per table: the idea of the table, tricks to remember it, and its hardest results.
