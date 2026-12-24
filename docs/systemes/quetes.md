@@ -32,6 +32,15 @@ Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 | 3 | La mouette rieuse | Battre la Mouette rieuse | 30 pièces |
 | 4 | Le phare rallumé | Battre le Capitaine Pince-d'Or | 70 pièces |
 
+Histoire des Collines des Moulins (Taverne du Moulin, ouverte quand l'Épave du Grand Thon est terminée) :
+
+| Chapitre | Quête | Objectif | Récompense |
+|---|---|---|---:|
+| 1 | Les ailes du moulin | Trouver la roue dentée de la Remise des Ailes (ouvre le reste du moulin) | 35 pièces |
+| 2 | Les souris bricoleuses | Battre le Mulot Tournevis | 40 pièces |
+| 3 | Les pièces disparues | Gagner la table de 8 (ouvre les grandes meules) | 45 pièces |
+| 4 | Le Moulin des Engrenages | Battre le Grand Grincheux | 90 pièces et badge |
+
 **Quêtes secondaires.** Révélées par une conversation de lore, sans ordre imposé. Elles se font une seule fois. Leur objectif ne compte qu'à partir du moment où la quête est acceptée.
 
 | Quête | Révélée par | Objectif | Récompense |
@@ -39,6 +48,7 @@ Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 | Le chapeau du tavernier | Le chapeau perdu (après un donjon terminé) | Passer par le Sentier Moussu | 30 pièces |
 | Des pelotes pour Milo | Pourquoi les pelotes brillent (niveau 2) | Trouver la pelote du Couloir lors de trois explorations | 40 pièces |
 | La bouteille à la mer | Le message du mousse (port, chapitre 2) | Passer par le Coffre du Capitaine | 35 pièces |
+| Le rouage perdu | Le rouage perdu (Collines, chapitre 2) | Passer par la Cachette de Rouille-Poil | 35 pièces |
 
 **Missions de calcul.** Des quêtes secondaires où un habitant présente sa mission dans une conversation de la taverne. Une fois la quête acceptée, sa fiche affiche « Aider (habitant) ». L'habitant pose trois multiplications tirées de son métier, une à la fois. Une mauvaise réponse n'est pas punie : un encouragement s'affiche et la même question revient. Après la dernière bonne réponse, la quête est prête et la récompense se réclame au tableau.
 
@@ -48,6 +58,8 @@ Histoire du Port des Moustaches (taverne du Phare, ouverte avec la table de 5) :
 | Le tableau effacé | Miaouline | « Petit champion des tables » réclamée | 2 et 3 | 20 pièces |
 | Les fournées de Biscotte | Biscotte | Table de 3 gagnée | 2 et 3 | 25 pièces |
 | La potion de trop | Docteur Ronron | Table de 4 gagnée | 2 à 4 | 30 pièces |
+| Le plan mystérieux | Papi Rabot (au village) | Épave du Grand Thon terminée | 7 et 8 | 35 pièces |
+| Les sacs de farine | Gustave (Collines) | « Les ailes du moulin » réclamée | 7 | 30 pièces |
 
 Les questions sont dans `errand.questions` de chaque quête (`left`, `right` et la phrase de l'habitant). Le déclencheur est `errand-` suivi de l'id de la quête.
 
@@ -68,6 +80,8 @@ Les questions sont dans `errand.questions` de chaque quête (`left`, `right` et 
 | Sans faute | Réussir une épreuve de table avec 5/5 | 20 pièces |
 | Pinces en vue (port) | Battre un crabe pinceur | 15 pièces |
 | Perle du jour (port) | Trouver la perle de la Grotte aux Perles | 15 pièces |
+| Tournevis en vue (Collines) | Battre un Mulot Tournevis | 15 pièces |
+| Roue du jour (Collines) | Trouver la roue dentée de la Remise des Ailes | 15 pièces |
 
 Les quêtes marquées « port » ne sont tirées qu'une fois le Port des Moustaches débloqué.
 

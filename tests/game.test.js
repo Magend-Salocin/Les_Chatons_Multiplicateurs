@@ -229,7 +229,7 @@ test("badges are saved by id, named for a chaton or a chatonne, and older names 
   data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
     assert.ok(data.badges[quest.badge], quest.id);
   });
-  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "mechanic", "savior"]);
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "collines-inventor", "guardian", "mechanic", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -1117,7 +1117,7 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
 
 test("errands are opened by a villager and ask correct multiplications", function () {
   const errands = data.quests.filter(function (quest) { return quest.errand; });
-  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["side-baskets", "side-board", "side-bread", "side-potion"]);
+  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["collines-flour", "collines-rabot", "side-baskets", "side-board", "side-bread", "side-potion"]);
   errands.forEach(function (quest) {
     assert.equal(quest.trigger, "errand-" + quest.id);
     assert.ok(quest.errand.questions.length >= 3);
@@ -1509,7 +1509,7 @@ test("the plan hides unknown rooms until a skill reveals them, and fights show t
 // --- Alliés PNJ temporaires (docs/systemes/allies.md) ---
 
 test("every ally accompanies one story chapter, with a coherent role and its arrival and departure texts", function () {
-  const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot" };
+  const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot", "collines-mulots": "Rouille-Poil", "collines-plans": "Mécano Miaou" };
   assert.deepEqual(Object.keys(data.allies).sort(), Object.keys(expected).sort());
   const contextOfEffect = { heal: "combat", "fixed-strike": "combat", hint: "calcul", "second-chance": "calcul", reveal: "exploration" };
   Object.keys(data.allies).forEach(function (questId) {
@@ -1780,4 +1780,99 @@ test("only a win against the merchant pays, less after the first one", function 
   assert.equal(cards.reward({ winner: 1 }, 0), 0);
   assert.equal(cards.reward({ winner: null }, 0), 0);
   assert.deepEqual(rules.createPlayer(data.characters[0]).cardWins, {});
+});
+
+// --- Arc 4 : les Collines des Moulins ---
+
+test("the Moulin des Engrenages uses rooms 60 to 69 and opens past the Remise des Ailes after the first chapter", function () {
+  const millRooms = rules.dungeonRooms(data.rooms, "collines-moulin");
+  assert.deepEqual(millRooms.map(function (room) { return room.id; }), [60, 61, 62, 63, 64, 65, 66, 67, 68, 69]);
+  assert.equal(data.dungeons["collines-moulin"].entranceRoomId, 60);
+  const player = rules.createPlayer(data.characters[0]);
+  const state = { bossDefeated: false, player: player };
+  const open = function () { return millRooms.filter(function (room) { return rules.canEnter(room, state); }).map(function (room) { return room.id; }); };
+  assert.deepEqual(open(), [60, 61, 62]);
+  assert.equal(millRooms.find(function (room) { return room.id === 62; }).treasure.trigger, "find-mill-gear");
+  player.completedQuests.push("collines-wings");
+  assert.deepEqual(open(), [60, 61, 62, 63, 64, 65, 66, 67]);
+  player.completedQuests.push("collines-mulots", "collines-plans");
+  assert.deepEqual(open(), [60, 61, 62, 63, 64, 65, 66, 67, 68]);
+  state.bossDefeated = true;
+  assert.ok(open().includes(69), "the secret room opens once the Grand Grincheux is defeated");
+  const boss = millRooms.find(function (room) { return room.kind === "boss"; });
+  assert.equal(boss.enemy, "grumbler");
+  assert.equal(data.enemies.grumbler.boss, true);
+  assert.equal(data.enemies.vole.boss, false);
+  assert.ok(!data.items.some(function (item) { return item.id === data.enemies.grumbler.rewardItem; }), "the boss trophy is not a usable item");
+  assert.ok(data.items.some(function (item) { return item.id === data.enemies.vole.rewardItem; }));
+});
+
+test("the Collines des Moulins open with the Grand Thon and tell four chapters up to the Grand Grincheux", function () {
+  const hills = data.villages.find(function (village) { return village.id === "collines"; });
+  assert.equal(hills.dungeonId, "collines-moulin");
+  assert.equal(hills.shopIds.length, 0);
+  assert.equal(hills.tavern.keeper, "Gustave le meunier");
+  const player = rules.createPlayer(data.characters[0]);
+  const daily = data.quests.find(function (quest) { return quest.id === "collines-daily-vole"; });
+  const oldPlan = data.conversations.find(function (entry) { return entry.id === "collines-old-plan"; });
+  assert.ok(!rules.villageUnlocked(hills, player));
+  assert.ok(!rules.questAvailable(daily, player, data.villages));
+  assert.ok(!rules.conversationUnlocked(oldPlan, player));
+  player.completedDungeons = { crique: 1 };
+  assert.ok(!rules.villageUnlocked(hills, player), "the lighthouse is not enough");
+  player.completedDungeons["grand-thon"] = 1;
+  assert.ok(rules.villageUnlocked(hills, player));
+  assert.ok(rules.questAvailable(daily, player, data.villages));
+  assert.ok(rules.conversationUnlocked(oldPlan, player), "Papi Rabot shows his old plan at the village once the Collines open");
+  assert.equal(oldPlan.villageId, undefined);
+  const story = data.quests.filter(function (quest) { return quest.type === "story" && quest.villageId === "collines"; });
+  assert.deepEqual(story.map(function (quest) { return quest.id; }), ["collines-wings", "collines-mulots", "collines-plans", "collines-boss"]);
+  assert.deepEqual(story.map(function (quest) { return quest.trigger; }), ["find-mill-gear", "defeat-vole", "pass-table-8", "defeat-grumbler"]);
+  assert.equal(story[3].badge, "collines-inventor");
+  const millRooms = rules.dungeonRooms(data.rooms, "collines-moulin");
+  millRooms.filter(function (room) { return room.afterQuest; }).forEach(function (room) {
+    assert.ok(story.some(function (quest) { return quest.id === room.afterQuest; }), room.name + " waits for a Collines chapter");
+  });
+  const secret = data.conversations.find(function (entry) { return entry.id === "collines-secret"; });
+  assert.deepEqual(secret.unlock, { quest: "collines-boss" });
+  assert.ok(secret.lines.some(function (line) { return /Forêt Interdite/.test(line.text); }), "the plan leads to the forest");
+  const cog = data.quests.find(function (quest) { return quest.id === "collines-cog"; });
+  assert.equal(millRooms.find(function (room) { return room.visit; }).visit.trigger, cog.trigger);
+  const prefixed = data.quests.map(function (quest) { return quest.id; }).concat(data.conversations.map(function (entry) { return entry.id; }))
+    .filter(function (id) { return /collines/.test(id); });
+  assert.ok(prefixed.length >= 15 && prefixed.every(function (id) { return id.indexOf("collines-") === 0; }));
+});
+
+test("the Collines village renders its tavern without a market, with the way back to the Épave", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.unlockedTables = [2, 3, 4, 5, 6, 7];
+  player.completedDungeons = { arbre: 1, crique: 1, "grand-thon": 1 };
+  const village = data.villages.find(function (entry) { return entry.id === "collines"; });
+  function render(location, mobileView, tab) {
+    return gameViews.village({
+      conversations: data.conversations, notebook: data.notebook, tavernTab: tab || "quests", conversationId: null,
+      state: { area: "village", villageId: village.id, villageLocation: location || "square", villageShopId: null, player: player, log: [] },
+      shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
+      items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
+      workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      rules: rules, badges: data.badges, mobileView: mobileView || "village",
+      currentPlayer: function () { return player; },
+      inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
+      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
+      selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
+    }, player);
+  }
+  const square = render();
+  assert.match(square, /Collines des Moulins/);
+  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(square, /data-action="village-tavern"/);
+  assert.match(render("square", "carte"), /data-action="travel" data-village-id="grand-thon"/);
+  assert.match(render("tavern"), /Gustave le meunier/);
+  assert.match(render("tavern", "village", "talk"), /data-conversation-id="collines-welcome"/);
 });

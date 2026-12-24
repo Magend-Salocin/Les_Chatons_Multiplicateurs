@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.44.0 — 24 décembre 2026
+
+- Arc 4, les Collines des Moulins : nouveau village ouvert quand l'Épave du Grand Thon est terminée, avec la Taverne du Moulin tenue par Gustave le meunier.
+- Nouveau donjon, le Moulin des Engrenages (10 salles) : la roue dentée, l'Atelier des Mulots, la cachette de Rouille-Poil et le Grand Grincheux, qui garde la Pelote Bleue.
+- Quatre chapitres (les ailes du moulin, les souris bricoleuses, les pièces disparues avec la table de 8, le Grand Grincheux) et le badge Petit inventeur ou Petite inventrice.
+- Deux alliés (Rouille-Poil et Mécano Miaou), trois quêtes secondaires dont les missions de calcul de Gustave et de Papi Rabot, deux quêtes du jour, huit conversations et de nouvelles entrées du Carnet.
+- Textes, récompenses et forces des ennemis provisoires, à relire.
+
 ## 0.43.0 — 24 décembre 2026
 
 - Octave le Gardien est désigné au masculin partout (dialogues de Père Hublot et Carnet).

@@ -15,6 +15,8 @@ ________________________________________
 > | Crabe pinceur (crique) | 45 | 2d6 + 3 | 15 pièces + poisson grillé |
 > | Mouette rieuse (crique) | 50 | 1d6 + 10 | 18 pièces + soupe de la mer |
 > | Capitaine Pince-d'Or (crique) | 180 | 4d6 + 7 | 100 pièces + Pelote Étoilée du phare |
+> | Mulot Tournevis (moulin) | 55 | 2d6 + 4 | 20 pièces + potion de soin |
+> | Grand Grincheux (moulin) | 190 | 4d6 + 7 | 110 pièces + Pelote Bleue du Grand Moulin |
 >
 > Le tableau de la section 4 et les compétences de boss de la section 5 sont des pistes de conception.
 
