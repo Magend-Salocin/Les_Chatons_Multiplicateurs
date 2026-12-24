@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.42.0 — 24 décembre 2026
+
+- Les dialogues de Père Hublot sont réécrits pour les trois chapitres de l'Épave du Grand Thon et la transition vers les Collines des Moulins, plus courts et fidèles au lore.
+- Octave le Gardien a de nouvelles répliques de combat et de défaite ; l'intro, la victoire et trois salles du donjon sont réécrites.
+- Octave donne un trophée « plan d'invention du Grand Thon » au lieu d'un poisson grillé, ce qui corrige aussi la remise à 1 du stock de poissons grillés.
+- Les huit alliés ont de nouveaux textes d'arrivée et de départ ; Biscotte, Mamie Mitaine et Père Hublot accordent leur texte au chaton ou à la chatonne.
+
 ## 0.41.0 — 24 décembre 2026
 
 - La file des images à générer contient toutes les images restantes de la feuille de route : salle de l'Épave, objets des donjons, objets de boutique et trophées.

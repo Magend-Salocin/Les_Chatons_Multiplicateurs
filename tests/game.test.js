@@ -1283,6 +1283,13 @@ test("the Grand Thon uses its own id, so the old epave migration is untouched", 
   assert.equal(data.enemies.octopus.boss, true);
 });
 
+test("Octave gives an invention plan as a trophy, not a usable item", function () {
+  const octave = data.enemies.octopus;
+  assert.equal(octave.rewardItem, "invention-plan");
+  assert.ok(!data.items.some(function (item) { return item.id === octave.rewardItem; }), "a boss trophy must not overwrite a usable item");
+  assert.match(octave.trophyName, /plan d'invention/);
+});
+
 test("the Épave du Grand Thon is a village opened by the lit lighthouse, with its three chapters", function () {
   const thon = data.villages.find(function (village) { return village.id === "grand-thon"; });
   assert.ok(thon);

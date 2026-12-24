@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 24 décembre 2026, version 0.41.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 24 décembre 2026, version 0.42.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -74,9 +74,9 @@ Objectif : l'Épave devient un arc à part, après le port. Dépend de J2.5.
 
 | Tâche | Qui | Critère de fin |
 |---|---|---|
-| Écrire les dialogues des trois chapitres, du vieux mousse et d'Octave | Humain puis code | Textes provisoires en place dans [src/data.js](../src/data.js) (0.27.0) : à relire ou réécrire |
+| Écrire les dialogues des trois chapitres, du vieux mousse et d'Octave | Humain puis code | Réécrits en 0.42.0 ; relecture humaine à faire |
 | Réorganiser le donjon : caisses du Grand Thon, mécanisme noyé, Octave | Code | Fait en 0.27.0 : village « Épave du Grand Thon » (ouvert par le phare rallumé), donjon `grand-thon` de 10 salles, chapitres des tables 6 et 7 puis Octave |
-| Récompenses : plan d'invention, piste vers les Collines | Code | Entrées du Carnet faites en 0.27.0. Récompense d'objet d'Octave encore provisoire |
+| Récompenses : plan d'invention, piste vers les Collines | Code | Entrées du Carnet faites en 0.27.0. Octave donne le plan d'invention depuis 0.42.0 |
 
 ### J5. Arcs 4 à 7
 

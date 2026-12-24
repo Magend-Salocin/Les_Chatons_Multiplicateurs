@@ -42,7 +42,7 @@
     { id: 27, dungeon: "crique", name: "Coffre des Marins", x: 2, y: 2, doors: ["west"], icon: "🧰", kind: "clearing", visit: { trigger: "find-bottle", name: "la bouteille à la mer de Matelot Bigorneau" }, zone: "Falaise", description: "Un vieux coffre couvert d'algues dort au creux de la falaise." },
     { id: 28, dungeon: "crique", name: "Grotte de Pince-d'Or", x: 3, y: 0, doors: ["south", "east"], icon: "🦞", kind: "boss", enemy: "captain", description: "Dans sa grotte, le Capitaine Pince-d'Or fait briller son trésor avec la Pelote Étoilée du phare." },
     { id: 29, dungeon: "crique", name: "Pied du Phare", x: 4, y: 0, doors: ["west"], icon: "🗼", kind: "victory", description: "Avec la Pelote Étoilée, le phare du port peut se rallumer !" },
-    { id: 40, dungeon: "grand-thon", name: "Entrée du Grand Thon", x: 0, y: 0, doors: ["east"], icon: "🚢", kind: "start", description: "Une coque cassée laisse entrer la lumière dans le navire englouti." },
+    { id: 40, dungeon: "grand-thon", name: "Entrée du Grand Thon", x: 0, y: 0, doors: ["east"], icon: "🚢", kind: "start", description: "Par un grand trou dans la coque, la lumière entre dans le vieux navire échoué." },
     { id: 41, dungeon: "grand-thon", name: "Cale aux Caisses", x: 1, y: 0, doors: ["west", "east"], icon: "📦", kind: "quiz", description: "Réponds au défi de multiplication pour dégager une caisse et gagner des pièces." },
     { id: 42, dungeon: "grand-thon", name: "Pont des Cordages", x: 2, y: 0, doors: ["west", "south"], icon: "🪢", kind: "passage", description: "Des cordages pendent entre les mâts brisés." },
     { id: 43, dungeon: "grand-thon", name: "Atelier du Mousse", x: 2, y: 1, doors: ["north", "east"], icon: "🔧", kind: "quest", description: "Les vieux outils du mousse sont rangés sur l'établi. Prouve ta maîtrise d'une table pour gagner un badge." },
@@ -50,8 +50,8 @@
     { id: 45, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Salle des Engrenages", x: 3, y: 0, doors: ["south", "east"], icon: "⚙️", kind: "passage", description: "De grands engrenages rouillés dorment dans la salle, prêts à ouvrir les cales." },
     { id: 46, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Salle des Plans", x: 4, y: 0, doors: ["west", "south"], icon: "📐", kind: "quiz", description: "Des plans d'inventions sont punaisés aux cloisons. Réponds au défi pour en gagner des pièces." },
     { id: 47, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Cale Noyée", x: 4, y: 1, doors: ["north", "west", "south"], icon: "🕊️", kind: "fight", enemy: "seagull", description: "Une mouette a fait son nid parmi les cordages de la cale." },
-    { id: 48, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Repaire d'Octave", x: 4, y: 2, doors: ["north", "west"], icon: "🐙", kind: "boss", enemy: "octopus", description: "Octave le Gardien a élu domicile dans les profondeurs du navire." },
-    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les documents du Grand Thon sont enfin là : le savoir des anciens est sauvé !" }
+    { id: 48, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Repaire d'Octave", x: 4, y: 2, doors: ["north", "west"], icon: "🐙", kind: "boss", enemy: "octopus", description: "Tout au fond du navire, Octave le Gardien a fait de la dernière cale son refuge." },
+    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les vieux documents du capitaine sont là, bien au sec : le savoir des anciens est sauvé !" }
   ].map(function (room) {
     room.dungeon = room.dungeon || "arbre";
     return room;
@@ -68,66 +68,66 @@
       intro: "Le ponton de la crique grince : trouve la cachette du Capitaine Pince-d'Or.",
       winnerTitle: "Le phare brille de nouveau !", winnerText: "a quitté la crique avec la Pelote Étoilée. Le Capitaine Pince-d'Or est vaincu !"
     },
-    // Donjon de l'arc 3, pas encore relié à un village : voir docs/ROADMAP.md (J4).
+    // Donjon de l'arc 3 (docs/lore/b_scenario.md, chapitres 11 à 13).
     "grand-thon": {
       id: "grand-thon", name: "L'Épave du Grand Thon", icon: "🚢", kicker: "Donjon dans l'Épave du Grand Thon", entranceRoomId: 40,
-      intro: "La coque du Grand Thon s'ouvre sur les profondeurs : retrouve les caisses et les plans.",
-      winnerTitle: "Les plans du Grand Thon sont sauvés !", winnerText: "a retrouvé les documents du navire. Octave le Gardien a accepté de laisser passer."
+      intro: "Le vieux navire grince doucement : retrouve ses caisses, ses rouages et ses plans.",
+      winnerTitle: "Les plans du Grand Thon sont sauvés !", winnerText: "a lu les vieux documents du capitaine. Octave le Gardien veille de nouveau en paix sur son navire."
     }
   };
 
   // Compétences de métier (docs/systemes/metiers.md) : une par métier, une fois par passage du donjon.
   // context : où le bouton apparaît (combat, calcul ou exploration). Valeurs provisoires.
   // Alliés PNJ temporaires (docs/systemes/allies.md), indexés par la quête de chapitre qu'ils accompagnent.
-  // Ils arrivent quand le chapitre est accepté et repartent quand il est réclamé. Textes provisoires, à relire.
+  // Ils arrivent quand le chapitre est accepté et repartent quand il est réclamé.
   const allies = {
     "first-hideouts": {
       id: "madame-page", name: "Madame Page", icon: "📚", role: "Calcul", context: "calcul", effect: "hint",
       abilityName: "Indice de lecture", description: "Donne le nombre de dizaines du résultat pour le calcul en cours.",
-      joinText: "Madame Page ajuste ses lunettes : « Je t'accompagne pour cette quête. Si un calcul te résiste, je te soufflerai un indice. »",
-      leaveText: "Madame Page referme son livre : « Beau travail ! Je retourne à mes étagères. »"
+      joinText: "Madame Page ajuste ses lunettes : « Je viens avec toi. Si un calcul te résiste, je te soufflerai un petit indice. Chaque calcul a son secret ! »",
+      leaveText: "Madame Page referme son livre : « Que de cachettes trouvées ! Je retourne ranger mes étagères. »"
     },
     "garden-croquettes": {
       id: "biscotte", name: "Biscotte la boulangère", icon: "🥖", role: "Combat", context: "combat", effect: "heal", amount: 25,
       abilityName: "Petit pain réconfortant", description: "Rend 25 PV pendant un combat.",
-      joinText: "Biscotte sort un petit pain tout chaud : « Je viens avec toi, avec des petits pains pour reprendre des forces ! »",
-      leaveText: "Biscotte essuie ses mains sur son tablier : « Les croquettes sont sauvées ! Je retourne à mon four. »"
+      joinText: "Biscotte sort un petit pain tout chaud de son panier : « Je viens avec toi ! Si tu es {fatigué|fatiguée}, un petit pain te rendra des forces. »",
+      leaveText: "Biscotte secoue la farine de son tablier : « Les croquettes sont rentrées à la maison ! Je retourne vite à mon four. »"
     },
     "master-table": {
       id: "mamie-mitaine", name: "Mamie Mitaine", icon: "🧶", role: "Calcul", context: "calcul", effect: "second-chance",
       abilityName: "Maille rattrapée", description: "Une mauvaise réponse ne coûte rien sur le calcul en cours.",
-      joinText: "Mamie Mitaine sourit : « Je tricote toujours en comptant. Si tu perds une maille, je la rattraperai pour toi. »",
-      leaveText: "Mamie Mitaine range ses aiguilles : « Tu comptes comme une vraie championne ou un vrai champion ! À bientôt. »"
+      joinText: "Mamie Mitaine sort ses aiguilles : « Je compte toujours mes mailles en tricotant. Si tu en perds une, je la rattraperai pour toi. Hihi ! »",
+      leaveText: "Mamie Mitaine range ses aiguilles : « Tu comptes comme {un vrai champion|une vraie championne} ! Je retourne à mon tricot. »"
     },
     "mouse-king": {
       id: "brindille", name: "Brindille la forgeronne", icon: "🔨", role: "Combat", context: "combat", effect: "fixed-strike", amount: 30,
       abilityName: "Coup de marteau", description: "Un coup de 30 dégâts sans calcul pendant un combat.",
-      joinText: "Brindille soulève son marteau : « Le Roi des Souris ne me fait pas peur. Je viens t'aider à le battre ! »",
-      leaveText: "Brindille repose son marteau : « Le village est sauvé. Je retourne à ma forge. »"
+      joinText: "Brindille soulève son marteau : « Le Roi des Souris ne me fait pas peur. Je viens avec toi ! Mais souviens-toi : il faut toujours réfléchir avant de frapper. »",
+      leaveText: "Brindille repose son marteau : « Le village est sauvé ! Je retourne à ma forge. Attention aux étincelles ! »"
     },
     "port-pearl": {
       id: "bigorneau", name: "Matelot Bigorneau", icon: "⚓", role: "Exploration", context: "exploration", effect: "reveal", distance: 1,
       abilityName: "Coup d'œil du matelot", description: "Révèle sur le Plan le contenu des salles voisines.",
-      joinText: "Matelot Bigorneau salue : « Je connais les rochers du port comme ma poche. Je t'aiderai à repérer les salles ! »",
-      leaveText: "Matelot Bigorneau range sa longue-vue : « La perle est retrouvée ! Je retourne sur le quai. »"
+      joinText: "Matelot Bigorneau sort sa longue-vue : « Je connais les rochers de la crique comme ma poche. Je te dirai ce qui t'attend dans les salles d'à côté ! »",
+      leaveText: "Matelot Bigorneau range sa longue-vue : « La perle est retrouvée ! Bernique va pouvoir faire sa soupe. Je retourne sur le quai. »"
     },
     "port-crab": {
       id: "mina", name: "Mina la poissonnière", icon: "🐟", role: "Combat", context: "combat", effect: "heal", amount: 25,
       abilityName: "Poisson grillé", description: "Rend 25 PV pendant un combat.",
       joinText: "Mina brandit un poisson grillé : « Un combat, ça creuse ! Je viens avec de quoi te remettre d'aplomb. »",
-      leaveText: "Mina remballe ses poissons : « Le crabe est calmé. Je retourne à mon étal ! »"
+      leaveText: "Mina remballe ses poissons : « Le crabe a quitté la cabine. Je retourne à mon étal ! »"
     },
     "port-captain": {
       id: "barbe-grise", name: "Capitaine Barbe-Grise", icon: "🏴‍☠️", role: "Combat", context: "combat", effect: "fixed-strike", amount: 30,
       abilityName: "Coup de sabre", description: "Un coup de 30 dégâts sans calcul pendant un combat.",
-      joinText: "Le Capitaine Barbe-Grise tire son sabre : « Ce crabe a pris la Pelote de mon phare. Je me bats à tes côtés ! »",
-      leaveText: "Le Capitaine Barbe-Grise range son sabre : « Le phare brille de nouveau. Merci, moussaillon ! »"
+      joinText: "Le Capitaine Barbe-Grise tire son sabre : « Ce crabe a pris la Pelote de mon phare. Je me bats à tes côtés, moussaillon ! »",
+      leaveText: "Le Capitaine Barbe-Grise range son sabre : « Mission accomplie, moussaillon ! Ce soir, mon phare brillera pour tous les marins. »"
     },
     "epave-crates": {
       id: "pere-hublot", name: "Père Hublot", icon: "🚢", role: "Exploration", context: "exploration", effect: "reveal", distance: 1,
       abilityName: "Regard par le hublot", description: "Révèle sur le Plan le contenu des salles voisines.",
-      joinText: "Père Hublot lève son vieux hublot : « Je connais cette coque par cœur. Je t'indiquerai ce qui se cache dans les salles ! »",
-      leaveText: "Père Hublot sourit : « Les caisses sont retrouvées ! Je retourne à ma cabane. »"
+      joinText: "Père Hublot regarde à travers son vieux hublot : « Je connais cette coque par cœur. Je viens avec toi et je te dirai ce qui se cache derrière les portes ! »",
+      leaveText: "Père Hublot range son hublot : « Toutes les caisses sont retrouvées ! Je retourne regarder la mer depuis ma cabane. À bientôt, {moussaillon|moussaillonne} ! »"
     }
   };
 
@@ -361,7 +361,7 @@
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
     { id: "port-captain", type: "story", villageId: "port", chapter: 4, name: "Le phare rallumé", description: "Bats le Capitaine Pince-d'Or et rapporte la Pelote Étoilée du phare.", icon: "🗼", trigger: "defeat-captain", target: 1, reward: 70 },
-    // Arc 3 : textes et récompenses provisoires, à relire (voir docs/ROADMAP.md, J4).
+    // Arc 3 : l'Épave du Grand Thon (docs/lore/b_scenario.md, chapitres 11 à 13).
     { id: "epave-crates", type: "story", villageId: "grand-thon", chapter: 1, name: "Les caisses du Grand Thon", description: "Réussis l'épreuve de la table de 6 à l'Atelier du Mousse, dans l'épave.", icon: "📦", trigger: "pass-table-6", target: 1, reward: 30 },
     { id: "epave-mechanism", type: "story", villageId: "grand-thon", chapter: 2, name: "Le mécanisme noyé", description: "Réussis l'épreuve de la table de 7 à l'Atelier du Mousse et retrouve le plan de la machine.", icon: "⚙️", trigger: "pass-table-7", target: 1, reward: 40 },
     { id: "epave-octave", type: "story", villageId: "grand-thon", chapter: 3, name: "Le Capitaine des profondeurs", description: "Rencontre Octave le Gardien dans son repaire et montre-lui que tu ne veux pas détruire le navire.", icon: "🐙", trigger: "defeat-octopus", target: 1, reward: 80 },
@@ -635,34 +635,41 @@
         { speaker: "Capitaine Barbe-Grise", text: "Si son épave est encore là-bas, elle cache peut-être une partie du savoir des anciens. Un jour, il faudra aller voir, moussaillon." }
       ]
     },
-    // Arc 3 : dialogues provisoires écrits d'après docs/lore/b_scenario.md, à réécrire ou relire.
+    // Arc 3 : l'Épave du Grand Thon (docs/lore/b_scenario.md, chapitres 11 à 13).
     {
       id: "epave-welcome", villageId: "grand-thon", title: "Le navire oublié", icon: "📦", unlock: "start", questId: "epave-crates",
       lines: [
-        { speaker: "Père Hublot", text: "Ohé, {moussaillon|moussaillonne} ! Moi, c'est Père Hublot. J'étais mousse sur le Grand Thon, il y a bien longtemps. Ce hublot, c'est tout ce qu'il me reste du navire." },
-        { speaker: "Père Hublot", text: "Le Grand Thon avait des mécanismes pour déplacer les cargaisons. Mais les souris et les bêtes de mer ont tout dérangé à bord." },
-        { speaker: "Père Hublot", text: "Des caisses d'outils, de plans et de provisions sont dispersées dans la coque. Prouve-moi que tu sais compter par six, à l'Atelier du Mousse, et je te dirai où chercher." }
+        { speaker: "Père Hublot", text: "Ohé, {moussaillon|moussaillonne} ! Moi, c'est Père Hublot. J'étais mousse sur le Grand Thon, il y a bien longtemps." },
+        { speaker: "Père Hublot", text: "Ce vieux hublot, c'est tout ce que j'ai gardé du navire. Je regarde la mer à travers, et je me souviens." },
+        { speaker: "Père Hublot", text: "Le Grand Thon portait des outils, des plans et des provisions d'un village à l'autre. Des machines déplaçaient les caisses dans les cales." },
+        { speaker: "Père Hublot", text: "Mais les souris et les bêtes de la mer ont tout dérangé. Les caisses sont éparpillées dans toute la coque !" },
+        { speaker: "Père Hublot", text: "À bord, on rangeait les caisses par rangées de six. Réussis l'épreuve de la table de 6 à l'Atelier du Mousse, et je viens chercher avec toi !" }
       ]
     },
     {
       id: "epave-gears", villageId: "grand-thon", title: "Les rouages sous la mer", icon: "⚙️", unlock: { quest: "epave-crates" }, questId: "epave-mechanism",
       lines: [
-        { speaker: "Père Hublot", text: "Bravo ! Les caisses sont retrouvées. Maintenant, il y a la Salle des Engrenages : ces grands rouages servaient à ouvrir les cales et à déplacer les marchandises." },
-        { speaker: "Père Hublot", text: "Il manque des pièces à la machine. Et il y a un vieux plan, signé par un inventeur du royaume. Retourne à l'Atelier du Mousse : cette fois, c'est la table de 7 !" }
+        { speaker: "Père Hublot", text: "Bravo, {moussaillon|moussaillonne} ! Les caisses sont retrouvées. Et dans l'une d'elles, il y avait un dessin plein de roues dentées." },
+        { speaker: "Père Hublot", text: "Ces roues, je les connais ! Ce sont celles de la Salle des Engrenages. Elles ouvraient les cales et déplaçaient les marchandises." },
+        { speaker: "Père Hublot", text: "Mais la machine est noyée, et il lui manque des pièces. Un inventeur du royaume en avait dessiné le plan complet. Il doit être quelque part à bord !" },
+        { speaker: "Père Hublot", text: "Les engrenages tournent dent après dent, comme la table de 7. Réussis son épreuve à l'Atelier du Mousse pour comprendre la machine !" }
       ]
     },
     {
       id: "epave-octave", villageId: "grand-thon", title: "Le Capitaine des profondeurs", icon: "🐙", unlock: { quest: "epave-mechanism" }, questId: "epave-octave",
       lines: [
-        { speaker: "Père Hublot", text: "Tu as remis la machine en état, {moussaillon|moussaillonne} ! Mais au fond du navire vit Octave, une grande pieuvre. Elle n'est pas méchante : elle protège son nouveau refuge." },
-        { speaker: "Père Hublot", text: "Montre-lui que tu ne veux pas détruire le Grand Thon. Si elle te fait confiance, elle te laissera consulter les anciens documents." }
+        { speaker: "Père Hublot", text: "Tu as trouvé le plan de l'inventeur ! Grâce à lui, les engrenages tournent de nouveau. Tu entends ce joli cliquetis ?" },
+        { speaker: "Père Hublot", text: "Les rouages ont ouvert la dernière cale, tout au fond du navire. C'est là que vit Octave le Gardien, une grande pieuvre." },
+        { speaker: "Père Hublot", text: "N'aie pas peur : Octave n'est pas méchante. Elle protège son nouveau refuge, c'est tout. Elle croit que les visiteurs viennent casser le navire." },
+        { speaker: "Père Hublot", text: "Montre-lui que tu ne veux pas détruire le Grand Thon. Si elle te fait confiance, elle te laissera lire les vieux documents du capitaine." }
       ]
     },
     {
       id: "epave-hills", villageId: "grand-thon", title: "Vers les Collines des Moulins", icon: "🌾", unlock: { quest: "epave-octave" },
       lines: [
-        { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents ! Il y a un plan d'invention, et surtout une piste : les machines d'Ariane menaient vers les Collines des Moulins." },
-        { speaker: "Père Hublot", text: "Les inventeurs y ont leurs ateliers, paraît-il. Un jour, il faudra aller voir, {moussaillon|moussaillonne}." }
+        { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents du capitaine ! Elle n'avait pas eu de visite depuis longtemps. Je crois qu'elle est contente, au fond." },
+        { speaker: "Père Hublot", text: "Il y avait un plan d'invention, et des notes sur les machines d'Ariane, la Grande Tricoteuse. Elles mènent toutes au même endroit : les Collines des Moulins." },
+        { speaker: "Père Hublot", text: "Là-bas, de grands moulins faisaient tourner les ateliers des inventeurs. Un jour, il faudra aller voir, {moussaillon|moussaillonne} !" }
       ]
     }
   ];
@@ -687,10 +694,14 @@
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."
     },
-    octopus: { name: "Octave le Gardien", hp: 170, attackDice: 4, attackBonus: 6, reward: 100, rewardItem: "fish", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", boss: true,
-      // Provisoire : répliques à relire avec l'équipe.
-      lines: ["Ces caisses sont à moi ! Je veille sur elles depuis que le navire a coulé.", "Je ne veux pas détruire ce navire. Je veux seulement qu'il reste en paix."],
-      defeatLine: "D'accord… Tu peux regarder les documents. Mais ne touche pas aux machines !"
+    octopus: { name: "Octave le Gardien", hp: 170, attackDice: 4, attackBonus: 6, reward: 100, rewardItem: "invention-plan", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", boss: true,
+      lines: [
+        "Qui descend dans ma cale ? Ce navire est mon refuge. Je ne laisserai personne le casser !",
+        "J'ai huit bras pour veiller sur lui. Huit ! Et pas un seul pour les visiteurs qui cassent tout.",
+        "Tu calcules juste… Les souris, elles, ne savent que renverser les caisses.",
+        "Tu ne touches à rien ? Tu ne casses rien ? Hum… Montre-moi encore."
+      ],
+      defeatLine: "D'accord, je te fais confiance : tu ne veux pas abîmer mon navire. Viens, je vais te montrer les vieux documents du capitaine."
     }
   };
 
