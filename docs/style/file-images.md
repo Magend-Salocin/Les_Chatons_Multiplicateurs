@@ -42,6 +42,31 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 - [ ] `village/place-quay.png` | 2 | port-square.png | `PLACE_IMAGES.quay`
 - [ ] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel`
 
+## Personnages des arcs 4 à 7
+
+Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section 3 bis concerne les PNJ qui ne sont pas des chats. Un tavernier a deux branchements : le `portrait` de la taverne et `villagerPortraits` pour les conversations.
+
+- [ ] `pnj/pnj-gustave.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de la taverne des Collines et `villagerPortraits["Gustave le meunier"]`
+- [ ] `pnj/pnj-sylve.png` | 3 | planche-05-bas-droite-apothicaire-aventurier.png | `portrait` de la taverne de la Forêt et `villagerPortraits["Sylve la gardienne"]`
+- [ ] `pnj/pnj-maitre-rocaille.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
+- [ ] `pnj/pnj-dame-sepia.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
+- [ ] `ennemis/grumbler.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.grumbler.image`
+- [ ] `ennemis/moss-guardian.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies["moss-guardian"].image`
+- [ ] `ennemis/ibex.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.ibex.image`
+- [ ] `ennemis/mouse-king-final.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies["mouse-king-final"].image`
+- [ ] `ennemis/vole.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.vole.image`
+- [ ] `ennemis/squirrel.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.squirrel.image`
+- [ ] `ennemis/hedgehog.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.hedgehog.image`
+- [ ] `ennemis/ram.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.ram.image`
+- [ ] `ennemis/bookworm.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.bookworm.image`
+- [ ] `pnj/pnj-mecano-miaou.png` | 3 | planche-05-haut-gauche-cartographe.png | `villagerPortraits["Mécano Miaou"]`
+- [ ] `pnj/pnj-papi-rabot.png` | 3 | planche-05-bas-gauche-forgeron.png | `villagerPortraits["Papi Rabot"]`
+- [ ] `pnj/pnj-pere-sureau.png` | 3 | planche-05-haut-droite-cuisinier.png | `villagerPortraits["Père Sureau le jardinier"]`
+- [ ] `pnj/pnj-rouille-poil.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Rouille-Poil"]`
+- [ ] `pnj/pnj-filou.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Filou le renard"]`
+- [ ] `pnj/pnj-flocon.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Flocon"]`
+- [ ] `pnj/pnj-marmottes.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Les Marmottes bâtisseuses"]`
+
 ## Salle de l'Épave
 
 Référence : `assets/visuel/game/donjon/Salle_ (1).png`, dont il faut garder la géométrie (portes, angles). Pas de détourage : image opaque, recadrée en 512 × 512. Vérifier la position des portes avant de brancher (voir la section 5.1 de prompts-images.md).

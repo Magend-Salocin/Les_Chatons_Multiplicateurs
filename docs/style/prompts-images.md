@@ -191,6 +191,31 @@ Expression accueillante, pose qui invite à entrer dans la boutique ou à discut
 | `pnj-docteur-ronron.png` | Docteur Ronron, l'apothicaire : vieux chat gris tigré savant et un peu distrait, petites lunettes sur le bout du nez, blouse verte à grandes poches pleines de fioles, tient un vieux grimoire de recettes d'où dépassent des notes. |
 | `pnj-madame-page.png` | Madame Page, la bibliothécaire : chatte noire élégante aux yeux verts, chignon tenu par un crayon, gilet bordeaux, lunettes en demi-lune au bout d'une chaînette, serre contre elle une pile de vieux livres. |
 | `pnj-biscotte.png` | Biscotte la boulangère : chatte crème et dorée toute ronde et joyeuse, joues farinées, toque blanche et tablier blanc taché de farine, tient une grande plaque de petits pains dorés tout juste sortis du four. |
+| `pnj-gustave.png` | Gustave le meunier, tavernier des Collines : vieux chat gris enfariné et jovial, bonnet de meunier, tablier blanc poudré de farine, un sac de farine sur l'épaule. |
+| `pnj-mecano-miaou.png` | Mécano Miaou, l'inventeur : chat roux énergique, lunettes de protection relevées sur le front, salopette bleue, tournevis à la patte, petits rouages dorés accrochés à la ceinture. |
+| `pnj-papi-rabot.png` | Papi Rabot, le vieux charpentier : chat brun âgé et calme, moustaches blanches, crayon sur l'oreille, mètre pliant en bois dans une patte, rabot dans l'autre. |
+| `pnj-sylve.png` | Sylve la gardienne, tavernière de la Forêt Interdite : chatte tigrée vert mousse au regard doux, cape de feuilles, bâton de bois noueux orné d'une petite lanterne. |
+| `pnj-pere-sureau.png` | Père Sureau le jardinier : vieux chat blanc et roux souriant, grand chapeau de paille, tablier vert, sécateur à la ceinture, gourde de tisane à la patte. |
+| `pnj-maitre-rocaille.png` | Maître Rocaille, tavernier des Montagnes : vieux chat tailleur de pierre robuste, barbe grise poussiéreuse, tablier de cuir, burin et maillet. |
+| `pnj-dame-sepia.png` | Dame Sépia, gardienne des archives de la Grande Bibliothèque : vieille chatte mystérieuse et bienveillante, châle couleur sépia, lunettes rondes, tient une lanterne dorée. |
+
+### 3 bis. PNJ qui ne sont pas des chats
+
+Même cadrage que la section 3, sans la ligne « Un chat adulte anthropomorphe ».
+
+```text
+Personnage de jeu en pied, de face, légèrement de trois quarts, centré sur fond blanc uni, sans ombre portée ni décor.
+Un animal anthropomorphe en proportions chibi, au même niveau de détail que les chats du jeu.
+[PERSONNAGE]
+Expression accueillante, pose qui invite à discuter.
+```
+
+| Fichier | Remplacer `[PERSONNAGE]` par |
+|---|---|
+| `pnj-rouille-poil.png` | Rouille-Poil, souris bricoleuse amie des chatons : petite souris grise souriante, foulard rouge, sacoche pleine de boulons et de vieilles pièces, une clé à molette dans la patte. |
+| `pnj-filou.png` | Filou le renard, collectionneur de graines : jeune renard roux malicieux, gilet vert à poches débordantes de graines, une loupe à la patte. |
+| `pnj-flocon.png` | Flocon, chèvre des montagnes : petite chèvre blanche joyeuse, clochette dorée au cou, debout sur un petit rocher. |
+| `pnj-marmottes.png` | Les Marmottes bâtisseuses : trois marmottes rondes et souriantes côte à côte, petits casques de chantier, une pelle, une brouette de pierres. |
 
 ## 4. Ennemis
 
@@ -210,6 +235,15 @@ Style « mignon mais menaçant », jamais effrayant pour un enfant de 7 ans.
 | `crab.png` | Le Crabe pinceur : petit crabe rouge-orangé, une pince plus grosse que l'autre levée, petit bandana, yeux sur pédoncules qui louchent. |
 | `seagull.png` | La Mouette rieuse : mouette blanche et grise qui éclate de rire, bec jaune, collier de cuillères volées autour du cou. |
 | `captain.png` | Le Capitaine Pince-d'Or, boss : crabe géant rouge sombre, pinces dorées, tricorne de pirate, longue-vue, tient contre lui une pelote de laine qui brille comme une étoile. Couleurs sombres avec détails dorés. |
+| `vole.png` | Le Mulot Tournevis : mulot brun espiègle, salopette rapiécée, brandit un grand tournevis, des boulons plein les poches. |
+| `grumbler.png` | Le Grand Grincheux, boss : vieux chat meunier grognon, sourcils broussailleux froncés, tablier taché d'huile, burette d'huile à la patte, devant une grande roue dentée. Couleurs sombres avec détails dorés. |
+| `squirrel.png` | L'Écureuil chapardeur : écureuil roux vif, joues gonflées, serre une brassée de graines brillantes contre lui. |
+| `hedgehog.png` | Le Hérisson grognon : hérisson brun à moitié roulé en boule, piquants dressés, petit nez boudeur. |
+| `moss-guardian.png` | Le Gardien Mousseux, boss : grande créature ronde de mousse et de feuilles, yeux lumineux bienveillants mais sévères, petites fleurs sur la tête, racines en guise de pieds. Couleurs vert sombre avec détails dorés. |
+| `ram.png` | Le Bélier têtu : petit bélier laineux à l'air buté, tête baissée, cornes enroulées. |
+| `ibex.png` | Rocambole le Gardien, boss : grand bouquetin fier aux immenses cornes enroulées, cape de pierre et de lichen, sabots solides. Couleurs gris et bleu nuit avec détails dorés. |
+| `bookworm.png` | Le Ver gourmand : ver vert rigolo à lunettes rondes, qui sort d'un gros livre grignoté, une miette de page à la bouche. |
+| `mouse-king-final.png` | Le Roi des Souris dans la bibliothèque, boss final : la même grosse souris à la couronne dorée trop grande que `boss.png`, cape violette, serre contre lui un grand livre doré, air perplexe plutôt que méchant. |
 
 ## 5. Donjons
 

@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.49.0 — 24 décembre 2026
+
+- La file d'images reçoit les 20 personnages des arcs 4 à 7 (taverniers, PNJ, ennemis et boss), avec leurs prompts, avant la salle de l'Épave et les objets.
+
 ## 0.48.0 — 24 décembre 2026
 
 - Sur la carte, les Collines, la Forêt, les Montagnes et la Bibliothèque se rejoignent à pied, avec leur propre texte, au lieu du bateau.
