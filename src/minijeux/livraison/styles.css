@@ -20,3 +20,14 @@
 .delivery-controls { display: flex; justify-content: center; gap: 10px; margin: 14px 0 8px; }
 .paw-key--turbo .paw-pad { background: #ffce69; }
 .delivery-toggle { width: 100%; min-height: 48px; }
+
+/* Le Relais des Coursiers, dans les Collines : scène et carte du lieu. */
+.scene--post { background: linear-gradient(180deg, #bfe6f4 0%, #e7f5ea 46%, #9fd08a 46%, #7cb867 72%, #c9a46c 72%, #b48b55 100%); }
+.scene--post .scene-decor i:nth-child(1) { top: 16px; right: 22px; width: 46px; height: 46px; border-radius: 50%; background: #ffe68a; box-shadow: 0 0 0 10px rgba(255,230,138,.3); }
+.scene--post .scene-decor i:nth-child(2) { top: 34%; right: 12%; font-size: 2.4rem; font-style: normal; }
+.scene--post .scene-decor i:nth-child(2):before { content: "🌾"; }
+.scene--post .scene-decor i:nth-child(4) { bottom: 14%; left: 10%; font-size: 1.6rem; font-style: normal; }
+.scene--post .scene-decor i:nth-child(4):before { content: "📦🐟"; }
+.place-card--post { border-color: #e6d3a8; background: linear-gradient(135deg, #fffbf0, #f6ead0); box-shadow: 0 4px 0 #dcc597; }
+.place-card--post .chevron-button { background: #f1e1bd; color: #7a5420; }
+.place-art--post { background: linear-gradient(180deg, #bfe6f4 0 46%, #9fd08a 46% 72%, #c9a46c 72%); }

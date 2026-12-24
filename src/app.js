@@ -1,10 +1,11 @@
 (function () {
   "use strict";
 
-  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
+  const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
   const miniGames = window.GameMiniGames;
   const views = window.GameViews;
@@ -50,6 +51,9 @@
   // Boat being loaded at the port quay: not saved either, leaving the quay drops it.
   let cargo = null;
   let cargoTimer = null;
+  // Delivery round on the Collines road: not saved either, leaving the relay drops it.
+  let delivery = null;
+  let deliveryFrame = null;
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
@@ -270,8 +274,9 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay"].indexOf(profile.villageLocation) === -1 ||
+    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post"].indexOf(profile.villageLocation) === -1 ||
         profile.villageLocation === "quay" && !villageById(profile.villageId).quay ||
+        profile.villageLocation === "post" && !villageById(profile.villageId).post ||
         profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom ||
         profile.villageLocation === "workshop" && !villageById(profile.villageId).workshop) {
       profile.villageLocation = "square";
@@ -362,6 +367,7 @@
     conversationId = null;
     closeMosaic();
     closeCargo();
+    closeDelivery();
     closeCards();
   }
 
@@ -475,6 +481,9 @@
       quay: quay,
       cargo: cargo,
       cargoRules: cargoRules,
+      post: post,
+      delivery: delivery,
+      deliveryRules: deliveryRules,
       cards: cards,
       cardsRules: cardsRules,
       miniGames: miniGames,
@@ -545,13 +554,15 @@
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
     if (state.area === "dungeon") return "donjon";
     if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
-    if (mobileView === "village" && (state.villageLocation === "workshop" || state.villageLocation === "quay")) return "atelier";
+    if (mobileView === "village" && ["workshop", "quay", "post"].indexOf(state.villageLocation) !== -1) return "atelier";
     return "village";
   }
 
   function render() {
     if (state) refreshDailyQuests();
     app.innerHTML = agreeWithPlayer(views.game(createViewContext()));
+    // The road is a canvas: a new page starts blank until it is drawn.
+    drawDelivery();
     keypadFeedback = null;
     if (window.GameSound) window.GameSound.play(currentMusicTrack());
     if (state && state.combatAnimation) {
@@ -1415,6 +1426,128 @@
     render();
   }
 
+  // Delivery round: the road moves on each animation frame; the counters are patched in place.
+  function pauseDelivery() {
+    if (deliveryFrame) window.cancelAnimationFrame(deliveryFrame);
+    deliveryFrame = null;
+    if (delivery) delivery.running = false;
+  }
+
+  function closeDelivery() {
+    pauseDelivery();
+    delivery = null;
+  }
+
+  function onPost() {
+    return state && state.area === "village" && state.villageLocation === "post" && !state.challenge && !state.winner;
+  }
+
+  function openDelivery(levelId) {
+    const level = deliveryRules.LEVELS.find(function (entry) { return entry.id === levelId; });
+    if (!onPost() || !level || !deliveryRules.levelUnlocked(level, currentPlayer())) return;
+    closeDelivery();
+    delivery = { levelId: level.id, phase: "play", run: deliveryRules.createRun(level), running: false, reward: null };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function toggleDelivery() {
+    if (!delivery || delivery.phase !== "play") return;
+    if (delivery.running) {
+      pauseDelivery();
+      render();
+      return;
+    }
+    delivery.running = true;
+    render();
+    let last = null;
+    function frame(time) {
+      deliveryFrame = null;
+      const canvas = app.querySelector("[data-delivery-canvas]");
+      if (!delivery || !delivery.running || !canvas) {
+        pauseDelivery();
+        return;
+      }
+      // At most 40 ms a frame, so a hidden tab does not jump the road forward.
+      const dt = last === null ? 0 : Math.min(0.04, (time - last) / 1000);
+      last = time;
+      applyDeliveryEvents(deliveryRules.stepRun(delivery.run, dt));
+      if (!delivery || delivery.phase !== "play") return;
+      drawDelivery();
+      deliveryFrame = window.requestAnimationFrame(frame);
+    }
+    deliveryFrame = window.requestAnimationFrame(frame);
+  }
+
+  function drawDelivery() {
+    const canvas = app.querySelector("[data-delivery-canvas]");
+    if (!delivery || delivery.phase !== "play" || !canvas) return;
+    views.delivery.drawRoad(canvas, delivery.run, deliveryRules);
+    const hud = app.querySelector("[data-delivery-hud]");
+    if (hud) views.delivery.patchHud(hud, app.querySelector("[data-delivery-turbo]"), createViewContext());
+  }
+
+  function deliveryAction(action, dx) {
+    if (!delivery || delivery.phase !== "play" || !delivery.running) return;
+    if (action === "turbo") {
+      if (deliveryRules.turboRun(delivery.run)) playEffect("pixel");
+      return;
+    }
+    deliveryRules.moveRun(delivery.run, dx);
+  }
+
+  const DELIVERY_SOUNDS = { delivered: "couleur-finie", wrong: "achat-refuse", croquette: "pixel", dodge: "pixel", bump: "coup-faible" };
+
+  function applyDeliveryEvents(events) {
+    const toast = app.querySelector("[data-delivery-toast]");
+    events.forEach(function (event) {
+      if (toast) views.delivery.showToast(toast, event);
+      if (DELIVERY_SOUNDS[event.type]) playEffect(DELIVERY_SOUNDS[event.type]);
+      if (event.type === "wrong") announce("Pas ce colis : " + event.order.left + " × " + event.order.right + " = " + event.order.answer + ".");
+    });
+    if (delivery.run.finished) finishDelivery();
+    else if (delivery.run.lost) loseDelivery();
+  }
+
+  function finishDelivery() {
+    pauseDelivery();
+    const player = currentPlayer();
+    const level = delivery.run.level;
+    const timesCompleted = player.completedDeliveries[level.id] || 0;
+    delivery.reward = deliveryRules.deliveryReward(level, delivery.run, timesCompleted);
+    delivery.phase = "result";
+    player.gold += delivery.reward.gold;
+    player.completedDeliveries[level.id] = timesCompleted + 1;
+    logMessage(player.name + " termine la tournée « " + level.name + " » : +" + delivery.reward.gold + " pièces.");
+    progressQuests(player, "delivery-complete");
+    playEffect("victoire");
+    notify("Tournée terminée ! +" + delivery.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
+    render();
+  }
+
+  function loseDelivery() {
+    pauseDelivery();
+    delivery.phase = "lost";
+    playEffect("defaite");
+    render();
+    announce("Le temps est écoulé ! Tu peux réessayer.");
+  }
+
+  // A swipe on the road changes lane; a short tap does nothing.
+  const DELIVERY_SWIPE_PX = 22;
+  let deliverySwipeX = null;
+
+  function handleDeliveryPointerDown(event) {
+    deliverySwipeX = event.target.closest && event.target.closest("[data-delivery-canvas]") ? event.clientX : null;
+  }
+
+  function handleDeliveryPointerUp(event) {
+    if (deliverySwipeX === null) return;
+    const dx = event.clientX - deliverySwipeX;
+    deliverySwipeX = null;
+    if (Math.abs(dx) >= DELIVERY_SWIPE_PX) deliveryAction("move", dx > 0 ? 1 : -1);
+  }
+
   // Card match: the merchant plays one action per tick, so the kitten sees each move on the board.
   const CARDS_MERCHANT_MS = 900;
   const CARDS_FLASH_MS = 1200;
@@ -1590,6 +1723,20 @@
     ArrowDown: function () { cargoAction("drop"); },
     " ": toggleCargo
   };
+
+  const DELIVERY_KEYS = {
+    ArrowLeft: function () { deliveryAction("move", -1); },
+    ArrowRight: function () { deliveryAction("move", 1); },
+    ArrowUp: function () { deliveryAction("turbo"); },
+    " ": toggleDelivery
+  };
+
+  function handleDeliveryKeys(event) {
+    if (!delivery || delivery.phase !== "play" || event.ctrlKey || event.metaKey || event.altKey || !DELIVERY_KEYS[event.key]) return;
+    if (event.target.closest && event.target.closest("button") && event.key === " ") return;
+    event.preventDefault();
+    DELIVERY_KEYS[event.key]();
+  }
 
   function handleCargoKeys(event) {
     if (!cargo || cargo.phase !== "play" || event.ctrlKey || event.metaKey || event.altKey || !CARGO_KEYS[event.key]) return;
@@ -1770,6 +1917,25 @@
           render();
           window.scrollTo(0, 0);
         }
+      } else if (action === "village-post") {
+        if (state.area === "village" && currentVillage().post && !state.challenge && !state.winner) {
+          state.villageLocation = "post";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "delivery-open") {
+        openDelivery(actionButton.dataset.levelId);
+      } else if (action === "delivery-close") {
+        closeDelivery();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "delivery-toggle") {
+        toggleDelivery();
+      } else if (action === "delivery-move") {
+        deliveryAction("move", Number(actionButton.dataset.dx));
+      } else if (action === "delivery-turbo") {
+        deliveryAction("turbo");
       } else if (action === "cards-open") {
         openCards(actionButton.dataset.shopId);
       } else if (action === "cards-close") {
@@ -1944,6 +2110,9 @@
   app.addEventListener("change", handleChange);
   document.addEventListener("keydown", handleKeypadKeys);
   document.addEventListener("keydown", handleCargoKeys);
+  document.addEventListener("keydown", handleDeliveryKeys);
+  app.addEventListener("pointerdown", handleDeliveryPointerDown);
+  app.addEventListener("pointerup", handleDeliveryPointerUp);
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
     if (settingsOpen) {

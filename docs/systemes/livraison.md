@@ -1,6 +1,6 @@
 # La Livraison de croquettes
 
-Mini-jeu des Collines des Moulins. Le code fait foi : règles dans [src/minijeux/livraison/rules.js](../../src/minijeux/livraison/rules.js), écran dans [src/minijeux/livraison/view.js](../../src/minijeux/livraison/view.js).
+Mini-jeu du Relais des Coursiers, aux Collines des Moulins, tenu par Pistache la coursière (nom et portrait provisoires). Une tournée terminée avance la quête du jour « Livraison du jour » (Collines uniquement). Le code fait foi : règles dans [src/minijeux/livraison/rules.js](../../src/minijeux/livraison/rules.js), écran dans [src/minijeux/livraison/view.js](../../src/minijeux/livraison/view.js).
 
 ## Principe
 

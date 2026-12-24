@@ -105,6 +105,7 @@
         ${village.classroom ? renderPlaceCard({ kind: "classroom", villageArt: village.id, action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
         ${village.workshop ? renderPlaceCard({ kind: "workshop", villageArt: village.id, action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
         ${village.quay ? renderPlaceCard({ kind: "quay", villageArt: village.id, action: "village-quay", icon: "⛵", detail: "🧶", title: ctx.quay.name, text: "Charge les pelotes sur les bateaux avec Bigorneau." }) : ""}
+        ${village.post ? renderPlaceCard({ kind: "post", villageArt: village.id, action: "village-post", icon: "📦", detail: "🐟", title: ctx.post.name, text: "Livre les croquettes avec Pistache : attrape le colis au bon résultat." }) : ""}
       </nav>`;
   }
 
@@ -175,6 +176,14 @@
       ${views.cargo.renderQuay(ctx, player)}`;
   }
 
+  function renderPost(ctx, player) {
+    const back = ctx.delivery ? { action: "delivery-close", label: "Retour aux tournées" } : { action: "village-home", label: "Retour au village" };
+    const ribbon = common.renderRibbon(ctx.post.name, { icon: "📦", back: back, id: "village-title" });
+    const speech = ctx.delivery ? "" : common.renderSpeech(ctx.post.portrait, ctx.post.keeper, ctx.post.greeting, "speech--merchant");
+    return `${ctx.delivery ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("post", ribbon, speech, sceneSlot(ctx, "post"))}
+      ${views.delivery.renderPlace(ctx, player)}`;
+  }
+
   function renderVillageMap(ctx, claimableCount) {
     const village = ctx.village;
     const location = ctx.state.villageLocation === "shop" ? "market" : ctx.state.villageLocation || "square";
@@ -189,6 +198,7 @@
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
       village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,
       village.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: "Le Quai", x: 12, y: 52 } : null,
+      village.post ? { id: "post", action: "village-post", icon: "📦", label: "Le Relais", x: 12, y: 52 } : null,
       { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting },
       destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: boatSpot[0], y: boatSpot[1] } : null
     ].filter(Boolean);
@@ -196,7 +206,7 @@
       ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${village.workshop || village.quay ? " M22 76 C12 68 8 60 12 52" : ""}"/>
+          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${village.workshop || village.quay || village.post ? " M22 76 C12 68 8 60 12 52" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
@@ -235,6 +245,7 @@
     if (location === "classroom" && ctx.village.classroom) return renderClassroom(ctx);
     if (location === "workshop" && ctx.village.workshop) return renderWorkshop(ctx, player);
     if (location === "quay" && ctx.village.quay) return renderQuay(ctx, player);
+    if (location === "post" && ctx.village.post) return renderPost(ctx, player);
     return renderSquare(ctx, player, claimableCount);
   }
 

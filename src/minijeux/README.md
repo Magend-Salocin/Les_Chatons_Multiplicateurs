@@ -6,6 +6,7 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | --- | --- | --- | --- | --- |
 | [mosaique/](mosaique/) | La Grande Dépixelisation | intégré | Atelier des Mosaïques (Village des Chatons) | par table, voir [règles](../../docs/systemes/mosaiques.md) |
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches) | par table, voir [règles](../../docs/systemes/chargement.md) |
+| [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
 | [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | Taverne des Pelotes (Village des Chatons) | quête « La pelote porte-bonheur » rendue |
@@ -16,8 +17,8 @@ Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
 
-- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameCards`).
-- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.cards`).
+- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`).
+- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`).
 - `styles.css` : styles propres. Les classes communes aux deux jeux (liste des niveaux, résultat, animations) sont dans [commun.css](commun.css).
 - La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js).
 

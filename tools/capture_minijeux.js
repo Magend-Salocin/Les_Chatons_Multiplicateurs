@@ -172,6 +172,22 @@ async function main() {
   })`);
   await shot("cargaison-2-cale", true);
 
+  console.log("Livraison");
+  await openGameAt({ villageId: "collines", villageLocation: "post" });
+  await shot("livraison-1-liste", true);
+  await click('[data-action="delivery-open"][data-level-id="ferme"]');
+  await wait(400);
+  await click('[data-action="delivery-toggle"]');
+  await evaluate(`new Promise(function (resolve) {
+    let moves = 0;
+    const timer = setInterval(function () {
+      const key = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowRight", "ArrowLeft"][moves % 5];
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: key, bubbles: true }));
+      if (++moves > 12) { clearInterval(timer); resolve(); }
+    }, 400);
+  })`);
+  await shot("livraison-2-route", true);
+
   console.log("Mini-jeux de la boutique et jeu de cartes");
   await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });
   await shot("boutique-boutons-minijeux", true);

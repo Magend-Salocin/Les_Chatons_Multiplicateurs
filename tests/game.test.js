@@ -10,9 +10,10 @@ const rules = require("../src/game.js");
 const mosaic = require("../src/minijeux/mosaique/rules.js");
 const cargo = require("../src/minijeux/cargaison/rules.js");
 const cards = require("../src/minijeux/cartes/rules.js");
+const delivery = require("../src/minijeux/livraison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
-  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/cartes/view.js", "views/village.js"];
+  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -1351,6 +1352,7 @@ test("the Épave village renders without a market and with its tavern keeper", f
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
       workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      post: data.post, delivery: null, deliveryRules: delivery,
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
@@ -1910,6 +1912,7 @@ test("the Collines village renders its tavern without a market, with the way bac
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
       workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      post: data.post, delivery: null, deliveryRules: delivery,
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
@@ -1924,6 +1927,14 @@ test("the Collines village renders its tavern without a market, with the way bac
   assert.match(square, /data-action="village-tavern"/);
   assert.match(render("square", "carte"), /data-action="travel" data-village-id="grand-thon"/);
   assert.match(render("tavern"), /Gustave le meunier/);
+  assert.match(square, /data-action="village-post"/, "the Collines have the courier relay");
+  assert.match(render("square", "carte"), /map-node--post/);
+  const relay = render("post");
+  assert.match(relay, /Pistache la coursière/);
+  assert.equal((relay.match(/data-action="delivery-open"/g) || []).length, 8);
+  assert.match(relay, /data-level-id="colline" disabled/, "the table of 8 is not won yet");
+  assert.deepEqual(player.completedDeliveries, {});
+  assert.ok(data.quests.some(function (quest) { return quest.trigger === "delivery-complete" && quest.villageId === "collines"; }));
   assert.match(render("tavern", "village", "talk"), /data-conversation-id="collines-welcome"/);
 });
 
@@ -2030,6 +2041,7 @@ test("the forest village renders without a market and with Sylve at the tavern",
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
       workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      post: data.post, delivery: null, deliveryRules: delivery,
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
@@ -2244,6 +2256,7 @@ test("the Grande Bibliothèque renders without a market and with its keeper", fu
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
       workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      post: data.post, delivery: null, deliveryRules: delivery,
       rules: rules, badges: data.badges, mobileView: "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },

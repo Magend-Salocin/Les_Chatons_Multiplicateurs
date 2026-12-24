@@ -304,7 +304,7 @@
     },
     {
       id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
-      shopIds: [], classroom: false,
+      shopIds: [], classroom: false, post: true,
       unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
       marketText: "", welcome: "Les ailes des moulins grincent au vent !",
       tavern: {
@@ -502,6 +502,15 @@
     greeting: "Ohé, moussaillon ! Les bateaux attendent leurs pelotes. Range-les par couleur dans la cale : quand assez de pelotes se touchent, je les emballe !"
   };
 
+  // La Livraison de croquettes, in the Collines: the rounds themselves are in src/minijeux/livraison/rules.js.
+  // Provisional keeper and portrait, until the Collines get their own courier.
+  const post = {
+    name: "Le Relais des Coursiers",
+    keeper: "Pistache la coursière",
+    portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png",
+    greeting: "Tout le monde a faim dans les Collines ! Lis la commande, trouve le colis avec le bon résultat et attrape-le au vol."
+  };
+
   // Story quests form one chain per village; story and side quests are revealed by a tavern conversation.
   // Daily quests: three are drawn each day from this list. villageId limits a quest to an unlocked village.
   const quests = [
@@ -604,6 +613,7 @@
         success: "Parfait ! Avec des calculs pareils, tu pourrais construire un pont. Les anciens bâtisseurs seraient fiers de toi !"
       } },
     { id: "collines-daily-vole", type: "daily", villageId: "collines", name: "Tournevis en vue", description: "Bats un Mulot Tournevis dans le Moulin des Engrenages.", icon: "🐁", trigger: "defeat-vole", target: 1, reward: 15 },
+    { id: "collines-daily-delivery", type: "daily", villageId: "collines", name: "Livraison du jour", description: "Termine une tournée au Relais des Coursiers des Collines.", icon: "📦", trigger: "delivery-complete", target: 1, reward: 15 },
     { id: "collines-daily-gear", type: "daily", villageId: "collines", name: "Roue du jour", description: "Trouve la roue dentée de la Remise des Ailes.", icon: "🛞", trigger: "find-mill-gear", target: 1, reward: 15 },
     // Arc 5 : la Forêt Interdite. Textes et récompenses provisoires, à relire.
     { id: "foret-path", type: "story", villageId: "foret", chapter: 1, name: "Le chemin des racines", description: "Réussis l'épreuve de la table de 8 au Cercle des Pierres Moussues, dans la forêt.", icon: "🌿", trigger: "pass-table-8", target: 1, reward: 35 },
@@ -1415,6 +1425,6 @@
     ] }
   ];
 
-  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

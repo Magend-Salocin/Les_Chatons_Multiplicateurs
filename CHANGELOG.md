@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.53.0 — 24 décembre 2026
+
+- Nouveau mini-jeu aux Collines des Moulins, la Livraison de croquettes, au Relais des Coursiers tenu par Pistache la coursière. Une multiplication s'affiche, trois colis arrivent sur une route à trois voies et un seul porte le bon résultat : on change de voie pour l'attraper, on ramasse les croquettes et on évite souris et flaques, avec un turbo qui protège un court instant.
+- 8 tournées, une par table de 2 à 9, chacune ouverte par l'épreuve de sa table. Un mauvais colis coûte 3 secondes et montre le bon résultat. Or : 10 + 3 par tournée, +5 sans faute, +1 par 5 croquettes, moitié en rejouant. Nouvelle quête du jour « Livraison du jour ».
+- Commandes au clavier (flèches, Espace), aux touches pattes ou en glissant le doigt sur la route. Règles dans docs/systemes/livraison.md ; nom et portrait de la coursière provisoires.
+
 ## 0.52.0 — 24 décembre 2026
 
 - Nouveau mini-jeu prototype, la Taverne des Moustaches : gérer la taverne de Moustache jour après jour. On prépare le menu, les ingrédients, l'équipe et la salle, puis on sert les clients en direct (prendre la commande, cuisiner, servir) avant le bilan du jour.
