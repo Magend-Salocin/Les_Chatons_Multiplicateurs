@@ -1,6 +1,6 @@
 # Alliés PNJ temporaires
 
-> **Statut : intégré au jeu en 0.30.0.** Table `allies` dans [src/data.js](../../src/data.js), règles dans [src/game.js](../../src/game.js) (`allyFor`, mêmes fonctions que les compétences de métier), boutons dans le combat, le défi de la salle et la salle. Valeurs et textes provisoires, à relire.
+> **Statut : intégré au jeu en 0.30.0.** Table `allies` dans [src/data.js](../../src/data.js), règles dans [src/game.js](../../src/game.js) (`allyFor`, mêmes fonctions que les compétences de métier), boutons dans le combat, le défi de la salle et la salle. Valeurs provisoires ; textes relus.
 
 ## Principe
 
@@ -53,7 +53,6 @@ Les effets réutilisent ceux des compétences de métier ([metiers.md](metiers.m
 
 ## Questions ouvertes
 
-- Les textes d'arrivée et de départ sont des brouillons à relire ou réécrire.
 - Les valeurs (25 PV, 30 dégâts) sont à calibrer avec le combat et les compétences de métier.
 - Faut-il un portrait pour chaque allié ? Aujourd'hui, seul son icône est affichée.
 - Les chapitres de l'Arbre sans allié (1, 5, 7), du Port (3) et de l'Épave (2, 3) restent en solo : à revoir selon le ressenti au test.
