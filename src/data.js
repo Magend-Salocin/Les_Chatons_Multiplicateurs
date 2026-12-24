@@ -51,7 +51,18 @@
     { id: 46, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Salle des Plans", x: 4, y: 0, doors: ["west", "south"], icon: "📐", kind: "quiz", description: "Des plans d'inventions sont punaisés aux cloisons. Réponds au défi pour en gagner des pièces." },
     { id: 47, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Cale Noyée", x: 4, y: 1, doors: ["north", "west", "south"], icon: "🕊️", kind: "fight", enemy: "seagull", description: "Une mouette a fait son nid parmi les cordages de la cale." },
     { id: 48, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Repaire d'Octave", x: 4, y: 2, doors: ["north", "west"], icon: "🐙", kind: "boss", enemy: "octopus", description: "Octave le Gardien a élu domicile dans les profondeurs du navire." },
-    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les documents du Grand Thon sont enfin là : le savoir des anciens est sauvé !" }
+    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les documents du Grand Thon sont enfin là : le savoir des anciens est sauvé !" },
+    // Arc 4 : Moulin des Engrenages. Textes provisoires, à relire.
+    { id: 60, dungeon: "collines-moulin", name: "Porte du Grand Moulin", x: 0, y: 0, doors: ["east"], icon: "🌬️", kind: "start", description: "La grande porte du moulin grince. Tout là-haut, les ailes ne bougent plus." },
+    { id: 61, dungeon: "collines-moulin", name: "Salle des Sacs de Farine", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🌾", kind: "quiz", description: "Des sacs de farine oubliés montent jusqu'au plafond. Réponds au défi de multiplication pour gagner des pièces." },
+    { id: 62, dungeon: "collines-moulin", name: "Remise des Ailes", x: 1, y: 1, doors: ["north", "east"], icon: "🛞", kind: "treasure", treasure: { trigger: "find-mill-gear", name: "une grande roue dentée" }, description: "Des morceaux d'ailes en bois et de vieilles toiles dorment dans la remise." },
+    { id: 63, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Galerie des Roues Dentées", x: 2, y: 0, doors: ["west", "east"], icon: "⚙️", kind: "passage", description: "Des roues dentées de toutes les tailles : quand on en pousse une, les autres tournent aussi." },
+    { id: 64, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Atelier des Mulots", x: 2, y: 1, doors: ["west", "east", "south"], icon: "🔧", kind: "fight", enemy: "vole", description: "Les Mulots Tournevis ont transformé le vieil atelier en fabrique d'inventions pour le Roi des Souris." },
+    { id: 65, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Cachette de Rouille-Poil", x: 2, y: 2, doors: ["north"], icon: "🧰", kind: "clearing", visit: { trigger: "find-lost-cog", name: "le rouage doré de Mécano Miaou" }, description: "Des boulons, des ressorts et des rouages sont rangés en petits tas bien alignés." },
+    { id: 66, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Bureau des Plans", x: 3, y: 0, doors: ["west", "south"], icon: "📐", kind: "quest", description: "Des plans de machines couvrent la grande table. Prouve ta maîtrise d'une table pour gagner un badge." },
+    { id: 67, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Salle des Courroies", x: 3, y: 1, doors: ["north", "west", "east"], icon: "🐭", kind: "fight", enemy: "mouse", description: "Une souris du Roi grignote les courroies de cuir qui relient les roues." },
+    { id: 68, dungeon: "collines-moulin", afterQuest: "collines-plans", name: "Salle des Grandes Meules", x: 4, y: 1, doors: ["west", "north"], icon: "😾", kind: "boss", enemy: "grumbler", description: "Le Grand Grincheux veille sur les grandes meules et ne laisse entrer personne." },
+    { id: 69, dungeon: "collines-moulin", afterQuest: "collines-plans", name: "Salle Secrète du Moulin", x: 4, y: 0, doors: ["south"], icon: "🗝️", kind: "victory", description: "Au cœur du moulin, la Pelote Bleue fait de nouveau tourner toutes les roues !" }
   ].map(function (room) {
     room.dungeon = room.dungeon || "arbre";
     return room;
@@ -73,6 +84,11 @@
       id: "grand-thon", name: "L'Épave du Grand Thon", icon: "🚢", kicker: "Donjon dans l'Épave du Grand Thon", entranceRoomId: 40,
       intro: "La coque du Grand Thon s'ouvre sur les profondeurs : retrouve les caisses et les plans.",
       winnerTitle: "Les plans du Grand Thon sont sauvés !", winnerText: "a retrouvé les documents du navire. Octave le Gardien a accepté de laisser passer."
+    },
+    "collines-moulin": {
+      id: "collines-moulin", name: "Le Moulin des Engrenages", icon: "⚙️", kicker: "Donjon dans le Moulin des Engrenages", entranceRoomId: 60,
+      intro: "Les ailes du Grand Moulin sont immobiles : remets ses roues en marche.",
+      winnerTitle: "Le Grand Moulin tourne de nouveau !", winnerText: "a réveillé le Grand Moulin avec la Pelote Bleue. Le Grand Grincheux a montré sa salle secrète."
     }
   };
 
@@ -128,6 +144,18 @@
       abilityName: "Regard par le hublot", description: "Révèle sur le Plan le contenu des salles voisines.",
       joinText: "Père Hublot lève son vieux hublot : « Je connais cette coque par cœur. Je t'indiquerai ce qui se cache dans les salles ! »",
       leaveText: "Père Hublot sourit : « Les caisses sont retrouvées ! Je retourne à ma cabane. »"
+    },
+    "collines-mulots": {
+      id: "rouille-poil", name: "Rouille-Poil", icon: "🔩", role: "Exploration", context: "exploration", effect: "reveal", distance: 1,
+      abilityName: "Flair de bricoleuse", description: "Révèle sur le Plan le contenu des salles voisines.",
+      joinText: "Rouille-Poil remue les moustaches : « Je connais toutes les cachettes des Mulots. Suis-moi, je te montre ! »",
+      leaveText: "Rouille-Poil ramasse un boulon : « Les Mulots sont partis ! Je retourne trier mes pièces. »"
+    },
+    "collines-plans": {
+      id: "mecano-miaou", name: "Mécano Miaou", icon: "🔧", role: "Calcul", context: "calcul", effect: "hint",
+      abilityName: "Plan de l'inventeur", description: "Donne le nombre de dizaines du résultat pour le calcul en cours.",
+      joinText: "Mécano Miaou ajuste ses lunettes : « Je viens avec toi ! Si un calcul coince, je te donnerai un petit coup de patte. »",
+      leaveText: "Mécano Miaou range son tournevis : « Les plans sont compris ! Je retourne à mes rouages. »"
     }
   };
 
@@ -192,6 +220,18 @@
         name: "La Cabane du Hublot", keeper: "Père Hublot", icon: "🚢",
         greeting: "Un vieux mousse y garde les histoires du navire et regarde la mer par son hublot.",
         portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-droite-explorateur.png"
+      }
+    },
+    {
+      id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", dungeonId: "collines-moulin",
+      shopIds: [], classroom: false,
+      unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
+      marketText: "", welcome: "Les ailes des moulins grincent au vent !",
+      tavern: {
+        name: "La Taverne du Moulin", keeper: "Gustave le meunier", icon: "🌾",
+        greeting: "Le meunier y sert du pain chaud et raconte l'histoire des moulins.",
+        // Provisoire : portrait du cuisinier en attendant celui de Gustave.
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png"
       }
     }
   ];
@@ -421,7 +461,35 @@
     { id: "daily-mosaic", type: "daily", name: "Mosaïque du jour", description: "Termine une mosaïque à l'Atelier des Mosaïques.", icon: "🐭", trigger: "mosaic-complete", target: 1, reward: 15 },
     { id: "daily-crab", type: "daily", villageId: "port", name: "Pinces en vue", description: "Bats un crabe pinceur dans la crique.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 15 },
     { id: "daily-cargo", type: "daily", villageId: "port", name: "Cargaison du jour", description: "Remplis la cale d'un bateau au Quai de chargement du port.", icon: "⛵", trigger: "cargo-complete", target: 1, reward: 15 },
-    { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 }
+    { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 },
+    // Arc 4 : textes et récompenses provisoires, à relire.
+    { id: "collines-wings", type: "story", villageId: "collines", chapter: 1, name: "Les ailes du moulin", description: "Rapporte à Gustave la grande roue dentée de la Remise des Ailes, dans le moulin.", icon: "🛞", trigger: "find-mill-gear", target: 1, reward: 35 },
+    { id: "collines-mulots", type: "story", villageId: "collines", chapter: 2, name: "Les souris bricoleuses", description: "Chasse le Mulot Tournevis de l'Atelier des Mulots.", icon: "🐁", trigger: "defeat-vole", target: 1, reward: 40 },
+    { id: "collines-plans", type: "story", villageId: "collines", chapter: 3, name: "Les pièces disparues", description: "Réussis l'épreuve de la table de 8 au Bureau des Plans pour comprendre les plans des Mulots.", icon: "📐", trigger: "pass-table-8", target: 1, reward: 45 },
+    { id: "collines-boss", type: "story", villageId: "collines", chapter: 4, name: "Le Moulin des Engrenages", description: "Montre au Grand Grincheux que tu veux réparer son moulin, pas l'abîmer.", icon: "😾", trigger: "defeat-grumbler", target: 1, reward: 90, badge: "collines-inventor" },
+    { id: "collines-flour", type: "side", villageId: "collines", name: "Les sacs de farine", description: "Aide Gustave à compter la farine de ses sacs.", icon: "🌾", trigger: "errand-collines-flour", target: 1, reward: 30,
+      errand: {
+        speaker: "Gustave le meunier",
+        questions: [
+          { text: "Je remplis 4 sacs de 7 kilos de farine. Combien de kilos en tout ?", left: 7, right: 4 },
+          { text: "Et pour 6 sacs de 7 kilos ?", left: 7, right: 6 },
+          { text: "Le grand chariot emporte 9 sacs de 7 kilos. Combien de kilos ?", left: 7, right: 9 }
+        ],
+        success: "Merci ! Mes sacs sont prêts. Il y aura du bon pain dans toutes les Collines !"
+      } },
+    { id: "collines-cog", type: "side", villageId: "collines", name: "Le rouage perdu", description: "Récupère le rouage doré de Mécano Miaou dans la Cachette de Rouille-Poil.", icon: "⚙️", trigger: "find-lost-cog", target: 1, reward: 35 },
+    { id: "collines-rabot", type: "side", name: "Le plan mystérieux", description: "Aide Papi Rabot à refaire les calculs de son vieux plan.", icon: "📏", trigger: "errand-collines-rabot", target: 1, reward: 35,
+      errand: {
+        speaker: "Papi Rabot",
+        questions: [
+          { text: "Chaque marche de l'escalier demande 7 clous. Pour 3 marches, combien de clous ?", left: 7, right: 3 },
+          { text: "Ma barrière a 8 planches de 5 pattes de long. Quelle longueur en tout ?", left: 8, right: 5 },
+          { text: "Le toit du vieux moulin a 8 rangées de 7 tuiles. Combien de tuiles ?", left: 8, right: 7 }
+        ],
+        success: "Parfait ! Avec des calculs pareils, tu pourrais construire un pont. Les anciens bâtisseurs seraient fiers de toi !"
+      } },
+    { id: "collines-daily-vole", type: "daily", villageId: "collines", name: "Tournevis en vue", description: "Bats un Mulot Tournevis dans le Moulin des Engrenages.", icon: "🐁", trigger: "defeat-vole", target: 1, reward: 15 },
+    { id: "collines-daily-gear", type: "daily", villageId: "collines", name: "Roue du jour", description: "Trouve la roue dentée de la Remise des Ailes.", icon: "🛞", trigger: "find-mill-gear", target: 1, reward: 15 }
   ];
 
   // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges | table: n }.
@@ -664,6 +732,71 @@
         { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents ! Il y a un plan d'invention, et surtout une piste : les machines d'Ariane menaient vers les Collines des Moulins." },
         { speaker: "Père Hublot", text: "Les inventeurs y ont leurs ateliers, paraît-il. Un jour, il faudra aller voir, {moussaillon|moussaillonne}." }
       ]
+    },
+    // Arc 4 : dialogues provisoires écrits d'après docs/lore/b_scenario.md, à relire.
+    {
+      id: "collines-welcome", villageId: "collines", title: "Le moulin silencieux", icon: "🌾", unlock: "start", questId: "collines-wings",
+      lines: [
+        { speaker: "Gustave le meunier", text: "Bonjour, {jeune voyageur|jeune voyageuse} ! Moi, c'est Gustave, le meunier des Collines. Tu arrives avec un vieux plan du Grand Thon ? Regarde : c'est le dessin de notre Grand Moulin !" },
+        { speaker: "Gustave le meunier", text: "Autrefois, le Grand Moulin faisait tourner tous les ateliers des Collines. Depuis la disparition des Pelotes, il ne tourne plus. Ça fait des années !" },
+        { speaker: "Gustave le meunier", text: "Pour réparer ses ailes, il faut une grande roue dentée. Le vent l'a emportée dans la Remise des Ailes, au pied du moulin. Tu peux me la rapporter ?" },
+        { speaker: "Gustave le meunier", text: "Tu verras : une roue en fait tourner une autre, qui en fait tourner une autre… Un seul coup de vent, et tout l'atelier se met en marche !" }
+      ]
+    },
+    {
+      id: "collines-mulots", villageId: "collines", title: "Les souris bricoleuses", icon: "🐁", unlock: { quest: "collines-wings" }, questId: "collines-mulots",
+      lines: [
+        { speaker: "Gustave le meunier", text: "La grande roue est en place ! Mais il manque encore des ressorts, des boulons et des petites roues. Tout a disparu des ateliers." },
+        { speaker: "Rouille-Poil", text: "Psst ! N'aie pas peur, je suis Rouille-Poil. Oui, je suis une souris, mais je ne travaille pas pour le Roi ! Je ramasse les vieilles pièces pour les réparer." },
+        { speaker: "Rouille-Poil", text: "Les Mulots Tournevis, eux, prennent tout pour fabriquer des inventions au Roi des Souris. Ils se cachent dans l'Atelier des Mulots. Je te montre le chemin ?" }
+      ]
+    },
+    {
+      id: "collines-plans", villageId: "collines", title: "Les pièces disparues", icon: "📐", unlock: { quest: "collines-mulots" }, questId: "collines-plans",
+      lines: [
+        { speaker: "Mécano Miaou", text: "Bonjour ! Mécano Miaou, inventeur. Tout est une question de rouages… et parfois d'un petit coup de patte !" },
+        { speaker: "Mécano Miaou", text: "Regarde les plans que les Mulots ont laissés. Huit roues ici, huit ressorts là… Ces petites souris sont drôlement douées !" },
+        { speaker: "Mécano Miaou", text: "Pour comprendre leurs plans, il faut la table de 8. Réussis l'épreuve au Bureau des Plans, dans le moulin, et nous saurons où remettre chaque pièce." }
+      ]
+    },
+    {
+      id: "collines-boss", villageId: "collines", title: "Le Grand Grincheux", icon: "😾", unlock: { quest: "collines-plans" }, questId: "collines-boss",
+      lines: [
+        { speaker: "Gustave le meunier", text: "Toutes les pièces sont prêtes ! Il ne reste qu'un souci : le Grand Grincheux." },
+        { speaker: "Gustave le meunier", text: "C'est le vieux moulinier. Il garde la salle des grandes meules et ne laisse entrer personne. Il a peur que les chatons cassent son moulin." },
+        { speaker: "Mécano Miaou", text: "Il n'est pas méchant, juste très grognon. Montre-lui que tu veux réparer, pas abîmer !" }
+      ]
+    },
+    {
+      id: "collines-secret", villageId: "collines", title: "La salle secrète", icon: "🗝️", unlock: { quest: "collines-boss" },
+      lines: [
+        { speaker: "Gustave le meunier", text: "Écoute ! Les ailes tournent et les meules chantent. Le Grand Moulin est réveillé !" },
+        { speaker: "Mécano Miaou", text: "Le Grand Grincheux t'a montré sa salle secrète ? Une Pelote Bleue y faisait tourner toutes les roues à la fois. C'est elle qui anime les machines !" },
+        { speaker: "Gustave le meunier", text: "Il t'a aussi confié le plan du Grand Moulin et une page du Livre des Multiplications. Madame Page sera ravie !" },
+        { speaker: "Mécano Miaou", text: "Sur le plan, il y a des notes sur des ponts de racines et des escaliers autour des arbres. Les bâtisseurs de la Forêt Interdite venaient apprendre ici !" }
+      ]
+    },
+    {
+      id: "collines-flour", villageId: "collines", title: "Les sacs de farine", icon: "🌾", unlock: { quest: "collines-wings" }, questId: "collines-flour",
+      lines: [
+        { speaker: "Gustave le meunier", text: "Le moulin va bientôt tourner, et les boulangers attendent leur farine. Je remplis des sacs de 7 kilos… et je m'emmêle les moustaches dans mes comptes !" },
+        { speaker: "Gustave le meunier", text: "Tu m'aides à compter ? Avec la table de 7, ce sera vite fait." }
+      ]
+    },
+    {
+      id: "collines-cog", villageId: "collines", title: "Le rouage perdu", icon: "⚙️", unlock: { quest: "collines-mulots" }, questId: "collines-cog",
+      lines: [
+        { speaker: "Mécano Miaou", text: "Mon plus beau rouage a disparu ! Un petit rouage doré, avec exactement 7 dents. Quand une roue tourne, les autres bougent aussi : sans lui, ma machine ne marche plus." },
+        { speaker: "Rouille-Poil", text: "Euh… Je crois que je l'ai rangé dans ma cachette, au fond du moulin. Je ramasse tout ce qui traîne, tu sais ! Va le chercher, je te le donne." }
+      ]
+    },
+    {
+      id: "collines-old-plan", title: "Le vieux plan", icon: "📏", unlock: { dungeon: "grand-thon" }, questId: "collines-rabot",
+      lines: [
+        { speaker: "Papi Rabot", text: "Bonjour, {petit|petite} ! Je suis Papi Rabot, le charpentier du village. Une bonne maison, ça commence par de bonnes mesures !" },
+        { speaker: "Papi Rabot", text: "Tu as trouvé des plans dans le Grand Thon ? Regarde ce vieux plan à moi : il vient des Collines des Moulins, là où les inventeurs construisaient leurs machines." },
+        { speaker: "Papi Rabot", text: "Les anciens bâtisseurs mesuraient tout avant de couper une seule planche. Tu m'aides à refaire leurs calculs ?" }
+      ]
     }
   ];
 
@@ -691,6 +824,16 @@
       // Provisoire : répliques à relire avec l'équipe.
       lines: ["Ces caisses sont à moi ! Je veille sur elles depuis que le navire a coulé.", "Je ne veux pas détruire ce navire. Je veux seulement qu'il reste en paix."],
       defeatLine: "D'accord… Tu peux regarder les documents. Mais ne touche pas aux machines !"
+    },
+    // Arc 4 : valeurs et répliques provisoires.
+    vole: { name: "Mulot Tournevis", hp: 55, attackDice: 2, attackBonus: 4, reward: 20, rewardItem: "potion", icon: "🐁", boss: false },
+    grumbler: { name: "Grand Grincheux", hp: 190, attackDice: 4, attackBonus: 7, reward: 110, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", boss: true,
+      lines: [
+        "Halte ! Personne n'entre dans mon moulin ! Les chatons cassent tout ce qu'ils touchent.",
+        "Ces meules, je les graisse depuis cinquante ans. Pas question qu'on les abîme !",
+        "Tu calcules juste ? Hum… D'habitude, les casse-tout ne savent pas compter."
+      ],
+      defeatLine: "Bon, bon… Tu veux réparer, pas casser. Viens, je vais te montrer ma salle secrète."
     }
   };
 
@@ -704,7 +847,8 @@
     champion: { name: "{Petit champion|Petite championne}" },
     mechanic: { name: "{Petit mécanicien|Petite mécanicienne}" },
     savior: { name: "{Sauveur|Sauveuse} du village" },
-    guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" }
+    guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" },
+    "collines-inventor": { name: "{Petit inventeur|Petite inventrice}" }
   };
 
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
@@ -730,7 +874,11 @@
       { when: { quest: "port-pearl" }, title: "Le phare éteint", text: "Au Port des Moustaches, la Pelote du phare a disparu. J'ai rapporté une perle nacrée à Bernique pour sa soupe des marins." },
       { when: { quest: "port-crab" }, title: "La cabine du mousse", text: "Le Crabe pinceur a quitté la vieille cabine de Matelot Bigorneau. Les anciens marins calculaient leurs provisions pour chaque voyage." },
       { when: { quest: "port-seagull" }, title: "La voleuse de cuillères", text: "Dans le nid de la Mouette rieuse : des cuillères, des boutons, des bijoux… Bernique a retrouvé ses cuillères." },
-      { when: { quest: "port-captain" }, title: "Le phare rallumé", text: "Pince-d'Or faisait briller son trésor avec la Pelote du phare. Vaincu, il a compris qu'elle était plus utile là-haut. Le phare brille de nouveau !" }
+      { when: { quest: "port-captain" }, title: "Le phare rallumé", text: "Pince-d'Or faisait briller son trésor avec la Pelote du phare. Vaincu, il a compris qu'elle était plus utile là-haut. Le phare brille de nouveau !" },
+      { when: { quest: "collines-wings" }, title: "Le moulin silencieux", text: "Aux Collines des Moulins, j'ai rapporté à Gustave une grande roue dentée. Une roue en fait tourner une autre : c'est le secret des vieilles machines." },
+      { when: { quest: "collines-mulots" }, title: "Les souris bricoleuses", text: "Les Mulots Tournevis prenaient les pièces des ateliers pour le Roi des Souris. Rouille-Poil, une souris bricoleuse, m'a montré leurs cachettes." },
+      { when: { quest: "collines-plans" }, title: "Les pièces disparues", text: "Avec la table de 8, Mécano Miaou et moi avons compris les plans des Mulots. Leurs inventions sont drôlement bien pensées !" },
+      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Le vieux moulinier avait peur qu'on abîme son moulin. Quand il a compris que je voulais le réparer, il m'a montré sa salle secrète." }
     ] },
     { id: "tables", title: "Les tables", icon: "🧮", entries: [
       { when: { table: 2 }, title: "Table de 2 : le premier cahier des anciens", text: "Un petit cahier où les anciens notaient leurs premiers calculs.", tip: "Multiplier par 2, c'est doubler : 2 × 7, c'est 7 + 7." },
@@ -753,7 +901,10 @@
       { when: { quest: "port-captain" }, title: "Le Grand Thon", text: "Un navire disparu près des récifs, chargé de pièces mécaniques et de plans d'inventions." },
       { when: { dungeon: "grand-thon" }, title: "L'Épave du Grand Thon", text: "Un ancien navire marchand échoué près des récifs, avec ses caisses, ses engrenages et ses documents oubliés." },
       { when: { quest: "epave-mechanism" }, title: "Le plan de la machine", text: "Un ancien plan signé par un inventeur du royaume : le premier plan complet d'une machine ancienne." },
-      { when: { quest: "epave-octave" }, title: "Une piste vers les Collines", text: "Les documents d'Octave parlent des machines d'Ariane et mènent vers les Collines des Moulins." }
+      { when: { quest: "epave-octave" }, title: "Une piste vers les Collines", text: "Les documents d'Octave parlent des machines d'Ariane et mènent vers les Collines des Moulins." },
+      { when: { dungeon: "grand-thon" }, title: "Les Collines des Moulins", text: "Le berceau des inventeurs. Les moulins y faisaient tourner les ateliers, mais ils sont arrêtés depuis la disparition des Pelotes." },
+      { when: { dungeon: "collines-moulin" }, title: "Le Moulin des Engrenages", text: "Un grand moulin plein de roues dentées, de courroies et de meules, avec une salle secrète en son cœur." },
+      { when: { quest: "collines-boss" }, title: "Le plan du Grand Moulin", text: "Le plan complet du moulin, avec des notes sur les ponts de racines et les escaliers de la Forêt Interdite." }
     ] },
     { id: "characters", title: "Les personnages", icon: "🐱", entries: [
       { when: { met: "Tavernier Moustache" }, title: "Tavernier Moustache", text: "Il tient la taverne du village et connaît toutes les histoires de l'Arbre à Chat." },
@@ -771,11 +922,17 @@
       { when: { met: "Père Hublot" }, title: "Père Hublot", text: "Le vieux mousse du Grand Thon. Il garde un hublot du navire et connaît toutes ses histoires." },
       { when: { quest: "epave-octave" }, title: "Octave le Gardien", text: "Une grande pieuvre qui protège l'épave. Elle n'est pas mauvaise : elle veut seulement que le navire reste en paix." },
       { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "Il a volé les Pelotes pour qu'on le remarque enfin. Vaincu, il garde sa couronne et s'est enfui." },
-      { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." }
+      { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." },
+      { when: { met: "Papi Rabot" }, title: "Papi Rabot", text: "Le charpentier du village, un vieux chat très calme. Une bonne maison, ça commence par de bonnes mesures !" },
+      { when: { met: "Gustave le meunier" }, title: "Gustave le meunier", text: "Le meunier des Collines. Il rêvait de revoir tourner le Grand Moulin." },
+      { when: { met: "Rouille-Poil" }, title: "Rouille-Poil", text: "Une souris bricoleuse qui ne travaille pas pour le Roi. Elle ramasse les vieilles pièces pour les réparer." },
+      { when: { met: "Mécano Miaou" }, title: "Mécano Miaou", text: "Un inventeur qui collectionne les rouages et les ressorts. Pour lui, tout est une question de rouages !" },
+      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Un vieux moulinier très grognon. Il avait peur qu'on casse son moulin, mais il aime surtout les machines bien réparées." }
     ] },
     { id: "pelotes", title: "Les Pelotes", icon: "🧶", entries: [
       { when: { quest: "mouse-king" }, title: "Les Pelotes du village", text: "Une partie des Pelotes Étoilées est rentrée au village. La légende dit que la Grande Tricoteuse les a découvertes et que leur énergie aidait les inventions des anciens." },
-      { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." }
+      { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." },
+      { when: { quest: "collines-boss" }, title: "La Pelote Bleue", text: "Elle anime les mécanismes. Dans le Grand Moulin, elle faisait tourner toutes les roues à la fois." }
     ] }
   ];
 

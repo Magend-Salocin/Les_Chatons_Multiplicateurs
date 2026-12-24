@@ -41,6 +41,8 @@ Un allié accompagne un chapitre de l'histoire : il arrive quand ce chapitre est
 | Port | 2 · Le crabe de la cabine | Mina la poissonnière | Combat | Rend 25 PV |
 | Port | 4 · Le phare rallumé | Capitaine Barbe-Grise | Combat | Coup de sabre : 30 dégâts sans calcul |
 | Épave du Grand Thon | 1 · Les caisses du Grand Thon | Père Hublot | Exploration | Révèle le contenu des salles voisines |
+| Collines des Moulins | 2 · Les souris bricoleuses | Rouille-Poil | Exploration | Révèle le contenu des salles voisines |
+| Collines des Moulins | 3 · Les pièces disparues | Mécano Miaou | Calcul | Indice : nombre de dizaines du résultat |
 
 Les effets réutilisent ceux des compétences de métier ([metiers.md](metiers.md)). Les valeurs (25 PV, 30 dégâts) sont provisoires.
 
