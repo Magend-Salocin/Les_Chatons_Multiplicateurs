@@ -8,6 +8,7 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches) | par table, voir [règles](../../docs/systemes/chargement.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
+| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | Taverne des Pelotes (Village des Chatons) | quête « La pelote porte-bonheur » rendue |
 
 Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
 
@@ -29,7 +30,7 @@ Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launc
 Pour en ajouter un :
 
 1. Créer `src/minijeux/<id>/index.html` (+ `styles.css`, `game.js`). La page doit fonctionner seule.
-2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage, boutiques qui le proposent, texte du bouton.
+2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage, boutiques (`shopIds`) ou tavernes de village (`villageIds`) qui le proposent, texte du bouton.
 3. Les fichiers sont publiés par [tools/build_site.py](../../tools/build_site.py) (`src/minijeux/*/index.html`, `**/*.css`, `**/*.js`). Des images éventuelles demandent un motif de plus dans ce script.
 
 Avec `versusMerchant`, le nom du commerçant passe après le `#` de l'adresse (`<id>/index.html#Brindille%20la%20forgeronne`) : le service worker sert `index.html` pour toute navigation qui ne finit pas par `.html`, un `?` casserait la page.

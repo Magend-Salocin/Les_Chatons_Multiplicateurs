@@ -496,6 +496,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
       quay: data.quay,
       cargo: liveCargo,
       cargoRules: cargo,
+      miniGames: require("../src/minijeux/launcher.js"),
       rules: rules,
       badges: data.badges,
       mobileView: mobileView || "village",
@@ -540,6 +541,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
 
   const tavernPage = renderVillage([], "village", "tavern");
   assert.match(tavernPage, /Le tableau des quêtes/);
+  assert.doesNotMatch(tavernPage, /data-game-id="taverne"/, "the tavern game waits for the first quest");
+  player.completedQuests.push("find-yarn");
+  assert.match(renderVillage([], "village", "tavern"), /data-action="minigame-open" data-game-id="taverne" data-village-id="chatons">.*Aider Tavernier Moustache en cuisine/);
+  player.completedQuests.pop();
   assert.doesNotMatch(tavernPage, /data-quest-id="find-yarn"/, "story quests wait for their conversation");
   assert.match(tavernPage, /Écoute les conversations/);
   assert.match(tavernPage, /data-action="quest-detail" data-quest-id="daily-mouse"/);
@@ -1648,6 +1653,21 @@ test("the ally button and banner appear where the ally helps", function () {
   assert.match(room, /Brindille la forgeronne t'accompagne pour ce chapitre/);
 });
 
+test("the tavern game opens from the Village tavern after the first quest", function () {
+  const miniGames = require("../src/minijeux/launcher.js");
+  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
+  const player = rules.createPlayer(data.characters[0]);
+  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player), []);
+  player.completedQuests.push("find-yarn");
+  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["taverne"]);
+  assert.deepEqual(miniGames.gamesForTavern(village("port"), player), []);
+  data.shops.forEach(function (shop) {
+    assert.ok(miniGames.gamesForShop(shop, player).every(function (game) { return game.id !== "taverne"; }), shop.id);
+  });
+  const place = miniGames.tavernPlace(village("chatons"));
+  assert.equal(miniGames.buttonLabel(miniGames.GAMES.find(function (game) { return game.id === "taverne"; }), place), "Aider Tavernier Moustache en cuisine");
+});
+
 test("the card game and the forge open after the Mouse King, from the shops", function () {
   const miniGames = require("../src/minijeux/launcher.js");
   const projectRoot = path.join(__dirname, "..");
@@ -1665,7 +1685,11 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   miniGames.GAMES.forEach(function (game) {
     const page = fs.readFileSync(path.join(projectRoot, game.page), "utf8");
     assert.match(page, /href="styles\.css"/);
-    assert.match(page, /src="game\.js"/);
+    const scripts = Array.from(page.matchAll(/<script src="([^"]+)"/g), function (match) { return match[1]; });
+    assert.ok(scripts.length, game.id + " loads its scripts");
+    scripts.forEach(function (script) {
+      assert.ok(fs.existsSync(path.join(projectRoot, path.dirname(game.page), script)), game.id + " loads " + script);
+    });
   });
   const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
   ["src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {

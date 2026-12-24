@@ -139,7 +139,12 @@
       const active = (ctx.tavernTab === "talk") === (id === "talk");
       return `<button class="segmented-tab ${active ? "active" : ""}" type="button" data-action="tavern-tab" data-tab="${id}" aria-pressed="${active}">${label}</button>`;
     };
+    const games = ctx.miniGames ? ctx.miniGames.gamesForTavern(ctx.village, player) : [];
+    const gameButtons = games.length ? `<div class="shop-minigames"><h3>Mini-jeux</h3>${games.map(function (game) {
+      return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-village-id="${ctx.village.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, ctx.miniGames.tavernPlace(ctx.village)))}</button>`;
+    }).join("")}</div>` : "";
     return `${renderScene("tavern", ribbon, speech, sceneSlot(ctx, "tavern"))}
+      ${gameButtons}
       <div class="segmented" role="group" aria-label="Activités de la taverne">
         ${tab("quests", "📜 Quêtes")}
         ${tab("talk", "👂 Écouter" + (unheard ? ` <i class="count-badge" aria-label="${unheard} nouvelle${unheard > 1 ? "s" : ""}">${unheard}</i>` : ""))}

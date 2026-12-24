@@ -1787,7 +1787,8 @@
       } else if (action === "cards-end") {
         cardsAction("end");
       } else if (action === "minigame-open") {
-        miniGames.open(actionButton.dataset.gameId, shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }));
+        const tavernVillage = actionButton.dataset.villageId && villageById(actionButton.dataset.villageId);
+        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }));
       } else if (action === "cargo-open") {
         openCargo(actionButton.dataset.levelId);
       } else if (action === "cargo-close") {

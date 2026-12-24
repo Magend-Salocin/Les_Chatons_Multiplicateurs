@@ -4,11 +4,16 @@
   "use strict";
 
   // unlockQuest: quête à avoir rendue à la taverne. shopIds: boutiques qui le proposent ("all" : toutes).
+  // villageIds: villages dont la taverne le propose ; {merchant} est alors le tavernier.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
   const GAMES = [
     {
       id: "forge", name: "La Forge de Brindille", icon: "🔥", page: "src/minijeux/forge/index.html",
       unlockQuest: "mouse-king", shopIds: ["clawsmith"], label: "Forger avec {merchant}"
+    },
+    {
+      id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html",
+      unlockQuest: "find-yarn", shopIds: [], villageIds: ["chatons"], label: "Aider {merchant} en cuisine"
     }
   ];
 
@@ -20,6 +25,17 @@
     return GAMES.filter(function (game) {
       return (game.shopIds === "all" || game.shopIds.indexOf(shop.id) !== -1) && isUnlocked(game, player);
     });
+  }
+
+  function gamesForTavern(village, player) {
+    return GAMES.filter(function (game) {
+      return (game.villageIds || []).indexOf(village.id) !== -1 && isUnlocked(game, player);
+    });
+  }
+
+  // Lieu d'une taverne au format attendu par open() et buttonLabel() : un nom et son tenancier.
+  function tavernPlace(village) {
+    return { name: village.tavern.name, merchant: village.tavern.keeper };
   }
 
   function buttonLabel(game, shop) {
@@ -71,7 +87,7 @@
     back.focus();
   }
 
-  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, buttonLabel: buttonLabel, pageUrl: pageUrl, open: open, close: close };
+  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, gamesForTavern: gamesForTavern, tavernPlace: tavernPlace, buttonLabel: buttonLabel, pageUrl: pageUrl, open: open, close: close };
   root.GameMiniGames = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

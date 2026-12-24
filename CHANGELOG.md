@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.52.0 — 24 décembre 2026
+
+- Nouveau mini-jeu prototype, la Taverne des Moustaches : gérer la taverne de Moustache jour après jour. On prépare le menu, les ingrédients, l'équipe et la salle, puis on sert les clients en direct (prendre la commande, cuisiner, servir) avant le bilan du jour.
+- À la caisse, une commande de 2 ou 3 portions demande de calculer le prix (par exemple 3 × 7), avec une pièce de bonus par portion si le calcul est juste.
+- 10 recettes, 10 clients du village, 4 employés à former, 4 niveaux de taverne, du matériel, 6 événements (concours de soupes, visite royale…) et 14 objectifs. Partie sauvegardée à part, sans récompense en or pour l'instant.
+- Le bouton « Aider Tavernier Moustache en cuisine » apparaît à la Taverne des Pelotes quand la quête « La pelote porte-bonheur » est rendue. Règles dans docs/systemes/taverne.md ; textes et équilibrage provisoires, à relire.
+
 ## 0.51.0 — 24 décembre 2026
 
 - Plus de multiplication posée deux fois : les 5 questions d'une épreuve de table ont des facteurs différents, et pendant un passage du donjon, combats et salles de défi évitent les calculs déjà posés (3 × 7 et 7 × 3 comptent comme le même).
