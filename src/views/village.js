@@ -26,6 +26,12 @@
     "port-tavern": "port-tavern.webp"
   };
 
+  // Place card icons by kind; a kind without an image keeps its emoji.
+  const PLACE_IMAGES = {
+    market: "place-market.webp",
+    tavern: "place-tavern.webp"
+  };
+
   // The first village keeps the historical "village-" prefix; the others use their id.
   function sceneSlot(ctx, place) {
     return (ctx.village.id === "chatons" ? "village" : ctx.village.id) + "-" + place;
@@ -43,9 +49,12 @@
 
   function renderPlaceCard(options) {
     const target = options.villageId ? ` data-village-id="${options.villageId}"` : "";
+    // A locked destination keeps its padlock emoji so it reads as closed.
+    const image = !options.disabled && PLACE_IMAGES[options.kind];
+    const art = image ? `<img src="${SCENE_IMAGE_DIR + image}" alt="">` : `<span>${options.icon}</span><i>${options.detail}</i>`;
     return `<button class="place-card place-card--${options.kind}" type="button" data-action="${options.action}"${target}${options.disabled ? " disabled" : ""}${options.ariaLabel ? ` aria-label="${escapeHtml(options.ariaLabel)}"` : ""}>
       <span class="place-art place-art--${options.kind}" data-art-slot="village-${options.kind}" aria-hidden="true">
-        <span>${options.icon}</span><i>${options.detail}</i>${options.badge ? `<span class="village-place-badge">${options.badge}</span>` : ""}
+        ${art}${options.badge ? `<span class="village-place-badge">${options.badge}</span>` : ""}
       </span>
       <span class="place-copy"><strong>${options.title}</strong><small>${options.text}</small></span>
       <span class="chevron-button" aria-hidden="true">›</span>

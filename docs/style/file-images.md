@@ -30,3 +30,14 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 - [x] `pnj/pnj-tavernier.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de la taverne des chatons
 - [x] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
 - [x] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port
+
+## Vignettes des lieux
+
+Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une découpe de l'atlas. Le prompt demande de reprendre le trait et la palette du décor, mais de dessiner le lieu seul en icône. Sortie : `place-{kind}.png` détouré (512 px de côté au plus) et `place-{kind}.webp` (192 px) chargé par le jeu.
+
+- [x] `village/place-market.png` | 2 | village-market.png | `PLACE_IMAGES.market` de `src/views/village.js`
+- [x] `village/place-tavern.png` | 2 | village-tavern.png | `PLACE_IMAGES.tavern`
+- [ ] `village/place-classroom.png` | 2 | village-classroom.png | `PLACE_IMAGES.classroom`
+- [ ] `village/place-workshop.png` | 2 | village-square.png | `PLACE_IMAGES.workshop`
+- [ ] `village/place-quay.png` | 2 | port-square.png | `PLACE_IMAGES.quay`
+- [ ] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel`

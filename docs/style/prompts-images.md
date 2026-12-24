@@ -36,7 +36,7 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 6 | Salle de classe | `assets/visuel/game/village/village-classroom.png` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
 | 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
 | 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | Intégrée |
-| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512 | Transparent | `village-{kind}` | À faire |
+| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512, WebP 192 | Transparent | `PLACE_IMAGES` | En cours ([file](file-images.md)) |
 | 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | Intégrée |
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
 | 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
@@ -161,6 +161,8 @@ Lisible même affichée à 64 pixels de large : formes simples, peu de détails,
 | `place-tavern.png` | Une petite taverne en forme de panier avec une enseigne en forme de tasse fumante et une fenêtre éclairée. |
 | `place-classroom.png` | Une petite école avec une cloche sur le toit et un tableau noir devant la porte. |
 | `place-travel.png` | Un panneau indicateur en bois avec deux flèches, une vers une maison, une vers un voilier. |
+| `place-workshop.png` | Un petit atelier en bois avec une porte en forme de trou de souris, un chevalet et une mosaïque de carreaux colorés posée devant. |
+| `place-quay.png` | Un ponton en bois avec un petit voilier amarré, un filet et une caisse remplie de pelotes de laine colorées prêtes à embarquer. |
 | `place-dungeon-arbre.png` | Un arbre à chat géant et un peu inquiétant, avec une porte ronde à sa base et des traces de pattes. |
 | `place-dungeon-epave.png` | Un vieux bateau échoué en forme de thon, coque trouée, algues et coquillages. |
 

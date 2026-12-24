@@ -502,6 +502,11 @@ test("the village shows its tabs, places and claimable reward badges", function 
   ["village-market", "village-tavern", "village-classroom", "village-workshop"].forEach(function (action) {
     assert.match(villagePage, new RegExp('data-action="' + action + '"'));
   });
+  const placeImages = Array.from(villagePage.matchAll(/<img src="(assets\/visuel\/game\/village\/place-[^"]+)"/g), function (match) { return match[1]; });
+  assert.ok(placeImages.length >= 2, "the market and tavern cards show their icon");
+  placeImages.forEach(function (file) {
+    assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file + " is missing");
+  });
 
   const ready = [{ id: "find-yarn", progress: 1, readyToClaim: true }];
   assert.match(renderVillage(ready), /village-place-badge[^>]*>1</);
