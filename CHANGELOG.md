@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.41.0 — 24 décembre 2026
+
+- La file des images à générer contient toutes les images restantes de la feuille de route : salle de l'Épave, objets des donjons, objets de boutique et trophées.
+
 ## 0.40.0 — 24 décembre 2026
 
 - Sur la place du village, les cartes du marché et de la taverne ont une vignette illustrée à la place de l'emoji. Les autres lieux suivront.

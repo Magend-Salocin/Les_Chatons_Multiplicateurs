@@ -41,3 +41,56 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 - [ ] `village/place-workshop.png` | 2 | village-square.png | `PLACE_IMAGES.workshop`
 - [ ] `village/place-quay.png` | 2 | port-square.png | `PLACE_IMAGES.quay`
 - [ ] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel`
+
+## Salle de l'Épave
+
+Référence : `assets/visuel/game/donjon/Salle_ (1).png`, dont il faut garder la géométrie (portes, angles). Pas de détourage : image opaque, recadrée en 512 × 512. Vérifier la position des portes avant de brancher (voir la section 5.1 de prompts-images.md).
+
+- [ ] `donjon/salle-epave.png` | 5.1 | Salle_ (1).png | `ROOM_IMAGE` par donjon dans `src/views/dungeon.js` (aujourd'hui une seule image pour tous)
+
+## Objets de donjon
+
+Un objet par image, détouré, 192 px de côté au plus, rangé dans le dossier indiqué. Référence : `assets/visuel/game/donjon/donjon-items-atlas.png`. Quand toutes les images d'un groupe sont faites, les assembler dans l'atlas du groupe (grille de 192 px, comme `donjon-items-atlas.png`) et étendre `SPRITE_KINDS` de `src/views/dungeon.js`, qui ne gère que l'Arbre à Chat.
+
+Jardin des Croquettes, atlas `donjon/jardin-items-atlas.png` :
+
+- [ ] `donjon/jardin/clearing.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
+- [ ] `donjon/jardin/bridge.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
+- [ ] `donjon/jardin/magpie.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
+
+Épave du Grand Thon, atlas `donjon/epave-items-atlas.png` :
+
+- [ ] `donjon/epave/start.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/quiz.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/fight-crab.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/treasure.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/shop.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/quest.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/fight-seagull.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/clearing.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/boss.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/victory.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+
+## Objets et trophées
+
+Même traitement que les objets de donjon, même référence. Quand un groupe est complet, l'assembler dans son atlas et l'afficher sur les cartes concernées.
+
+Objets de boutique, atlas `objets/items-atlas.png` (cartes de la boutique et du sac) :
+
+- [ ] `objets/items/potion.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/fish.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/yarn.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/collar.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/claw.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/shield.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/soup.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/shell.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+
+Trophées et objets de quête, atlas `objets/trophees-atlas.png` (journal, quêtes) :
+
+- [ ] `objets/trophees/crown.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/lighthouse-yarn.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/lucky-yarn.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/pearl.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/hat.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/bottle.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
