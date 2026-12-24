@@ -51,7 +51,18 @@
     { id: 46, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Salle des Plans", x: 4, y: 0, doors: ["west", "south"], icon: "📐", kind: "quiz", description: "Des plans d'inventions sont punaisés aux cloisons. Réponds au défi pour en gagner des pièces." },
     { id: 47, dungeon: "grand-thon", afterQuest: "epave-crates", name: "Cale Noyée", x: 4, y: 1, doors: ["north", "west", "south"], icon: "🕊️", kind: "fight", enemy: "seagull", description: "Une mouette a fait son nid parmi les cordages de la cale." },
     { id: 48, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Repaire d'Octave", x: 4, y: 2, doors: ["north", "west"], icon: "🐙", kind: "boss", enemy: "octopus", description: "Octave le Gardien a élu domicile dans les profondeurs du navire." },
-    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les documents du Grand Thon sont enfin là : le savoir des anciens est sauvé !" }
+    { id: 49, dungeon: "grand-thon", afterQuest: "epave-mechanism", name: "Cabine du Capitaine", x: 3, y: 2, doors: ["east"], icon: "🧭", kind: "victory", description: "Les documents du Grand Thon sont enfin là : le savoir des anciens est sauvé !" },
+    // Arc 6 : les Montagnes des Bâtisseurs. Textes provisoires, à relire.
+    { id: 100, dungeon: "montagnes-ouvrages", name: "Pied de la Montagne", x: 0, y: 0, doors: ["east"], icon: "🏔️", kind: "start", description: "Un sentier de pierre grimpe vers les sommets enneigés." },
+    { id: 101, dungeon: "montagnes-ouvrages", name: "Sentier en Lacets", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🥾", kind: "quiz", description: "Le sentier tourne et retourne. Réponds au défi de multiplication pour gagner des pièces." },
+    { id: 102, dungeon: "montagnes-ouvrages", name: "Cabane du Vieux Pont", x: 2, y: 0, doors: ["west"], icon: "📜", kind: "treasure", treasure: { trigger: "find-montagnes-plans", name: "les plans du vieux pont" }, description: "Une petite cabane de bois, pleine de rouleaux de papier et de vieilles règles." },
+    { id: 103, dungeon: "montagnes-ouvrages", name: "Atelier des Bâtisseurs", x: 1, y: 1, doors: ["north", "east", "south"], icon: "📐", kind: "quest", description: "Des équerres et des marteaux attendent sur l'établi. Prouve ta maîtrise d'une table pour gagner un badge." },
+    { id: 104, dungeon: "montagnes-ouvrages", name: "Grenier des Marmottes", x: 1, y: 2, doors: ["north"], icon: "🐭", kind: "fight", enemy: "mouse", description: "Une souris voleuse grignote les provisions des marmottes." },
+    { id: 105, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-bridge", name: "Pont Suspendu", x: 2, y: 1, doors: ["west", "east"], icon: "🌉", kind: "bridge", visit: { trigger: "find-montagnes-bell", name: "la clochette de Flocon" }, description: "Le pont tout neuf se balance doucement au-dessus du vide. Il tient bon !" },
+    { id: 106, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-bridge", name: "Carrière Oubliée", x: 3, y: 1, doors: ["west", "south"], icon: "🪨", kind: "quest", description: "Les anciens taillaient ici des pierres toutes pareilles. Leurs outils sont encore là : prouve ta maîtrise d'une table." },
+    { id: 107, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-bridge", name: "Escalier des Béliers", x: 3, y: 2, doors: ["north", "east"], icon: "🐏", kind: "fight", enemy: "ram", description: "Un bélier têtu bloque les marches taillées dans la roche." },
+    { id: 108, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-quarry", name: "Forteresse des Sommets", x: 4, y: 2, doors: ["west", "north"], icon: "🏰", kind: "boss", enemy: "ibex", description: "Rocambole le Gardien veille sur le dernier grand ouvrage des bâtisseurs." },
+    { id: 109, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-quarry", name: "Salle des Plans Anciens", x: 4, y: 1, doors: ["south"], icon: "🏛️", kind: "victory", description: "Les plans des grands bâtisseurs et des notes d'Ariane : le savoir des anciens est sauvé !" }
   ].map(function (room) {
     room.dungeon = room.dungeon || "arbre";
     return room;
@@ -73,6 +84,11 @@
       id: "grand-thon", name: "L'Épave du Grand Thon", icon: "🚢", kicker: "Donjon dans l'Épave du Grand Thon", entranceRoomId: 40,
       intro: "La coque du Grand Thon s'ouvre sur les profondeurs : retrouve les caisses et les plans.",
       winnerTitle: "Les plans du Grand Thon sont sauvés !", winnerText: "a retrouvé les documents du navire. Octave le Gardien a accepté de laisser passer."
+    },
+    "montagnes-ouvrages": {
+      id: "montagnes-ouvrages", name: "Les Grands Ouvrages", icon: "🏔️", kicker: "Donjon dans les Montagnes des Bâtisseurs", entranceRoomId: 100,
+      intro: "Le sentier grimpe vers les sommets : retrouve les plans des bâtisseurs et la Forteresse des Sommets.",
+      winnerTitle: "La forteresse brille de nouveau !", winnerText: "a rapporté la Pelote Étoilée de la forteresse. Rocambole le Gardien a laissé passer."
     }
   };
 
@@ -128,6 +144,24 @@
       abilityName: "Regard par le hublot", description: "Révèle sur le Plan le contenu des salles voisines.",
       joinText: "Père Hublot lève son vieux hublot : « Je connais cette coque par cœur. Je t'indiquerai ce qui se cache dans les salles ! »",
       leaveText: "Père Hublot sourit : « Les caisses sont retrouvées ! Je retourne à ma cabane. »"
+    },
+    "montagnes-plans": {
+      id: "flocon", name: "Flocon", icon: "❄️", role: "Exploration", context: "exploration", effect: "reveal", distance: 2,
+      abilityName: "Saut de rocher", description: "Révèle sur le Plan le contenu des salles situées à deux pas.",
+      joinText: "Flocon sautille sur un rocher : « Bêêê ! D'ici, je vois tout le sentier. Je te montrerai ce qui t'attend plus loin ! »",
+      leaveText: "Flocon agite sa barbichette : « Les plans sont retrouvés ! Je retourne brouter près du refuge. »"
+    },
+    "montagnes-bridge": {
+      id: "papi-rabot", name: "Papi Rabot", icon: "🪚", role: "Calcul", context: "calcul", effect: "hint",
+      abilityName: "Mètre de charpentier", description: "Donne le nombre de dizaines du résultat pour le calcul en cours.",
+      joinText: "Papi Rabot déplie son mètre : « Un bon pont, ça commence par de bonnes mesures ! Si un calcul coince, je te donne un indice. »",
+      leaveText: "Papi Rabot range son mètre : « Le pont tient bon ! Je vais l'admirer encore un peu. »"
+    },
+    "montagnes-boss": {
+      id: "marmottes", name: "Les Marmottes bâtisseuses", icon: "🧰", role: "Combat", context: "combat", effect: "heal", amount: 30,
+      abilityName: "Tisane des cimes", description: "Rend 30 PV pendant un combat.",
+      joinText: "Les Marmottes bâtisseuses sortent de leur terrier : « On vient avec toi, avec une bonne tisane chaude pour reprendre des forces ! »",
+      leaveText: "Les Marmottes bâtisseuses sifflent de joie : « La forteresse brille ! On retourne à nos chantiers. »"
     }
   };
 
@@ -192,6 +226,17 @@
         name: "La Cabane du Hublot", keeper: "Père Hublot", icon: "🚢",
         greeting: "Un vieux mousse y garde les histoires du navire et regarde la mer par son hublot.",
         portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-droite-explorateur.png"
+      }
+    },
+    {
+      id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", dungeonId: "montagnes-ouvrages",
+      shopIds: [], classroom: false,
+      unlock: { dungeon: "foret-sanctuaire", hint: "Rapporte la vieille carte du Sanctuaire des Racines pour trouver le chemin des montagnes.", label: "Carte des montagnes" },
+      marketText: "", welcome: "Que de marches ! Le village grimpe jusqu'aux nuages.",
+      tavern: {
+        name: "Le Refuge des Cimes", keeper: "Maître Rocaille", icon: "🪨",
+        greeting: "Un vieux tailleur de pierre y sert la soupe chaude et raconte l'histoire des grands ouvrages.",
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png"
       }
     }
   ];
@@ -421,7 +466,35 @@
     { id: "daily-mosaic", type: "daily", name: "Mosaïque du jour", description: "Termine une mosaïque à l'Atelier des Mosaïques.", icon: "🐭", trigger: "mosaic-complete", target: 1, reward: 15 },
     { id: "daily-crab", type: "daily", villageId: "port", name: "Pinces en vue", description: "Bats un crabe pinceur dans la crique.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 15 },
     { id: "daily-cargo", type: "daily", villageId: "port", name: "Cargaison du jour", description: "Remplis la cale d'un bateau au Quai de chargement du port.", icon: "⛵", trigger: "cargo-complete", target: 1, reward: 15 },
-    { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 }
+    { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 },
+    // Arc 6 : textes et récompenses provisoires, à relire.
+    { id: "montagnes-plans", type: "story", villageId: "montagnes", chapter: 1, name: "Les plans du vieux pont", description: "Retrouve les plans du pont dans la Cabane du Vieux Pont, dans les Grands Ouvrages.", icon: "📜", trigger: "find-montagnes-plans", target: 1, reward: 35 },
+    { id: "montagnes-bridge", type: "story", villageId: "montagnes", chapter: 2, name: "Le passage des hauteurs", description: "Réussis l'épreuve de la table de 9 à l'Atelier des Bâtisseurs pour reconstruire le pont.", icon: "🌉", trigger: "pass-table-9", target: 1, reward: 45 },
+    { id: "montagnes-quarry", type: "story", villageId: "montagnes", chapter: 3, name: "La carrière oubliée", description: "Réussis l'épreuve de la table de 10 à la Carrière Oubliée, de l'autre côté du pont.", icon: "🪨", trigger: "pass-table-10", target: 1, reward: 50 },
+    { id: "montagnes-boss", type: "story", villageId: "montagnes", chapter: 4, name: "La Forteresse des Sommets", description: "Rencontre Rocambole le Gardien dans la forteresse et montre-lui que tu veux apprendre, pas voler.", icon: "🏰", trigger: "defeat-ibex", target: 1, reward: 90, badge: "montagnes-builder" },
+    { id: "montagnes-bell", type: "side", villageId: "montagnes", name: "La clochette de Flocon", description: "Retrouve la clochette de Flocon sur le Pont Suspendu.", icon: "🔔", trigger: "find-montagnes-bell", target: 1, reward: 35 },
+    { id: "montagnes-snack", type: "side", villageId: "montagnes", name: "Le goûter des marmottes", description: "Aide les Marmottes bâtisseuses à partager leur goûter.", icon: "🫐", trigger: "errand-montagnes-snack", target: 1, reward: 30,
+      errand: {
+        speaker: "Les Marmottes bâtisseuses",
+        questions: [
+          { text: "Nous sommes 9 marmottes, et chacune veut 3 noisettes. Combien de noisettes ?", left: 9, right: 3 },
+          { text: "Et 5 paniers de 9 myrtilles, ça fait combien de myrtilles ?", left: 9, right: 5 },
+          { text: "Pour finir : 8 tartines pour chacune des 9 marmottes !", left: 9, right: 8 }
+        ],
+        success: "Tout le monde a sa part ! Tu partages aussi bien qu'une marmotte bâtisseuse."
+      } },
+    { id: "montagnes-stones", type: "side", villageId: "montagnes", name: "Les pierres du mur", description: "Aide Maître Rocaille à compter les pierres du nouveau mur.", icon: "🧱", trigger: "errand-montagnes-stones", target: 1, reward: 35,
+      errand: {
+        speaker: "Maître Rocaille",
+        questions: [
+          { text: "Je pose 9 pierres par rangée. Combien de pierres pour 4 rangées ?", left: 9, right: 4 },
+          { text: "Et pour 7 rangées de 10 pierres ?", left: 10, right: 7 },
+          { text: "Dernier mur : 6 rangées de 9 pierres !", left: 9, right: 6 }
+        ],
+        success: "Le mur est solide comme une montagne ! Les anciens bâtisseurs seraient fiers de toi."
+      } },
+    { id: "montagnes-daily-ram", type: "daily", villageId: "montagnes", name: "Béliers têtus", description: "Bats un bélier têtu dans les Grands Ouvrages.", icon: "🐏", trigger: "defeat-ram", target: 1, reward: 15 },
+    { id: "montagnes-daily-plans", type: "daily", villageId: "montagnes", name: "Plans du jour", description: "Fouille la Cabane du Vieux Pont, dans les Grands Ouvrages.", icon: "📜", trigger: "find-montagnes-plans", target: 1, reward: 15 }
   ];
 
   // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges | table: n }.
@@ -664,6 +737,72 @@
         { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents ! Il y a un plan d'invention, et surtout une piste : les machines d'Ariane menaient vers les Collines des Moulins." },
         { speaker: "Père Hublot", text: "Les inventeurs y ont leurs ateliers, paraît-il. Un jour, il faudra aller voir, {moussaillon|moussaillonne}." }
       ]
+    },
+    // Arc 6 : dialogues provisoires écrits d'après docs/lore/b_scenario.md, à relire.
+    {
+      id: "montagnes-welcome", villageId: "montagnes", title: "Le village suspendu", icon: "🌉", unlock: "start", questId: "montagnes-plans",
+      lines: [
+        { speaker: "Maître Rocaille", text: "Bienvenue aux Montagnes des Bâtisseurs ! Moi, c'est Maître Rocaille. Je taille la pierre depuis cinquante hivers." },
+        { speaker: "Maître Rocaille", text: "Notre village grimpe sur plusieurs niveaux. Mais le vieux pont s'est effondré : plus personne ne peut monter au quartier du haut !" },
+        { speaker: "Flocon", text: "Bêêê ! Moi, je saute de rocher en rocher. Mais les marmottes et les chatons, eux, ont besoin d'un pont !" },
+        { speaker: "Maître Rocaille", text: "Les plans du pont dorment dans une vieille cabane, au bout du Sentier en Lacets. Tu peux aller les chercher ?" }
+      ]
+    },
+    {
+      id: "montagnes-bridge", villageId: "montagnes", title: "Le passage des hauteurs", icon: "📐", unlock: { quest: "montagnes-plans" }, questId: "montagnes-bridge",
+      lines: [
+        { speaker: "Papi Rabot", text: "Fais voir ces plans… Par mes copeaux ! Regarde cette petite signature, dans le coin." },
+        { speaker: "Papi Rabot", text: "Ils ont été dessinés par un célèbre bâtisseur. Il connaissait Ariane, la Grande Tricoteuse, en personne !" },
+        { speaker: "Maître Rocaille", text: "Pour reconstruire le pont, il faut neuf planches par rangée, et beaucoup de rangées. C'est la table de 9 !" },
+        { speaker: "Papi Rabot", text: "Va réussir l'épreuve de la table de 9 à l'Atelier des Bâtisseurs. Un bon pont, ça commence par de bonnes mesures !" }
+      ]
+    },
+    {
+      id: "montagnes-quarry", villageId: "montagnes", title: "Les pierres des anciens", icon: "🪨", unlock: { quest: "montagnes-bridge" }, questId: "montagnes-quarry",
+      lines: [
+        { speaker: "Maître Rocaille", text: "Le pont tient bon ! De l'autre côté, il y a la Carrière Oubliée. Les anciens y taillaient leurs pierres." },
+        { speaker: "Maître Rocaille", text: "Chaque pierre avait la bonne taille, pour s'assembler sans effort. Dix pierres par rangée, toujours !" },
+        { speaker: "Papi Rabot", text: "Les mêmes mesures que dans les maisons de notre village ! Les bâtisseurs suivaient partout les mêmes principes." },
+        { speaker: "Maître Rocaille", text: "À la carrière, réussis l'épreuve de la table de 10. Les vieux outils t'attendent." }
+      ]
+    },
+    {
+      id: "montagnes-boss", villageId: "montagnes", title: "La Forteresse des Sommets", icon: "🏰", unlock: { quest: "montagnes-quarry" }, questId: "montagnes-boss",
+      lines: [
+        { speaker: "Maître Rocaille", text: "Tout en haut se dresse la Forteresse des Sommets. C'est le dernier grand ouvrage des bâtisseurs." },
+        { speaker: "Maître Rocaille", text: "Une Pelote Étoilée faisait tourner ses mécanismes. Mais Rocambole, un énorme bouquetin, garde la porte." },
+        { speaker: "Flocon", text: "Rocambole n'est pas méchant, il est juste très têtu. Il croit que tout le monde veut voler les plans. Bêêê !" }
+      ]
+    },
+    {
+      id: "montagnes-library", villageId: "montagnes", title: "Vers la Grande Bibliothèque", icon: "📚", unlock: { quest: "montagnes-boss" },
+      lines: [
+        { speaker: "Maître Rocaille", text: "La Pelote Étoilée brille dans la forteresse ! Ses vieux mécanismes se remettent à tourner." },
+        { speaker: "Papi Rabot", text: "Et regarde ces documents : ce sont des notes d'Ariane ! Elle venait ici apprendre avec les bâtisseurs." },
+        { speaker: "Maître Rocaille", text: "Rocambole t'a parlé de la Grande Bibliothèque. Les archives les plus importantes du royaume y sont rangées." },
+        { speaker: "Papi Rabot", text: "Madame Page doit absolument voir ça. Le chemin de la Grande Bibliothèque est ouvert !" }
+      ]
+    },
+    {
+      id: "montagnes-bell", villageId: "montagnes", title: "La clochette de Flocon", icon: "🔔", unlock: { quest: "montagnes-bridge" }, questId: "montagnes-bell",
+      lines: [
+        { speaker: "Flocon", text: "Bêêê… J'ai perdu ma clochette ! Elle a glissé quand le vieux pont s'est effondré." },
+        { speaker: "Flocon", text: "Elle doit être coincée entre les planches du Pont Suspendu. Tu peux regarder en passant ?" }
+      ]
+    },
+    {
+      id: "montagnes-snack", villageId: "montagnes", title: "Le goûter des marmottes", icon: "🫐", unlock: { quest: "montagnes-plans" }, questId: "montagnes-snack",
+      lines: [
+        { speaker: "Les Marmottes bâtisseuses", text: "Coucou ! Nous sommes les Marmottes bâtisseuses. Nous creusons, nous portons, nous empilons !" },
+        { speaker: "Les Marmottes bâtisseuses", text: "Après le travail, c'est l'heure du goûter. Mais nous sommes neuf, et le partage, c'est compliqué. Tu nous aides ?" }
+      ]
+    },
+    {
+      id: "montagnes-stones", villageId: "montagnes", title: "Les pierres du mur", icon: "🧱", unlock: { quest: "montagnes-quarry" }, questId: "montagnes-stones",
+      lines: [
+        { speaker: "Maître Rocaille", text: "Le mur du quartier du haut a besoin de pierres neuves. Je les range toujours en rangées bien égales." },
+        { speaker: "Maître Rocaille", text: "Mais mes vieux yeux se fatiguent à compter. Tu veux bien m'aider ?" }
+      ]
     }
   ];
 
@@ -691,6 +830,17 @@
       // Provisoire : répliques à relire avec l'équipe.
       lines: ["Ces caisses sont à moi ! Je veille sur elles depuis que le navire a coulé.", "Je ne veux pas détruire ce navire. Je veux seulement qu'il reste en paix."],
       defeatLine: "D'accord… Tu peux regarder les documents. Mais ne touche pas aux machines !"
+    },
+    ram: { name: "Bélier têtu", hp: 60, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🐏", boss: false },
+    ibex: { name: "Rocambole le Gardien", hp: 200, attackDice: 4, attackBonus: 8, reward: 110, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", boss: true,
+      // Provisoire : répliques à relire avec l'équipe.
+      lines: [
+        "Halte ! Personne n'entre dans la Forteresse des Sommets. Je veille sur elle depuis toujours !",
+        "Tu viens prendre les plans anciens, n'est-ce pas ? Ils sont bien trop précieux !",
+        "Mes cornes ont protégé ces murs sous la neige et sous le vent.",
+        "Tu calcules comme un vrai bâtisseur… Serais-tu là pour apprendre ?"
+      ],
+      defeatLine: "Tu ne voulais pas voler les plans, tu voulais les comprendre ! Prends la Pelote. Et écoute bien : les archives les plus précieuses du royaume sont à la Grande Bibliothèque."
     }
   };
 
@@ -704,7 +854,8 @@
     champion: { name: "{Petit champion|Petite championne}" },
     mechanic: { name: "{Petit mécanicien|Petite mécanicienne}" },
     savior: { name: "{Sauveur|Sauveuse} du village" },
-    guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" }
+    guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" },
+    "montagnes-builder": { name: "{Petit bâtisseur|Petite bâtisseuse}" }
   };
 
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
@@ -730,7 +881,11 @@
       { when: { quest: "port-pearl" }, title: "Le phare éteint", text: "Au Port des Moustaches, la Pelote du phare a disparu. J'ai rapporté une perle nacrée à Bernique pour sa soupe des marins." },
       { when: { quest: "port-crab" }, title: "La cabine du mousse", text: "Le Crabe pinceur a quitté la vieille cabine de Matelot Bigorneau. Les anciens marins calculaient leurs provisions pour chaque voyage." },
       { when: { quest: "port-seagull" }, title: "La voleuse de cuillères", text: "Dans le nid de la Mouette rieuse : des cuillères, des boutons, des bijoux… Bernique a retrouvé ses cuillères." },
-      { when: { quest: "port-captain" }, title: "Le phare rallumé", text: "Pince-d'Or faisait briller son trésor avec la Pelote du phare. Vaincu, il a compris qu'elle était plus utile là-haut. Le phare brille de nouveau !" }
+      { when: { quest: "port-captain" }, title: "Le phare rallumé", text: "Pince-d'Or faisait briller son trésor avec la Pelote du phare. Vaincu, il a compris qu'elle était plus utile là-haut. Le phare brille de nouveau !" },
+      { when: { quest: "montagnes-plans" }, title: "Le village suspendu", text: "Aux Montagnes des Bâtisseurs, le vieux pont s'était effondré. J'ai retrouvé ses plans dans une cabane, au bout du Sentier en Lacets." },
+      { when: { quest: "montagnes-bridge" }, title: "Le passage des hauteurs", text: "Avec la table de 9, le pont est reconstruit. Ses plans avaient été dessinés par un célèbre bâtisseur, un ami d'Ariane !" },
+      { when: { quest: "montagnes-quarry" }, title: "Les pierres des anciens", text: "À la Carrière Oubliée, chaque pierre avait la bonne taille. Beaucoup d'ouvrages du royaume suivent les mêmes principes." },
+      { when: { quest: "montagnes-boss" }, title: "La Forteresse des Sommets", text: "Rocambole croyait que je voulais voler les plans anciens. Il a compris que je voulais apprendre, et il m'a parlé de la Grande Bibliothèque." }
     ] },
     { id: "tables", title: "Les tables", icon: "🧮", entries: [
       { when: { table: 2 }, title: "Table de 2 : le premier cahier des anciens", text: "Un petit cahier où les anciens notaient leurs premiers calculs.", tip: "Multiplier par 2, c'est doubler : 2 × 7, c'est 7 + 7." },
@@ -753,7 +908,11 @@
       { when: { quest: "port-captain" }, title: "Le Grand Thon", text: "Un navire disparu près des récifs, chargé de pièces mécaniques et de plans d'inventions." },
       { when: { dungeon: "grand-thon" }, title: "L'Épave du Grand Thon", text: "Un ancien navire marchand échoué près des récifs, avec ses caisses, ses engrenages et ses documents oubliés." },
       { when: { quest: "epave-mechanism" }, title: "Le plan de la machine", text: "Un ancien plan signé par un inventeur du royaume : le premier plan complet d'une machine ancienne." },
-      { when: { quest: "epave-octave" }, title: "Une piste vers les Collines", text: "Les documents d'Octave parlent des machines d'Ariane et mènent vers les Collines des Moulins." }
+      { when: { quest: "epave-octave" }, title: "Une piste vers les Collines", text: "Les documents d'Octave parlent des machines d'Ariane et mènent vers les Collines des Moulins." },
+      { when: { dungeon: "foret-sanctuaire" }, title: "Les Montagnes des Bâtisseurs", text: "Un village construit sur plusieurs niveaux de montagne, avec ses ponts, ses escaliers et ses ateliers de pierre." },
+      { when: { dungeon: "montagnes-ouvrages" }, title: "Les Grands Ouvrages", text: "Un chemin de montagne qui passe par le Pont Suspendu et la Carrière Oubliée, jusqu'à la Forteresse des Sommets." },
+      { when: { quest: "montagnes-quarry" }, title: "Une page rare", text: "Dans la carrière, une page rare du Livre des Multiplications : les plans des grands bâtisseurs." },
+      { when: { quest: "montagnes-boss" }, title: "La Grande Bibliothèque", text: "Rocambole l'a dit : les archives les plus importantes du royaume y sont gardées. J'ai aussi rapporté une dernière série de documents sur Ariane." }
     ] },
     { id: "characters", title: "Les personnages", icon: "🐱", entries: [
       { when: { met: "Tavernier Moustache" }, title: "Tavernier Moustache", text: "Il tient la taverne du village et connaît toutes les histoires de l'Arbre à Chat." },
@@ -771,11 +930,16 @@
       { when: { met: "Père Hublot" }, title: "Père Hublot", text: "Le vieux mousse du Grand Thon. Il garde un hublot du navire et connaît toutes ses histoires." },
       { when: { quest: "epave-octave" }, title: "Octave le Gardien", text: "Une grande pieuvre qui protège l'épave. Elle n'est pas mauvaise : elle veut seulement que le navire reste en paix." },
       { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "Il a volé les Pelotes pour qu'on le remarque enfin. Vaincu, il garde sa couronne et s'est enfui." },
-      { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." }
+      { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." },
+      { when: { met: "Maître Rocaille" }, title: "Maître Rocaille", text: "Un vieux tailleur de pierre qui tient le Refuge des Cimes. Il connaît chaque pierre de la montagne." },
+      { when: { met: "Flocon" }, title: "Flocon", text: "Une chèvre des montagnes qui saute de rocher en rocher. Elle ne quitte jamais sa clochette." },
+      { when: { met: "Les Marmottes bâtisseuses" }, title: "Les Marmottes bâtisseuses", text: "Elles creusent, portent et empilent toute la journée, puis partagent un grand goûter." },
+      { when: { quest: "montagnes-boss" }, title: "Rocambole le Gardien", text: "Un énorme bouquetin qui protège la Forteresse des Sommets. Têtu, mais pas méchant : il voulait seulement sauver les plans anciens." }
     ] },
     { id: "pelotes", title: "Les Pelotes", icon: "🧶", entries: [
       { when: { quest: "mouse-king" }, title: "Les Pelotes du village", text: "Une partie des Pelotes Étoilées est rentrée au village. La légende dit que la Grande Tricoteuse les a découvertes et que leur énergie aidait les inventions des anciens." },
-      { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." }
+      { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." },
+      { when: { quest: "montagnes-boss" }, title: "La Pelote de la forteresse", text: "Elle faisait tourner les mécanismes de la Forteresse des Sommets. Les bâtisseurs la réglaient avec des calculs très précis." }
     ] }
   ];
 

@@ -229,7 +229,7 @@ test("badges are saved by id, named for a chaton or a chatonne, and older names 
   data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
     assert.ok(data.badges[quest.badge], quest.id);
   });
-  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "guardian", "mechanic", "savior"]);
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).filter(function (id) { return !/^montagnes-/.test(id); }).sort(), ["champion", "guardian", "mechanic", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -1117,7 +1117,7 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
 
 test("errands are opened by a villager and ask correct multiplications", function () {
   const errands = data.quests.filter(function (quest) { return quest.errand; });
-  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["side-baskets", "side-board", "side-bread", "side-potion"]);
+  assert.deepEqual(errands.map(function (quest) { return quest.id; }).filter(function (id) { return !/^montagnes-/.test(id); }).sort(), ["side-baskets", "side-board", "side-bread", "side-potion"]);
   errands.forEach(function (quest) {
     assert.equal(quest.trigger, "errand-" + quest.id);
     assert.ok(quest.errand.questions.length >= 3);
@@ -1503,6 +1503,7 @@ test("the plan hides unknown rooms until a skill reveals them, and fights show t
 
 test("every ally accompanies one story chapter, with a coherent role and its arrival and departure texts", function () {
   const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot" };
+  Object.assign(expected, { "montagnes-plans": "Flocon", "montagnes-bridge": "Papi Rabot", "montagnes-boss": "Les Marmottes bâtisseuses" });
   assert.deepEqual(Object.keys(data.allies).sort(), Object.keys(expected).sort());
   const contextOfEffect = { heal: "combat", "fixed-strike": "combat", hint: "calcul", "second-chance": "calcul", reveal: "exploration" };
   Object.keys(data.allies).forEach(function (questId) {
@@ -1773,4 +1774,88 @@ test("only a win against the merchant pays, less after the first one", function 
   assert.equal(cards.reward({ winner: 1 }, 0), 0);
   assert.equal(cards.reward({ winner: null }, 0), 0);
   assert.deepEqual(rules.createPlayer(data.characters[0]).cardWins, {});
+});
+
+// --- Arc 6 : les Montagnes des Bâtisseurs ---
+
+test("the Grands Ouvrages dungeon uses rooms 100 to 109, with one boss, one victory and every room reachable", function () {
+  const mountainRooms = rules.dungeonRooms(data.rooms, "montagnes-ouvrages");
+  assert.equal(mountainRooms.length, 10);
+  assert.ok(mountainRooms.every(function (room) { return room.id >= 100 && room.id <= 109; }));
+  const entrance = data.dungeons["montagnes-ouvrages"].entranceRoomId;
+  assert.equal(mountainRooms.find(function (room) { return room.id === entrance; }).kind, "start");
+  assert.equal(mountainRooms.filter(function (room) { return room.kind === "boss"; }).length, 1);
+  assert.equal(mountainRooms.filter(function (room) { return room.kind === "victory"; }).length, 1);
+  assert.equal(data.enemies.ibex.boss, true);
+  assert.equal(data.enemies.ibex.name, "Rocambole le Gardien");
+  assert.match(data.enemies.ibex.defeatLine, /Grande Bibliothèque/);
+  const reachable = new Set([entrance]);
+  const queue = [entrance];
+  while (queue.length) {
+    rules.connectedRooms(queue.shift(), mountainRooms).forEach(function (id) {
+      if (!reachable.has(id)) { reachable.add(id); queue.push(id); }
+    });
+  }
+  assert.equal(reachable.size, mountainRooms.length);
+});
+
+test("the Montagnes des Bâtisseurs open once the Sanctuaire des Racines is completed, with four chapters", function () {
+  const mountains = data.villages.find(function (village) { return village.id === "montagnes"; });
+  assert.equal(mountains.dungeonId, "montagnes-ouvrages");
+  assert.equal(mountains.shopIds.length, 0);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", mountains.tavern.portrait)));
+  const player = rules.createPlayer(data.characters[0]);
+  assert.ok(!rules.villageUnlocked(mountains, player));
+  const daily = data.quests.find(function (quest) { return quest.id === "montagnes-daily-ram"; });
+  assert.ok(!rules.questAvailable(daily, player, data.villages));
+  player.completedDungeons = { "foret-sanctuaire": 1 };
+  assert.ok(rules.villageUnlocked(mountains, player));
+  assert.ok(rules.questAvailable(daily, player, data.villages));
+  const story = data.quests.filter(function (quest) { return quest.type === "story" && quest.villageId === "montagnes"; });
+  assert.deepEqual(story.map(function (quest) { return quest.id; }), ["montagnes-plans", "montagnes-bridge", "montagnes-quarry", "montagnes-boss"]);
+  assert.deepEqual(story.map(function (quest) { return quest.trigger; }), ["find-montagnes-plans", "pass-table-9", "pass-table-10", "defeat-ibex"]);
+  assert.equal(story[3].badge, "montagnes-builder");
+  assert.ok(data.badges["montagnes-builder"]);
+  assert.ok(data.conversations.some(function (entry) { return entry.id === "montagnes-library" && entry.unlock.quest === "montagnes-boss"; }));
+  ["quests", "conversations"].forEach(function (key) {
+    data[key].filter(function (entry) { return entry.villageId === "montagnes"; }).forEach(function (entry) {
+      assert.match(entry.id, /^montagnes-/);
+    });
+  });
+});
+
+test("the mountain rooms open chapter after chapter: the bridge, then the fortress", function () {
+  const mountainRooms = rules.dungeonRooms(data.rooms, "montagnes-ouvrages");
+  const player = rules.createPlayer(data.characters[0]);
+  const state = { bossDefeated: false, player: player };
+  const open = function () {
+    return mountainRooms.filter(function (room) { return rules.canEnter(room, state); }).map(function (room) { return room.id; });
+  };
+  assert.deepEqual(open(), [100, 101, 102, 103, 104]);
+  assert.equal(mountainRooms.find(function (room) { return room.id === 102; }).treasure.trigger, "find-montagnes-plans");
+  player.completedQuests.push("montagnes-plans", "montagnes-bridge");
+  assert.deepEqual(open(), [100, 101, 102, 103, 104, 105, 106, 107]);
+  player.completedQuests.push("montagnes-quarry");
+  assert.deepEqual(open(), [100, 101, 102, 103, 104, 105, 106, 107, 108]);
+  state.bossDefeated = true;
+  assert.equal(open().length, 10);
+  const veteran = rules.createPlayer(data.characters[0]);
+  veteran.completedDungeons = { "montagnes-ouvrages": 1 };
+  assert.ok(rules.canEnter(mountainRooms.find(function (room) { return room.id === 108; }), { player: veteran }));
+});
+
+test("the mountain notebook entries appear with their chapters", function () {
+  const player = rules.createPlayer(data.characters[0]);
+  player.completedQuests = ["montagnes-plans", "montagnes-bridge", "montagnes-quarry", "montagnes-boss"];
+  player.completedDungeons = { "foret-sanctuaire": 1, "montagnes-ouvrages": 1 };
+  player.heardConversations = ["montagnes-welcome", "montagnes-snack"];
+  const sections = rules.notebookSections(player, data.notebook, data.conversations);
+  const titles = function (id) { return sections.find(function (section) { return section.id === id; }).entries.map(function (entry) { return entry.title; }); };
+  assert.ok(titles("stories").includes("La Forteresse des Sommets"));
+  assert.ok(titles("discoveries").includes("La Grande Bibliothèque"));
+  assert.ok(titles("discoveries").includes("Les Montagnes des Bâtisseurs"));
+  ["Maître Rocaille", "Flocon", "Les Marmottes bâtisseuses", "Rocambole le Gardien"].forEach(function (name) {
+    assert.ok(titles("characters").includes(name), name);
+  });
+  assert.ok(titles("pelotes").includes("La Pelote de la forteresse"));
 });
