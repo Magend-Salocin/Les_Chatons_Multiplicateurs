@@ -478,6 +478,21 @@
     return { activeQuests: updated, becameReady: becameReady };
   }
 
+  // Progress already made on a story chapter when it is accepted: tables already won, rooms already searched,
+  // enemies already beaten (the boss only within the current run). Capped at the chapter's target.
+  function storyObjectiveProgress(quest, player, rooms, runState) {
+    if (quest.trigger === "pass-table-test") return Math.min(quest.target, player.unlockedTables.length > 0 ? 1 : 0);
+    const table = /^pass-table-(\d+)$/.exec(quest.trigger);
+    if (table) return Math.min(quest.target, player.unlockedTables.indexOf(Number(table[1])) !== -1 ? 1 : 0);
+    const done = rooms.filter(function (room) {
+      const found = room.treasure && room.treasure.trigger === quest.trigger && player.visitedRooms.indexOf(room.id) !== -1;
+      const defeated = room.enemy && "defeat-" + room.enemy === quest.trigger &&
+        (room.kind === "boss" ? runState.bossDefeated && runState.dungeonId === room.dungeon : player.defeatedRooms.indexOf(room.id) !== -1);
+      return found || defeated;
+    }).length;
+    return Math.min(quest.target, done);
+  }
+
   function countClaimableQuests(activeQuests) {
     return activeQuests.filter(function (activeQuest) { return activeQuest.readyToClaim; }).length;
   }
@@ -616,6 +631,7 @@
     accessibleRooms: accessibleRooms,
     advanceQuestProgress: advanceQuestProgress,
     countClaimableQuests: countClaimableQuests,
+    storyObjectiveProgress: storyObjectiveProgress,
     normalizeSavedGame: normalizeSavedGame,
     profilesFromLegacySave: profilesFromLegacySave
   };

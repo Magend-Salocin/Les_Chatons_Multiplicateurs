@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 24 décembre 2026, version 0.49.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 24 décembre 2026, version 0.50.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -88,7 +88,7 @@ Collines des Moulins (tables 7 et 8, Grand Grincheux), Forêt Interdite (8 et 9,
 | Villages, donjons, chapitres, quêtes, alliés et Carnet des quatre arcs | Code | Fait en 0.44.0 à 0.47.0 |
 | Relire les textes, les récompenses et la force des ennemis (commentaires « provisoire » dans [src/data.js](../src/data.js)) | Humain puis code | Textes validés, commentaires retirés |
 | Valider les personnages inventés là où le lore était muet : Maître Rocaille, Dame Sépia, Père Sureau, Filou, les Radicelles, le Ver gourmand | Humain | Noms gardés ou remplacés |
-| Corriger le chapitre 1 de la Bibliothèque, prêt à réclamer si le joueur ouvre une salle de page avant de l'accepter (défaut général des quêtes de fouille) | Code | Objectif de 3 pages respecté |
+| Corriger le chapitre 1 de la Bibliothèque, prêt à réclamer si le joueur ouvre une salle de page avant de l'accepter (défaut général des quêtes de fouille) | Code | Fait en 0.50.0 |
 
 ### J6. Systèmes à définir
 

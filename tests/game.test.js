@@ -2213,3 +2213,16 @@ test("the Grande Bibliothèque renders without a market and with its keeper", fu
   assert.doesNotMatch(square, /data-action="village-market"/);
   assert.match(render("tavern"), /Dame Sépia/);
 });
+
+test("a story chapter accepted late counts the rooms already searched, not the whole objective", function () {
+  const quest = data.quests.find(function (entry) { return entry.id === "bibliotheque-pages"; });
+  const player = { unlockedTables: [], visitedRooms: [], defeatedRooms: [] };
+  const runState = { bossDefeated: false, dungeonId: "bibliotheque-archives" };
+  assert.equal(rules.storyObjectiveProgress(quest, player, data.rooms, runState), 0);
+  player.visitedRooms = [122];
+  assert.equal(rules.storyObjectiveProgress(quest, player, data.rooms, runState), 1, "one page out of three");
+  player.visitedRooms = [122, 123, 124];
+  assert.equal(rules.storyObjectiveProgress(quest, player, data.rooms, runState), 3);
+  const tableQuest = data.quests.find(function (entry) { return entry.trigger === "pass-table-8"; });
+  assert.equal(rules.storyObjectiveProgress(tableQuest, { unlockedTables: [2, 8], visitedRooms: [], defeatedRooms: [] }, data.rooms, runState), tableQuest.target);
+});

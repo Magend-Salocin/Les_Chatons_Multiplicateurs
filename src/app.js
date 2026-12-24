@@ -102,26 +102,15 @@
   }
 
   // A story chapter accepted after its objective was reached in the current run is ready at once.
-  function storyObjectiveDone(quest, player) {
-    if (quest.trigger === "pass-table-test") return player.unlockedTables.length > 0;
-    const table = /^pass-table-(\d+)$/.exec(quest.trigger);
-    if (table) return player.unlockedTables.indexOf(Number(table[1])) !== -1;
-    return rooms.some(function (room) {
-      const found = room.treasure && room.treasure.trigger === quest.trigger && player.visitedRooms.indexOf(room.id) !== -1;
-      const defeated = room.enemy && "defeat-" + room.enemy === quest.trigger &&
-        (room.kind === "boss" ? state.bossDefeated && state.dungeonId === room.dungeon : player.defeatedRooms.indexOf(room.id) !== -1);
-      return found || defeated;
-    });
-  }
-
   function acceptQuest(questId) {
     const player = currentPlayer();
     const quest = rules.tavernQuests(player, quests, conversations).find(function (entry) { return entry.id === questId; });
     if (!quest || rules.questStatus(player, quest).id !== "new") return;
-    const objectiveAlreadyDone = quest.type === "story" && storyObjectiveDone(quest, player);
+    const progress = quest.type === "story" ? rules.storyObjectiveProgress(quest, player, rooms, state) : 0;
+    const objectiveAlreadyDone = progress >= quest.target;
     player.activeQuests.push({
       id: questId,
-      progress: objectiveAlreadyDone ? quest.target : 0,
+      progress: progress,
       readyToClaim: objectiveAlreadyDone
     });
     logMessage(player.name + " accepte la quête « " + quest.name + " ».");
