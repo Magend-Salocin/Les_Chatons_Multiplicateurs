@@ -26,10 +26,11 @@
     "port-tavern": "port-tavern.webp"
   };
 
-  // Place card icons by kind; a kind without an image keeps its emoji.
+  // Place card icons, keyed "<village id>-<kind>" for a place drawn for one village, or by kind alone for a card
+  // shown everywhere (travel). A card without an image keeps its emoji.
   const PLACE_IMAGES = {
-    market: "place-market.webp",
-    tavern: "place-tavern.webp"
+    "chatons-market": "place-market.webp",
+    "chatons-tavern": "place-tavern.webp"
   };
 
   // The first village keeps the historical "village-" prefix; the others use their id.
@@ -50,7 +51,7 @@
   function renderPlaceCard(options) {
     const target = options.villageId ? ` data-village-id="${options.villageId}"` : "";
     // A locked destination keeps its padlock emoji so it reads as closed.
-    const image = !options.disabled && PLACE_IMAGES[options.kind];
+    const image = !options.disabled && (PLACE_IMAGES[options.villageArt + "-" + options.kind] || PLACE_IMAGES[options.kind]);
     const art = image ? `<img src="${SCENE_IMAGE_DIR + image}" alt="">` : `<span>${options.icon}</span><i>${options.detail}</i>`;
     return `<button class="place-card place-card--${options.kind}" type="button" data-action="${options.action}"${target}${options.disabled ? " disabled" : ""}${options.ariaLabel ? ` aria-label="${escapeHtml(options.ariaLabel)}"` : ""}>
       <span class="place-art place-art--${options.kind}" data-art-slot="village-${options.kind}" aria-hidden="true">
@@ -89,20 +90,21 @@
     const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
     return `${renderScene("village", ribbon, speech, sceneSlot(ctx, "square"))}
       <nav class="place-list" aria-label="Lieux du village">
-        ${village.shopIds.length ? renderPlaceCard({ kind: "market", action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
+        ${village.shopIds.length ? renderPlaceCard({ kind: "market", villageArt: village.id, action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
         ${renderPlaceCard({
           kind: "tavern",
+          villageArt: village.id,
           action: "village-tavern",
-          icon: "🏡",
+          icon: village.tavern.icon || "🏡",
           detail: "🍺",
-          title: "La taverne",
+          title: escapeHtml(village.tavern.name),
           text: "Histoires et quêtes.",
           badge: claimableCount,
-          ariaLabel: claimableCount > 0 ? "Entrer à la taverne. " + claimableLabel(claimableCount) + "." : ""
+          ariaLabel: claimableCount > 0 ? village.tavern.name + ". " + claimableLabel(claimableCount) + "." : ""
         })}
-        ${village.classroom ? renderPlaceCard({ kind: "classroom", action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
-        ${village.workshop ? renderPlaceCard({ kind: "workshop", action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
-        ${village.quay ? renderPlaceCard({ kind: "quay", action: "village-quay", icon: "⛵", detail: "🧶", title: ctx.quay.name, text: "Charge les pelotes sur les bateaux avec Bigorneau." }) : ""}
+        ${village.classroom ? renderPlaceCard({ kind: "classroom", villageArt: village.id, action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
+        ${village.workshop ? renderPlaceCard({ kind: "workshop", villageArt: village.id, action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
+        ${village.quay ? renderPlaceCard({ kind: "quay", villageArt: village.id, action: "village-quay", icon: "⛵", detail: "🧶", title: ctx.quay.name, text: "Charge les pelotes sur les bateaux avec Bigorneau." }) : ""}
       </nav>`;
   }
 

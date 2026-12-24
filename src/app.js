@@ -607,7 +607,9 @@
       state.winner = true;
       logMessage(player.name + " atteint la Salle de la Victoire !");
     } else if (room.kind === "quiz" && firstVisit) {
-      state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rules.quizTable(room)) };
+      const question = rules.createQuestion(rules.quizTable(room), undefined, askedInRun());
+      rememberAsked(question.left, question.right);
+      state.challenge = { kind: "quiz", roomId: room.id, question: question };
     } else if (room.kind === "boss") {
       if (!state.bossDefeated) startCombat(room.enemy, room.id);
     } else if (room.enemy && player.defeatedRooms.indexOf(room.id) === -1) {
@@ -669,11 +671,26 @@
     logMessage(enemy.name + " attaque " + currentPlayer().name + " !");
   }
 
+  // Multiplications already asked during this dungeon run (quiz rooms and combat rounds), never asked twice
+  // while fresh ones remain. Saves from before 0.51.0 start with an empty list.
+  function askedInRun() {
+    if (!Array.isArray(state.askedQuestions)) state.askedQuestions = [];
+    return state.askedQuestions;
+  }
+
+  function rememberAsked(left, right) {
+    const key = rules.questionKey(left, right);
+    const asked = askedInRun();
+    if (asked.indexOf(key) === -1) asked.push(key);
+  }
+
   function prepareAttack() {
     const player = currentPlayer();
     const bonusDice = isEquipped(player, "claw") ? 1 : 0;
-    const attack = rules.rollAttack(undefined, bonusDice);
-    const rawCrit = Math.min(6, attack.critical + playerCritBonus(player));
+    const fresh = rules.rollFreshAttack(undefined, bonusDice, playerCritBonus(player), askedInRun());
+    const attack = fresh.attack;
+    const rawCrit = fresh.critical;
+    rememberAsked(attack.total, rawCrit);
     state.combat.attack = attack;
     state.combat.critical = rawCrit;
     state.combat.hint = null;

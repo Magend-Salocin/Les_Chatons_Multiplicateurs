@@ -40,6 +40,7 @@ o	Exemple : 3 → Multiplicateur = 3.
 3.	Calcul des dégâts :
 o	Dégâts = (Somme des dés d’attaque) × (Dé de critique).
 o	Exemple : 11 × 3 = 33 PV infligés.
+o	Pas de répétition : pendant un même passage du donjon, une multiplication déjà posée (en combat ou dans une salle de défi) n'est pas reposée tant que les dés en permettent une autre. 3 × 7 et 7 × 3 comptent comme la même. Les 5 questions d'une épreuve de table ont toutes des facteurs différents.
 4.	Timer (si le chrono facultatif est activé) :
 o	Le joueur a 30 secondes pour calculer les dégâts. Sans chrono, il n'y a pas de limite de temps.
 o	Réussite : Les dégâts sont appliqués normalement.

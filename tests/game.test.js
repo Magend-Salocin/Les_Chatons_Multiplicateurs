@@ -16,13 +16,17 @@ const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/ques
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
-test("the five-question test has matching factors and products", function () {
-  const questions = rules.createTableTest(7, function () { return 0.5; });
-  assert.equal(questions.length, 5);
-  questions.forEach(function (question) {
-    assert.equal(question.left, 7);
-    assert.equal(question.right, 6);
-    assert.equal(question.answer, question.left * question.right);
+test("the five-question test asks five different multiplications of its table", function () {
+  [0, 0.5, 0.999, Math.random].forEach(function (value) {
+    const random = typeof value === "function" ? value : function () { return value; };
+    const questions = rules.createTableTest(7, random);
+    assert.equal(questions.length, 5);
+    questions.forEach(function (question) {
+      assert.equal(question.left, 7);
+      assert.ok(question.right >= 1 && question.right <= 10);
+      assert.equal(question.answer, question.left * question.right);
+    });
+    assert.equal(new Set(questions.map(function (question) { return question.right; })).size, 5, "no factor twice");
   });
 });
 
@@ -34,15 +38,29 @@ test("a single multiplication question uses one matching factor", function () {
 test("multiplication factors range from 1 to 10", function () {
   assert.equal(rules.createQuestion(7, function () { return 0; }).right, 1);
   assert.equal(rules.createQuestion(7, function () { return 0.999; }).right, 10);
-  [0, 0.999].forEach(function (value, index) {
-    const expectedFactor = index === 0 ? 1 : 10;
-    rules.createTableTest(1, function () { return value; }).forEach(function (question) {
-      assert.equal(question.right, expectedFactor);
-      assert.equal(question.answer, expectedFactor);
-    });
-  });
 });
 
+test("a question already asked in the run is not asked again while others remain", function () {
+  assert.equal(rules.questionKey(3, 7), rules.questionKey(7, 3), "3 × 7 and 7 × 3 are the same");
+  const values = [0.5, 0.5, 0.5, 0.1];
+  const random = function () { return values.length ? values.shift() : 0.1; };
+  const question = rules.createQuestion(8, random, [rules.questionKey(8, 6)]);
+  assert.equal(question.right, 2, "8 × 6 skipped");
+  const asked = [];
+  for (let factor = 1; factor <= 10; factor += 1) asked.push(rules.questionKey(4, factor));
+  assert.equal(rules.createQuestion(4, function () { return 0.5; }, asked).right, 6, "every question asked: one is repeated rather than none");
+});
+
+test("a combat round avoids a multiplication already asked in the run", function () {
+  const sequence = [0, 0, 0, 0, 0.99, 0.99, 0.99, 0.99];
+  const random = function () { return sequence.length ? sequence.shift() : 0.5; };
+  const fresh = rules.rollFreshAttack(random, 0, 0, [rules.questionKey(3, 1)]);
+  assert.equal(fresh.attack.total, 18);
+  assert.equal(fresh.critical, 6);
+  const state = { player: rules.createPlayer(data.characters[0]), askedQuestions: ["2x3"] };
+  rules.startDungeonRun(state, data.dungeons.arbre);
+  assert.deepEqual(state.askedQuestions, [], "each run starts with fresh questions");
+});
 test("room doors connect only to reciprocal doors", function () {
   [arbreRooms, criqueRooms].forEach(function (rooms) {
     rooms.forEach(function (room) {
@@ -514,7 +532,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([
     { id: "find-yarn", progress: 1, readyToClaim: true },
     { id: "master-table", progress: 1, readyToClaim: true }
-  ]), /aria-label="Entrer à la taverne\. 2 récompenses à réclamer\."/);
+  ]), /aria-label="La Taverne des Pelotes\. 2 récompenses à réclamer\."/);
 
   const classroomPage = renderVillage([], "village", "classroom");
   assert.equal((classroomPage.match(/data-table="\d+"/g) || []).length, 10, "the classroom lists the ten tables directly");
@@ -1340,6 +1358,8 @@ test("the Épave village renders without a market and with its tavern keeper", f
   assert.match(square, /Épave du Grand Thon/);
   assert.doesNotMatch(square, /data-action="village-market"/, "no market in a village without shops");
   assert.match(square, /data-action="village-tavern"/);
+  assert.match(square, /<strong>La Cabane du Hublot<\/strong>/, "the tavern card names this village's tavern");
+  assert.doesNotMatch(square, /place-tavern\.webp/, "the Village des Chatons tavern icon stays in its village");
   assert.match(render("square", null, "carte"), /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
   assert.match(render("tavern"), /Père Hublot/);
   assert.doesNotMatch(render("map"), /data-action="village-market"/);
@@ -2101,7 +2121,7 @@ test("a review quiz room draws only its own tables, other quiz rooms keep 1 to 1
   assert.equal(rules.quizTable(arbreRooms.find(function (room) { return room.kind === "quiz"; }), function () { return 0; }), 1);
   assert.equal(rules.quizTable(arbreRooms.find(function (room) { return room.kind === "quiz"; }), function () { return 0.99; }), 10);
   const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
-  assert.match(app, /rules\.createQuestion\(rules\.quizTable\(room\)\)/);
+  assert.match(app, /rules\.createQuestion\(rules\.quizTable\(room\), undefined, askedInRun\(\)\)/);
 });
 
 test("the Grande Bibliothèque dungeon uses rooms 120 to 129 and leads chapter by chapter to the Mouse King", function () {

@@ -15,14 +15,34 @@
     return Math.floor(source() * sides) + 1;
   }
 
-  function createQuestion(table, random) {
-    const factor = rollDie(10, random);
+  // 3 × 7 and 7 × 3 are the same multiplication for the child.
+  function questionKey(left, right) {
+    return Math.min(left, right) + "x" + Math.max(left, right);
+  }
+
+  const MAX_FRESH_TRIES = 30;
+
+  // Draws a question of the table that is not in `asked` (keys from questionKey), when one is left.
+  function createQuestion(table, random, asked) {
+    const avoid = asked || [];
+    let factor = rollDie(10, random);
+    for (let tries = 0; tries < MAX_FRESH_TRIES && avoid.indexOf(questionKey(table, factor)) !== -1; tries += 1) {
+      factor = rollDie(10, random);
+    }
     return { left: table, right: factor, answer: table * factor };
   }
 
+  // Five different factors: a table test never asks the same multiplication twice.
   function createTableTest(table, random) {
-    return Array.from({ length: 5 }, function () {
-      const factor = rollDie(10, random);
+    const source = random || Math.random;
+    const factors = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    for (let index = factors.length - 1; index > 0; index -= 1) {
+      const other = Math.floor(source() * (index + 1));
+      const swap = factors[index];
+      factors[index] = factors[other];
+      factors[other] = swap;
+    }
+    return factors.slice(0, 5).map(function (factor) {
       return { left: table, right: factor, answer: table * factor };
     });
   }
@@ -47,6 +67,20 @@
     const dice = Array.from({ length: 3 + (bonusDice || 0) }, function () { return rollDie(6, random); });
     const critical = rollDie(6, random);
     return { dice: dice, critical: critical, total: dice.reduce(function (sum, die) { return sum + die; }, 0) };
+  }
+
+  // Rolls an attack whose multiplication (dice total × critical, after the critical bonus) is not in `asked`,
+  // when the dice allow it. Returns the attack and the critical die to use.
+  function rollFreshAttack(random, bonusDice, critBonus, asked) {
+    const avoid = asked || [];
+    let attack;
+    let critical;
+    for (let tries = 0; tries < MAX_FRESH_TRIES; tries += 1) {
+      attack = rollAttack(random, bonusDice);
+      critical = Math.min(6, attack.critical + (critBonus || 0));
+      if (avoid.indexOf(questionKey(attack.total, critical)) === -1) break;
+    }
+    return { attack: attack, critical: critical };
   }
 
   function rollEnemyAttack(enemy, random) {
@@ -308,6 +342,7 @@
     player.skillUsed = false;
     player.allyUsed = false;
     state.revealedRooms = [];
+    state.askedQuestions = [];
     state.bossDefeated = false;
     state.winner = false;
     state.combat = null;
@@ -591,6 +626,8 @@
     notebookSections: notebookSections,
     rollDie: rollDie,
     createQuestion: createQuestion,
+    questionKey: questionKey,
+    rollFreshAttack: rollFreshAttack,
     createTableTest: createTableTest,
     connectedRooms: connectedRooms,
     rollAttack: rollAttack,

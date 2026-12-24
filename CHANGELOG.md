@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.51.0 — 24 décembre 2026
+
+- Plus de multiplication posée deux fois : les 5 questions d'une épreuve de table ont des facteurs différents, et pendant un passage du donjon, combats et salles de défi évitent les calculs déjà posés (3 × 7 et 7 × 3 comptent comme le même).
+- La carte de taverne porte le nom et l'icône de la taverne du village (« La Salle des Archives », « Le Refuge des Racines »…). Les vignettes illustrées du marché et de la taverne ne s'affichent plus qu'au Village des Chatons, pour lequel elles ont été dessinées.
+
 ## 0.50.0 — 24 décembre 2026
 
 - Un chapitre d'histoire accepté après avoir déjà fouillé une partie de ses salles reprend la progression réelle (par exemple 1 page sur 3) au lieu d'être aussitôt terminé.
