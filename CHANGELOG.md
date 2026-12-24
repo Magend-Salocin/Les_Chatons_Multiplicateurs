@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.47.0 — 24 décembre 2026
+
+- Arc 7, la Grande Bibliothèque : dernier village, ouvert quand les Grands Ouvrages sont terminés. Dame Sépia, la gardienne des archives, accueille le joueur dans la Salle des Archives.
+- Nouveau donjon, les Archives de la Grande Tricoteuse (10 salles) : une salle par métier, la Salle Secrète d'Ariane, la Salle de Lecture et le Balcon des Étoiles. Ses défis révisent toutes les tables de 2 à 10.
+- Quatre chapitres jusqu'à la fin de l'aventure : les pages dispersées, le livre incomplet (contre le Ver gourmand), le secret d'Ariane, puis le dernier fil, où le Roi des Souris se réconcilie. Badge final Héritier ou Héritière d'Ariane.
+- Neuf conversations dont « La lettre d'Ariane » et « La Fête des étoiles », au Village des Chatons ; deux quêtes secondaires, une quête du jour et de nouvelles entrées du Carnet, dont la Pelote Argentée.
+- Une salle de défi peut maintenant limiter ses tables (champ quizTables), utilisé pour la révision.
+- Textes et récompenses provisoires, à relire.
+
 ## 0.46.0 — 24 décembre 2026
 
 - Arc 6, les Montagnes des Bâtisseurs : nouveau village ouvert quand le Sanctuaire des Racines est terminé, avec le Refuge des Cimes tenu par Maître Rocaille.

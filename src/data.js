@@ -84,7 +84,18 @@
     { id: 106, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-bridge", name: "Carrière Oubliée", x: 3, y: 1, doors: ["west", "south"], icon: "🪨", kind: "quest", description: "Les anciens taillaient ici des pierres toutes pareilles. Leurs outils sont encore là : prouve ta maîtrise d'une table." },
     { id: 107, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-bridge", name: "Escalier des Béliers", x: 3, y: 2, doors: ["north", "east"], icon: "🐏", kind: "fight", enemy: "ram", description: "Un bélier têtu bloque les marches taillées dans la roche." },
     { id: 108, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-quarry", name: "Forteresse des Sommets", x: 4, y: 2, doors: ["west", "north"], icon: "🏰", kind: "boss", enemy: "ibex", description: "Rocambole le Gardien veille sur le dernier grand ouvrage des bâtisseurs." },
-    { id: 109, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-quarry", name: "Salle des Plans Anciens", x: 4, y: 1, doors: ["south"], icon: "🏛️", kind: "victory", description: "Les plans des grands bâtisseurs et des notes d'Ariane : le savoir des anciens est sauvé !" }
+    { id: 109, dungeon: "montagnes-ouvrages", afterQuest: "montagnes-quarry", name: "Salle des Plans Anciens", x: 4, y: 1, doors: ["south"], icon: "🏛️", kind: "victory", description: "Les plans des grands bâtisseurs et des notes d'Ariane : le savoir des anciens est sauvé !" },
+    // Arc 7 : chaque salle raconte un métier. quizTables : les défis révisent toutes les tables de 2 à 10.
+    { id: 120, dungeon: "bibliotheque-archives", name: "Grand Portail", x: 0, y: 0, doors: ["east"], icon: "🏛️", kind: "start", description: "Une immense porte s'ouvre sur des rayonnages qui montent jusqu'au plafond." },
+    { id: 121, dungeon: "bibliotheque-archives", name: "Salle des Bâtisseurs", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🧱", kind: "quiz", quizTables: [2, 3, 4, 5, 6, 7, 8, 9, 10], description: "Des plans de ponts et de tours couvrent les murs. Réponds au défi de révision pour gagner des pièces." },
+    { id: 122, dungeon: "bibliotheque-archives", name: "Salle des Artisans", x: 2, y: 0, doors: ["west"], icon: "🧵", kind: "treasure", treasure: { trigger: "bibliotheque-find-page", name: "une page du Livre des Multiplications" }, description: "Des métiers à tisser et des modèles de broderie dorment sous la poussière." },
+    { id: 123, dungeon: "bibliotheque-archives", name: "Salle des Jardiniers", x: 1, y: 1, doors: ["north", "east"], icon: "🌱", kind: "treasure", treasure: { trigger: "bibliotheque-find-page", name: "une page du Livre des Multiplications" }, description: "Des herbiers et des plans de potagers, rangés par rangées bien alignées." },
+    { id: 124, dungeon: "bibliotheque-archives", name: "Salle des Alchimistes", x: 2, y: 1, doors: ["west", "east"], icon: "⚗️", kind: "treasure", treasure: { trigger: "bibliotheque-find-page", name: "une page du Livre des Multiplications" }, visit: { trigger: "bibliotheque-find-recipes", name: "le livre de recettes de Papyrus" }, description: "Des fioles vides et de vieux grimoires de recettes encombrent les étagères." },
+    { id: 125, dungeon: "bibliotheque-archives", name: "Salle des Inventeurs", x: 3, y: 1, doors: ["west", "north"], icon: "⚙️", kind: "quiz", quizTables: [2, 3, 4, 5, 6, 7, 8, 9, 10], description: "Des maquettes de moulins et de machines attendent sur les tables. Réponds au défi de révision pour gagner des pièces." },
+    { id: 126, dungeon: "bibliotheque-archives", afterQuest: "bibliotheque-pages", name: "Salle des Navigateurs", x: 3, y: 0, doors: ["south", "east"], icon: "🐛", kind: "fight", enemy: "bookworm", description: "Les cartes des navigateurs sont grignotées : un Ver gourmand s'est installé entre les pages." },
+    { id: 127, dungeon: "bibliotheque-archives", afterQuest: "bibliotheque-book", name: "Salle Secrète d'Ariane", x: 4, y: 0, doors: ["west", "south"], icon: "🕯️", kind: "clearing", visit: { trigger: "bibliotheque-find-letter", name: "la lettre d'Ariane" }, description: "Derrière une étagère, une petite salle couverte de dessins de la Grande Tricoteuse, de plans et de symboles." },
+    { id: 128, dungeon: "bibliotheque-archives", afterQuest: "bibliotheque-secret", name: "Salle de Lecture", x: 4, y: 1, doors: ["north", "south"], icon: "👑", kind: "boss", enemy: "mouse-king-final", description: "Le Roi des Souris serre le Livre des Multiplications contre lui, au milieu de la grande salle de lecture." },
+    { id: 129, dungeon: "bibliotheque-archives", afterQuest: "bibliotheque-secret", name: "Balcon des Étoiles", x: 4, y: 2, doors: ["north"], icon: "🌟", kind: "victory", description: "Le Livre des Multiplications est complet : le savoir d'Ariane peut enfin être partagé avec tout le royaume !" }
   ].map(function (room) {
     room.dungeon = room.dungeon || "arbre";
     return room;
@@ -122,6 +133,12 @@
       id: "montagnes-ouvrages", name: "Les Grands Ouvrages", icon: "🏔️", kicker: "Donjon dans les Montagnes des Bâtisseurs", entranceRoomId: 100,
       intro: "Le sentier grimpe vers les sommets : retrouve les plans des bâtisseurs et la Forteresse des Sommets.",
       winnerTitle: "La forteresse brille de nouveau !", winnerText: "a rapporté la Pelote Étoilée de la forteresse. Rocambole le Gardien a laissé passer."
+    },
+    // Arc 7, l'arc final : la révision de toutes les tables et l'héritage d'Ariane.
+    "bibliotheque-archives": {
+      id: "bibliotheque-archives", name: "Les Archives de la Grande Tricoteuse", icon: "📚", kicker: "Donjon dans la Grande Bibliothèque", entranceRoomId: 120,
+      intro: "Les rayonnages de la Grande Bibliothèque s'élèvent à perte de vue : retrouve les dernières pages du Livre des Multiplications.",
+      winnerTitle: "L'héritage d'Ariane est retrouvé !", winnerText: "a complété le Livre des Multiplications. Le Roi des Souris a compris que le savoir se partage, et il veut apprendre lui aussi !"
     }
   };
 
@@ -318,6 +335,18 @@
         name: "Le Refuge des Cimes", keeper: "Maître Rocaille", icon: "🪨",
         greeting: "Un vieux tailleur de pierre y sert la soupe chaude et raconte l'histoire des grands ouvrages.",
         portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png"
+      }
+    },
+    // Arc 7. Portrait provisoire de Dame Sépia, en attendant le sien.
+    {
+      id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", dungeonId: "bibliotheque-archives",
+      shopIds: [], classroom: false,
+      unlock: { dungeon: "montagnes-ouvrages", hint: "Termine les grands ouvrages des Montagnes des Bâtisseurs pour rejoindre la Grande Bibliothèque.", label: "Montagnes franchies" },
+      marketText: "", welcome: "Chut ! Ici, même les pages chuchotent.",
+      tavern: {
+        name: "La Salle des Archives", keeper: "Dame Sépia", icon: "🕯️",
+        greeting: "La gardienne des archives veille sur les livres de toutes les générations et sur leurs secrets.",
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png"
       }
     }
   ];
@@ -621,7 +650,25 @@
         success: "Le mur est solide comme une montagne ! Les anciens bâtisseurs seraient fiers de toi."
       } },
     { id: "montagnes-daily-ram", type: "daily", villageId: "montagnes", name: "Béliers têtus", description: "Bats un bélier têtu dans les Grands Ouvrages.", icon: "🐏", trigger: "defeat-ram", target: 1, reward: 15 },
-    { id: "montagnes-daily-plans", type: "daily", villageId: "montagnes", name: "Plans du jour", description: "Fouille la Cabane du Vieux Pont, dans les Grands Ouvrages.", icon: "📜", trigger: "find-montagnes-plans", target: 1, reward: 15 }
+    { id: "montagnes-daily-plans", type: "daily", villageId: "montagnes", name: "Plans du jour", description: "Fouille la Cabane du Vieux Pont, dans les Grands Ouvrages.", icon: "📜", trigger: "find-montagnes-plans", target: 1, reward: 15 },
+    // Arc 7 : textes et récompenses provisoires, à relire.
+    { id: "bibliotheque-pages", type: "story", villageId: "bibliotheque", chapter: 1, name: "Les pages dispersées", description: "Retrouve trois pages du Livre des Multiplications dans les salles des métiers de la bibliothèque.", icon: "📄", trigger: "bibliotheque-find-page", target: 3, reward: 50 },
+    { id: "bibliotheque-book", type: "story", villageId: "bibliotheque", chapter: 2, name: "Le livre incomplet", description: "Chasse le Ver gourmand qui grignote les cartes de la Salle des Navigateurs.", icon: "🐛", trigger: "defeat-bookworm", target: 1, reward: 60 },
+    { id: "bibliotheque-secret", type: "story", villageId: "bibliotheque", chapter: 3, name: "Le secret d'Ariane", description: "Entre dans la Salle Secrète d'Ariane et trouve la lettre qu'elle a laissée.", icon: "🕯️", trigger: "bibliotheque-find-letter", target: 1, reward: 70 },
+    { id: "bibliotheque-boss", type: "story", villageId: "bibliotheque", chapter: 4, name: "Le dernier fil", description: "Rejoins le Roi des Souris dans la Salle de Lecture et montre-lui que le savoir se partage.", icon: "👑", trigger: "defeat-mouse-king-final", target: 1, reward: 150, badge: "bibliotheque-heritage" },
+    { id: "bibliotheque-review", type: "side", villageId: "bibliotheque", name: "La grande révision", description: "Aide Madame Page à ranger les livres de la bibliothèque.", icon: "📚", trigger: "errand-bibliotheque-review", target: 1, reward: 40,
+      errand: {
+        speaker: "Madame Page",
+        questions: [
+          { text: "Cette étagère a 6 rangées de 7 livres. Combien de livres ?", left: 6, right: 7 },
+          { text: "Je range 8 piles de 8 cahiers. Combien de cahiers ?", left: 8, right: 8 },
+          { text: "Il y a 9 tiroirs de 6 cartes. Combien de cartes ?", left: 9, right: 6 },
+          { text: "Dernier rayon : 7 boîtes de 9 parchemins !", left: 7, right: 9 }
+        ],
+        success: "Tout est rangé ! Avec toi, même la plus grande bibliothèque devient facile à ranger."
+      } },
+    { id: "bibliotheque-papyrus", type: "side", villageId: "bibliotheque", name: "Les recettes de Papyrus", description: "Trouve le livre de recettes de Papyrus dans la Salle des Alchimistes.", icon: "⚗️", trigger: "bibliotheque-find-recipes", target: 1, reward: 45 },
+    { id: "bibliotheque-daily-worm", type: "daily", villageId: "bibliotheque", name: "Pages protégées", description: "Chasse le Ver gourmand de la Salle des Navigateurs.", icon: "🐛", trigger: "defeat-bookworm", target: 1, reward: 20 }
   ];
 
   // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges | table: n }.
@@ -1068,6 +1115,88 @@
         { speaker: "Maître Rocaille", text: "Le mur du quartier du haut a besoin de pierres neuves. Je les range toujours en rangées bien égales." },
         { speaker: "Maître Rocaille", text: "Mais mes vieux yeux se fatiguent à compter. Tu veux bien m'aider ?" }
       ]
+    },
+    // Arc 7 : dialogues provisoires écrits d'après docs/lore/b_scenario.md (région 7 et grand final), à relire.
+    {
+      id: "bibliotheque-welcome", villageId: "bibliotheque", title: "Les pages dispersées", icon: "📄", unlock: "start", questId: "bibliotheque-pages",
+      lines: [
+        { speaker: "Dame Sépia", text: "Bienvenue dans la Grande Bibliothèque, {petit lecteur|petite lectrice}. Je suis Dame Sépia, la gardienne des archives." },
+        { speaker: "Dame Sépia", text: "Ici dorment les plans, les recettes et les inventions de toutes les générations. Chaque salle raconte un métier." },
+        { speaker: "Madame Page", text: "J'ai apporté toutes les pages que tu as retrouvées pendant tes aventures. Mais le Livre des Multiplications n'est pas encore complet !" },
+        { speaker: "Madame Page", text: "Les dernières pages sont cachées dans les salles des métiers. Retrouves-en trois, et nous pourrons recoller le livre." }
+      ]
+    },
+    {
+      id: "bibliotheque-book", villageId: "bibliotheque", title: "Le livre incomplet", icon: "🐛", unlock: { quest: "bibliotheque-pages" }, questId: "bibliotheque-book",
+      lines: [
+        { speaker: "Madame Page", text: "Trois pages de plus ! Regarde : les bâtisseurs, les jardiniers, les alchimistes… Tous utilisaient les mêmes tables." },
+        { speaker: "Madame Page", text: "Mais certaines pages ont les coins grignotés. Quelqu'un mange nos livres !" },
+        { speaker: "Dame Sépia", text: "C'est le Ver gourmand. Il s'est installé dans la Salle des Navigateurs et il dévore les cartes marines. Chasse-le avant qu'il ne finisse le dessert !" }
+      ]
+    },
+    {
+      id: "bibliotheque-secret", villageId: "bibliotheque", title: "Le secret d'Ariane", icon: "🕯️", unlock: { quest: "bibliotheque-book" }, questId: "bibliotheque-secret",
+      lines: [
+        { speaker: "Madame Page", text: "Le livre est presque complet. Il ne manque qu'une seule page : la dernière." },
+        { speaker: "Dame Sépia", text: "Je crois savoir où elle se trouve. Ariane l'a cachée elle-même, dans une salle secrète derrière les cartes des navigateurs." },
+        { speaker: "Dame Sépia", text: "Personne n'y est entré depuis très longtemps. Prends cette lanterne, et regarde bien les murs : ils sont couverts de dessins." }
+      ]
+    },
+    {
+      id: "bibliotheque-letter", villageId: "bibliotheque", title: "La lettre d'Ariane", icon: "✉️", unlock: { quest: "bibliotheque-secret" }, questId: "bibliotheque-boss",
+      lines: [
+        { speaker: "Madame Page", text: "Une lettre d'Ariane ! Je te la lis : « Les Pelotes n'étaient pas des trésors. Je les ai confiées aux habitants pour les aider dans leurs projets. »" },
+        { speaker: "Madame Page", text: "« Le Livre des Multiplications n'est pas réservé aux grands savants. Il est pour tout le monde : les artisans, les marchands, les jardiniers, les pêcheurs et les enfants. »" },
+        { speaker: "Madame Page", text: "Et la dernière page dit : « Le plus beau des savoirs est celui que l'on transmet. »" },
+        { speaker: "Dame Sépia", text: "Chut ! Vous entendez ? De petits pas dans la Salle de Lecture… Le Roi des Souris est entré dans la bibliothèque !" },
+        { speaker: "Dame Sépia", text: "Il veut le Livre des Multiplications pour devenir le roi le plus savant du royaume. Va le trouver, {petit héros|petite héroïne}." }
+      ]
+    },
+    {
+      id: "bibliotheque-guardian", villageId: "bibliotheque", title: "La gardienne des archives", icon: "🕯️", unlock: { quest: "bibliotheque-pages" },
+      lines: [
+        { speaker: "Dame Sépia", text: "Tu te demandes qui je suis ? Ma famille garde ces archives depuis l'époque d'Ariane." },
+        { speaker: "Dame Sépia", text: "Ariane disait : « Un livre fermé ne sert à personne. » Alors, nous les gardons… mais surtout, nous les prêtons !" },
+        { speaker: "Dame Sépia", text: "Autrefois, une Pelote Argentée éclairait la bibliothèque. Sa lumière faisait apparaître les inscriptions cachées." }
+      ]
+    },
+    {
+      id: "bibliotheque-review", villageId: "bibliotheque", title: "La grande révision", icon: "📚", unlock: { quest: "bibliotheque-pages" }, questId: "bibliotheque-review",
+      lines: [
+        { speaker: "Madame Page", text: "Oh là là, tous ces livres à ranger ! Il y en a des rangées et des rangées." },
+        { speaker: "Madame Page", text: "Tu connais tes tables par cœur, maintenant. Tu m'aides à compter les livres de chaque étagère ?" }
+      ]
+    },
+    {
+      id: "bibliotheque-papyrus", villageId: "bibliotheque", title: "Les recettes de Papyrus", icon: "⚗️", unlock: { quest: "bibliotheque-pages" }, questId: "bibliotheque-papyrus",
+      lines: [
+        { speaker: "Docteur Ronron", text: "Bonjour, bonjour ! J'ai suivi Madame Page jusqu'ici. Je cherche le livre de recettes de Papyrus, le plus grand apothicaire d'autrefois." },
+        { speaker: "Docteur Ronron", text: "On dit que sa Potion de Ronronnement redonnait de l'énergie aux chatons fatigués. Il suffisait de bien multiplier les ingrédients !" },
+        { speaker: "Docteur Ronron", text: "Son livre doit être dans la Salle des Alchimistes. Tu pourrais regarder ? Moi, je me perds toujours entre deux étagères." }
+      ]
+    },
+    {
+      id: "bibliotheque-king", villageId: "bibliotheque", title: "Le roi qui voulait apprendre", icon: "👑", unlock: { quest: "bibliotheque-boss" },
+      lines: [
+        { speaker: "Roi des Souris", text: "Je connais les nombres, tu sais. Mais je n'ai jamais pris le temps de les apprendre. Ces pages, je n'y comprenais rien !" },
+        { speaker: "Professeure Miaouline", text: "Ce n'est jamais trop tard pour apprendre. Tu veux venir en classe ?" },
+        { speaker: "Roi des Souris", text: "D'accord… À une condition : personne ne se moque de moi si je me trompe !" },
+        { speaker: "Professeure Miaouline", text: "Promis. Dans ma classe, une erreur, c'est juste un calcul à refaire." }
+      ]
+    },
+    {
+      id: "bibliotheque-fete", title: "La Fête des étoiles", icon: "🌟", unlock: { quest: "bibliotheque-boss" },
+      lines: [
+        { speaker: "Mamie Mitaine", text: "Le Livre des Multiplications est complet ! Tout le village se retrouve sur la place pour la Fête des étoiles." },
+        { speaker: "Brindille la forgeronne", text: "Grâce aux anciennes techniques, je comprends mieux ma forge. Mes griffes n'ont jamais été aussi solides !" },
+        { speaker: "Mina la poissonnière", text: "Et moi, j'ai trouvé des méthodes pour mieux ranger mes réserves. Plus un seul poisson perdu !" },
+        { speaker: "Milo le tricoteur", text: "J'ai découvert de nouveaux motifs de tricot. Le phare brille, les moulins tournent et les chemins de la forêt sont ouverts !" },
+        { speaker: "Roi des Souris", text: "Je suppose que… vous pourriez me laisser participer ?" },
+        { speaker: "Professeure Miaouline", text: "Bien sûr ! Mais cette fois, tu ne voles rien !" },
+        { speaker: "Roi des Souris", text: "Même pas une petite cuillère brillante ?" },
+        { speaker: "Bernique la marchande", text: "Surtout pas mes cuillères !" },
+        { speaker: "Tavernier Moustache", text: "Ha ha ha ! Allez, que la fête commence ! Merci pour tout, {petit héros|petite héroïne} : grâce à toi, le royaume brille de nouveau." }
+      ]
     }
   ];
 
@@ -1130,6 +1259,18 @@
         "Tu calcules comme un vrai bâtisseur… Serais-tu là pour apprendre ?"
       ],
       defeatLine: "Tu ne voulais pas voler les plans, tu voulais les comprendre ! Prends la Pelote. Et écoute bien : les archives les plus précieuses du royaume sont à la Grande Bibliothèque."
+    },
+    bookworm: { name: "Ver gourmand", hp: 55, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🐛", boss: false },
+    // Le Roi des Souris revient pour l'arc final ; "boss" reste celui de l'Arbre à Chat.
+    "mouse-king-final": {
+      name: "Roi des Souris", hp: 200, attackDice: 4, attackBonus: 8, reward: 120, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
+      lines: [
+        "Ce livre est à moi ! Avec lui, je serai le roi le plus savant du royaume !",
+        "Hum… 7 × 8 ? Euh… Ces pages sont pleines de nombres. Comment on s'en sert ?",
+        "Tu calcules si vite ! Comment tu fais ? Ce n'est pas juste !",
+        "Ma couronne brille, mais elle ne m'aide pas du tout à lire ces pages…"
+      ],
+      defeatLine: "Je connais les nombres, mais je ne les ai jamais appris… Garde le livre. Les Pelotes et le savoir ne m'appartiennent pas, je crois. Tu voudrais bien m'apprendre ?"
     }
   };
 
@@ -1146,7 +1287,8 @@
     guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" },
     "collines-inventor": { name: "{Petit inventeur|Petite inventrice}" },
     "foret-friend": { name: "{Ami|Amie} de la Forêt" },
-    "montagnes-builder": { name: "{Petit bâtisseur|Petite bâtisseuse}" }
+    "montagnes-builder": { name: "{Petit bâtisseur|Petite bâtisseuse}" },
+    "bibliotheque-heritage": { name: "{Héritier|Héritière} d'Ariane" }
   };
 
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
@@ -1155,7 +1297,8 @@
     "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.png",
     "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.png",
     "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.png",
-    "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.png"
+    "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.png",
+    "Roi des Souris": "assets/visuel/game/ennemis/boss.png"
   };
 
   // Carnet du héros: each entry appears once its condition is met.
@@ -1184,7 +1327,12 @@
       { when: { quest: "montagnes-plans" }, title: "Le village suspendu", text: "Aux Montagnes des Bâtisseurs, le vieux pont s'était effondré. J'ai retrouvé ses plans dans une cabane, au bout du Sentier en Lacets." },
       { when: { quest: "montagnes-bridge" }, title: "Le passage des hauteurs", text: "Avec la table de 9, le pont est reconstruit. Ses plans avaient été dessinés par un célèbre bâtisseur, un ami d'Ariane !" },
       { when: { quest: "montagnes-quarry" }, title: "Les pierres des anciens", text: "À la Carrière Oubliée, chaque pierre avait la bonne taille. Beaucoup d'ouvrages du royaume suivent les mêmes principes." },
-      { when: { quest: "montagnes-boss" }, title: "La Forteresse des Sommets", text: "Rocambole croyait que je voulais voler les plans anciens. Il a compris que je voulais apprendre, et il m'a parlé de la Grande Bibliothèque." }
+      { when: { quest: "montagnes-boss" }, title: "La Forteresse des Sommets", text: "Rocambole croyait que je voulais voler les plans anciens. Il a compris que je voulais apprendre, et il m'a parlé de la Grande Bibliothèque." },
+      { when: { quest: "bibliotheque-pages" }, title: "Les pages dispersées", text: "Dans la Grande Bibliothèque, chaque salle raconte un métier. Bâtisseurs, artisans, jardiniers, alchimistes : tous utilisaient les mêmes tables." },
+      { when: { quest: "bibliotheque-book" }, title: "Le livre incomplet", text: "Le Ver gourmand grignotait les cartes des navigateurs. Le livre est presque complet, mais Ariane a caché la dernière page elle-même." },
+      { when: { quest: "bibliotheque-secret" }, title: "Le secret d'Ariane", text: "Dans sa salle secrète, Ariane a laissé une lettre : les Pelotes n'étaient pas des trésors, et le Livre des Multiplications est pour tout le monde." },
+      { when: { quest: "bibliotheque-boss" }, title: "Le dernier fil", text: "Le Roi des Souris voulait le livre pour devenir le plus savant des rois. Mais posséder des pages ne suffit pas : il faut apprendre. Il a accepté que je l'aide." },
+      { when: { quest: "bibliotheque-boss" }, title: "La Fête des étoiles", text: "Le village a retrouvé sa lumière, et la Fête des étoiles recommence. Même le Roi des Souris est invité. Le plus beau des savoirs est celui que l'on transmet." }
     ] },
     { id: "tables", title: "Les tables", icon: "🧮", entries: [
       { when: { table: 2 }, title: "Table de 2 : le premier cahier des anciens", text: "Un petit cahier où les anciens notaient leurs premiers calculs.", tip: "Multiplier par 2, c'est doubler : 2 × 7, c'est 7 + 7." },
@@ -1218,7 +1366,10 @@
       { when: { dungeon: "foret-sanctuaire" }, title: "Les Montagnes des Bâtisseurs", text: "Un village construit sur plusieurs niveaux de montagne, avec ses ponts, ses escaliers et ses ateliers de pierre." },
       { when: { dungeon: "montagnes-ouvrages" }, title: "Les Grands Ouvrages", text: "Un chemin de montagne qui passe par le Pont Suspendu et la Carrière Oubliée, jusqu'à la Forteresse des Sommets." },
       { when: { quest: "montagnes-quarry" }, title: "Une page rare", text: "Dans la carrière, une page rare du Livre des Multiplications : les plans des grands bâtisseurs." },
-      { when: { quest: "montagnes-boss" }, title: "La Grande Bibliothèque", text: "Rocambole l'a dit : les archives les plus importantes du royaume y sont gardées. J'ai aussi rapporté une dernière série de documents sur Ariane." }
+      { when: { quest: "montagnes-boss" }, title: "La Grande Bibliothèque", text: "Rocambole l'a dit : les archives les plus importantes du royaume y sont gardées. J'ai aussi rapporté une dernière série de documents sur Ariane." },
+      { when: { dungeon: "bibliotheque-archives" }, title: "La Grande Bibliothèque", text: "Le lieu le plus important de l'histoire : les plans, les recettes et les inventions de toutes les générations y sont conservés." },
+      { when: { quest: "bibliotheque-secret" }, title: "La Salle Secrète d'Ariane", text: "Une petite salle cachée derrière les cartes des navigateurs, couverte de dessins de la Grande Tricoteuse, de plans et de symboles." },
+      { when: { quest: "bibliotheque-papyrus" }, title: "Le livre de recettes de Papyrus", text: "Le grimoire du grand apothicaire d'autrefois, avec sa Potion de Ronronnement. Docteur Ronron est aux anges !" }
     ] },
     { id: "characters", title: "Les personnages", icon: "🐱", entries: [
       { when: { met: "Tavernier Moustache" }, title: "Tavernier Moustache", text: "Il tient la taverne du village et connaît toutes les histoires de l'Arbre à Chat." },
@@ -1249,14 +1400,18 @@
       { when: { met: "Maître Rocaille" }, title: "Maître Rocaille", text: "Un vieux tailleur de pierre qui tient le Refuge des Cimes. Il connaît chaque pierre de la montagne." },
       { when: { met: "Flocon" }, title: "Flocon", text: "Une chèvre des montagnes qui saute de rocher en rocher. Elle ne quitte jamais sa clochette." },
       { when: { met: "Les Marmottes bâtisseuses" }, title: "Les Marmottes bâtisseuses", text: "Elles creusent, portent et empilent toute la journée, puis partagent un grand goûter." },
-      { when: { quest: "montagnes-boss" }, title: "Rocambole le Gardien", text: "Un énorme bouquetin qui protège la Forteresse des Sommets. Têtu, mais pas méchant : il voulait seulement sauver les plans anciens." }
+      { when: { quest: "montagnes-boss" }, title: "Rocambole le Gardien", text: "Un énorme bouquetin qui protège la Forteresse des Sommets. Têtu, mais pas méchant : il voulait seulement sauver les plans anciens." },
+      { when: { met: "Dame Sépia" }, title: "Dame Sépia", text: "La mystérieuse gardienne des archives de la Grande Bibliothèque. Sa famille veille sur les livres depuis l'époque d'Ariane." },
+      { when: { quest: "bibliotheque-boss" }, title: "Le Roi des Souris, élève de Miaouline", text: "Il connaissait les nombres sans les avoir appris. Il a enfin compris que le savoir se partage, et il va en classe… à condition que personne ne se moque de lui !" }
     ] },
     { id: "pelotes", title: "Les Pelotes", icon: "🧶", entries: [
       { when: { quest: "mouse-king" }, title: "Les Pelotes du village", text: "Une partie des Pelotes Étoilées est rentrée au village. La légende dit que la Grande Tricoteuse les a découvertes et que leur énergie aidait les inventions des anciens." },
       { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." },
       { when: { quest: "collines-boss" }, title: "La Pelote Bleue", text: "Elle anime les mécanismes. Dans le Grand Moulin, elle faisait tourner toutes les roues à la fois." },
       { when: { quest: "foret-boss" }, title: "La Pelote des jardins", text: "Une Pelote Étoilée liée à la croissance. Près d'elle, les graines germent et les fleurs poussent plus vite." },
-      { when: { quest: "montagnes-boss" }, title: "La Pelote de la forteresse", text: "Elle faisait tourner les mécanismes de la Forteresse des Sommets. Les bâtisseurs la réglaient avec des calculs très précis." }
+      { when: { quest: "montagnes-boss" }, title: "La Pelote de la forteresse", text: "Elle faisait tourner les mécanismes de la Forteresse des Sommets. Les bâtisseurs la réglaient avec des calculs très précis." },
+      { when: { quest: "bibliotheque-secret" }, title: "La Pelote Argentée", text: "Elle éclairait autrefois la Grande Bibliothèque. Sa lumière fait apparaître les inscriptions cachées." },
+      { when: { quest: "bibliotheque-boss" }, title: "Le véritable héritage", text: "Ariane n'a jamais voulu que les Pelotes deviennent des trésors. Elle les a confiées aux habitants pour les aider à réaliser leurs projets, ensemble." }
     ] }
   ];
 

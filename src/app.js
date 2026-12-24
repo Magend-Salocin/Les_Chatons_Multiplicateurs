@@ -618,7 +618,7 @@
       state.winner = true;
       logMessage(player.name + " atteint la Salle de la Victoire !");
     } else if (room.kind === "quiz" && firstVisit) {
-      state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rollTable()) };
+      state.challenge = { kind: "quiz", roomId: room.id, question: rules.createQuestion(rules.quizTable(room)) };
     } else if (room.kind === "boss") {
       if (!state.bossDefeated) startCombat(room.enemy, room.id);
     } else if (room.enemy && player.defeatedRooms.indexOf(room.id) === -1) {
@@ -654,10 +654,6 @@
     return items.filter(function (item) { return item.effect === "defense"; }).reduce(function (total, item) {
       return total + (isEquipped(player, item.id) ? item.amount : 0);
     }, 0);
-  }
-
-  function rollTable() {
-    return rules.rollDie(10);
   }
 
   function startCombat(enemyKey, roomId) {
