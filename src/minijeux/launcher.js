@@ -5,6 +5,7 @@
 
   // unlockQuest: quête à avoir rendue à la taverne. shopIds: boutiques qui le proposent ("all" : toutes).
   // villageIds: villages dont la taverne le propose ; {merchant} est alors le tavernier.
+  // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
   const GAMES = [
     {
@@ -13,7 +14,7 @@
     },
     {
       id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html",
-      unlockQuest: "find-yarn", shopIds: [], villageIds: ["chatons"], label: "Aider {merchant} en cuisine"
+      unlockQuest: "find-yarn", shopIds: [], villageIds: ["chatons"], label: "Aider {merchant} en cuisine", perProfile: true
     }
   ];
 
@@ -42,17 +43,45 @@
     return game.label.replace("{merchant}", shop.merchant);
   }
 
-  function pageUrl(game, shop) {
-    return game.versusMerchant ? game.page + "#" + encodeURIComponent(shop.merchant) : game.page;
+  function pageUrl(game, shop, profileId) {
+    if (game.versusMerchant) return game.page + "#" + encodeURIComponent(shop.merchant);
+    if (game.perProfile && profileId) return game.page + "#profil=" + encodeURIComponent(profileId);
+    return game.page;
   }
 
+  // Or versé au héros pour une journée de taverne : 5 pièces plus une par client servi (20 au plus),
+  // 5 de plus pour un événement réussi. Dès la deuxième journée jouée le même jour, la moitié.
+  const TAVERN_REWARD_MAX = 20;
+  function tavernReward(summary, daysRewardedToday) {
+    const served = Math.max(0, Math.floor(Number(summary.served) || 0));
+    const total = Math.min(TAVERN_REWARD_MAX, 5 + served) + (summary.eventWon ? 5 : 0);
+    return daysRewardedToday > 0 ? Math.ceil(total / 2) : total;
+  }
+
+  // Résultats envoyés par la page ouverte (window.parent.postMessage) : transmis au jeu par onResult.
+  let resultHandler = null;
+  function onResult(handler) { resultHandler = handler; }
+
   let overlay = null;
+  let frame = null;
+  let openGame = null;
   let returnFocus = null;
+
+  function receive(event) {
+    if (!frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+    const message = event.data;
+    if (!message || message.game !== openGame.id || !resultHandler) return;
+    const reply = resultHandler(openGame.id, message);
+    if (reply) frame.contentWindow.postMessage(Object.assign({ game: openGame.id }, reply), window.location.origin);
+  }
 
   function close() {
     if (!overlay) return;
     overlay.remove();
     overlay = null;
+    frame = null;
+    openGame = null;
+    window.removeEventListener("message", receive);
     document.removeEventListener("keydown", closeOnEscape);
     if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
     returnFocus = null;
@@ -62,7 +91,7 @@
     if (event.key === "Escape") close();
   }
 
-  function open(gameId, shop) {
+  function open(gameId, shop, profileId) {
     const game = GAMES.find(function (entry) { return entry.id === gameId; });
     if (!game || !shop) return;
     close();
@@ -77,17 +106,19 @@
     back.className = "btn btn-cream minigame-close";
     back.textContent = "← Retour à " + shop.name;
     back.addEventListener("click", close);
-    const frame = document.createElement("iframe");
+    frame = document.createElement("iframe");
     frame.className = "minigame-frame";
     frame.title = game.name;
-    frame.src = pageUrl(game, shop);
+    frame.src = pageUrl(game, shop, profileId);
+    openGame = game;
+    window.addEventListener("message", receive);
     overlay.append(back, frame);
     document.body.appendChild(overlay);
     document.addEventListener("keydown", closeOnEscape);
     back.focus();
   }
 
-  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, gamesForTavern: gamesForTavern, tavernPlace: tavernPlace, buttonLabel: buttonLabel, pageUrl: pageUrl, open: open, close: close };
+  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, gamesForTavern: gamesForTavern, tavernPlace: tavernPlace, buttonLabel: buttonLabel, pageUrl: pageUrl, tavernReward: tavernReward, onResult: onResult, open: open, close: close };
   root.GameMiniGames = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

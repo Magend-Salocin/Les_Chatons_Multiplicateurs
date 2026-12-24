@@ -431,6 +431,7 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .report li:last-child { border-bottom: 0; }
 .report .good { color: var(--green-dark); }
 .report .bad { color: var(--red); }
+.hero-gold { background: #fff1c7; border: 2px solid var(--gold); border-radius: 12px; padding: 8px 10px; margin-top: 8px; }
 .report-actions { display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- Service ---------- */

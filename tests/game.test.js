@@ -1667,7 +1667,22 @@ test("the tavern game opens from the Village tavern after the first quest", func
     assert.ok(miniGames.gamesForShop(shop, player).every(function (game) { return game.id !== "taverne"; }), shop.id);
   });
   const place = miniGames.tavernPlace(village("chatons"));
-  assert.equal(miniGames.buttonLabel(miniGames.GAMES.find(function (game) { return game.id === "taverne"; }), place), "Aider Tavernier Moustache en cuisine");
+  const tavernGame = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
+  assert.equal(miniGames.buttonLabel(tavernGame, place), "Aider Tavernier Moustache en cuisine");
+  assert.equal(miniGames.pageUrl(tavernGame, place, "p 1"), "src/minijeux/taverne/index.html#profil=p%201", "one tavern save per profile");
+  assert.equal(miniGames.pageUrl(tavernGame, place), "src/minijeux/taverne/index.html");
+});
+
+test("a tavern day pays the hero, half price after the first day of the same date", function () {
+  const miniGames = require("../src/minijeux/launcher.js");
+  assert.equal(miniGames.tavernReward({ served: 6, eventWon: false }, 0), 11);
+  assert.equal(miniGames.tavernReward({ served: 30, eventWon: true }, 0), 25, "capped at 20 plus the event bonus");
+  assert.equal(miniGames.tavernReward({ served: 6, eventWon: false }, 1), 6);
+  assert.equal(miniGames.tavernReward({ served: "abc" }, 0), 5);
+  assert.deepEqual(rules.createPlayer(data.characters[0]).tavernRewards, { date: "", count: 0 });
+  const older = rules.createProfile("profile-a", data.characters[0]);
+  delete older.player.tavernRewards;
+  assert.deepEqual(rules.normalizeSavedGame(older, data.characters).player.tavernRewards, { date: "", count: 0 }, "older saves get the counter");
 });
 
 test("the card game and the forge open after the Mouse King, from the shops", function () {

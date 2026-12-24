@@ -1509,6 +1509,27 @@
     else if (delivery.run.lost) loseDelivery();
   }
 
+  // Journée finie dans la Taverne des Moustaches : de l'or pour le héros, renvoyé à la page pour l'afficher.
+  function rewardTavernDay(summary) {
+    const player = currentPlayer();
+    if (!player) return null;
+    const date = today();
+    if (player.tavernRewards.date !== date) player.tavernRewards = { date: date, count: 0 };
+    const gold = miniGames.tavernReward(summary, player.tavernRewards.count);
+    player.tavernRewards.count += 1;
+    player.gold += gold;
+    logMessage(player.name + " aide Tavernier Moustache en cuisine : +" + gold + " pièces.");
+    notify("Journée à la taverne : +" + gold + " pièces pour " + player.name + " !", { icon: "🍲", tone: "success" });
+    persist();
+    render();
+    return { type: "reward", gold: gold, hero: player.name };
+  }
+
+  miniGames.onResult(function (gameId, message) {
+    if (gameId === "taverne" && message.type === "day-complete") return rewardTavernDay(message);
+    return null;
+  });
+
   function finishDelivery() {
     pauseDelivery();
     const player = currentPlayer();
@@ -1954,7 +1975,7 @@
         cardsAction("end");
       } else if (action === "minigame-open") {
         const tavernVillage = actionButton.dataset.villageId && villageById(actionButton.dataset.villageId);
-        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }));
+        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }), state && state.profileId);
       } else if (action === "cargo-open") {
         openCargo(actionButton.dataset.levelId);
       } else if (action === "cargo-close") {

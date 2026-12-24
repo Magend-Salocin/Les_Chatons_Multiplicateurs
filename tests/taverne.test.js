@@ -210,6 +210,11 @@ test("objectives pay their reward once", function () {
   assert.deepEqual(rules.checkObjectives(state), []);
 });
 
+test("each profile of the main game keeps its own tavern", function () {
+  assert.equal(rules.saveKey(""), "taverne-des-moustaches");
+  assert.equal(rules.saveKey("abc"), "taverne-des-moustaches:abc");
+});
+
 test("a save survives a round trip and fills fields it did not have", function () {
   const state = rules.newGame();
   state.coins = 123;

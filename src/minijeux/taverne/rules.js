@@ -388,6 +388,11 @@
 
   // ---------- Sauvegarde ----------
 
+  // Une partie par profil du jeu principal ; la page ouverte seule garde la clé de base.
+  function saveKey(profileId) {
+    return profileId ? SAVE_KEY + ":" + profileId : SAVE_KEY;
+  }
+
   function serialize(state) { return JSON.stringify(state); }
 
   // Recolle une sauvegarde sur une partie neuve : un champ ajouté plus tard prend sa valeur par défaut.
@@ -412,7 +417,7 @@
     eventForDay, customerCount, suggestedIngredients, buyIngredients, needsCharity, takeCharity, toggleMenu,
     unlockRecipe, hire, trainingCost, train, buyEquipment, upgradeTavern, pickCustomer, makeOrder, serviceGrade,
     payment, calculationChoices, eventProgress, settleDay, objectiveValue, openObjectives, checkObjectives,
-    serialize, deserialize
+    saveKey, serialize, deserialize
   };
   root.TaverneRules = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

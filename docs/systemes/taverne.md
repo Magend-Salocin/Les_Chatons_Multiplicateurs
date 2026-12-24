@@ -1,6 +1,13 @@
 # La Taverne des Moustaches (prototype)
 
-Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/minijeux/taverne/). Le bouton « Aider Tavernier Moustache en cuisine » de la Taverne des Pelotes l'ouvre en plein écran, une fois la quête « La pelote porte-bonheur » rendue. La page se joue aussi seule dans un navigateur. Sa partie est gardée dans `localStorage`, clé `taverne-des-moustaches`, sans lien avec la sauvegarde du jeu principal ni récompense en or.
+Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/minijeux/taverne/). Le bouton « Aider Tavernier Moustache en cuisine » de la Taverne des Pelotes l'ouvre en plein écran, une fois la quête « La pelote porte-bonheur » rendue. La page se joue aussi seule dans un navigateur.
+
+## Lien avec le jeu principal
+
+- **Une partie par profil.** Le lanceur passe le profil après le `#` de l'adresse (`index.html#profil=<id>`). La partie est gardée dans `localStorage`, clé `taverne-des-moustaches:<id>`. Ouverte seule, la page utilise la clé `taverne-des-moustaches`.
+- **Or pour le héros.** À chaque bilan, la page envoie au jeu `{ game: "taverne", type: "day-complete", day, served, eventWon }` par `postMessage`. Le jeu verse l'or, sauvegarde, puis répond `{ type: "reward", gold, hero }`. La page l'affiche dans le bilan. Les messages ne sont acceptés que de la même origine et de la fenêtre du mini-jeu.
+- **Montant** (`tavernReward` dans [launcher.js](../../src/minijeux/launcher.js)) : 5 pièces plus 1 par client servi, 20 au plus, et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour calendaire, la moitié (arrondie au-dessus), comme les autres mini-jeux rejoués. Le compteur est `player.tavernRewards = { date, count }`.
+- Une journée annulée en pause n'envoie rien.
 
 ## Fichiers
 
@@ -59,7 +66,6 @@ Simulé avec un joueur efficace qui réagit toutes les 0,8 s : taverne chaleureu
 
 ## Pistes
 
-- Relier le mini-jeu à la sauvegarde du jeu principal (récompense en or).
 - Sons (cuisson, pièces) et vraies illustrations des personnages.
 - Ingrédients par type (poisson, farine, lait) au lieu d'un stock unique.
 - Textes et personnage de Dame Hermine à faire relire avec la bible narrative.

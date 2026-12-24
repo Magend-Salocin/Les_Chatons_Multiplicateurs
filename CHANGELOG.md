@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.54.0 — 24 décembre 2026
+
+- La Taverne des Moustaches rapporte de l'or au héros : à chaque bilan, 5 pièces plus 1 par client servi (20 au plus), et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour, la moitié. Le bilan affiche l'or gagné et le compteur du jeu se met à jour aussitôt.
+- Chaque profil garde sa propre partie de taverne.
+- Un mini-jeu autonome peut désormais envoyer un résultat au jeu (GameMiniGames.onResult) ; règles dans docs/systemes/taverne.md.
+
 ## 0.53.0 — 24 décembre 2026
 
 - Nouveau mini-jeu aux Collines des Moulins, la Livraison de croquettes, au Relais des Coursiers tenu par Pistache la coursière. Une multiplication s'affiche, trois colis arrivent sur une route à trois voies et un seul porte le bon résultat : on change de voie pour l'attraper, on ramasse les croquettes et on évite souris et flaques, avec un turbo qui protège un court instant.

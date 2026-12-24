@@ -9,6 +9,10 @@
   const esc = FX.escapeHtml;
 
   const app = document.getElementById("app");
+  // Ouverte depuis le jeu, la page reçoit le profil après le # (#profil=…) et lui envoie ses bilans.
+  const profileMatch = /profil=([^&]+)/.exec(window.location.hash);
+  const saveKey = R.saveKey(profileMatch ? decodeURIComponent(profileMatch[1]) : "");
+  const embedded = window.parent !== window;
   let state = loadGame();
   let screen = "title";      // title | hub | panel | service | report
   let panel = null;          // menu | pantry | staff | upgrades | objectives | help
@@ -21,7 +25,7 @@
 
   function loadGame() {
     try {
-      return R.deserialize(localStorage.getItem(R.SAVE_KEY) || "");
+      return R.deserialize(localStorage.getItem(saveKey) || "");
     } catch (error) {
       return null;
     }
@@ -29,7 +33,7 @@
 
   function saveGame() {
     try {
-      localStorage.setItem(R.SAVE_KEY, R.serialize(state));
+      localStorage.setItem(saveKey, R.serialize(state));
     } catch (error) {
       // Navigation privée ou stockage plein : la partie continue sans sauvegarde.
     }
@@ -299,6 +303,7 @@
       row("⭐ Réputation", signed(r.reputationDelta), r.reputationDelta >= 0 ? "good" : "bad") +
       "</ul>" +
       (r.unpaidWages ? '<p class="muted small">Pas assez de pièces pour tous les salaires : ' + r.unpaidWages + " 🪙 non versées. L'équipe compte sur toi demain !</p>" : "") +
+      (r.heroGold ? '<p class="hero-gold">🎒 ' + esc(r.heroGold.hero) + " gagne <b>" + r.heroGold.gold + " pièces d'or</b> pour son aventure.</p>" : "") +
       (r.freeIngredients ? '<p class="muted small">🧺 Bernique a livré ' + r.freeIngredients + " ingrédients offerts pour demain.</p>" : "") +
       "</div>" +
       eventBlock +
@@ -495,7 +500,20 @@
     saveGame();
     screen = "report";
     render();
+    if (embedded) {
+      window.parent.postMessage({ game: "taverne", type: "day-complete", day: report.day, served: report.served, eventWon: report.eventWon }, window.location.origin);
+    }
   }
+
+  // Réponse du jeu : l'or gagné par le héros, ajouté au bilan affiché.
+  window.addEventListener("message", function (event) {
+    if (event.source !== window.parent || event.origin !== window.location.origin) return;
+    const message = event.data;
+    if (!message || message.game !== "taverne" || message.type !== "reward" || !report) return;
+    report.heroGold = { gold: message.gold, hero: message.hero };
+    FX.toast("🎒 " + message.hero + " gagne " + message.gold + " pièces d'or pour son aventure !", "gold");
+    if (screen === "report") render();
+  });
 
   function abandonDay() {
     stopLoop();

@@ -157,6 +157,7 @@
       completedMosaics: {},
       completedCargo: {},
       completedDeliveries: {},
+      tavernRewards: { date: "", count: 0 },
       cardWins: {},
       dailyQuests: null
     };
@@ -557,6 +558,7 @@
     if (!normalized.completedCargo || typeof normalized.completedCargo !== "object") normalized.completedCargo = {};
     if (!normalized.completedDeliveries || typeof normalized.completedDeliveries !== "object") normalized.completedDeliveries = {};
     if (!normalized.cardWins || typeof normalized.cardWins !== "object") normalized.cardWins = {};
+    if (!normalized.tavernRewards || typeof normalized.tavernRewards !== "object") normalized.tavernRewards = { date: "", count: 0 };
     if (!normalized.dungeonsDoneOn || typeof normalized.dungeonsDoneOn !== "object") normalized.dungeonsDoneOn = {};
     // The port dungeon moved from the Épave to the Crique des Moustaches in 0.19.0.
     [normalized.completedDungeons, normalized.dungeonsDoneOn].forEach(function (byDungeon) {
