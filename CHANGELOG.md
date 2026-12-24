@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.46.0 — 24 décembre 2026
+
+- Arc 6, les Montagnes des Bâtisseurs : nouveau village ouvert quand le Sanctuaire des Racines est terminé, avec le Refuge des Cimes tenu par Maître Rocaille.
+- Nouveau donjon, les Grands Ouvrages (10 salles) : la cabane du vieux pont, la carrière oubliée, le pont suspendu et la Forteresse des Sommets, où attend Rocambole le Gardien.
+- Quatre chapitres : les plans du pont, la table de 9, la table de 10, puis Rocambole et sa Pelote Étoilée. Badge Petit bâtisseur ou Petite bâtisseuse et nouvel ennemi, le Bélier têtu.
+- Trois alliés (Flocon, Papi Rabot et les Marmottes bâtisseuses), trois quêtes secondaires, deux quêtes du jour, des conversations jusqu'à l'annonce de la Grande Bibliothèque et de nouvelles entrées du Carnet.
+- Textes, récompenses et forces des ennemis provisoires, à relire.
+
 ## 0.45.0 — 24 décembre 2026
 
 - Arc 5, la Forêt Interdite : nouveau village ouvert quand le Moulin des Engrenages est terminé, avec le Refuge des Racines tenu par Sylve la gardienne.
