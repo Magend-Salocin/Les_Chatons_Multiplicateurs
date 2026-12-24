@@ -229,7 +229,7 @@ test("badges are saved by id, named for a chaton or a chatonne, and older names 
   data.quests.filter(function (quest) { return quest.badge; }).forEach(function (quest) {
     assert.ok(data.badges[quest.badge], quest.id);
   });
-  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "collines-inventor", "guardian", "mechanic", "savior"]);
+  assert.deepEqual(data.quests.filter(function (quest) { return quest.badge; }).map(function (quest) { return quest.badge; }).sort(), ["champion", "collines-inventor", "foret-friend", "guardian", "mechanic", "savior"]);
 });
 
 test("invalid saved profiles are rejected without throwing", function () {
@@ -1117,7 +1117,7 @@ test("mosaic burrows, unlocks and gold follow the tables", function () {
 
 test("errands are opened by a villager and ask correct multiplications", function () {
   const errands = data.quests.filter(function (quest) { return quest.errand; });
-  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["collines-flour", "collines-rabot", "side-baskets", "side-board", "side-bread", "side-potion"]);
+  assert.deepEqual(errands.map(function (quest) { return quest.id; }).sort(), ["collines-flour", "collines-rabot", "foret-fox-seeds", "side-baskets", "side-board", "side-bread", "side-potion"]);
   errands.forEach(function (quest) {
     assert.equal(quest.trigger, "errand-" + quest.id);
     assert.ok(quest.errand.questions.length >= 3);
@@ -1509,7 +1509,7 @@ test("the plan hides unknown rooms until a skill reveals them, and fights show t
 // --- Alliés PNJ temporaires (docs/systemes/allies.md) ---
 
 test("every ally accompanies one story chapter, with a coherent role and its arrival and departure texts", function () {
-  const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot", "collines-mulots": "Rouille-Poil", "collines-plans": "Mécano Miaou" };
+  const expected = { "first-hideouts": "Madame Page", "garden-croquettes": "Biscotte la boulangère", "master-table": "Mamie Mitaine", "mouse-king": "Brindille la forgeronne", "port-pearl": "Matelot Bigorneau", "port-crab": "Mina la poissonnière", "port-captain": "Capitaine Barbe-Grise", "epave-crates": "Père Hublot", "collines-mulots": "Rouille-Poil", "collines-plans": "Mécano Miaou", "foret-seeds": "Filou le renard", "foret-boss": "Père Sureau le jardinier" };
   assert.deepEqual(Object.keys(data.allies).sort(), Object.keys(expected).sort());
   const contextOfEffect = { heal: "combat", "fixed-strike": "combat", hint: "calcul", "second-chance": "calcul", reveal: "exploration" };
   Object.keys(data.allies).forEach(function (questId) {
@@ -1875,4 +1875,122 @@ test("the Collines village renders its tavern without a market, with the way bac
   assert.match(render("square", "carte"), /data-action="travel" data-village-id="grand-thon"/);
   assert.match(render("tavern"), /Gustave le meunier/);
   assert.match(render("tavern", "village", "talk"), /data-conversation-id="collines-welcome"/);
+});
+
+// --- Arc 5 : la Forêt Interdite ---
+
+test("the Sanctuaire des Racines uses rooms 80 to 89, with one boss and one victory, all reachable", function () {
+  const foretRooms = rules.dungeonRooms(data.rooms, "foret-sanctuaire");
+  assert.equal(foretRooms.length, 10);
+  assert.ok(foretRooms.every(function (room) { return room.id >= 80 && room.id <= 89; }));
+  const entrance = data.dungeons["foret-sanctuaire"].entranceRoomId;
+  assert.equal(foretRooms.find(function (room) { return room.id === entrance; }).kind, "start");
+  assert.equal(foretRooms.filter(function (room) { return room.kind === "boss"; }).length, 1);
+  assert.equal(foretRooms.filter(function (room) { return room.kind === "victory"; }).length, 1);
+  foretRooms.forEach(function (room) {
+    if (room.enemy) assert.ok(data.enemies[room.enemy], "enemy " + room.enemy + " exists");
+  });
+  const reachable = new Set([entrance]);
+  const queue = [entrance];
+  while (queue.length) {
+    rules.connectedRooms(queue.shift(), foretRooms).forEach(function (id) {
+      if (!reachable.has(id)) { reachable.add(id); queue.push(id); }
+    });
+  }
+  assert.equal(reachable.size, foretRooms.length, "every room of the sanctuary is reachable");
+  assert.equal(data.enemies["moss-guardian"].boss, true);
+  assert.ok(data.enemies["moss-guardian"].lines.length >= 3 && data.enemies["moss-guardian"].defeatLine);
+});
+
+test("the Forêt Interdite opens once the mill of the Collines is completed, with its four chapters", function () {
+  const foret = data.villages.find(function (village) { return village.id === "foret"; });
+  assert.ok(foret);
+  assert.equal(foret.dungeonId, "foret-sanctuaire");
+  assert.equal(foret.shopIds.length, 0, "no shop in the forest");
+  assert.equal(foret.tavern.keeper, "Sylve la gardienne");
+  const player = rules.createPlayer(data.characters[0]);
+  assert.ok(!rules.villageUnlocked(foret, player));
+  player.completedDungeons = { crique: 1, "grand-thon": 1 };
+  assert.ok(!rules.villageUnlocked(foret, player));
+  player.completedDungeons["collines-moulin"] = 1;
+  assert.ok(rules.villageUnlocked(foret, player));
+  assert.ok(rules.questAvailable(data.quests.find(function (quest) { return quest.id === "foret-daily-squirrel"; }), player, data.villages));
+  const story = data.quests.filter(function (quest) { return quest.type === "story" && quest.villageId === "foret"; });
+  assert.deepEqual(story.map(function (quest) { return quest.trigger; }), ["pass-table-8", "find-foret-seeds", "pass-table-9", "defeat-moss-guardian"]);
+  assert.deepEqual(story.map(function (quest) { return quest.chapter; }), [1, 2, 3, 4]);
+  assert.equal(story[3].id, "foret-boss");
+  assert.ok(data.badges[story[3].badge]);
+  const foretRooms = rules.dungeonRooms(data.rooms, "foret-sanctuaire");
+  foretRooms.filter(function (room) { return room.afterQuest; }).forEach(function (room) {
+    assert.ok(story.some(function (quest) { return quest.id === room.afterQuest; }), room.name + " waits for a forest chapter");
+  });
+  assert.equal(foretRooms.find(function (room) { return room.kind === "boss"; }).afterQuest, "foret-bridge");
+  assert.ok(foretRooms.some(function (room) { return room.treasure && room.treasure.trigger === "find-foret-seeds"; }));
+});
+
+test("the sanctuary opens chapter by chapter", function () {
+  const foretRooms = rules.dungeonRooms(data.rooms, "foret-sanctuaire");
+  const player = rules.createPlayer(data.characters[0]);
+  const state = { bossDefeated: false, player: player };
+  const open = function () { return foretRooms.filter(function (room) { return rules.canEnter(room, state); }).map(function (room) { return room.id; }); };
+  assert.deepEqual(open(), [80, 81, 82, 83, 85]);
+  player.completedQuests.push("foret-path");
+  assert.ok(open().includes(84), "the Jardin Oublié opens after the first chapter");
+  player.completedQuests.push("foret-seeds");
+  assert.ok(open().includes(86) && open().includes(87));
+  assert.ok(!open().includes(88));
+  player.completedQuests.push("foret-bridge");
+  assert.ok(open().includes(88));
+  assert.ok(!open().includes(89), "the exit waits for the Gardien Mousseux");
+  state.bossDefeated = true;
+  assert.ok(open().includes(89));
+});
+
+test("the forest uses its own ids and its story leads to the Montagnes des Bâtisseurs", function () {
+  data.quests.filter(function (quest) { return quest.villageId === "foret"; }).forEach(function (quest) {
+    assert.match(quest.id, /^foret-/);
+  });
+  const talks = data.conversations.filter(function (conversation) { return conversation.villageId === "foret"; });
+  talks.forEach(function (conversation) { assert.match(conversation.id, /^foret-/); });
+  const welcome = talks.find(function (conversation) { return conversation.unlock === "start"; });
+  assert.equal(welcome.title, "Les racines anciennes");
+  assert.equal(welcome.lines[0].speaker, "Sylve la gardienne");
+  assert.ok(welcome.lines.some(function (line) { return /pas dangereuse/.test(line.text); }), "the forest is not dangerous");
+  const last = talks.find(function (conversation) { return conversation.id === "foret-mountains"; });
+  assert.deepEqual(last.unlock, { quest: "foret-boss" });
+  assert.ok(last.lines.some(function (line) { return /Montagnes des Bâtisseurs/.test(line.text); }));
+  talks.forEach(function (conversation) {
+    conversation.lines.forEach(function (line) { assert.doesNotMatch(line.text, /—/); });
+  });
+});
+
+test("the forest village renders without a market and with Sylve at the tavern", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.completedDungeons = { arbre: 1, crique: 1, "grand-thon": 1, "collines-moulin": 1 };
+  const village = data.villages.find(function (entry) { return entry.id === "foret"; });
+  function render(location, mobileView) {
+    return gameViews.village({
+      conversations: data.conversations, notebook: data.notebook, tavernTab: "quests", conversationId: null,
+      state: { area: "village", villageId: village.id, villageLocation: location || "square", villageShopId: null, player: player, log: [] },
+      shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
+      items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
+      workshop: data.workshop, mosaic: null, mosaicRules: mosaic, quay: data.quay, cargo: null, cargoRules: cargo,
+      rules: rules, badges: data.badges, mobileView: mobileView || "village",
+      currentPlayer: function () { return player; },
+      inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
+      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
+      selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
+    }, player);
+  }
+  const square = render();
+  assert.match(square, /Forêt Interdite/);
+  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(render("square", "carte"), /data-action="travel" data-village-id="chatons"/);
+  assert.match(render("tavern"), /Sylve la gardienne/);
 });

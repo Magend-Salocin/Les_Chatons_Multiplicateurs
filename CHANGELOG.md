@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.45.0 — 24 décembre 2026
+
+- Arc 5, la Forêt Interdite : nouveau village ouvert quand le Moulin des Engrenages est terminé, avec le Refuge des Racines tenu par Sylve la gardienne.
+- Nouveau donjon, le Sanctuaire des Racines (10 salles), qui s'ouvre chapitre après chapitre : jardin oublié, pont des anciens, puis le Gardien Mousseux et la Pelote des jardins.
+- Quatre chapitres sur les tables de 8 et de 9, et le badge Ami ou Amie de la Forêt. Deux nouveaux ennemis : l'Écureuil chapardeur et le Hérisson grognon.
+- Deux alliés (Filou le renard et Père Sureau le jardinier), deux quêtes secondaires, une quête du jour, huit conversations dont « Les racines anciennes » et de nouvelles entrées du Carnet.
+- Textes, récompenses et forces des ennemis provisoires, à relire.
+
 ## 0.44.0 — 24 décembre 2026
 
 - Arc 4, les Collines des Moulins : nouveau village ouvert quand l'Épave du Grand Thon est terminée, avec la Taverne du Moulin tenue par Gustave le meunier.

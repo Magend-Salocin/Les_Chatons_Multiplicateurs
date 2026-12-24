@@ -62,7 +62,18 @@
     { id: 66, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Bureau des Plans", x: 3, y: 0, doors: ["west", "south"], icon: "📐", kind: "quest", description: "Des plans de machines couvrent la grande table. Prouve ta maîtrise d'une table pour gagner un badge." },
     { id: 67, dungeon: "collines-moulin", afterQuest: "collines-wings", name: "Salle des Courroies", x: 3, y: 1, doors: ["north", "west", "east"], icon: "🐭", kind: "fight", enemy: "mouse", description: "Une souris du Roi grignote les courroies de cuir qui relient les roues." },
     { id: 68, dungeon: "collines-moulin", afterQuest: "collines-plans", name: "Salle des Grandes Meules", x: 4, y: 1, doors: ["west", "north"], icon: "😾", kind: "boss", enemy: "grumbler", description: "Le Grand Grincheux veille sur les grandes meules et ne laisse entrer personne." },
-    { id: 69, dungeon: "collines-moulin", afterQuest: "collines-plans", name: "Salle Secrète du Moulin", x: 4, y: 0, doors: ["south"], icon: "🗝️", kind: "victory", description: "Au cœur du moulin, la Pelote Bleue fait de nouveau tourner toutes les roues !" }
+    { id: 69, dungeon: "collines-moulin", afterQuest: "collines-plans", name: "Salle Secrète du Moulin", x: 4, y: 0, doors: ["south"], icon: "🗝️", kind: "victory", description: "Au cœur du moulin, la Pelote Bleue fait de nouveau tourner toutes les roues !" },
+    // Arc 5 : le Sanctuaire des Racines, dans la Forêt Interdite. Textes provisoires, à relire.
+    { id: 80, dungeon: "foret-sanctuaire", name: "Lisière des Racines", x: 0, y: 0, doors: ["east"], icon: "🌲", kind: "start", description: "De grandes racines forment une arche. Le sentier commence ici." },
+    { id: 81, dungeon: "foret-sanctuaire", name: "Sentier des Fougères", x: 1, y: 0, doors: ["west", "east", "south"], icon: "🌿", kind: "quiz", description: "Les fougères cachent le chemin. Réponds au défi de multiplication pour gagner des pièces." },
+    { id: 82, dungeon: "foret-sanctuaire", name: "Cercle des Pierres Moussues", x: 2, y: 0, doors: ["west", "south"], icon: "🪨", kind: "quest", description: "Des pierres couvertes de mousse forment un cercle. Les anciens y gravaient leurs calculs. Prouve ta maîtrise d'une table pour gagner un badge." },
+    { id: 83, dungeon: "foret-sanctuaire", name: "Terrier des Écureuils", x: 1, y: 1, doors: ["north", "west", "east"], icon: "🐿️", kind: "fight", enemy: "squirrel", description: "Un écureuil chapardeur cache des graines entre les racines." },
+    { id: 84, dungeon: "foret-sanctuaire", afterQuest: "foret-path", name: "Jardin Oublié", x: 2, y: 1, doors: ["north", "west", "east"], icon: "🌱", kind: "treasure", treasure: { trigger: "find-foret-seeds", name: "des graines anciennes" }, description: "Des plantes poussent en rangées bien droites, comme si quelqu'un les avait semées il y a très longtemps." },
+    { id: 85, dungeon: "foret-sanctuaire", name: "Clairière du Jardinier", x: 0, y: 1, doors: ["east"], icon: "🍄", kind: "clearing", visit: { trigger: "find-foret-shears", name: "le sécateur de Père Sureau" }, description: "Une petite clairière pleine de champignons. Un vieil outil brille dans l'herbe." },
+    { id: 86, dungeon: "foret-sanctuaire", afterQuest: "foret-seeds", name: "Pont des Racines", x: 3, y: 1, doors: ["west", "south"], icon: "🌉", kind: "quiz", description: "Un pont fait de racines tressées enjambe un ruisseau. Réponds au défi pour traverser et gagner des pièces." },
+    { id: 87, dungeon: "foret-sanctuaire", afterQuest: "foret-seeds", name: "Escalier de Pierre", x: 3, y: 2, doors: ["north", "east"], icon: "🦔", kind: "fight", enemy: "hedgehog", description: "Un vieil escalier de pierre tourne autour d'un tronc. Un hérisson grognon s'est roulé en boule sur les marches." },
+    { id: 88, dungeon: "foret-sanctuaire", afterQuest: "foret-bridge", name: "Sanctuaire des Racines", x: 4, y: 2, doors: ["west", "north"], icon: "🌳", kind: "boss", enemy: "moss-guardian", description: "Au pied d'un arbre immense, le Gardien Mousseux veille sur la Pelote des jardins." },
+    { id: 89, dungeon: "foret-sanctuaire", afterQuest: "foret-bridge", name: "Cœur du Grand Arbre", x: 4, y: 1, doors: ["south"], icon: "🗺️", kind: "victory", description: "Dans le tronc creux, une vieille carte montre le chemin des Montagnes des Bâtisseurs." }
   ].map(function (room) {
     room.dungeon = room.dungeon || "arbre";
     return room;
@@ -89,6 +100,12 @@
       id: "collines-moulin", name: "Le Moulin des Engrenages", icon: "⚙️", kicker: "Donjon dans le Moulin des Engrenages", entranceRoomId: 60,
       intro: "Les ailes du Grand Moulin sont immobiles : remets ses roues en marche.",
       winnerTitle: "Le Grand Moulin tourne de nouveau !", winnerText: "a réveillé le Grand Moulin avec la Pelote Bleue. Le Grand Grincheux a montré sa salle secrète."
+    },
+    // Arc 5 : textes provisoires, à relire.
+    "foret-sanctuaire": {
+      id: "foret-sanctuaire", name: "Le Sanctuaire des Racines", icon: "🌳", kicker: "Donjon dans la Forêt Interdite", entranceRoomId: 80,
+      intro: "Les racines s'écartent devant toi : suis les anciens passages jusqu'au sanctuaire.",
+      winnerTitle: "La forêt partage son secret !", winnerText: "a rejoint le cœur du Grand Arbre. Le Gardien Mousseux a compris que tu venais pour apprendre."
     }
   };
 
@@ -156,6 +173,18 @@
       abilityName: "Plan de l'inventeur", description: "Donne le nombre de dizaines du résultat pour le calcul en cours.",
       joinText: "Mécano Miaou ajuste ses lunettes : « Je viens avec toi ! Si un calcul coince, je te donnerai un petit coup de patte. »",
       leaveText: "Mécano Miaou range son tournevis : « Les plans sont compris ! Je retourne à mes rouages. »"
+    },
+    "foret-seeds": {
+      id: "filou", name: "Filou le renard", icon: "🦊", role: "Exploration", context: "exploration", effect: "reveal", distance: 1,
+      abilityName: "Flair du renard", description: "Révèle sur le Plan le contenu des salles voisines.",
+      joinText: "Filou remue sa queue : « Je sens les graines de très loin. Suis mon museau, je te montre ce qui se cache dans les salles ! »",
+      leaveText: "Filou serre une graine contre lui : « Les graines sont sauvées ! Je retourne ranger ma collection. »"
+    },
+    "foret-boss": {
+      id: "pere-sureau", name: "Père Sureau le jardinier", icon: "🌼", role: "Combat", context: "combat", effect: "heal", amount: 25,
+      abilityName: "Tisane de tilleul", description: "Rend 25 PV pendant un combat.",
+      joinText: "Père Sureau remplit sa gourde : « Je viens avec toi. Une bonne tisane de tilleul, et tu repars comme une fleur ! »",
+      leaveText: "Père Sureau range sa gourde : « Le sanctuaire est en paix. Je retourne à mes semis. »"
     }
   };
 
@@ -232,6 +261,18 @@
         greeting: "Le meunier y sert du pain chaud et raconte l'histoire des moulins.",
         // Provisoire : portrait du cuisinier en attendant celui de Gustave.
         portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png"
+      }
+    },
+    // Arc 5 : ouverte par le Moulin des Collines (arc 4). Portrait provisoire, en attendant celui de Sylve.
+    {
+      id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", dungeonId: "foret-sanctuaire",
+      shopIds: [], classroom: false,
+      unlock: { dungeon: "collines-moulin", hint: "Explore le Moulin des Collines pour trouver le chemin de la Forêt Interdite.", label: "Moulin des Collines" },
+      marketText: "", welcome: "Ça sent la mousse et les feuilles !",
+      tavern: {
+        name: "Le Refuge des Racines", keeper: "Sylve la gardienne", icon: "🌿",
+        greeting: "Sous un vieux chêne, Sylve veille sur les anciens chemins de la forêt.",
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-droite-apothicaire-aventurier.png"
       }
     }
   ];
@@ -489,7 +530,25 @@
         success: "Parfait ! Avec des calculs pareils, tu pourrais construire un pont. Les anciens bâtisseurs seraient fiers de toi !"
       } },
     { id: "collines-daily-vole", type: "daily", villageId: "collines", name: "Tournevis en vue", description: "Bats un Mulot Tournevis dans le Moulin des Engrenages.", icon: "🐁", trigger: "defeat-vole", target: 1, reward: 15 },
-    { id: "collines-daily-gear", type: "daily", villageId: "collines", name: "Roue du jour", description: "Trouve la roue dentée de la Remise des Ailes.", icon: "🛞", trigger: "find-mill-gear", target: 1, reward: 15 }
+    { id: "collines-daily-gear", type: "daily", villageId: "collines", name: "Roue du jour", description: "Trouve la roue dentée de la Remise des Ailes.", icon: "🛞", trigger: "find-mill-gear", target: 1, reward: 15 },
+    // Arc 5 : la Forêt Interdite. Textes et récompenses provisoires, à relire.
+    { id: "foret-path", type: "story", villageId: "foret", chapter: 1, name: "Le chemin des racines", description: "Réussis l'épreuve de la table de 8 au Cercle des Pierres Moussues, dans la forêt.", icon: "🌿", trigger: "pass-table-8", target: 1, reward: 35 },
+    { id: "foret-seeds", type: "story", villageId: "foret", chapter: 2, name: "Les graines oubliées", description: "Retrouve les graines anciennes du Jardin Oublié.", icon: "🌱", trigger: "find-foret-seeds", target: 1, reward: 40 },
+    { id: "foret-bridge", type: "story", villageId: "foret", chapter: 3, name: "Le pont des anciens", description: "Réussis l'épreuve de la table de 9 au Cercle des Pierres Moussues pour comprendre le plan du pont.", icon: "🌉", trigger: "pass-table-9", target: 1, reward: 45 },
+    { id: "foret-boss", type: "story", villageId: "foret", chapter: 4, name: "Le Sanctuaire des Racines", description: "Rencontre le Gardien Mousseux au sanctuaire et montre-lui que tu viens pour apprendre.", icon: "🌳", trigger: "defeat-moss-guardian", target: 1, reward: 90, badge: "foret-friend" },
+    { id: "foret-shears", type: "side", villageId: "foret", name: "Le sécateur du jardinier", description: "Retrouve le sécateur de Père Sureau dans la Clairière du Jardinier.", icon: "✂️", trigger: "find-foret-shears", target: 1, reward: 35 },
+    { id: "foret-fox-seeds", type: "side", villageId: "foret", name: "La collection de Filou", description: "Aide Filou le renard à compter sa collection de graines.", icon: "🦊", trigger: "errand-foret-fox-seeds", target: 1, reward: 30,
+      errand: {
+        speaker: "Filou le renard",
+        questions: [
+          { text: "Je range mes glands par boîtes de 8. J'ai 6 boîtes. Combien de glands ?", left: 8, right: 6 },
+          { text: "Mes noisettes sont en 7 sachets de 9. Combien de noisettes ?", left: 9, right: 7 },
+          { text: "Et mes graines de tournesol : 8 rangées de 8 !", left: 8, right: 8 },
+          { text: "Dernière étagère : 9 pots de 9 graines de pomme. Combien en tout ?", left: 9, right: 9 }
+        ],
+        success: "Ma collection est bien comptée ! Je vais pouvoir en semer une partie au printemps."
+      } },
+    { id: "foret-daily-squirrel", type: "daily", villageId: "foret", name: "Écureuil en vue", description: "Bats l'écureuil chapardeur du Terrier des Écureuils.", icon: "🐿️", trigger: "defeat-squirrel", target: 1, reward: 15 }
   ];
 
   // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges | table: n }.
@@ -804,6 +863,72 @@
         { speaker: "Papi Rabot", text: "Tu as trouvé des plans dans le Grand Thon ? Regarde ce vieux plan à moi : il vient des Collines des Moulins, là où les inventeurs construisaient leurs machines." },
         { speaker: "Papi Rabot", text: "Les anciens bâtisseurs mesuraient tout avant de couper une seule planche. Tu m'aides à refaire leurs calculs ?" }
       ]
+    },
+    // Arc 5 : dialogues provisoires écrits d'après docs/lore/b_scenario.md (région 5), à relire.
+    {
+      id: "foret-welcome", villageId: "foret", title: "Les racines anciennes", icon: "🌿", unlock: "start", questId: "foret-path",
+      lines: [
+        { speaker: "Sylve la gardienne", text: "Bienvenue dans la Forêt Interdite, {petit voyageur|petite voyageuse}. Je suis Sylve, la gardienne des anciens chemins." },
+        { speaker: "Sylve la gardienne", text: "N'aie pas peur. La forêt n'est pas dangereuse. Mais elle a ses passages, et il faut les respecter." },
+        { speaker: "Sylve la gardienne", text: "Les premiers bâtisseurs construisaient avec la nature. Ils plantaient les arbres en rangées de huit, pour que leurs racines deviennent des ponts." },
+        { speaker: "Sylve la gardienne", text: "Au Cercle des Pierres Moussues, les anciens gravaient leurs calculs. Montre-moi que tu connais la table de 8, et je t'ouvrirai le chemin des racines." }
+      ]
+    },
+    {
+      id: "foret-seeds", villageId: "foret", title: "Les graines oubliées", icon: "🌱", unlock: { quest: "foret-path" }, questId: "foret-seeds",
+      lines: [
+        { speaker: "Père Sureau le jardinier", text: "Ah, de la visite ! Je suis Père Sureau, le jardinier. Les anciens jardiniers connaissaient les saisons par cœur." },
+        { speaker: "Père Sureau le jardinier", text: "Ils semaient des graines très spéciales, qui faisaient pousser les racines des ponts. Mais elles sont perdues quelque part dans le Jardin Oublié." },
+        { speaker: "Filou le renard", text: "Des graines ? Où ça ? Je collectionne toutes les graines de la forêt ! Je viens avec toi, mon flair va t'aider." },
+        { speaker: "Père Sureau le jardinier", text: "Rapporte-les-moi. Et garde un œil sur Filou : il adore remplir ses poches !" }
+      ]
+    },
+    {
+      id: "foret-bridge", villageId: "foret", title: "Le pont des anciens", icon: "🌉", unlock: { quest: "foret-seeds" }, questId: "foret-bridge",
+      lines: [
+        { speaker: "Sylve la gardienne", text: "Grâce aux graines, le jardin respire de nouveau. Mais plus loin, le vieux pont des racines ne tient plus." },
+        { speaker: "Sylve la gardienne", text: "Les bâtisseurs ont laissé des indications gravées sur les pierres : des mesures, des formes, et neuf racines par rangée." },
+        { speaker: "Sylve la gardienne", text: "Retourne au Cercle des Pierres Moussues. Avec la table de 9, tu comprendras comment le pont a été construit." }
+      ]
+    },
+    {
+      id: "foret-boss", villageId: "foret", title: "Le Gardien Mousseux", icon: "🌳", unlock: { quest: "foret-bridge" }, questId: "foret-boss",
+      lines: [
+        { speaker: "Sylve la gardienne", text: "Le pont tient bon ! Le chemin mène maintenant au Sanctuaire des Racines, autour d'un arbre immense." },
+        { speaker: "Sylve la gardienne", text: "Le Gardien Mousseux y vit. C'est une créature de mousse et de feuilles. Il croit que tous les visiteurs veulent voler ses trésors." },
+        { speaker: "Père Sureau le jardinier", text: "Je viens avec toi, avec ma tisane de tilleul. Montre-lui que tu cherches le savoir des anciens, pas ses trésors." }
+      ]
+    },
+    {
+      id: "foret-shears", villageId: "foret", title: "Le sécateur perdu", icon: "✂️", unlock: { quest: "foret-seeds" }, questId: "foret-shears",
+      lines: [
+        { speaker: "Père Sureau le jardinier", text: "Dis-moi, tu n'aurais pas vu mon sécateur ? Je l'ai perdu en cueillant des champignons." },
+        { speaker: "Père Sureau le jardinier", text: "Je crois l'avoir laissé dans la Clairière du Jardinier, près de l'entrée du sanctuaire. Sans lui, impossible de tailler mes rosiers !" }
+      ]
+    },
+    {
+      id: "foret-fox", villageId: "foret", title: "Le renard aux graines", icon: "🦊", unlock: { quest: "foret-seeds" }, questId: "foret-fox-seeds",
+      lines: [
+        { speaker: "Filou le renard", text: "Psst ! Tu sais compter, toi ? Ma collection de graines est si grande que je m'y perds." },
+        { speaker: "Filou le renard", text: "Des glands, des noisettes, des graines de tournesol… Tout est rangé par boîtes de 8 et par pots de 9. Tu m'aides ?" }
+      ]
+    },
+    {
+      id: "foret-roots", villageId: "foret", title: "Les petites créatures des racines", icon: "✨", unlock: { quest: "foret-bridge" },
+      lines: [
+        { speaker: "Sylve la gardienne", text: "Tu as vu ces petites lumières entre les racines ? Ce sont les Radicelles, les petites créatures des racines." },
+        { speaker: "Sylve la gardienne", text: "Elles entretiennent les ponts et les escaliers depuis toujours. Elles sont timides, mais elles t'ont vu réparer le pont." },
+        { speaker: "Sylve la gardienne", text: "Ce sont elles, les lumières étranges dont parlent les voyageurs. Rien de dangereux : juste des jardinières très discrètes !" }
+      ]
+    },
+    {
+      id: "foret-mountains", villageId: "foret", title: "Vers les Montagnes des Bâtisseurs", icon: "⛰️", unlock: { quest: "foret-boss" },
+      lines: [
+        { speaker: "Sylve la gardienne", text: "Le Gardien Mousseux t'a confié la Pelote des jardins. Depuis, les fleurs du sanctuaire poussent plus vite !" },
+        { speaker: "Sylve la gardienne", text: "Dans le cœur du Grand Arbre, tu as aussi trouvé une page du Livre des Multiplications, et une très vieille carte." },
+        { speaker: "Sylve la gardienne", text: "Cette carte mène aux Montagnes des Bâtisseurs. On dit qu'Ariane y est allée pour étudier les ponts et les grandes constructions." },
+        { speaker: "Sylve la gardienne", text: "Un jour, il faudra suivre ce chemin. La forêt t'ouvrira toujours ses passages." }
+      ]
     }
   ];
 
@@ -845,6 +970,17 @@
         "Tu calcules juste ? Hum… D'habitude, les casse-tout ne savent pas compter."
       ],
       defeatLine: "Bon, bon… Tu veux réparer, pas casser. Viens, je vais te montrer ma salle secrète."
+    },
+    // Arc 5 : valeurs et répliques provisoires, sans image pour l'instant.
+    squirrel: { name: "Écureuil chapardeur", hp: 55, attackDice: 2, attackBonus: 5, reward: 18, rewardItem: "yarn", icon: "🐿️", boss: false },
+    hedgehog: { name: "Hérisson grognon", hp: 60, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🦔", boss: false },
+    "moss-guardian": { name: "Gardien Mousseux", hp: 200, attackDice: 4, attackBonus: 8, reward: 110, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", boss: true,
+      lines: [
+        "Halte ! Personne ne touche aux trésors du sanctuaire !",
+        "Les visiteurs arrachent les racines et emportent les graines. Je les connais !",
+        "Tu respectes les passages ? Alors prouve-le avec tes calculs !"
+      ],
+      defeatLine: "Oh… Tu ne voulais rien voler. Tu cherches le savoir des anciens. Prends cette Pelote, et prends soin de la forêt."
     }
   };
 
@@ -859,7 +995,8 @@
     mechanic: { name: "{Petit mécanicien|Petite mécanicienne}" },
     savior: { name: "{Sauveur|Sauveuse} du village" },
     guardian: { name: "{Gardien|Gardienne} de l'Arbre à Chat" },
-    "collines-inventor": { name: "{Petit inventeur|Petite inventrice}" }
+    "collines-inventor": { name: "{Petit inventeur|Petite inventrice}" },
+    "foret-friend": { name: "{Ami|Amie} de la Forêt" }
   };
 
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
@@ -889,7 +1026,11 @@
       { when: { quest: "collines-wings" }, title: "Le moulin silencieux", text: "Aux Collines des Moulins, j'ai rapporté à Gustave une grande roue dentée. Une roue en fait tourner une autre : c'est le secret des vieilles machines." },
       { when: { quest: "collines-mulots" }, title: "Les souris bricoleuses", text: "Les Mulots Tournevis prenaient les pièces des ateliers pour le Roi des Souris. Rouille-Poil, une souris bricoleuse, m'a montré leurs cachettes." },
       { when: { quest: "collines-plans" }, title: "Les pièces disparues", text: "Avec la table de 8, Mécano Miaou et moi avons compris les plans des Mulots. Leurs inventions sont drôlement bien pensées !" },
-      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Le vieux moulinier avait peur qu'on abîme son moulin. Quand il a compris que je voulais le réparer, il m'a montré sa salle secrète." }
+      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Le vieux moulinier avait peur qu'on abîme son moulin. Quand il a compris que je voulais le réparer, il m'a montré sa salle secrète." },
+      { when: { quest: "foret-path" }, title: "Le chemin des racines", text: "Sylve, la gardienne de la Forêt Interdite, m'a ouvert les anciens passages. La forêt n'est pas dangereuse : il faut seulement respecter ses chemins." },
+      { when: { quest: "foret-seeds" }, title: "Les graines oubliées", text: "J'ai retrouvé les graines anciennes du Jardin Oublié. Les anciens jardiniers connaissaient tous les cycles de la nature." },
+      { when: { quest: "foret-bridge" }, title: "Le pont des anciens", text: "Avec la table de 9, j'ai compris les mesures des bâtisseurs. Le pont des racines tient de nouveau." },
+      { when: { quest: "foret-boss" }, title: "Le Sanctuaire des Racines", text: "Le Gardien Mousseux croyait que je voulais voler ses trésors. Il a compris que je cherchais le savoir des anciens, et m'a confié la Pelote des jardins." }
     ] },
     { id: "tables", title: "Les tables", icon: "🧮", entries: [
       { when: { table: 2 }, title: "Table de 2 : le premier cahier des anciens", text: "Un petit cahier où les anciens notaient leurs premiers calculs.", tip: "Multiplier par 2, c'est doubler : 2 × 7, c'est 7 + 7." },
@@ -915,7 +1056,11 @@
       { when: { quest: "epave-octave" }, title: "Une piste vers les Collines", text: "Les documents d'Octave parlent des machines d'Ariane et mènent vers les Collines des Moulins." },
       { when: { dungeon: "grand-thon" }, title: "Les Collines des Moulins", text: "Le berceau des inventeurs. Les moulins y faisaient tourner les ateliers, mais ils sont arrêtés depuis la disparition des Pelotes." },
       { when: { dungeon: "collines-moulin" }, title: "Le Moulin des Engrenages", text: "Un grand moulin plein de roues dentées, de courroies et de meules, avec une salle secrète en son cœur." },
-      { when: { quest: "collines-boss" }, title: "Le plan du Grand Moulin", text: "Le plan complet du moulin, avec des notes sur les ponts de racines et les escaliers de la Forêt Interdite." }
+      { when: { quest: "collines-boss" }, title: "Le plan du Grand Moulin", text: "Le plan complet du moulin, avec des notes sur les ponts de racines et les escaliers de la Forêt Interdite." },
+      { when: { dungeon: "collines-moulin" }, title: "La Forêt Interdite", text: "Une forêt très ancienne où les arbres poussent autour des ruines. Certains ouvrages sont cachés sous les racines." },
+      { when: { dungeon: "foret-sanctuaire" }, title: "Le Sanctuaire des Racines", text: "Un sanctuaire construit autour d'un arbre immense, avec un pont de racines et un escalier de pierre." },
+      { when: { quest: "foret-bridge" }, title: "Les Radicelles", text: "Les petites créatures des racines entretiennent les ponts. Ce sont elles, les lumières étranges entre les arbres." },
+      { when: { quest: "foret-boss" }, title: "Une carte vers les Montagnes", text: "Une très vieille carte trouvée dans le Grand Arbre mène aux Montagnes des Bâtisseurs, où Ariane serait allée." }
     ] },
     { id: "characters", title: "Les personnages", icon: "🐱", entries: [
       { when: { met: "Tavernier Moustache" }, title: "Tavernier Moustache", text: "Il tient la taverne du village et connaît toutes les histoires de l'Arbre à Chat." },
@@ -938,12 +1083,17 @@
       { when: { met: "Gustave le meunier" }, title: "Gustave le meunier", text: "Le meunier des Collines. Il rêvait de revoir tourner le Grand Moulin." },
       { when: { met: "Rouille-Poil" }, title: "Rouille-Poil", text: "Une souris bricoleuse qui ne travaille pas pour le Roi. Elle ramasse les vieilles pièces pour les réparer." },
       { when: { met: "Mécano Miaou" }, title: "Mécano Miaou", text: "Un inventeur qui collectionne les rouages et les ressorts. Pour lui, tout est une question de rouages !" },
-      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Un vieux moulinier très grognon. Il avait peur qu'on casse son moulin, mais il aime surtout les machines bien réparées." }
+      { when: { quest: "collines-boss" }, title: "Le Grand Grincheux", text: "Un vieux moulinier très grognon. Il avait peur qu'on casse son moulin, mais il aime surtout les machines bien réparées." },
+      { when: { met: "Sylve la gardienne" }, title: "Sylve la gardienne", text: "Elle protège les anciens chemins de la Forêt Interdite et connaît tous ses passages." },
+      { when: { met: "Père Sureau le jardinier" }, title: "Père Sureau le jardinier", text: "Un vieux jardinier qui connaît les saisons par cœur. Il prépare une très bonne tisane de tilleul." },
+      { when: { met: "Filou le renard" }, title: "Filou le renard", text: "Un renard qui collectionne les graines de la forêt. Son flair trouve tout, mais ses poches aussi !" },
+      { when: { quest: "foret-boss" }, title: "Le Gardien Mousseux", text: "Une créature de mousse et de feuilles qui protège le sanctuaire. Elle n'est pas méchante : elle a peur pour ses trésors." }
     ] },
     { id: "pelotes", title: "Les Pelotes", icon: "🧶", entries: [
       { when: { quest: "mouse-king" }, title: "Les Pelotes du village", text: "Une partie des Pelotes Étoilées est rentrée au village. La légende dit que la Grande Tricoteuse les a découvertes et que leur énergie aidait les inventions des anciens." },
       { when: { quest: "port-captain" }, title: "La Pelote du phare", text: "Elle alimente la grande lanterne du port. Sans elle, les marins devaient se fier à leur seule expérience." },
-      { when: { quest: "collines-boss" }, title: "La Pelote Bleue", text: "Elle anime les mécanismes. Dans le Grand Moulin, elle faisait tourner toutes les roues à la fois." }
+      { when: { quest: "collines-boss" }, title: "La Pelote Bleue", text: "Elle anime les mécanismes. Dans le Grand Moulin, elle faisait tourner toutes les roues à la fois." },
+      { when: { quest: "foret-boss" }, title: "La Pelote des jardins", text: "Une Pelote Étoilée liée à la croissance. Près d'elle, les graines germent et les fleurs poussent plus vite." }
     ] }
   ];
 
