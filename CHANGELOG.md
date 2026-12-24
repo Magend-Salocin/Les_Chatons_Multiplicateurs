@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.43.0 — 24 décembre 2026
+
+- Octave le Gardien est désigné au masculin partout (dialogues de Père Hublot et Carnet).
+
 ## 0.42.0 — 24 décembre 2026
 
 - Les dialogues de Père Hublot sont réécrits pour les trois chapitres de l'Épave du Grand Thon et la transition vers les Collines des Moulins, plus courts et fidèles au lore.

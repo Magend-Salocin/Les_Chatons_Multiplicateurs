@@ -659,15 +659,15 @@
       id: "epave-octave", villageId: "grand-thon", title: "Le Capitaine des profondeurs", icon: "🐙", unlock: { quest: "epave-mechanism" }, questId: "epave-octave",
       lines: [
         { speaker: "Père Hublot", text: "Tu as trouvé le plan de l'inventeur ! Grâce à lui, les engrenages tournent de nouveau. Tu entends ce joli cliquetis ?" },
-        { speaker: "Père Hublot", text: "Les rouages ont ouvert la dernière cale, tout au fond du navire. C'est là que vit Octave le Gardien, une grande pieuvre." },
-        { speaker: "Père Hublot", text: "N'aie pas peur : Octave n'est pas méchante. Elle protège son nouveau refuge, c'est tout. Elle croit que les visiteurs viennent casser le navire." },
+        { speaker: "Père Hublot", text: "Les rouages ont ouvert la dernière cale, tout au fond du navire. C'est là que vit Octave le Gardien, un grand poulpe." },
+        { speaker: "Père Hublot", text: "N'aie pas peur : Octave n'est pas méchant. Il protège son nouveau refuge, c'est tout. Il croit que les visiteurs viennent casser le navire." },
         { speaker: "Père Hublot", text: "Montre-lui que tu ne veux pas détruire le Grand Thon. Si elle te fait confiance, elle te laissera lire les vieux documents du capitaine." }
       ]
     },
     {
       id: "epave-hills", villageId: "grand-thon", title: "Vers les Collines des Moulins", icon: "🌾", unlock: { quest: "epave-octave" },
       lines: [
-        { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents du capitaine ! Elle n'avait pas eu de visite depuis longtemps. Je crois qu'elle est contente, au fond." },
+        { speaker: "Père Hublot", text: "Octave t'a laissé lire les documents du capitaine ! Il n'avait pas eu de visite depuis longtemps. Je crois qu'il est content, au fond." },
         { speaker: "Père Hublot", text: "Il y avait un plan d'invention, et des notes sur les machines d'Ariane, la Grande Tricoteuse. Elles mènent toutes au même endroit : les Collines des Moulins." },
         { speaker: "Père Hublot", text: "Là-bas, de grands moulins faisaient tourner les ateliers des inventeurs. Un jour, il faudra aller voir, {moussaillon|moussaillonne} !" }
       ]
@@ -780,7 +780,7 @@
       { when: { met: "Bernique la marchande" }, title: "Bernique la marchande", text: "Elle tient le Comptoir du Port et prépare une soupe spéciale pour les marins." },
       { when: { met: "Matelot Bigorneau" }, title: "Matelot Bigorneau", text: "Un jeune marin qui était mousse autrefois. Il adore les histoires de navires." },
       { when: { met: "Père Hublot" }, title: "Père Hublot", text: "Le vieux mousse du Grand Thon. Il garde un hublot du navire et connaît toutes ses histoires." },
-      { when: { quest: "epave-octave" }, title: "Octave le Gardien", text: "Une grande pieuvre qui protège l'épave. Elle n'est pas mauvaise : elle veut seulement que le navire reste en paix." },
+      { when: { quest: "epave-octave" }, title: "Octave le Gardien", text: "Un grand poulpe qui protège l'épave. Il n'est pas méchant : il veut seulement que le navire reste en paix." },
       { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "Il a volé les Pelotes pour qu'on le remarque enfin. Vaincu, il garde sa couronne et s'est enfui." },
       { when: { quest: "port-captain" }, title: "Le Capitaine Pince-d'Or", text: "Un crabe qui aimait faire briller son trésor. Il a rendu la Pelote du phare." }
     ] },
