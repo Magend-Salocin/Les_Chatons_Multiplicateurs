@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.56.0 — 24 décembre 2026
+
+- Plan d'exécution en huit étapes pour le rééquilibrage des sept villages : deux boutiques par village, équipement à trois emplacements, catalogue d'articles par arc, ennemis et récompenses recalés par simulation, mini-jeux existants dans chaque village avec des niveaux sur les tables de l'arc ([docs/plans/2026-12-24-reequilibrage-villages.md](docs/plans/2026-12-24-reequilibrage-villages.md)).
+
 ## 0.55.0 — 24 décembre 2026
 
 - Taverne des Moustaches : quatre familles d'ingrédients (🐟 poisson, 🌾 farine, 🥕 légumes et herbes, 🥛 lait). Chaque recette demande les siennes, et le message dit laquelle manque. Le garde-manger montre le stock et le conseil de chaque famille, avec un bouton « Compléter pour aujourd'hui ». Les anciennes parties partagent leur stock entre les familles.
