@@ -29,7 +29,7 @@
       paused: false,
       finished: false,
       time: 0,
-      ingredients: state.ingredients,
+      ingredients: R.stockOf(state.ingredients),
       queue: R.customerCount(state, event),
       totalCustomers: R.customerCount(state, event),
       tables: [],
@@ -167,10 +167,12 @@
         service.mouse.timeLeft -= dt;
         if (service.mouse.timeLeft <= 0) {
           service.mouse = null;
-          if (service.ingredients > 0) {
-            service.ingredients -= 1;
+          const available = R.INGREDIENT_IDS.filter(function (id) { return service.ingredients[id] > 0; });
+          if (available.length) {
+            const stolen = available[Math.floor(random() * available.length)];
+            service.ingredients[stolen] -= 1;
             service.mouseThefts += 1;
-            emit("mouse-stole");
+            emit("mouse-stole", { ingredient: R.byId(D.INGREDIENTS, stolen) });
           }
         }
         return;
@@ -178,7 +180,7 @@
       mouseTimer -= dt;
       if (mouseTimer <= 0) {
         mouseTimer = 25 + random() * 20;
-        if (service.ingredients > 0) {
+        if (R.stockTotal(service.ingredients) > 0) {
           service.mouse = { timeLeft: MOUSE_SECONDS, position: Math.round(random() * 70) + 10 };
           emit("mouse");
         }
@@ -224,8 +226,11 @@
       const recipe = R.recipe(recipeId);
       const index = service.burners.indexOf(null);
       if (index === -1) return fail("Tous les feux sont occupés.");
-      if (service.ingredients < recipe.ingredients) return fail("Plus assez d'ingrédients pour " + recipe.name + ".");
-      service.ingredients -= recipe.ingredients;
+      const missing = R.missingFor(service.ingredients, recipe);
+      if (missing.length) {
+        return fail("Il manque " + missing.map(function (ingredient) { return ingredient.icon + " " + ingredient.name; }).join(" et ") + " pour " + recipe.name + ".");
+      }
+      R.takeIngredients(service.ingredients, recipe);
       service.burners[index] = { recipeId: recipeId, elapsed: 0, total: R.prepSeconds(state, recipeId) };
       emit("cook", { burner: index, recipeId: recipeId });
       return { ok: true };

@@ -42,10 +42,31 @@ Annuler une journée en pause ne coûte rien : le service travaille sur une copi
 | Mauvais plat | −15 % de patience, le plat reste sur le comptoir. |
 | Clients par jour | 4 + jour, plafonné par le niveau (7, 10, 13, 16), plus les invités d'un événement. |
 | Habitués | Un client servi parfaitement revient deux fois plus souvent le lendemain (⭐ devant son nom). |
-| Souris | Toutes les 25 à 45 s ; non chassée en 5 s, elle vole un ingrédient. |
+| Souris | Toutes les 25 à 45 s ; non chassée en 5 s, elle vole un ingrédient d'une famille en stock. |
 | Tables sales | Touchées par le joueur, nettoyées en 1,5 s par Félix, ou en 8 s par Moustache pour que la journée ne bloque jamais. |
-| Blocage | Sans pièces ni ingrédients, Bernique offre 4 ingrédients au garde-manger. |
+| Blocage | Avec moins de 3 ingrédients et pas de quoi payer un panier, Bernique offre un ingrédient de chaque famille. |
 | Salaires | 3 pièces par niveau d'employé et par jour, payés au bilan dans la limite des pièces disponibles. |
+
+## Ingrédients
+
+Quatre familles : 🐟 poisson, 🌾 farine, 🥕 légumes et herbes, 🥛 lait. Une recette ne cuit que si chaque famille dont elle a besoin est en stock ; sinon le message nomme celle qui manque.
+
+| Recette | Ingrédients | Recette | Ingrédients |
+|---|---|---|---|
+| Soupe Bernique | 🥕 | Thé à l'herbe à chat | 🥕 |
+| Croquettes royales | 🐟🌾 | Tarte aux sardines | 🐟🌾 |
+| Poisson grillé | 🐟🐟 | Brochettes de crevettes | 🐟🐟🥕 |
+| Gâteau étoilé | 🌾🌾🥛 | Ragoût du Phare | 🐟🐟🥕🥛 |
+| Velouté de la Crique | 🥕🥛 | Pudding des étoiles | 🌾🥛🥛 |
+
+- **Conseil de Moustache**, par famille : clients du jour × part moyenne de cette famille dans les plats du menu × 1,6. La marge absorbe le hasard des commandes ; les restes servent le lendemain.
+- **Achat** : paniers d'une famille (5 pour 9 pièces, 10 pour 17), ou « Compléter pour aujourd'hui », qui achète ce qui manque dans chaque famille à 2 pièces l'unité. Gaston réduit les deux prix.
+- **Départ** : 7 🐟, 3 🌾, 3 🥕, 1 🥛, de quoi servir le premier jour avec le menu de départ. Le Grand garde-manger offre un ingrédient de chaque famille chaque matin.
+- **Anciennes sauvegardes** : un stock unique est partagé entre les familles (10 donne 3, 3, 2, 2).
+
+## Sons
+
+La page charge le moteur du jeu ([src/sound/](../../src/sound/)) pour les effets seulement, sans musique : le jeu garde la sienne derrière la fenêtre. Les effets propres à la cuisine sont dans [effects/taverne.js](../../src/sound/effects/taverne.js) (clochette, commande, cuisson, plat prêt, service, caisse, client fâché, souris). Le bouton 🔊 coupe les effets ; le réglage est partagé avec le jeu.
 
 ## Événements
 
@@ -66,6 +87,5 @@ Simulé avec un joueur efficace qui réagit toutes les 0,8 s : taverne chaleureu
 
 ## Pistes
 
-- Sons (cuisson, pièces) et vraies illustrations des personnages.
-- Ingrédients par type (poisson, farine, lait) au lieu d'un stock unique.
+- Vraies illustrations des personnages.
 - Textes et personnage de Dame Hermine à faire relire avec la bible narrative.

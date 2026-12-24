@@ -43,6 +43,59 @@ function playDay(state, seed) {
   return service;
 }
 
+test("each recipe keeps its number of ingredients, split into known families", function () {
+  const totals = { soupe: 1, croquettes: 2, poisson: 2, gateau: 3, the: 1, tarte: 2, brochettes: 3, ragout: 4, veloute: 2, pudding: 3 };
+  data.RECIPES.forEach(function (recipe) {
+    Object.keys(recipe.ingredients).forEach(function (id) { assert.ok(rules.INGREDIENT_IDS.indexOf(id) !== -1, recipe.id + " uses " + id); });
+    assert.equal(rules.recipeIngredientCount(recipe), totals[recipe.id], recipe.id);
+  });
+});
+
+test("cooking needs every ingredient of the recipe, and says which one is missing", function () {
+  const state = rules.newGame();
+  state.ingredients = rules.stockOf({ poisson: 1, farine: 0 });
+  const service = createService(state, { random: seeded(4) });
+  const result = service.cook("croquettes");
+  assert.equal(result.ok, false);
+  assert.match(result.message, /🌾 Farine/);
+  assert.equal(service.ingredients.poisson, 1, "nothing is taken when cooking fails");
+  service.ingredients.farine = 1;
+  assert.equal(service.cook("croquettes").ok, true);
+  assert.deepEqual(service.ingredients, { poisson: 0, farine: 0, legumes: 0, lait: 0 });
+  assert.equal(state.ingredients.poisson, 1, "the day works on a copy");
+});
+
+test("the pantry fills what is missing for the day in one purchase", function () {
+  const state = rules.newGame();
+  state.coins = 500;
+  state.ingredients = rules.stockOf({});
+  const missing = rules.missingIngredients(state);
+  const price = rules.fillPrice(state);
+  assert.ok(price > 0);
+  assert.equal(price, Math.round(rules.stockTotal(missing) * data.INGREDIENT_UNIT_PRICE));
+  assert.equal(rules.buyMissing(state).ok, true);
+  assert.equal(state.coins, 500 - price);
+  assert.deepEqual(rules.missingIngredients(state), { poisson: 0, farine: 0, legumes: 0, lait: 0 });
+  assert.equal(rules.fillPrice(state), 0);
+  assert.equal(rules.buyMissing(state).ok, false);
+  const poor = rules.newGame();
+  poor.coins = 1;
+  poor.ingredients = rules.stockOf({});
+  assert.equal(rules.buyMissing(poor).ok, false);
+  assert.equal(poor.coins, 1);
+});
+
+test("a mouse left alone steals one ingredient of a family in stock", function () {
+  const state = rules.newGame();
+  state.ingredients = rules.stockOf({ lait: 3 });
+  const service = createService(state, { random: seeded(9) });
+  service.queue = 0;
+  service.tables.forEach(function (table) { table.status = "occupied"; table.customer = { phase: "eating", timer: 999 }; });
+  for (let step = 0; step < 1000 && service.mouseThefts === 0; step++) service.tick(0.1);
+  assert.equal(service.mouseThefts, 1);
+  assert.deepEqual(service.ingredients, { poisson: 0, farine: 0, legumes: 0, lait: 2 });
+});
+
 test("every reference points to existing data", function () {
   const recipeIds = data.RECIPES.map(function (recipe) { return recipe.id; });
   data.CUSTOMERS.concat([data.ROYAL_CUSTOMER]).forEach(function (customer) {
@@ -71,10 +124,10 @@ test("a new game starts with the four starter recipes and a menu that fits the f
 
 test("management actions spend coins and refuse what the player cannot afford", function () {
   const state = rules.newGame();
-  assert.equal(rules.buyIngredients(state, "petit").ok, true);
-  assert.equal(state.ingredients, 17);
-  assert.equal(state.coins, 30);
-  assert.equal(state.ingredientSpendToday, 10);
+  assert.equal(rules.buyIngredients(state, "lait", "petit").ok, true);
+  assert.equal(state.ingredients.lait, 6);
+  assert.equal(state.coins, 31);
+  assert.equal(state.ingredientSpendToday, 9);
   assert.equal(rules.hire(state, "minette").ok, false);
   state.coins = 40;
   assert.equal(rules.hire(state, "minette").ok, true);
@@ -92,7 +145,7 @@ test("staff and equipment change the service numbers", function () {
   assert.ok(Math.abs(rules.prepSeconds(state, "soupe") - soup * 0.35) < 1e-9);
   assert.equal(rules.burnerCount(state), 2);
   state.staff.gaston = { level: 2, xp: 0 };
-  assert.equal(rules.packPrice(state, data.INGREDIENT_PACKS[0]), 8);
+  assert.equal(rules.packPrice(state, data.INGREDIENT_PACKS[0]), 7);
   assert.equal(rules.dailyWages(state), Math.round(5 * data.WAGE_PER_LEVEL * 0.8));
 });
 
@@ -112,9 +165,9 @@ test("Bernique gives ingredients only when the player is stuck", function () {
   const state = rules.newGame();
   assert.equal(rules.takeCharity(state).ok, false);
   state.coins = 3;
-  state.ingredients = 0;
+  state.ingredients = rules.stockOf({ poisson: 1 });
   assert.equal(rules.takeCharity(state).ok, true);
-  assert.equal(state.ingredients, 4);
+  assert.deepEqual(state.ingredients, { poisson: 2, farine: 1, legumes: 1, lait: 1 });
 });
 
 test("events are scheduled, then come back every three days", function () {
@@ -183,7 +236,7 @@ test("the soup contest is won with five portions and unlocks the velouté", func
   const state = rules.newGame();
   state.day = 3;
   state.menu = ["soupe"];
-  state.ingredients = 40;
+  state.ingredients = rules.stockOf({ legumes: 40 });
   const service = playDay(state, 11);
   const report = rules.settleDay(state, service.result());
   assert.ok(report.eventProgress >= 5, "progress " + report.eventProgress);
@@ -194,7 +247,7 @@ test("the soup contest is won with five portions and unlocks the velouté", func
 test("the royal visitor comes on the day of the royal visit", function () {
   const state = rules.newGame();
   state.day = 13;
-  state.ingredients = 80;
+  state.ingredients = rules.stockOf({ poisson: 30, farine: 20, legumes: 20, lait: 20 });
   state.tavernLevel = 2;
   const service = playDay(state, 2);
   assert.ok(service.served.some(function (entry) { return entry.royal; }) || service.left.indexOf("hermine") !== -1);
@@ -226,6 +279,8 @@ test("a save survives a round trip and fills fields it did not have", function (
   delete old.stats.perfectDays;
   const restored = rules.deserialize(JSON.stringify(old));
   assert.deepEqual(restored.regulars, []);
+  old.ingredients = 10;
+  assert.deepEqual(rules.deserialize(JSON.stringify(old)).ingredients, { poisson: 3, farine: 3, legumes: 2, lait: 2 }, "a single stock is shared between the families");
   assert.equal(restored.stats.perfectDays, 0);
   assert.equal(rules.deserialize("not json"), null);
   assert.equal(rules.deserialize(""), null);

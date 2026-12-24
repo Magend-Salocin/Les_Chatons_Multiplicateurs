@@ -21,7 +21,8 @@
       "./effects/boutique.js",
       "./effects/mosaique.js",
       "./effects/voix.js",
-      "./effects/interface.js"
+      "./effects/interface.js",
+      "./effects/taverne.js"
     ].forEach(function (file) { require(file); });
   }
 

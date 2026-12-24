@@ -39,9 +39,24 @@
     }
   }
 
+  // Effets sonores partagés avec le jeu (src/sound) ; la page reste muette s'ils ne sont pas chargés.
+  function sound(name) {
+    if (window.GameSound) window.GameSound.effect(name);
+  }
+
+  function soundsOn() {
+    return !window.GameSound || window.GameSound.areEffectsEnabled();
+  }
+
+  // Icônes des ingrédients d'une recette : 🐟🐟🌾 pour deux poissons et une farine.
+  function ingredientIcons(recipe) {
+    return D.INGREDIENTS.map(function (ingredient) { return ingredient.icon.repeat(recipe.ingredients[ingredient.id] || 0); }).join("");
+  }
+
   // Applique le résultat d'une action de gestion : message, objectifs, sauvegarde, nouveau rendu.
   function apply(result) {
     FX.toast(result.message, result.ok ? "good" : "bad");
+    sound(result.ok ? "achat" : "achat-refuse");
     if (result.ok) {
       R.checkObjectives(state).forEach(announceObjective);
       saveGame();
@@ -65,16 +80,24 @@
     return '<div class="hud">' +
       '<span class="hud-chip" title="Pièces">🪙 <b>' + state.coins + "</b></span>" +
       '<span class="hud-chip" title="Réputation">⭐ <b>' + state.reputation + "</b></span>" +
-      '<span class="hud-chip" title="Ingrédients">🧺 <b>' + state.ingredients + "</b></span>" +
+      D.INGREDIENTS.map(function (ingredient) {
+        return '<span class="hud-chip" title="' + ingredient.name + '">' + ingredient.icon + " <b>" + state.ingredients[ingredient.id] + "</b></span>";
+      }).join("") +
       '<span class="hud-chip" title="Jour">📅 Jour <b>' + state.day + "</b></span>" +
       '<span class="hud-chip" title="Employés">🐾 <b>' + R.staffCount(state) + "</b>/4</span>" +
       "</div>";
   }
 
+  function soundButton() {
+    if (!window.GameSound) return "";
+    const on = soundsOn();
+    return '<button class="btn btn-small btn-ghost sound-btn" data-action="toggle-sound" aria-pressed="' + on + '" aria-label="' + (on ? "Couper les sons" : "Remettre les sons") + '">' + (on ? "🔊" : "🔇") + "</button>";
+  }
+
   function topBar(title, back) {
     return '<header class="topbar">' +
       (back ? '<button class="btn btn-small btn-ghost" data-action="' + back + '">← Retour</button>' : '<span class="brand">🐾</span>') +
-      "<h1>" + title + "</h1></header>";
+      "<h1>" + title + "</h1>" + soundButton() + "</header>";
   }
 
   function eventCard(event, compact) {
@@ -107,13 +130,16 @@
   // Conseil du Tavernier Moustache selon la situation du jour.
   function moustacheAdvice() {
     const event = R.eventForDay(state.day);
-    const suggested = R.suggestedIngredients(state);
     if (R.needsCharity(state)) return "Plus de pièces ni d'ingrédients ? Va voir Bernique au garde-manger, elle peut t'aider.";
     if (event && event.focus && !event.focus.some(function (id) { return state.menu.indexOf(id) !== -1; })) {
       const names = event.focus.filter(function (id) { return state.unlockedRecipes.indexOf(id) !== -1; }).map(function (id) { return R.recipe(id).name; });
       return "Aujourd'hui, c'est « " + event.name + " » ! Mets " + (names.join(" ou ") || "la bonne recette") + " au menu.";
     }
-    if (state.ingredients < suggested) return "Il te faudrait environ " + suggested + " ingrédients pour aujourd'hui. Passe au garde-manger !";
+    const missing = R.missingIngredients(state);
+    const short = D.INGREDIENTS.filter(function (ingredient) { return missing[ingredient.id] > 0; });
+    if (short.length) {
+      return "Il manque des ingrédients pour aujourd'hui : " + short.map(function (ingredient) { return ingredient.icon + " " + missing[ingredient.id]; }).join(", ") + ". Passe au garde-manger !";
+    }
     if (state.day === 1) return "Vérifie ton menu, puis ouvre la taverne. Je compte sur toi !";
     const next = R.nextTavernLevel(state);
     if (next && state.coins >= next.cost && state.reputation >= next.reputation) return "Tu as de quoi agrandir la taverne ! Regarde les améliorations.";
@@ -147,7 +173,7 @@
   // ---------- Sous-écrans de gestion ----------
 
   function recipeStats(recipe) {
-    return '<span class="recipe-stats">🧺 ' + recipe.ingredients + " · 🪙 " + recipe.price + " · ⏱ " + recipe.prepSeconds + " s · " + stars(recipe.difficulty, 3) + "</span>";
+    return '<span class="recipe-stats">' + ingredientIcons(recipe) + " · 🪙 " + recipe.price + " · ⏱ " + recipe.prepSeconds + " s · " + stars(recipe.difficulty, 3) + "</span>";
   }
 
   function renderMenuPanel() {
@@ -172,23 +198,30 @@
     }).join("");
     return topBar("Cuisine et menu", "hub") + hud() +
       '<div class="card"><p>Choisis les plats proposés aujourd\'hui : <b>' + state.menu.length + "/" + level.menuSlots + "</b> places. Agrandir la taverne ajoute des places.</p>" +
-      '<p class="muted small">🧺 ingrédients par portion · 🪙 prix de vente · ⏱ cuisson · ★ difficulté</p></div>' +
+      '<p class="muted small">🐟🌾🥕🥛 ingrédients d\'une portion · 🪙 prix de vente · ⏱ cuisson · ★ difficulté</p></div>' +
       '<ul class="recipe-list">' + rows + "</ul>";
   }
 
   function renderPantryPanel() {
-    const packs = D.INGREDIENT_PACKS.map(function (pack) {
-      const price = R.packPrice(state, pack);
-      return '<button class="btn pack-btn" data-action="buy-pack" data-id="' + pack.id + '"' + (state.coins < price ? " disabled" : "") + ">" +
-        "<span>🧺 × " + pack.quantity + "</span><b>" + price + " 🪙</b></button>";
-    }).join("");
     const suggested = R.suggestedIngredients(state);
+    const fillPrice = R.fillPrice(state);
+    const rows = D.INGREDIENTS.map(function (ingredient) {
+      const stock = state.ingredients[ingredient.id];
+      const need = suggested[ingredient.id];
+      const status = stock >= need ? '<span class="tag tag-green">✓ assez</span>' : '<span class="tag tag-warn">il en manque ' + (need - stock) + "</span>";
+      const packs = D.INGREDIENT_PACKS.map(function (pack) {
+        const price = R.packPrice(state, pack);
+        return '<button class="btn btn-small pack-btn" data-action="buy-pack" data-id="' + ingredient.id + ":" + pack.id + '"' + (state.coins < price ? " disabled" : "") + ">+" + pack.quantity + " · " + price + " 🪙</button>";
+      }).join("");
+      return '<li class="pantry-row"><span class="pantry-icon">' + ingredient.icon + '</span><span class="pantry-info"><b>' + esc(ingredient.name) + "</b>" +
+        '<span class="muted small">En stock : <b>' + stock + "</b> · conseillé : " + need + "</span>" + status + '</span><span class="pantry-packs">' + packs + "</span></li>";
+    }).join("");
     return topBar("Garde-manger", "hub") + hud() +
-      '<div class="card pantry"><div class="pantry-stock">🧺 <b>' + state.ingredients + "</b> ingrédients</div>" +
-      '<p>Pour aujourd\'hui, Moustache conseille environ <b>' + suggested + "</b> ingrédients." +
-      (state.ingredients >= suggested ? " ✓ C'est bon !" : " Il en manque " + (suggested - state.ingredients) + ".") + "</p>" +
-      '<p class="muted small">Sans ingrédients, impossible de cuisiner : le client repart fâché. Une souris peut aussi en voler pendant le service !</p></div>' +
-      '<div class="card"><h3>🐚 Les paniers de Bernique</h3><div class="packs">' + packs + "</div>" +
+      '<div class="card"><p>Chaque recette demande ses propres ingrédients. Moustache a calculé ce qu\'il faut pour les clients du jour et ton menu.</p>' +
+      (fillPrice ? '<button class="btn btn-big btn-gold" data-action="buy-missing"' + (state.coins < fillPrice ? " disabled" : "") + ">🧺 Compléter pour aujourd'hui · " + fillPrice + " 🪙</button>"
+        : '<p class="tag tag-green">✓ Le garde-manger est prêt pour aujourd\'hui.</p>') +
+      '<p class="muted small">Sans le bon ingrédient, impossible de cuisiner : le client repart fâché. Une souris peut aussi en voler pendant le service !</p></div>' +
+      '<div class="card"><h3>🐚 Les paniers de Bernique</h3><ul class="pantry-list">' + rows + "</ul>" +
       (R.staffLevel(state, "gaston") ? '<p class="muted small">Gaston a négocié les prix : −' + Math.round(R.staffBonus(state, "gaston") * 100) + " %.</p>" : "") +
       (R.needsCharity(state) ? '<button class="btn btn-gold" data-action="charity">🤝 Demander de l\'aide à Bernique</button>' : "") +
       "</div>";
@@ -321,14 +354,14 @@
     const recipes = state.menu.map(function (id) {
       const recipe = R.recipe(id);
       return '<button class="recipe-btn" data-action="cook" data-id="' + id + '"><span class="recipe-btn-icon">' + recipe.icon + "</span>" +
-        '<span class="recipe-btn-name">' + esc(recipe.name) + '</span><span class="recipe-btn-cost">🧺' + recipe.ingredients + '</span><span class="recipe-btn-todo" data-todo="' + id + '"></span></button>';
+        '<span class="recipe-btn-name">' + esc(recipe.name) + '</span><span class="recipe-btn-cost">' + ingredientIcons(recipe) + '</span><span class="recipe-btn-todo" data-todo="' + id + '"></span></button>';
     }).join("");
     const chef = R.staffLevel(state, "minette") ? FX.cat("#f7c6d0", "🥄", "happy", 40) : FX.moustache("happy", 40);
     return '<div class="service">' +
       '<div class="service-hud"><span class="hud-chip">🪙 <b id="sv-coins"></b></span><span class="hud-chip">👥 <b id="sv-queue"></b></span>' +
-      '<span class="hud-chip">🧺 <b id="sv-ingredients"></b></span>' +
+      D.INGREDIENTS.map(function (ingredient) { return '<span class="hud-chip" title="' + ingredient.name + '">' + ingredient.icon + ' <b id="sv-ing-' + ingredient.id + '"></b></span>'; }).join("") +
       (event ? '<span class="hud-chip hud-event">' + event.icon + ' <b id="sv-event"></b></span>' : "") +
-      '<button class="btn btn-small btn-ghost" data-action="pause" aria-label="Pause">⏸</button></div>' +
+      soundButton() + '<button class="btn btn-small btn-ghost" data-action="pause" aria-label="Pause">⏸</button></div>' +
       '<p class="service-hint" id="sv-hint"></p>' +
       '<section class="hall" aria-label="Salle"><div class="hall-grid" id="sv-tables">' +
       service.tables.map(function (table) { return '<button class="table-card" data-action="table" data-id="' + table.index + '" id="sv-table-' + table.index + '"></button>'; }).join("") +
@@ -410,7 +443,11 @@
   function updateService() {
     byId("sv-coins").textContent = state.coins + service.earnings();
     byId("sv-queue").textContent = service.queue + " à venir";
-    byId("sv-ingredients").textContent = service.ingredients;
+    D.INGREDIENTS.forEach(function (ingredient) {
+      const chip = byId("sv-ing-" + ingredient.id);
+      chip.textContent = service.ingredients[ingredient.id];
+      chip.parentElement.classList.toggle("is-empty", service.ingredients[ingredient.id] === 0);
+    });
     if (service.event) byId("sv-event").textContent = Math.min(service.eventProgress(), service.event.goal.count) + "/" + service.event.goal.count;
     byId("sv-hint").textContent = serviceHint();
 
@@ -447,11 +484,18 @@
       badge.textContent = count ? "à faire : " + count : "";
       const button = badge.parentElement;
       button.classList.toggle("is-wanted", count > 0);
-      button.classList.toggle("is-disabled", !freeBurner || service.ingredients < R.recipe(id).ingredients);
+      button.classList.toggle("is-disabled", !freeBurner || !R.canCook(service.ingredients, R.recipe(id)));
     });
   }
 
+  const SERVICE_SOUNDS = {
+    arrive: "taverne-clochette", order: "taverne-commande", cook: "taverne-cuisson", "dish-ready": "taverne-plat-pret",
+    served: "taverne-service", paid: "taverne-caisse", left: "taverne-fache", wrong: "achat-refuse",
+    mouse: "taverne-souris", "mouse-stole": "taverne-fache", "mouse-caught": "souris-envoyee"
+  };
+
   function onServiceEvent(type, detail) {
+    if (SERVICE_SOUNDS[type]) sound(SERVICE_SOUNDS[type]);
     const table = detail.table !== undefined ? byId("sv-table-" + detail.table) : null;
     if (type === "arrive" || type === "order") requestAnimationFrame(function () { FX.pop(table && table.querySelector(".table-inner")); });
     if (type === "served") FX.fly(byId("sv-counter"), table, R.recipe(detail.recipeId).icon.repeat(detail.quantity));
@@ -465,7 +509,7 @@
     if (type === "wrong") FX.shake(table);
     if (type === "dish-ready") requestAnimationFrame(function () { FX.pop(document.querySelector('[data-dish="' + detail.recipeId + '"]')); });
     if (type === "mouse") FX.toast("🐭 Une souris dans la cuisine ! Touche-la vite !", "bad");
-    if (type === "mouse-stole") FX.toast("La souris a filé avec un ingrédient !", "bad");
+    if (type === "mouse-stole") FX.toast("La souris a filé avec " + detail.ingredient.icon + " " + detail.ingredient.name.toLowerCase() + " !", "bad");
     if (type === "mouse-caught") FX.floatText(byId("sv-mouse"), "Ouste ! +1 ⭐", "star");
     if (type === "calculation") { modal = { kind: "calculation", quiz: detail, answered: null }; renderModal(); }
     if (type === "finished") setTimeout(endService, 900);
@@ -500,6 +544,7 @@
     saveGame();
     screen = "report";
     render();
+    if (report.eventWon || report.perfect) sound("victoire");
     if (embedded) {
       window.parent.postMessage({ game: "taverne", type: "day-complete", day: report.day, served: report.served, eventWon: report.eventWon }, window.location.origin);
     }
@@ -604,7 +649,18 @@
     "panel": function (id) { go("panel", id); },
     "toggle-menu": function (id) { apply(R.toggleMenu(state, id)); },
     "unlock-recipe": function (id) { apply(R.unlockRecipe(state, id)); },
-    "buy-pack": function (id) { apply(R.buyIngredients(state, id)); },
+    "buy-pack": function (id) { const parts = id.split(":"); apply(R.buyIngredients(state, parts[0], parts[1])); },
+    "buy-missing": function () { apply(R.buyMissing(state)); },
+    "toggle-sound": function () {
+      if (!window.GameSound) return;
+      window.GameSound.toggleEffects();
+      document.querySelectorAll(".sound-btn").forEach(function (button) {
+        const on = soundsOn();
+        button.textContent = on ? "🔊" : "🔇";
+        button.setAttribute("aria-pressed", String(on));
+        button.setAttribute("aria-label", on ? "Couper les sons" : "Remettre les sons");
+      });
+    },
     "charity": function () { apply(R.takeCharity(state)); },
     "hire": function (id) { apply(R.hire(state, id)); },
     "train": function (id) { apply(R.train(state, id)); },
@@ -613,7 +669,7 @@
     "report-upgrades": function () { go("panel", "upgrades"); },
     "after-report": function () { report = null; go("hub"); },
     "open": function () {
-      if (!state.menu.some(function (id) { return state.ingredients >= R.recipe(id).ingredients; })) {
+      if (!state.menu.some(function (id) { return R.canCook(state.ingredients, R.recipe(id)); })) {
         FX.toast("Pas assez d'ingrédients pour cuisiner ! Passe au garde-manger.", "bad");
         return;
       }
@@ -624,11 +680,11 @@
       const table = service.tables[index];
       if (table.status === "dirty") { service.cleanTable(index); return; }
       const result = service.serve(index);
-      if (!result.ok && result.message) { FX.toast(result.message, "bad"); FX.shake(element); }
+      if (!result.ok && result.message) { FX.toast(result.message, "bad"); FX.shake(element); if (result.message.indexOf("Mauvais") !== 0) sound("achat-refuse"); }
     },
     "cook": function (id, element) {
       const result = service.cook(id);
-      if (!result.ok) { FX.toast(result.message, "bad"); FX.shake(element); } else FX.pop(element);
+      if (!result.ok) { FX.toast(result.message, "bad"); FX.shake(element); sound("achat-refuse"); } else FX.pop(element);
     },
     "dish": function (id) { service.selectDish(id); },
     "mouse": function () { service.chaseMouse(); },
@@ -640,6 +696,7 @@
       const value = Number(id);
       const result = service.answerCalculation(value);
       modal.answered = result.correct;
+      sound(result.correct ? "couleur-finie" : "achat-refuse");
       modal.picked = value;
       service.paused = true;
       renderModal();

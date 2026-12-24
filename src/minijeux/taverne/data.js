@@ -3,19 +3,28 @@
 (function (root) {
   "use strict";
 
-  // ingredients : ingrédients par portion. prepSeconds : cuisson d'une portion, avant bonus.
+  // Familles d'ingrédients du garde-manger, toutes au même prix unitaire.
+  const INGREDIENTS = [
+    { id: "poisson", name: "Poisson", icon: "🐟" },
+    { id: "farine", name: "Farine", icon: "🌾" },
+    { id: "legumes", name: "Légumes et herbes", icon: "🥕" },
+    { id: "lait", name: "Lait", icon: "🥛" }
+  ];
+  const INGREDIENT_UNIT_PRICE = 2;
+
+  // ingredients : ingrédients d'une portion, par famille. prepSeconds : cuisson d'une portion, avant bonus.
   // cost/reputation : prix et réputation pour débloquer la recette. event : recette offerte par cet événement.
   const RECIPES = [
-    { id: "soupe", name: "Soupe Bernique", icon: "🍲", ingredients: 1, price: 7, prepSeconds: 3, difficulty: 1, starter: true },
-    { id: "croquettes", name: "Croquettes royales", icon: "🍘", ingredients: 2, price: 10, prepSeconds: 4, difficulty: 1, starter: true },
-    { id: "poisson", name: "Poisson grillé", icon: "🐟", ingredients: 2, price: 12, prepSeconds: 5, difficulty: 2, starter: true },
-    { id: "gateau", name: "Gâteau étoilé", icon: "🎂", ingredients: 3, price: 16, prepSeconds: 7, difficulty: 3, starter: true },
-    { id: "the", name: "Thé à l'herbe à chat", icon: "🍵", ingredients: 1, price: 6, prepSeconds: 2, difficulty: 1, cost: 40, reputation: 5 },
-    { id: "tarte", name: "Tarte aux sardines", icon: "🥧", ingredients: 2, price: 13, prepSeconds: 5, difficulty: 2, cost: 80, reputation: 12 },
-    { id: "brochettes", name: "Brochettes de crevettes", icon: "🍢", ingredients: 3, price: 18, prepSeconds: 6, difficulty: 2, cost: 130, reputation: 25 },
-    { id: "ragout", name: "Ragoût du Phare", icon: "🥘", ingredients: 4, price: 24, prepSeconds: 8, difficulty: 3, cost: 200, reputation: 45 },
-    { id: "veloute", name: "Velouté de la Crique", icon: "🥣", ingredients: 2, price: 14, prepSeconds: 4, difficulty: 2, event: "soupes" },
-    { id: "pudding", name: "Pudding des étoiles", icon: "🍮", ingredients: 3, price: 20, prepSeconds: 6, difficulty: 3, event: "pelotes" }
+    { id: "soupe", name: "Soupe Bernique", icon: "🍲", ingredients: { legumes: 1 }, price: 7, prepSeconds: 3, difficulty: 1, starter: true },
+    { id: "croquettes", name: "Croquettes royales", icon: "🍘", ingredients: { poisson: 1, farine: 1 }, price: 10, prepSeconds: 4, difficulty: 1, starter: true },
+    { id: "poisson", name: "Poisson grillé", icon: "🐟", ingredients: { poisson: 2 }, price: 12, prepSeconds: 5, difficulty: 2, starter: true },
+    { id: "gateau", name: "Gâteau étoilé", icon: "🎂", ingredients: { farine: 2, lait: 1 }, price: 16, prepSeconds: 7, difficulty: 3, starter: true },
+    { id: "the", name: "Thé à l'herbe à chat", icon: "🍵", ingredients: { legumes: 1 }, price: 6, prepSeconds: 2, difficulty: 1, cost: 40, reputation: 5 },
+    { id: "tarte", name: "Tarte aux sardines", icon: "🥧", ingredients: { poisson: 1, farine: 1 }, price: 13, prepSeconds: 5, difficulty: 2, cost: 80, reputation: 12 },
+    { id: "brochettes", name: "Brochettes de crevettes", icon: "🍢", ingredients: { poisson: 2, legumes: 1 }, price: 18, prepSeconds: 6, difficulty: 2, cost: 130, reputation: 25 },
+    { id: "ragout", name: "Ragoût du Phare", icon: "🥘", ingredients: { poisson: 2, legumes: 1, lait: 1 }, price: 24, prepSeconds: 8, difficulty: 3, cost: 200, reputation: 45 },
+    { id: "veloute", name: "Velouté de la Crique", icon: "🥣", ingredients: { legumes: 1, lait: 1 }, price: 14, prepSeconds: 4, difficulty: 2, event: "soupes" },
+    { id: "pudding", name: "Pudding des étoiles", icon: "🍮", ingredients: { farine: 1, lait: 2 }, price: 20, prepSeconds: 6, difficulty: 3, event: "pelotes" }
   ];
 
   // patience et tip : multiplicateurs (1 = normal). likes : recettes commandées plus souvent.
@@ -162,15 +171,15 @@
     { id: "fourneau", name: "Fourneau supplémentaire", icon: "🔥", cost: 90, description: "Un feu de plus : un plat de plus cuit en même temps." },
     { id: "marmite", name: "Marmite en cuivre", icon: "🫕", cost: 75, description: "Les plats cuisent 20 % plus vite." },
     { id: "clochette", name: "Clochette d'accueil", icon: "🔔", cost: 60, description: "Les clients patientent 15 % plus longtemps." },
-    { id: "garde-manger", name: "Grand garde-manger", icon: "🧺", cost: 70, description: "Bernique livre 3 ingrédients offerts chaque matin." },
+    { id: "garde-manger", name: "Grand garde-manger", icon: "🧺", cost: 70, description: "Bernique livre un ingrédient de chaque famille, offert chaque matin." },
     { id: "lanternes", name: "Lanternes dorées", icon: "🏮", cost: 100, description: "Ambiance chaleureuse : pourboires +20 %." },
     { id: "piano", name: "Piano à pattes", icon: "🎹", cost: 180, minLevel: 3, description: "+1 réputation pour chaque client servi à temps." }
   ];
 
+  // Paniers d'une seule famille, un peu moins chers que l'achat à l'unité.
   const INGREDIENT_PACKS = [
-    { id: "petit", quantity: 5, price: 10 },
-    { id: "moyen", quantity: 10, price: 19 },
-    { id: "grand", quantity: 20, price: 36 }
+    { id: "petit", quantity: 5, price: 9 },
+    { id: "grand", quantity: 10, price: 17 }
   ];
 
   // goal.recipes : portions de ces recettes à servir (absent : n'importe quel client). focus : recettes plus commandées.
@@ -233,7 +242,7 @@
   ];
 
   const data = {
-    RECIPES, CUSTOMERS, ROYAL_CUSTOMER, STAFF, WAGE_PER_LEVEL, TRAINING, TAVERN_LEVELS,
+    INGREDIENTS, INGREDIENT_UNIT_PRICE, RECIPES, CUSTOMERS, ROYAL_CUSTOMER, STAFF, WAGE_PER_LEVEL, TRAINING, TAVERN_LEVELS,
     EQUIPMENT, INGREDIENT_PACKS, EVENTS, OBJECTIVES
   };
   root.TaverneData = data;

@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.55.0 — 24 décembre 2026
+
+- Taverne des Moustaches : quatre familles d'ingrédients (🐟 poisson, 🌾 farine, 🥕 légumes et herbes, 🥛 lait). Chaque recette demande les siennes, et le message dit laquelle manque. Le garde-manger montre le stock et le conseil de chaque famille, avec un bouton « Compléter pour aujourd'hui ». Les anciennes parties partagent leur stock entre les familles.
+- La Taverne a ses sons : clochette d'accueil, commande, cuisson, plat prêt, service, caisse, client fâché et souris, plus une fanfare après une journée parfaite ou un événement réussi. Bouton 🔊 pour les couper, réglage partagé avec le jeu.
+
 ## 0.54.0 — 24 décembre 2026
 
 - La Taverne des Moustaches rapporte de l'or au héros : à chaque bilan, 5 pièces plus 1 par client servi (20 au plus), et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour, la moitié. Le bilan affiche l'or gagné et le compteur du jeu se met à jour aussitôt.

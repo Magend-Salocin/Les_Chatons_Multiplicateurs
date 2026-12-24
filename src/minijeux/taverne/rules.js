@@ -15,7 +15,7 @@
       day: 1,
       coins: 40,
       reputation: 0,
-      ingredients: 12,
+      ingredients: { poisson: 7, farine: 3, legumes: 3, lait: 1 },
       tavernLevel: 1,
       unlockedRecipes: D.RECIPES.filter(function (recipe) { return recipe.starter; }).map(function (recipe) { return recipe.id; }),
       menu: ["soupe", "croquettes", "poisson"],
@@ -29,6 +29,37 @@
   }
 
   // ---------- Lecture ----------
+
+  // ---------- Stock d'ingrédients ({ poisson, farine, legumes, lait }) ----------
+
+  const INGREDIENT_IDS = D.INGREDIENTS.map(function (ingredient) { return ingredient.id; });
+
+  function stockOf(values) {
+    const stock = {};
+    INGREDIENT_IDS.forEach(function (id) { stock[id] = Math.max(0, Math.floor((values && values[id]) || 0)); });
+    return stock;
+  }
+
+  function stockTotal(stock) {
+    return INGREDIENT_IDS.reduce(function (sum, id) { return sum + (stock[id] || 0); }, 0);
+  }
+
+  function recipeIngredientCount(recipeEntry) {
+    return stockTotal(recipeEntry.ingredients);
+  }
+
+  function canCook(stock, recipeEntry) {
+    return INGREDIENT_IDS.every(function (id) { return (stock[id] || 0) >= (recipeEntry.ingredients[id] || 0); });
+  }
+
+  function takeIngredients(stock, recipeEntry) {
+    INGREDIENT_IDS.forEach(function (id) { stock[id] -= recipeEntry.ingredients[id] || 0; });
+  }
+
+  // Familles qui manquent pour une recette, pour le dire au joueur (« 🐟 Poisson »).
+  function missingFor(stock, recipeEntry) {
+    return D.INGREDIENTS.filter(function (ingredient) { return (stock[ingredient.id] || 0) < (recipeEntry.ingredients[ingredient.id] || 0); });
+  }
 
   function byId(list, id) {
     return list.find(function (entry) { return entry.id === id; });
@@ -90,11 +121,32 @@
     return base + (event && event.extraCustomers ? event.extraCustomers : 0);
   }
 
-  // Ingrédients pour servir chaque client de la journée une fois, au prix moyen du menu.
+  // Ingrédients conseillés par famille : chaque client de la journée commande un plat moyen du menu, avec une marge.
   function suggestedIngredients(state) {
     const event = eventForDay(state.day);
-    const average = state.menu.reduce(function (sum, id) { return sum + recipe(id).ingredients; }, 0) / Math.max(1, state.menu.length);
-    return Math.ceil(customerCount(state, event) * average * 1.3);
+    const customers = customerCount(state, event);
+    const suggested = {};
+    INGREDIENT_IDS.forEach(function (id) {
+      const average = state.menu.reduce(function (sum, recipeId) { return sum + (recipe(recipeId).ingredients[id] || 0); }, 0) / Math.max(1, state.menu.length);
+      suggested[id] = Math.ceil(customers * average * 1.6);
+    });
+    return suggested;
+  }
+
+  function missingIngredients(state) {
+    const suggested = suggestedIngredients(state);
+    const missing = {};
+    INGREDIENT_IDS.forEach(function (id) { missing[id] = Math.max(0, suggested[id] - state.ingredients[id]); });
+    return missing;
+  }
+
+  function unitPrice(state) {
+    return D.INGREDIENT_UNIT_PRICE * (1 - costDiscount(state));
+  }
+
+  function fillPrice(state) {
+    const units = stockTotal(missingIngredients(state));
+    return units ? Math.max(1, Math.round(units * unitPrice(state))) : 0;
   }
 
   // ---------- Actions de préparation ----------
@@ -108,25 +160,37 @@
     return true;
   }
 
-  function buyIngredients(state, packId) {
+  function buyIngredients(state, ingredientId, packId) {
+    const ingredient = byId(D.INGREDIENTS, ingredientId);
     const pack = byId(D.INGREDIENT_PACKS, packId);
     const price = packPrice(state, pack);
     if (!spend(state, price)) return fail("Pas assez de pièces pour ce panier.");
-    state.ingredients += pack.quantity;
+    state.ingredients[ingredientId] += pack.quantity;
     state.ingredientSpendToday += price;
-    return done("+" + pack.quantity + " ingrédients !");
+    return done("+" + pack.quantity + " " + ingredient.icon + " " + ingredient.name + " !");
+  }
+
+  // Achète d'un coup ce qui manque dans chaque famille pour la journée, au prix unitaire.
+  function buyMissing(state) {
+    const missing = missingIngredients(state);
+    const price = fillPrice(state);
+    if (!price) return fail("Le garde-manger est déjà prêt pour aujourd'hui.");
+    if (!spend(state, price)) return fail("Il faut " + price + " pièces pour tout compléter. Achète famille par famille.");
+    INGREDIENT_IDS.forEach(function (id) { state.ingredients[id] += missing[id]; });
+    state.ingredientSpendToday += price;
+    return done("Garde-manger complété : +" + stockTotal(missing) + " ingrédients !");
   }
 
   // Évite le blocage : sans pièces ni ingrédients, Bernique fait crédit d'un petit panier.
   function needsCharity(state) {
     const cheapest = Math.min.apply(null, D.INGREDIENT_PACKS.map(function (pack) { return packPrice(state, pack); }));
-    return state.ingredients < 2 && state.coins < cheapest;
+    return stockTotal(state.ingredients) < 3 && state.coins < cheapest;
   }
 
   function takeCharity(state) {
     if (!needsCharity(state)) return fail("Bernique garde ses paniers pour ceux qui en ont besoin.");
-    state.ingredients += 4;
-    return done("Bernique t'offre 4 ingrédients. « Tu me rembourseras en soupe ! »");
+    INGREDIENT_IDS.forEach(function (id) { state.ingredients[id] += 1; });
+    return done("Bernique t'offre un ingrédient de chaque famille. « Tu me rembourseras en soupe ! »");
   }
 
   function toggleMenu(state, recipeId) {
@@ -286,7 +350,7 @@
     const wagesPaid = Math.min(wagesDue, state.coins + income);
 
     state.coins += income - wagesPaid;
-    state.ingredients = result.ingredientsLeft;
+    state.ingredients = stockOf(result.ingredientsLeft);
     const reputationBefore = state.reputation;
     state.reputation = Math.max(0, state.reputation + reputationGain - reputationLoss);
 
@@ -344,8 +408,8 @@
     state.day += 1;
     state.ingredientSpendToday = 0;
     if (hasEquipment(state, "garde-manger")) {
-      state.ingredients += 3;
-      report.freeIngredients = 3;
+      INGREDIENT_IDS.forEach(function (id) { state.ingredients[id] += 1; });
+      report.freeIngredients = INGREDIENT_IDS.length;
     }
     report.objectives = checkObjectives(state);
     return report;
@@ -405,6 +469,14 @@
         if (saved[key] !== undefined) state[key] = saved[key];
       });
       state.stats = Object.assign(newGame().stats, saved.stats || {});
+      // Avant les familles d'ingrédients, le stock était un seul nombre : il est partagé entre les familles.
+      if (typeof saved.ingredients === "number") {
+        const share = Math.floor(saved.ingredients / INGREDIENT_IDS.length);
+        state.ingredients = stockOf({});
+        INGREDIENT_IDS.forEach(function (id, index) { state.ingredients[id] = share + (index < saved.ingredients % INGREDIENT_IDS.length ? 1 : 0); });
+      } else {
+        state.ingredients = stockOf(state.ingredients);
+      }
       return state;
     } catch (error) {
       return null;
@@ -414,7 +486,8 @@
   const api = {
     SAVE_KEY, BASE_PATIENCE_SECONDS, newGame, recipe, byId, tavernLevel, nextTavernLevel, hasEquipment, staffLevel,
     staffBonus, staffCount, burnerCount, prepSeconds, patienceSeconds, tipMultiplier, packPrice, dailyWages,
-    eventForDay, customerCount, suggestedIngredients, buyIngredients, needsCharity, takeCharity, toggleMenu,
+    INGREDIENT_IDS, stockOf, stockTotal, recipeIngredientCount, canCook, takeIngredients, missingFor,
+    eventForDay, customerCount, suggestedIngredients, missingIngredients, fillPrice, buyIngredients, buyMissing, needsCharity, takeCharity, toggleMenu,
     unlockRecipe, hire, trainingCost, train, buyEquipment, upgradeTavern, pickCustomer, makeOrder, serviceGrade,
     payment, calculationChoices, eventProgress, settleDay, objectiveValue, openObjectives, checkObjectives,
     saveKey, serialize, deserialize
