@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.48.0 — 24 décembre 2026
+
+- Sur la carte, les Collines, la Forêt, les Montagnes et la Bibliothèque se rejoignent à pied, avec leur propre texte, au lieu du bateau.
+- La fiche d'une quête d'histoire indique son village : « Histoire · Collines · chapitre 2 ».
+- La feuille de route décrit l'état actuel du jeu avec ses sept villages et liste ce qui reste à relire dans les arcs 4 à 7.
+
 ## 0.47.0 — 24 décembre 2026
 
 - Arc 7, la Grande Bibliothèque : dernier village, ouvert quand les Grands Ouvrages sont terminés. Dame Sépia, la gardienne des archives, accueille le joueur dans la Salle des Archives.

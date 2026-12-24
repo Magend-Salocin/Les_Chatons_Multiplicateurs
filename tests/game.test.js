@@ -1321,9 +1321,9 @@ test("the Épave village renders without a market and with its tavern keeper", f
   player.completedDungeons = { arbre: 1, crique: 1 };
   player.completedQuests = ["port-captain"];
   const village = data.villages.find(function (entry) { return entry.id === "grand-thon"; });
-  function render(location, tab, mobileView) {
+  function render(location, tab, mobileView, questDetailId) {
     return gameViews.village({
-      conversations: data.conversations, notebook: data.notebook, tavernTab: tab || "quests", conversationId: null,
+      conversations: data.conversations, notebook: data.notebook, tavernTab: tab || "quests", conversationId: null, questDetailId: questDetailId || null,
       state: { area: "village", villageId: village.id, villageLocation: location || "square", villageShopId: null, player: player, log: [] },
       shops: data.shops, villages: data.villages, village: village, dungeon: data.dungeons[village.dungeonId],
       items: data.items, quests: data.quests, tavern: village.tavern, classroom: data.classroom, lessons: data.lessons,
@@ -1343,6 +1343,12 @@ test("the Épave village renders without a market and with its tavern keeper", f
   assert.match(render("square", null, "carte"), /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
   assert.match(render("tavern"), /Père Hublot/);
   assert.doesNotMatch(render("map"), /data-action="village-market"/);
+
+  player.completedDungeons["grand-thon"] = 1;
+  const map = render("square", null, "carte");
+  assert.match(map, /Le bateau t'attend au quai\./, "the port is reached by boat");
+  assert.match(map, /La route des Collines t'attend\./, "the hills are reached on foot");
+  assert.match(render("square", null, "quests", "epave-crates"), /Histoire · Épave · chapitre 1/);
 });
 
 // --- Compétences de métier (docs/systemes/metiers.md) ---

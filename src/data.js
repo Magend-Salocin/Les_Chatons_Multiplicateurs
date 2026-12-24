@@ -303,7 +303,7 @@
       }
     },
     {
-      id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", dungeonId: "collines-moulin",
+      id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
       shopIds: [], classroom: false,
       unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
       marketText: "", welcome: "Les ailes des moulins grincent au vent !",
@@ -316,7 +316,7 @@
     },
     // Arc 5 : ouverte par le Moulin des Collines (arc 4). Portrait provisoire, en attendant celui de Sylve.
     {
-      id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", dungeonId: "foret-sanctuaire",
+      id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", travelText: "Le sentier de la forêt est ouvert.", dungeonId: "foret-sanctuaire",
       shopIds: [], classroom: false,
       unlock: { dungeon: "collines-moulin", hint: "Explore le Moulin des Collines pour trouver le chemin de la Forêt Interdite.", label: "Moulin des Collines" },
       marketText: "", welcome: "Ça sent la mousse et les feuilles !",
@@ -327,7 +327,7 @@
       }
     },
     {
-      id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", dungeonId: "montagnes-ouvrages",
+      id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", travelText: "Le chemin des montagnes est ouvert.", dungeonId: "montagnes-ouvrages",
       shopIds: [], classroom: false,
       unlock: { dungeon: "foret-sanctuaire", hint: "Rapporte la vieille carte du Sanctuaire des Racines pour trouver le chemin des montagnes.", label: "Carte des montagnes" },
       marketText: "", welcome: "Que de marches ! Le village grimpe jusqu'aux nuages.",
@@ -339,7 +339,7 @@
     },
     // Arc 7. Portrait provisoire de Dame Sépia, en attendant le sien.
     {
-      id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", dungeonId: "bibliotheque-archives",
+      id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", travelText: "La route de la Grande Bibliothèque est ouverte.", dungeonId: "bibliotheque-archives",
       shopIds: [], classroom: false,
       unlock: { dungeon: "montagnes-ouvrages", hint: "Termine les grands ouvrages des Montagnes des Bâtisseurs pour rejoindre la Grande Bibliothèque.", label: "Montagnes franchies" },
       marketText: "", welcome: "Chut ! Ici, même les pages chuchotent.",

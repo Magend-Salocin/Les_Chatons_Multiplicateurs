@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 24 décembre 2026, version 0.47.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 24 décembre 2026, version 0.48.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -8,15 +8,16 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques) et Port des Moustaches (taverne, boutique, Quai de chargement), ouvert par la table de 5 |
-| Donjons | Arbre à Chat avec son annexe le Jardin des Croquettes (11 salles), Crique des Moustaches au port (10 salles), sans boutique : on s'équipe au village. Le chaton entre dans la salle avant que son action s'affiche. Déplacement libre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O. Dans l'Arbre à Chat, seul le chemin du Couloir des Pelotes est ouvert avant la première quête. pièces divisées par deux après le premier passage réussi |
-| Histoire | Arc 1 en 5 chapitres, arc 2 en 4 chapitres, conversations de taverne, quêtes secondaires et trois quêtes du jour |
-| Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer |
-| Mini-jeux | La Grande Dépixelisation : 10 mosaïques (tables 2 à 10 et révision) effacées par des souris colorées chargées de croquettes en multiplications, chacune cachant un portrait, pour gagner de l'or |
+| Villages | Sept villages reliés par la carte : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, boutique, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent |
+| Donjons | Sept donjons de 10 ou 11 salles : Arbre à Chat avec le Jardin des Croquettes, Crique des Moustaches, Épave du Grand Thon, Moulin des Engrenages, Sanctuaire des Racines, Grands Ouvrages et Archives de la Grande Tricoteuse (révision de toutes les tables). Pas de boutique : on s'équipe au village. Déplacement libre, salles ouvertes chapitre par chapitre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O., pièces divisées par deux après le premier passage réussi |
+| Histoire | Arcs 1 à 7 jusqu'à la fin de l'aventure (réconciliation avec le Roi des Souris, Fête des étoiles), conversations de taverne, quêtes secondaires, missions de calcul et quêtes du jour par village. Les textes des arcs 4 à 7 sont provisoires |
+| Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer, Carnet du héros |
+| Systèmes | Compétence active par métier, 15 alliés PNJ liés à des chapitres |
+| Mini-jeux | La Grande Dépixelisation (10 mosaïques), le Quai de chargement du port, la partie de cartes contre les marchands |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
-| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés (places, marchés, tavernes, classe, quatre boutiques) ; le reste est en CSS ou en découpes provisoires de l'atlas |
+| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ des arcs 1 à 3 et de leurs ennemis, vignettes du marché et de la taverne. Les PNJ et ennemis des arcs 4 à 7 utilisent encore des découpes de l'atlas ou leur emoji |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 57 tests automatisés (`node --test tests/game.test.js`) |
+| Qualité | 108 tests automatisés (`node --test tests/game.test.js`) |
 
 ## Livré le 16 décembre 2026
 
@@ -80,7 +81,14 @@ Objectif : l'Épave devient un arc à part, après le port. Dépend de J2.5.
 
 ### J5. Arcs 4 à 7
 
-Dans l'ordre : Collines des Moulins (tables 7 et 8, Grand Grincheux), Forêt Interdite (8 et 9, Gardien Mousseux), Montagnes des Bâtisseurs (9 et 10, Rocambole), Grande Bibliothèque (révision, final). Trame dans [05-scenario.md](lore/05-scenario.md).
+Collines des Moulins (tables 7 et 8, Grand Grincheux), Forêt Interdite (8 et 9, Gardien Mousseux), Montagnes des Bâtisseurs (9 et 10, Rocambole), Grande Bibliothèque (révision, final). Trame dans [b_scenario.md](lore/b_scenario.md).
+
+| Tâche | Qui | Critère de fin |
+|---|---|---|
+| Villages, donjons, chapitres, quêtes, alliés et Carnet des quatre arcs | Code | Fait en 0.44.0 à 0.47.0 |
+| Relire les textes, les récompenses et la force des ennemis (commentaires « provisoire » dans [src/data.js](../src/data.js)) | Humain puis code | Textes validés, commentaires retirés |
+| Valider les personnages inventés là où le lore était muet : Maître Rocaille, Dame Sépia, Père Sureau, Filou, les Radicelles, le Ver gourmand | Humain | Noms gardés ou remplacés |
+| Corriger le chapitre 1 de la Bibliothèque, prêt à réclamer si le joueur ouvre une salle de page avant de l'accepter (défaut général des quêtes de fouille) | Code | Objectif de 3 pages respecté |
 
 ### J6. Systèmes à définir
 
@@ -88,14 +96,14 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 
 | Sujet | Question à trancher |
 |---|---|
-| Alliés PNJ temporaires | Fait en 0.30.0 : 8 alliés sur des chapitres précis, une aide par passage du donjon ([allies.md](systemes/allies.md)). Textes d'arrivée et de départ provisoires, à relire |
+| Alliés PNJ temporaires | Fait en 0.30.0 : alliés sur des chapitres précis, une aide par passage du donjon ([allies.md](systemes/allies.md)). Textes des 8 premiers relus en 0.42.0 ; ceux des arcs 4 à 7 sont provisoires |
 | Métiers | Fait en 0.29.0 : une compétence active par métier, une fois par passage du donjon, rôles variés ([metiers.md](systemes/metiers.md)). Le Plan a désormais un brouillard. Reste à valider les valeurs et le brouillard au test avec des enfants |
 
 ## Ordre conseillé
 
 1. J1, pour tester ce qui existe avant d'ajouter du contenu.
 2. J2 dans l'ordre des étapes, en parallèle de J1. J2.1 ne dépend d'aucune décision.
-3. J4, puis J5 arc par arc.
+3. J4 et J5 : relecture des textes et des valeurs provisoires.
 4. J6 avant l'arc 4 pour les alliés PNJ.
 5. J3 au fil de l'eau, quand les images sont prêtes.
 

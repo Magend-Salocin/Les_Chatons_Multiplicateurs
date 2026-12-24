@@ -76,9 +76,10 @@
       villageId: village.id,
       disabled: !destination.open,
       icon: destination.open ? village.travelIcon : "🔒",
-      detail: "⛵",
+      // Villages reached on foot give their own travelText; the others are reached by boat.
+      detail: village.travelText ? "🧭" : "⛵",
       title: (destination.open ? "Partir pour " : "") + village.name,
-      text: destination.open ? "Le bateau t'attend au quai." : village.unlock.hint
+      text: destination.open ? village.travelText || "Le bateau t'attend au quai." : village.unlock.hint
     });
   }
 

@@ -90,10 +90,12 @@
     return ctx.rules.questStatus(player, quest);
   }
 
-  function questKind(quest) {
+  // Story quests outside the first village name their village: "Histoire · Collines · chapitre 2".
+  function questKind(ctx, quest) {
     if (quest.type === "daily") return "Quête du jour";
     if (quest.type === "side") return "Quête secondaire";
-    return (quest.villageId === "port" ? "Histoire du port" : "Histoire") + " · chapitre " + quest.chapter;
+    const village = quest.villageId && ctx.villages.find(function (entry) { return entry.id === quest.villageId; });
+    return "Histoire" + (village ? " · " + village.shortName : "") + " · chapitre " + quest.chapter;
   }
 
   function inVillage(ctx, entry) {
@@ -276,7 +278,7 @@
       <h2 class="title-plate" id="quest-detail-title">${escapeHtml(quest.name)}</h2>
       <div class="panel-card quest-detail-card">
         <span class="status-chip status-chip--${status.id}">${statusLabel}</span>
-        <p class="quest-kind">${escapeHtml(questKind(quest))}</p>
+        <p class="quest-kind">${escapeHtml(questKind(ctx, quest))}</p>
         <p class="quest-detail-text">${escapeHtml(quest.description)}</p>
         ${status.id === "active" ? questProgress(quest, status.active) : ""}
         <p class="quest-reward-label">Récompense :</p>
