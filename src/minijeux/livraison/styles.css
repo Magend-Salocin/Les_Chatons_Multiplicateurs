@@ -1,0 +1,22 @@
+/* Livraison de croquettes : compteurs, route dessinée dans un canvas, touches. La liste des tournées vient de commun.css. */
+
+.delivery-card { padding-bottom: 14px; }
+.delivery-hud { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 6px; margin-bottom: 8px; }
+.delivery-hud p { display: grid; gap: 2px; margin: 0; border: 2px solid #f1e0c0; border-radius: 14px; background: #fff; padding: 6px 10px; }
+.delivery-hud small { color: var(--ink-soft); font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.delivery-hud b { font: 800 clamp(1rem, 4.6vw, 1.3rem)/1.1 var(--font-title); white-space: nowrap; }
+.delivery-order b { color: var(--green-dark); }
+.delivery-meter { display: block; flex: none; height: 8px; margin-top: 2px; }
+.delivery-time.is-short b { color: var(--red); }
+.delivery-road { position: relative; border: 4px solid #f7e9c9; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 #6d4424; touch-action: none; }
+.delivery-road canvas { display: block; width: 100%; height: min(58vh, 460px); }
+.delivery-toast {
+  position: absolute; top: 10px; left: 50%; margin: 0; max-width: 92%; padding: 6px 12px; border-radius: 99px;
+  background: #fff8e9; color: var(--ink); font-size: .85rem; font-weight: 900; text-align: center;
+  box-shadow: 0 3px 0 rgba(0,0,0,.15); opacity: 0; transform: translate(-50%, -8px); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.delivery-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+.delivery-toast.is-wrong { background: #fdebd6; color: #8a4a12; }
+.delivery-controls { display: flex; justify-content: center; gap: 10px; margin: 14px 0 8px; }
+.paw-key--turbo .paw-pad { background: #ffce69; }
+.delivery-toggle { width: 100%; min-height: 48px; }

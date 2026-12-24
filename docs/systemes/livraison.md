@@ -1,0 +1,55 @@
+# La Livraison de croquettes
+
+Mini-jeu des Collines des Moulins. Le code fait foi : règles dans [src/minijeux/livraison/rules.js](../../src/minijeux/livraison/rules.js), écran dans [src/minijeux/livraison/view.js](../../src/minijeux/livraison/view.js).
+
+## Principe
+
+Le chaton coursier descend une route à trois voies. Une commande s'affiche : une multiplication, « 6 × 7 = ? ». Une rangée de trois colis arrive, un par voie, et un seul porte le bon résultat. L'enfant change de voie pour l'attraper. Entre deux rangées, des croquettes à ramasser, des souris et des flaques à éviter.
+
+## Règles
+
+| Élément | Règle |
+|---|---|
+| Route | 3 voies. Le chaton est aux 78 % de la hauteur, les objets descendent du haut |
+| Commande | `facteur × table`, facteur de 1 à 10, jamais deux fois le même d'affilée |
+| Colis | Une rangée de 3 : le bon résultat sur une voie au hasard, deux faux résultats proches (voisins dans la table, ou ±1), tous positifs et différents |
+| Bon colis | Livraison comptée, nouvelle commande, les deux autres colis de la rangée disparaissent |
+| Mauvais colis | −3 s, série remise à zéro, la même commande revient. Le bandeau affiche le bon résultat |
+| Rangée manquée | Elle sort de l'écran, une nouvelle rangée arrive avec la même commande, sans pénalité |
+| Croquette | +1 croquette ramassée (bonus d'or) |
+| Souris, flaque | −3 s et série remise à zéro, sauf sous turbo |
+| Turbo | 1,5 s : route 25 % plus rapide, souris et flaques sans effet. Puis 6 s de recharge |
+| Temps | 60 s par tournée. Les pénalités le raccourcissent |
+| Victoire | Toutes les commandes livrées |
+| Défaite | Temps écoulé. Pas d'or, on peut réessayer |
+
+Une rangée de colis n'apparaît que lorsqu'il n'y en a plus sur la route. Entre deux rangées : croquette 60 %, souris 20 %, flaque 20 %.
+
+Commandes : flèches gauche et droite, flèche du haut pour le turbo, Espace pour la pause. Sur l'écran, glisser le doigt vers la gauche ou la droite, ou les touches pattes.
+
+## Les 8 tournées
+
+Chaque tournée s'ouvre quand l'épreuve de sa table est réussie. Les Collines s'ouvrant après l'Épave, les tables 2 à 5 sont en général déjà acquises à l'arrivée.
+
+| # | Tournée | Table | Colis | Vitesse (hauteurs/s) |
+|---|---|---|---|---|
+| 1 | La rue du Moulin | 2 | 5 | 0,295 |
+| 2 | La boulangerie | 3 | 5 | 0,31 |
+| 3 | Le chemin du lavoir | 4 | 6 | 0,325 |
+| 4 | Le verger | 5 | 6 | 0,34 |
+| 5 | La ferme des Collines | 6 | 7 | 0,355 |
+| 6 | Le vieux pont | 7 | 7 | 0,37 |
+| 7 | Le sommet de la colline | 8 | 8 | 0,385 |
+| 8 | Le Grand Moulin | 9 | 8 | 0,40 |
+
+## Or
+
+10 pièces + 3 par numéro de tournée, + 5 sans aucun mauvais colis, + 1 par tranche de 5 croquettes. Une tournée déjà faite rapporte la moitié, arrondie au-dessus. Exemple : la rue du Moulin, sans faute avec 11 croquettes, rapporte 13 + 5 + 2 = 20 pièces, puis 10.
+
+## Sauvegarde
+
+`player.completedDeliveries` compte les tournées faites (`{ moulin: 2 }`). Les anciennes sauvegardes reçoivent un objet vide.
+
+## Vérification automatique
+
+`node --test tests/livraison.test.js` : tables et ouverture des tournées, commandes, faux résultats, bon et mauvais colis, souris et turbo, bords de la route, victoire, défaite, or, rendu de l'écran.
