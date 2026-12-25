@@ -73,7 +73,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 3 — Catalogue d'articles et boutiques des sept villages
 
-- [ ] Publiée
+- [x] Publiée (0.59.0). Marchands repris des PNJ du village quand c'était possible (Mécano Miaou, Père Sureau, Filou, Flocon, Papi Rabot, Docteur Ronron, Madame Page) ; nouveaux : Cordage, Coquillette, Boulon, Farinette.
 
 > Lis le plan et `docs/systemes/economie.md`. Ajoute les articles du catalogue (valeurs de l'étape 1) dans `src/data.js` et crée les boutiques : une boutique de soins et une d'équipement dans chaque village (le Village des Chatons garde ses 3 boutiques, le Port en reçoit une de plus). Chaque boutique a un marchand, un nom, une icône, un message d'accueil et un portrait (portrait provisoire : icône, tant que l'étape 7 n'est pas faite). Les villages sans marché en reçoivent un sur leur place, avec une carte « Le marché » comme au Village des Chatons ; mets à jour les vues, la carte du village et les tests qui vérifient l'absence de marché. Vérifie que les Cartes s'ouvrent chez les nouveaux marchands et que le marchandage fonctionne pour chaque article. Ajoute les nouveaux articles au Carnet si les objets y figurent. Mets à jour `docs/systemes/marchandage.md` (liste des boutiques) et `docs/ROADMAP.md`.
 

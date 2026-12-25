@@ -5,7 +5,7 @@ Un système où les chatons négocient avec malice, où les multiplications réu
 
 > **Règles de référence de la version HTML :** les prix du tableau de la section 4 sont ceux du jeu. Une bonne réponse coûte le prix affiché ; une mauvaise réponse ajoute `prix affiché × 1d6`. Si le joueur ne peut pas payer le total, l'achat est annulé et aucune pièce n'est retirée. Le chrono de 15 secondes est facultatif et désactivé par défaut. Le calcul porte sur une table déjà gagnée par le chaton, tirée au hasard ; tant qu'il n'en a gagné aucune, c'est la table de 2. Le marchandage sert ainsi de révision.
 >
-> Le village possède trois inventaires séparés : Boutique à Poissons (Potion de soin, Poisson grillé), Atelier de Pelotes (Pelote de laine, Collier magique) et Armurerie des Griffes (Griffe acérée, Bouclier en carton). Le Port des Moustaches a le Comptoir du Port (Soupe de la mer, Coquille solide). Les donjons n'ont pas de boutique : on s'équipe au village avant de partir. Tous les objets de soin sont utilisables en combat. Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
+> Le Village des Chatons a trois boutiques ; chaque autre village en a deux, une boutique de soins et une boutique d'équipement (liste en section 8, prix et effets calés dans [economie.md](economie.md)). Les donjons n'ont pas de boutique : on s'équipe au village avant de partir. Tous les objets de soin sont utilisables en combat. Un équipement acheté est porté tout de suite dans son emplacement (arme, protection, porte-bonheur). Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
 
 ________________________________________
 1. Préparation et Matériel
@@ -48,15 +48,7 @@ Compétences de marchandage envisagées, non attribuées aux chatons :
 - « Pelote chanceuse » : ignorer le supplément une fois par partie.
 ________________________________________
 4. Liste des Objets et Prix Fixes
-Objet	Prix fixe	Effet
-Potion de soin	30	+20 PV
-Poisson grillé	15	+10 PV
-Pelote de laine	20	Soigne 15 PV
-Collier magique	50	+1 au dé de critique
-Griffe acérée	40	+1d6 d’attaque
-Bouclier en carton	25	Réduit les dégâts subis de 5 PV
-Soupe de la mer	35	+30 PV
-Coquille solide	45	Réduit les dégâts subis de 8 PV
+Voir la section 8 et [economie.md](economie.md) : les prix et effets font foi dans `src/data.js`.
 ________________________________________
 5. Exemple Complet de Marchandage
 Scénario : Whiskers entre dans "L'Atelier de Pelotes" et veut acheter un Collier magique (prix fixe = 50 pièces).
@@ -81,22 +73,27 @@ o	En accomplissant des quêtes (ex : 50 pièces pour "Rapporter 3 pelotes").
 o	Faut-il acheter une potion maintenant (au risque de payer cher) ou attendre d’avoir plus de pièces ?
 o	Le vol d'objets avec un risque de punition est une idée optionnelle, non implémentée.
 ________________________________________
-8. Inventaires des boutiques du village
-**La Boutique à Poissons**
-- Potion de soin : 30 pièces
-- Poisson grillé : 15 pièces
+8. Inventaires des boutiques
 
-**L'Atelier de Pelotes**
-- Pelote de laine : 20 pièces
-- Collier magique : 50 pièces
+Les marchands marqués * sont nouveaux et provisoires, comme les noms des articles des arcs 2 à 7. Chaque boutique de soins revend les deux meilleurs soins des arcs précédents.
 
-**L'Armurerie des Griffes**
-- Griffe acérée : 40 pièces
-- Bouclier en carton : 25 pièces
-
-**Le Comptoir du Port** (Port des Moustaches)
-- Soupe de la mer : 35 pièces
-- Coquille solide : 45 pièces
+| Village | Boutique | Marchand | Articles (prix) |
+|---|---|---|---|
+| Village des Chatons | La Boutique à Poissons | Mina la poissonnière | Potion de soin (30), Poisson grillé (15) |
+|  | L'Atelier de Pelotes | Milo le tricoteur | Pelote de laine (20), Collier magique (80) |
+|  | L'Armurerie des Griffes | Brindille la forgeronne | Griffe acérée (60), Bouclier en carton (40) |
+| Port des Moustaches | Le Comptoir du Port | Bernique la marchande | Soupe de la mer (35), Potion de soin, Pelote de laine |
+|  | La Voilerie du Port | Cordage le voilier* | Crochet de marin (280), Coquille solide (190) |
+| Épave du Grand Thon | La Cambuse de l'Épave | Coquillette la cuisinière* | Thé des hublots (40), Soupe de la mer, Potion de soin |
+|  | L'Atelier du Scaphandrier | Boulon le scaphandrier* | Harpon du Grand Thon (320), Casque de scaphandre (220), Boussole porte-bonheur (260) |
+| Collines des Moulins | La Boulangerie des Moulins | Farinette la boulangère* | Galette du meunier (45), Thé des hublots, Soupe de la mer |
+|  | La Forge des Engrenages | Mécano Miaou | Marteau des moulins (350), Tablier de meunier (240) |
+| Forêt Interdite | L'Herboristerie des Racines | Père Sureau le jardinier | Miel des racines (55), Galette du meunier, Thé des hublots |
+|  | L'Établi de Filou | Filou le renard | Griffes de ronce (380), Cape d'écorce (260), Trèfle de la forêt (280) |
+| Montagnes des Bâtisseurs | La Marmite des Cimes | Flocon | Soupe des cimes (65), Miel des racines, Galette du meunier |
+|  | Le Chantier des Bâtisseurs | Papi Rabot | Pic des bâtisseurs (410), Armure de pierre (280) |
+| Grande Bibliothèque | L'Infirmerie des Archives | Docteur Ronron | Infusion des archives (80), Soupe des cimes, Miel des racines |
+|  | Le Cabinet d'Ariane | Madame Page | Plume d'Ariane (440), Reliure enchantée (300), Étoile d'Ariane (290) |
 
 **Événement du jour proposé, non implémenté** : "Marchand radin" (supplément doublé !)
 

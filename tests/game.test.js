@@ -328,7 +328,7 @@ test("the bonuses of the worn items add up, the damage bonus after the multiplic
   const items = data.items.concat([{ id: "test-hook", name: "Crochet", price: 280, slot: "weapon", attackDice: 1, damageBonus: 3 }]);
   player.inventory = { "test-hook": 1, shell: 1, collar: 1 };
   ["test-hook", "shell", "collar"].forEach(function (id) { rules.equipItem(player, items.find(function (entry) { return entry.id === id; })); });
-  assert.deepEqual(rules.equipmentBonuses(player, items), { attackDice: 1, damageBonus: 3, defense: 8, crit: 1, goldBonus: 0 });
+  assert.deepEqual(rules.equipmentBonuses(player, items), { attackDice: 1, damageBonus: 3, defense: 7, crit: 1, goldBonus: 0 });
   const fight = { attack: { total: 12 }, critical: 4, damageBonus: 3 };
   assert.equal(rules.attackDamage(fight, true), 51);
   assert.equal(rules.attackDamage(fight, false), 26, "a wrong answer halves the whole hit");
@@ -854,21 +854,48 @@ test("each playable kitten has a provisional cosmetic job cutout", function () {
   assert.equal(new Set(data.characters.map(function (character) { return character.jobImage; })).size, 8);
 });
 
+test("from the Port on, each village has a care shop and an equipment shop of its arc", function () {
+  const shopById = function (id) { return data.shops.find(function (shop) { return shop.id === id; }); };
+  let lastWeaponPrice = 0;
+  let lastHeal = 0;
+  data.villages.slice(1).forEach(function (village) {
+    assert.equal(village.shopIds.length, 2, village.id);
+    assert.ok(village.marketText, village.id + " describes its market");
+    const care = shopById(village.shopIds[0]);
+    const gear = shopById(village.shopIds[1]);
+    assert.ok(care.itemIds.every(function (id) { return item(id).effect === "heal"; }), care.id + " only sells heals");
+    assert.equal(care.itemIds.length, 3, care.id + " sells its heal and two earlier ones");
+    const heal = item(care.itemIds[0]).amount;
+    assert.ok(care.itemIds.slice(1).every(function (id) { return item(id).amount < heal; }), "the new heal is the strongest");
+    assert.ok(heal > lastHeal, "heals grow from one arc to the next");
+    lastHeal = heal;
+    assert.ok(gear.itemIds.every(function (id) { return rules.slotOf(item(id)); }), gear.id + " only sells equipment");
+    const weapon = gear.itemIds.map(item).find(function (entry) { return entry.slot === "weapon"; });
+    assert.ok(weapon.attackDice === 1 && weapon.price > lastWeaponPrice, "one die at most, and a better weapon each arc");
+    lastWeaponPrice = weapon.price;
+  });
+});
+
 test("village merchants have distinct inventories referencing existing items", function () {
-  assert.deepEqual(data.shops.map(function (shop) { return shop.id; }), ["fishmonger", "yarnshop", "clawsmith", "harbor"]);
   const itemIds = new Set(data.items.map(function (item) { return item.id; }));
-  const assignedItems = [];
+  const soldItems = new Set();
+  const equipmentSellers = {};
   data.shops.forEach(function (shop) {
     assert.ok(shop.greeting);
     assert.ok(fs.existsSync(path.join(__dirname, "..", shop.portrait)), shop.portrait + " is missing.");
     assert.ok(shop.itemIds.length > 0);
     shop.itemIds.forEach(function (itemId) {
       assert.ok(itemIds.has(itemId), shop.name + " references an unknown item: " + itemId);
-      assert.ok(!assignedItems.includes(itemId), itemId + " is assigned to multiple merchants.");
-      assignedItems.push(itemId);
+      soldItems.add(itemId);
+      if (rules.slotOf(item(itemId))) {
+        assert.ok(!equipmentSellers[itemId], itemId + " is sold by two merchants.");
+        equipmentSellers[itemId] = shop.id;
+      }
     });
   });
-  assert.deepEqual(assignedItems.slice().sort(), Array.from(itemIds).sort());
+  assert.deepEqual(Array.from(soldItems).sort(), Array.from(itemIds).sort(), "every item is sold somewhere");
+  const shopsInVillages = data.villages.flatMap(function (village) { return village.shopIds; });
+  assert.deepEqual(shopsInVillages.slice().sort(), data.shops.map(function (shop) { return shop.id; }).sort(), "each shop stands in one village");
   data.villages.forEach(function (village) {
     assert.ok(village.tavern.greeting);
     assert.ok(fs.existsSync(path.join(__dirname, "..", village.tavern.portrait)), village.tavern.portrait + " is missing.");
@@ -1362,7 +1389,7 @@ test("the Épave du Grand Thon is a village opened by the lit lighthouse, with i
   const thon = data.villages.find(function (village) { return village.id === "grand-thon"; });
   assert.ok(thon);
   assert.equal(thon.dungeonId, "grand-thon");
-  assert.equal(thon.shopIds.length, 0, "no shop in the Épave");
+  assert.equal(thon.shopIds.length, 2, "a care shop and an equipment shop in the Épave");
   assert.equal(thon.tavern.keeper, "Père Hublot");
   const player = rules.createPlayer(data.characters[0]);
   assert.ok(!rules.villageUnlocked(thon, player));
@@ -1378,7 +1405,7 @@ test("the Épave du Grand Thon is a village opened by the lit lighthouse, with i
   assert.equal(thonRooms.find(function (room) { return room.kind === "boss"; }).afterQuest, "epave-mechanism");
 });
 
-test("the Épave village renders without a market and with its tavern keeper", function () {
+test("the Épave village renders its market and its tavern keeper", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
   VILLAGE_VIEW_FILES.forEach(function (file) {
@@ -1407,13 +1434,13 @@ test("the Épave village renders without a market and with its tavern keeper", f
   }
   const square = render();
   assert.match(square, /Épave du Grand Thon/);
-  assert.doesNotMatch(square, /data-action="village-market"/, "no market in a village without shops");
+  assert.match(square, /data-action="village-market"/, "every village has its market");
   assert.match(square, /data-action="village-tavern"/);
   assert.match(square, /<strong>La Cabane du Hublot<\/strong>/, "the tavern card names this village's tavern");
   assert.doesNotMatch(square, /place-tavern\.webp/, "the Village des Chatons tavern icon stays in its village");
   assert.match(render("square", null, "carte"), /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
   assert.match(render("tavern"), /Père Hublot/);
-  assert.doesNotMatch(render("map"), /data-action="village-market"/);
+  assert.match(render("map"), /data-action="village-market"/);
 
   player.completedDungeons["grand-thon"] = 1;
   const map = render("square", null, "carte");
@@ -1921,7 +1948,7 @@ test("the Moulin des Engrenages uses rooms 60 to 69 and opens past the Remise de
 test("the Collines des Moulins open with the Grand Thon and tell four chapters up to the Grand Grincheux", function () {
   const hills = data.villages.find(function (village) { return village.id === "collines"; });
   assert.equal(hills.dungeonId, "collines-moulin");
-  assert.equal(hills.shopIds.length, 0);
+  assert.equal(hills.shopIds.length, 2);
   assert.equal(hills.tavern.keeper, "Gustave le meunier");
   const player = rules.createPlayer(data.characters[0]);
   const daily = data.quests.find(function (quest) { return quest.id === "collines-daily-vole"; });
@@ -1954,7 +1981,7 @@ test("the Collines des Moulins open with the Grand Thon and tell four chapters u
   assert.ok(prefixed.length >= 15 && prefixed.every(function (id) { return id.indexOf("collines-") === 0; }));
 });
 
-test("the Collines village renders its tavern without a market, with the way back to the Épave", function () {
+test("the Collines village renders its market and its tavern, with the way back to the Épave", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
   VILLAGE_VIEW_FILES.forEach(function (file) {
@@ -1982,7 +2009,7 @@ test("the Collines village renders its tavern without a market, with the way bac
   }
   const square = render();
   assert.match(square, /Collines des Moulins/);
-  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(square, /data-action="village-market"/);
   assert.match(square, /data-action="village-tavern"/);
   assert.match(render("square", "carte"), /data-action="travel" data-village-id="grand-thon"/);
   assert.match(render("tavern"), /Gustave le meunier/);
@@ -2026,7 +2053,7 @@ test("the Forêt Interdite opens once the mill of the Collines is completed, wit
   const foret = data.villages.find(function (village) { return village.id === "foret"; });
   assert.ok(foret);
   assert.equal(foret.dungeonId, "foret-sanctuaire");
-  assert.equal(foret.shopIds.length, 0, "no shop in the forest");
+  assert.equal(foret.shopIds.length, 2, "two shops in the forest");
   assert.equal(foret.tavern.keeper, "Sylve la gardienne");
   const player = rules.createPlayer(data.characters[0]);
   assert.ok(!rules.villageUnlocked(foret, player));
@@ -2084,7 +2111,7 @@ test("the forest uses its own ids and its story leads to the Montagnes des Bâti
   });
 });
 
-test("the forest village renders without a market and with Sylve at the tavern", function () {
+test("the forest village renders its market and Sylve at the tavern", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
   VILLAGE_VIEW_FILES.forEach(function (file) {
@@ -2111,7 +2138,7 @@ test("the forest village renders without a market and with Sylve at the tavern",
   }
   const square = render();
   assert.match(square, /Forêt Interdite/);
-  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(square, /data-action="village-market"/);
   assert.match(render("square", "carte"), /data-action="travel" data-village-id="chatons"/);
   assert.match(render("tavern"), /Sylve la gardienne/);
 });
@@ -2142,7 +2169,7 @@ test("the Grands Ouvrages dungeon uses rooms 100 to 109, with one boss, one vict
 test("the Montagnes des Bâtisseurs open once the Sanctuaire des Racines is completed, with four chapters", function () {
   const mountains = data.villages.find(function (village) { return village.id === "montagnes"; });
   assert.equal(mountains.dungeonId, "montagnes-ouvrages");
-  assert.equal(mountains.shopIds.length, 0);
+  assert.equal(mountains.shopIds.length, 2);
   assert.ok(fs.existsSync(path.join(__dirname, "..", mountains.tavern.portrait)));
   const player = rules.createPlayer(data.characters[0]);
   assert.ok(!rules.villageUnlocked(mountains, player));
@@ -2247,7 +2274,7 @@ test("the Grande Bibliothèque dungeon uses rooms 120 to 129 and leads chapter b
 test("the Grande Bibliothèque opens after the Montagnes des Bâtisseurs, with four chapters and a final badge", function () {
   const library = data.villages.find(function (village) { return village.id === "bibliotheque"; });
   assert.equal(library.dungeonId, "bibliotheque-archives");
-  assert.deepEqual(library.shopIds, []);
+  assert.deepEqual(library.shopIds, ["archive-remedies", "archive-treasures"]);
   assert.equal(library.tavern.keeper, "Dame Sépia");
   assert.equal(library.unlock.dungeon, "montagnes-ouvrages");
   const player = rules.createPlayer(data.characters[0]);
@@ -2298,7 +2325,7 @@ test("the letter of Ariane, the Mouse King's change of heart and the Fête des �
   assert.ok(titles("pelotes").includes("La Pelote Argentée"));
 });
 
-test("the Grande Bibliothèque renders without a market and with its keeper", function () {
+test("the Grande Bibliothèque renders its market and its keeper", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
   VILLAGE_VIEW_FILES.forEach(function (file) {
@@ -2326,7 +2353,7 @@ test("the Grande Bibliothèque renders without a market and with its keeper", fu
   }
   const square = render("square");
   assert.match(square, /La Grande Bibliothèque/);
-  assert.doesNotMatch(square, /data-action="village-market"/);
+  assert.match(square, /data-action="village-market"/);
   assert.match(render("tavern"), /Dame Sépia/);
 });
 

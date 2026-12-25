@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.59.0 — 25 décembre 2026
+
+- Un marché dans chaque village : une boutique de soins et une boutique d'équipement au Port, à l'Épave, dans les Collines, la Forêt, les Montagnes et à la Bibliothèque (onze nouvelles boutiques).
+- 19 nouveaux articles : un soin plus fort par arc (de 30 à 80 PV), une arme, une protection et, un arc sur deux, un porte-bonheur. Les armes ajoutent toujours un seul dé, puis des dégâts en plus après la multiplication.
+- Prix revus selon le simulateur : Griffe acérée 60, Bouclier en carton 40, Collier magique 80, Coquille solide 190 (protection de 7 au lieu de 8).
+- Les marchands sont surtout des habitants du village (Mécano Miaou, Père Sureau, Filou, Flocon, Papi Rabot, Docteur Ronron, Madame Page). Noms, textes et portraits des nouveaux sont provisoires.
+
 ## 0.58.0 — 25 décembre 2026
 
 - Équipement à trois emplacements : une arme, une protection et un porte-bonheur portés à la fois. Un objet acheté est porté tout de suite, à la place de celui du même emplacement. Le Sac montre l'équipement porté.

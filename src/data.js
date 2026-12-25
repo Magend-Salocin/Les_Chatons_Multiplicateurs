@@ -253,21 +253,65 @@
   // Healing items have effect "heal". Equipment has a slot (weapon, armor or charm) and its bonuses:
   // attackDice, damageBonus (added after the multiplication), defense, crit, goldBonus (share of extra combat gold).
   const items = [
+    // Arc 1 : Village des Chatons.
     { id: "potion", name: "Potion de soin", price: 30, icon: "🧪", description: "Rend 20 PV.", effect: "heal", amount: 20 },
     { id: "fish", name: "Poisson grillé", price: 15, icon: "🐟", description: "Rend 10 PV.", effect: "heal", amount: 10 },
     { id: "yarn", name: "Pelote de laine", price: 20, icon: "🧶", description: "Rend 15 PV.", effect: "heal", amount: 15 },
-    { id: "collar", name: "Collier magique", price: 50, icon: "💎", description: "+1 au dé de critique (maximum 6).", slot: "charm", crit: 1 },
-    { id: "claw", name: "Griffe acérée", price: 40, icon: "🐾", description: "Ajoute 1d6 aux dés d'attaque.", slot: "weapon", attackDice: 1 },
-    { id: "shield", name: "Bouclier en carton", price: 25, icon: "🛡️", description: "Réduit les dégâts subis de 5 PV.", slot: "armor", defense: 5 },
+    { id: "collar", name: "Collier magique", price: 80, icon: "💎", description: "Porte-bonheur : +1 au dé de critique (maximum 6).", slot: "charm", crit: 1 },
+    { id: "claw", name: "Griffe acérée", price: 60, icon: "🐾", description: "Arme : ajoute 1d6 aux dés d'attaque.", slot: "weapon", attackDice: 1 },
+    { id: "shield", name: "Bouclier en carton", price: 40, icon: "🛡️", description: "Protection : réduit les dégâts subis de 5 PV.", slot: "armor", defense: 5 },
+    // Arc 2 : Port des Moustaches.
     { id: "soup", name: "Soupe de la mer", price: 35, icon: "🍲", description: "Rend 30 PV.", effect: "heal", amount: 30 },
-    { id: "shell", name: "Coquille solide", price: 45, icon: "🐚", description: "Réduit les dégâts subis de 8 PV.", slot: "armor", defense: 8 }
+    { id: "shell", name: "Coquille solide", price: 190, icon: "🐚", description: "Protection : réduit les dégâts subis de 7 PV.", slot: "armor", defense: 7 },
+    { id: "hook", name: "Crochet de marin", price: 280, icon: "🪝", description: "Arme : ajoute 1d6 aux dés d'attaque et 3 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 3 }, // provisoire
+    // Arc 3 : Épave du Grand Thon. Noms provisoires.
+    { id: "tea", name: "Thé des hublots", price: 40, icon: "🫖", description: "Rend 35 PV.", effect: "heal", amount: 35 },
+    { id: "harpoon", name: "Harpon du Grand Thon", price: 320, icon: "🔱", description: "Arme : ajoute 1d6 aux dés d'attaque et 6 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 6 },
+    { id: "diving-helmet", name: "Casque de scaphandre", price: 220, icon: "🤿", description: "Protection : réduit les dégâts subis de 9 PV.", slot: "armor", defense: 9 },
+    { id: "compass", name: "Boussole porte-bonheur", price: 260, icon: "🧭", description: "Porte-bonheur : +1 au dé de critique et 10 % d'or en plus après chaque combat.", slot: "charm", crit: 1, goldBonus: 0.1 },
+    // Arc 4 : Collines des Moulins. Noms provisoires.
+    { id: "galette", name: "Galette du meunier", price: 45, icon: "🥞", description: "Rend 40 PV.", effect: "heal", amount: 40 },
+    { id: "mill-hammer", name: "Marteau des moulins", price: 350, icon: "🔨", description: "Arme : ajoute 1d6 aux dés d'attaque et 9 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 9 },
+    { id: "miller-apron", name: "Tablier de meunier", price: 240, icon: "🥼", description: "Protection : réduit les dégâts subis de 11 PV.", slot: "armor", defense: 11 },
+    // Arc 5 : Forêt Interdite. Noms provisoires.
+    { id: "honey", name: "Miel des racines", price: 55, icon: "🍯", description: "Rend 50 PV.", effect: "heal", amount: 50 },
+    { id: "bramble-claws", name: "Griffes de ronce", price: 380, icon: "🌿", description: "Arme : ajoute 1d6 aux dés d'attaque et 12 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 12 },
+    { id: "bark-cape", name: "Cape d'écorce", price: 260, icon: "🪵", description: "Protection : réduit les dégâts subis de 13 PV.", slot: "armor", defense: 13 },
+    { id: "clover", name: "Trèfle de la forêt", price: 280, icon: "🍀", description: "Porte-bonheur : +2 au dé de critique (maximum 6).", slot: "charm", crit: 2 },
+    // Arc 6 : Montagnes des Bâtisseurs. Noms provisoires.
+    { id: "peak-soup", name: "Soupe des cimes", price: 65, icon: "🥣", description: "Rend 60 PV.", effect: "heal", amount: 60 },
+    { id: "builder-pick", name: "Pic des bâtisseurs", price: 410, icon: "⛏️", description: "Arme : ajoute 1d6 aux dés d'attaque et 15 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 15 },
+    { id: "stone-armor", name: "Armure de pierre", price: 280, icon: "🪨", description: "Protection : réduit les dégâts subis de 15 PV.", slot: "armor", defense: 15 },
+    // Arc 7 : Grande Bibliothèque. Noms provisoires.
+    { id: "infusion", name: "Infusion des archives", price: 80, icon: "🍵", description: "Rend 80 PV.", effect: "heal", amount: 80 },
+    { id: "ariane-quill", name: "Plume d'Ariane", price: 440, icon: "🪶", description: "Arme : ajoute 1d6 aux dés d'attaque et 18 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 18 },
+    { id: "enchanted-binding", name: "Reliure enchantée", price: 300, icon: "📕", description: "Protection : réduit les dégâts subis de 17 PV.", slot: "armor", defense: 17 },
+    { id: "ariane-star", name: "Étoile d'Ariane", price: 290, icon: "🌟", description: "Porte-bonheur : +2 au dé de critique et 20 % d'or en plus après chaque combat.", slot: "charm", crit: 2, goldBonus: 0.2 }
   ];
 
+  // Two shops per village from the Port on (care and equipment); each care shop also sells the two best heals of earlier arcs.
+  // Merchants are villagers of the place when one fits; new merchants and their portraits are provisional.
   const shops = [
     { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.png", itemIds: ["potion", "fish"] },
     { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.png", itemIds: ["yarn", "collar"] },
     { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.png", itemIds: ["claw", "shield"] },
-    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.png", itemIds: ["soup", "shell"] }
+    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.png", itemIds: ["soup", "potion", "yarn"] },
+    // Provisoire : Cordage le voilier et son portrait.
+    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/atlas-metiers/planche-03-haut-droite-pirate.png", itemIds: ["hook", "shell"] },
+    // Provisoire : Coquillette, Boulon et leurs portraits.
+    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-droite-tavernier.png", itemIds: ["tea", "soup", "potion"] },
+    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-gauche-barde.png", itemIds: ["harpoon", "diving-helmet", "compass"] },
+    // Provisoire : Farinette et son portrait ; portrait provisoire de Mécano Miaou.
+    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-gauche-apothicaire.png", itemIds: ["galette", "tea", "soup"] },
+    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache.png", itemIds: ["mill-hammer", "miller-apron"] },
+    // Portraits provisoires de Père Sureau et de Filou.
+    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-droite-clerc.png", itemIds: ["honey", "galette", "tea"] },
+    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png", itemIds: ["bramble-claws", "bark-cape", "clover"] },
+    // Portraits provisoires de Flocon et de Papi Rabot.
+    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-droite-chevalier-aux-potions.png", itemIds: ["peak-soup", "honey", "galette"] },
+    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["builder-pick", "stone-armor"] },
+    { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.png", itemIds: ["infusion", "peak-soup", "honey"] },
+    { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.png", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
   ];
 
   // Each village has its tavern, its shops and its dungeon.
@@ -285,8 +329,8 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "crique",
-      shopIds: ["harbor"], classroom: false, quay: true, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
-      marketText: "Soupe chaude et provisions de marin.", welcome: "Ça sent la mer !",
+      shopIds: ["harbor", "sailmaker"], classroom: false, quay: true, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
+      marketText: "Soupe chaude, crochets et coquilles.", welcome: "Ça sent la mer !",
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
         greeting: "Ici, les marins racontent leurs voyages et cherchent de l'aide.",
@@ -295,9 +339,9 @@
     },
     {
       id: "grand-thon", name: "Épave du Grand Thon", shortName: "Épave", icon: "🚢", travelIcon: "⛵", dungeonId: "grand-thon",
-      shopIds: [], classroom: false,
+      shopIds: ["galley", "diving-shop"], classroom: false,
       unlock: { dungeon: "crique", hint: "Rallume le phare du port pour partir à la recherche du Grand Thon.", label: "Phare rallumé" },
-      marketText: "", welcome: "Ça sent le vieux bois mouillé !",
+      marketText: "Thé chaud et équipement des fonds marins.", welcome: "Ça sent le vieux bois mouillé !",
       tavern: {
         name: "La Cabane du Hublot", keeper: "Père Hublot", icon: "🚢",
         greeting: "Un vieux mousse y garde les histoires du navire et regarde la mer par son hublot.",
@@ -306,9 +350,9 @@
     },
     {
       id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
-      shopIds: [], classroom: false, post: true,
+      shopIds: ["bakery", "mill-forge"], classroom: false, post: true,
       unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
-      marketText: "", welcome: "Les ailes des moulins grincent au vent !",
+      marketText: "Galettes du meunier et outils des inventeurs.", welcome: "Les ailes des moulins grincent au vent !",
       tavern: {
         name: "La Taverne du Moulin", keeper: "Gustave le meunier", icon: "🌾",
         greeting: "Le meunier y sert du pain chaud et raconte l'histoire des moulins.",
@@ -319,9 +363,9 @@
     // Arc 5 : ouverte par le Moulin des Collines (arc 4). Portrait provisoire, en attendant celui de Sylve.
     {
       id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", travelText: "Le sentier de la forêt est ouvert.", dungeonId: "foret-sanctuaire",
-      shopIds: [], classroom: false,
+      shopIds: ["herbalist", "bark-workshop"], classroom: false,
       unlock: { dungeon: "collines-moulin", hint: "Explore le Moulin des Collines pour trouver le chemin de la Forêt Interdite.", label: "Moulin des Collines" },
-      marketText: "", welcome: "Ça sent la mousse et les feuilles !",
+      marketText: "Miel des racines et trouvailles de Filou.", welcome: "Ça sent la mousse et les feuilles !",
       tavern: {
         name: "Le Refuge des Racines", keeper: "Sylve la gardienne", icon: "🌿",
         greeting: "Sous un vieux chêne, Sylve veille sur les anciens chemins de la forêt.",
@@ -330,9 +374,9 @@
     },
     {
       id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", travelText: "Le chemin des montagnes est ouvert.", dungeonId: "montagnes-ouvrages",
-      shopIds: [], classroom: false,
+      shopIds: ["peak-kitchen", "builders-yard"], classroom: false,
       unlock: { dungeon: "foret-sanctuaire", hint: "Rapporte la vieille carte du Sanctuaire des Racines pour trouver le chemin des montagnes.", label: "Carte des montagnes" },
-      marketText: "", welcome: "Que de marches ! Le village grimpe jusqu'aux nuages.",
+      marketText: "Soupe des cimes et outils des bâtisseurs.", welcome: "Que de marches ! Le village grimpe jusqu'aux nuages.",
       tavern: {
         name: "Le Refuge des Cimes", keeper: "Maître Rocaille", icon: "🪨",
         greeting: "Un vieux tailleur de pierre y sert la soupe chaude et raconte l'histoire des grands ouvrages.",
@@ -342,9 +386,9 @@
     // Arc 7. Portrait provisoire de Dame Sépia, en attendant le sien.
     {
       id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", travelText: "La route de la Grande Bibliothèque est ouverte.", dungeonId: "bibliotheque-archives",
-      shopIds: [], classroom: false,
+      shopIds: ["archive-remedies", "archive-treasures"], classroom: false,
       unlock: { dungeon: "montagnes-ouvrages", hint: "Termine les grands ouvrages des Montagnes des Bâtisseurs pour rejoindre la Grande Bibliothèque.", label: "Montagnes franchies" },
-      marketText: "", welcome: "Chut ! Ici, même les pages chuchotent.",
+      marketText: "Infusions et trésors d'Ariane.", welcome: "Chut ! Ici, même les pages chuchotent.",
       tavern: {
         name: "La Salle des Archives", keeper: "Dame Sépia", icon: "🕯️",
         greeting: "La gardienne des archives veille sur les livres de toutes les générations et sur leurs secrets.",

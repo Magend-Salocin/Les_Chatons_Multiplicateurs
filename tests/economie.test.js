@@ -21,5 +21,18 @@ test("le catalogue lu dans les données classe chaque article dans l'arc de sa p
   const catalog = economy.catalogFromData(require("../src/data.js"));
   assert.equal(catalog[0].weapon.dice, 1);
   assert.equal(catalog[0].armor.defense, 5);
-  assert.equal(catalog[1].armor.defense, 8);
+  assert.equal(catalog[1].armor.defense, 7);
+  assert.equal(catalog[6].charm.goldBonus, 0.2);
+});
+
+test("les articles de src/data.js reprennent le catalogue calé par le simulateur", () => {
+  const catalog = economy.catalogFromData(require("../src/data.js"));
+  economy.TARGET_CATALOG.forEach((tier, arc) => {
+    assert.deepEqual(catalog[arc].heal, tier.heal, "soin de l'arc " + (arc + 1));
+    ["weapon", "armor", "charm"].forEach((slot) => {
+      if (!tier[slot]) return assert.equal(catalog[arc][slot], undefined);
+      const expected = { price: tier[slot].price, dice: tier[slot].dice || 0, damage: tier[slot].damage || 0, defense: tier[slot].defense || 0, crit: tier[slot].crit || 0, goldBonus: tier[slot].goldBonus || 0 };
+      assert.deepEqual(catalog[arc][slot], expected, slot + " de l'arc " + (arc + 1));
+    });
+  });
 });
