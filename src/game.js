@@ -169,7 +169,6 @@
       heardConversations: [],
       dungeonsCompleted: 0,
       completedDungeons: {},
-      dungeonsDoneOn: {},
       completedMosaics: {},
       completedCargo: {},
       completedDeliveries: {},
@@ -571,11 +570,6 @@
     return roomLockReason(room, state) === null;
   }
 
-  // The mice come back every night: a dungeon completed today stays closed until tomorrow.
-  function dungeonDoneToday(player, dungeonId, day) {
-    return (player.dungeonsDoneOn || {})[dungeonId] === day;
-  }
-
   function accessibleRooms(player, state, rooms) {
     return connectedRooms(player.roomId, rooms).filter(function (id) {
       const room = rooms.find(function (item) { return item.id === id; });
@@ -643,13 +637,14 @@
     if (!normalized.completedDeliveries || typeof normalized.completedDeliveries !== "object") normalized.completedDeliveries = {};
     if (!normalized.cardWins || typeof normalized.cardWins !== "object") normalized.cardWins = {};
     if (!normalized.tavernRewards || typeof normalized.tavernRewards !== "object") normalized.tavernRewards = { date: "", count: 0 };
-    if (!normalized.dungeonsDoneOn || typeof normalized.dungeonsDoneOn !== "object") normalized.dungeonsDoneOn = {};
+    // No more daily limit on dungeons since 0.69.0.
+    delete normalized.dungeonsDoneOn;
     // The port dungeon moved from the Épave to the Crique des Moustaches in 0.19.0.
-    [normalized.completedDungeons, normalized.dungeonsDoneOn].forEach(function (byDungeon) {
-      if (byDungeon.epave === undefined) return;
+    const byDungeon = normalized.completedDungeons;
+    if (byDungeon.epave !== undefined) {
       if (byDungeon.crique === undefined) byDungeon.crique = byDungeon.epave;
       delete byDungeon.epave;
-    });
+    }
     if (!normalized.dailyQuests || !Array.isArray(normalized.dailyQuests.ids) || !Array.isArray(normalized.dailyQuests.claimed)) {
       normalized.dailyQuests = null;
     }
@@ -753,7 +748,6 @@
     attackDamage: attackDamage,
     roomLockReason: roomLockReason,
     canEnter: canEnter,
-    dungeonDoneToday: dungeonDoneToday,
     localDateKey: localDateKey,
     EQUIPMENT_SLOTS: EQUIPMENT_SLOTS,
     slotOf: slotOf,

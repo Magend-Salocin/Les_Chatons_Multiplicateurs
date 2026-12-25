@@ -594,7 +594,7 @@
     { id: "master-table", type: "story", chapter: 4, name: "{Petit champion|Petite championne} des tables", description: "Réussis l'épreuve de la table de 3 pour compléter le vieux tableau.", icon: "✖️", trigger: "pass-table-3", target: 1, reward: 30, badge: "champion" },
     { id: "forgotten-gears", type: "story", chapter: 5, name: "Les rouages oubliés", description: "Réussis l'épreuve de la table de 4 pour remettre en marche l'ancien mécanisme.", icon: "⚙️", trigger: "pass-table-4", target: 1, reward: 40, badge: "mechanic" },
     { id: "mouse-king", type: "story", chapter: 6, name: "{Sauveur|Sauveuse} du village", description: "Bats le Roi des Souris dans le donjon.", icon: "👑", trigger: "defeat-boss", target: 1, reward: 50, badge: "savior" },
-    { id: "tree-guardian", type: "story", chapter: 7, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois jours différents pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60, badge: "guardian" },
+    { id: "tree-guardian", type: "story", chapter: 7, name: "{Gardien|Gardienne} de l'Arbre à Chat", description: "Termine l'Arbre à Chat trois fois pour repousser les souris.", icon: "🌳", trigger: "complete-arbre", target: 3, reward: 60, badge: "guardian" },
     { id: "port-pearl", type: "story", villageId: "port", chapter: 1, name: "Une perle pour Bernique", description: "Trouve la perle nacrée de la Grotte aux Perles, dans la crique.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 25 },
     { id: "port-crab", type: "story", villageId: "port", chapter: 2, name: "Le crabe de la cabine", description: "Chasse le Crabe pinceur de la Cabine du Mousse.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 30 },
     { id: "port-seagull", type: "story", villageId: "port", chapter: 3, name: "La mouette rieuse", description: "Chasse la Mouette rieuse du Nid de Mouettes.", icon: "🕊️", trigger: "defeat-seagull", target: 1, reward: 30 },
@@ -814,10 +814,10 @@
       ]
     },
     {
-      id: "every-night", title: "Les souris reviennent chaque nuit", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
+      id: "every-night", title: "Les souris reviennent toujours", icon: "🌙", unlock: { quest: "mouse-king" }, questId: "tree-guardian",
       lines: [
-        { speaker: "Tavernier Moustache", text: "Eh bien, eh bien… Le Roi s'est enfui, mais les souris ont repris leurs petites habitudes ! Elles reviennent chaque nuit remettre leurs cachettes en place." },
-        { speaker: "Tavernier Moustache", text: "Chaque nouvelle exploration est une occasion de devenir encore plus {fort|forte} ! Termine l'arbre trois jours différents, et les souris comprendront qui commande ici." }
+        { speaker: "Tavernier Moustache", text: "Eh bien, eh bien… Le Roi s'est enfui, mais les souris ont repris leurs petites habitudes ! Elles reviennent sans cesse remettre leurs cachettes en place." },
+        { speaker: "Tavernier Moustache", text: "Chaque nouvelle exploration est une occasion de devenir encore plus {fort|forte} ! Termine l'arbre trois fois, et les souris comprendront qui commande ici." }
       ]
     },
     {
@@ -1453,7 +1453,7 @@
       { when: { quest: "master-table" }, title: "Le secret de la Professeure", text: "J'ai complété le vieux tableau à moitié effacé de Miaouline. Les anciens apprenaient les tables pour tout construire." },
       { when: { quest: "forgotten-gears" }, title: "Les mécanismes oubliés", text: "Grâce à la table de 4, l'ancienne machine de Brindille tourne de nouveau." },
       { when: { quest: "mouse-king" }, title: "Le Roi des Souris", text: "J'ai battu le Roi des Souris. Petit, personne ne le remarquait ; il voulait que tout le monde l'admire. Il a rendu une partie des Pelotes, mais il garde sa couronne." },
-      { when: { quest: "tree-guardian" }, title: "{Gardien|Gardienne} de l'Arbre à Chat", text: "Trois journées dans l'Arbre à Chat : les souris savent maintenant qui veille sur le village." },
+      { when: { quest: "tree-guardian" }, title: "{Gardien|Gardienne} de l'Arbre à Chat", text: "Trois passages dans l'Arbre à Chat : les souris savent maintenant qui veille sur le village." },
       { when: { quest: "port-pearl" }, title: "Le phare éteint", text: "Au Port des Moustaches, la Pelote du phare a disparu. J'ai rapporté une perle nacrée à Bernique pour sa soupe des marins." },
       { when: { quest: "port-crab" }, title: "La cabine du mousse", text: "Le Crabe pinceur a quitté la vieille cabine de Matelot Bigorneau. Les anciens marins calculaient leurs provisions pour chaque voyage." },
       { when: { quest: "port-seagull" }, title: "La voleuse de cuillères", text: "Dans le nid de la Mouette rieuse : des cuillères, des boutons, des bijoux… Bernique a retrouvé ses cuillères." },

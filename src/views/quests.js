@@ -241,8 +241,8 @@
           : `<button class="chevron-button" type="button" data-action="quest-detail" data-quest-id="${quest.id}" aria-label="Voir la quête ${escapeHtml(quest.name)}">›</button>`}</div>
       </article>`;
     }).join("");
-    const locked = ctx.state.challenge || ctx.state.winner || ctx.dungeonResting ? "disabled" : "";
-    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${dungeonButtonLabel(ctx)}</button>`;
+    const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
+    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${DUNGEON_BUTTON_LABEL}</button>`;
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
       ${dungeonButton}
@@ -257,9 +257,7 @@
     </section>`;
   }
 
-  function dungeonButtonLabel(ctx) {
-    return ctx.dungeonResting ? "🌙 Donjon terminé : à demain !" : "🌳 Partir au donjon";
-  }
+  const DUNGEON_BUTTON_LABEL = "🌳 Partir au donjon";
 
   function renderQuestDetail(ctx, quest) {
     const player = ctx.currentPlayer();
@@ -271,7 +269,7 @@
         : status.id === "active" && quest.errand
           ? `<button class="btn btn-orange btn-large" type="button" data-action="start-errand" data-quest-id="${quest.id}" ${ctx.state.area === "village" && !ctx.state.challenge ? "" : "disabled"}>🤝 Aider ${escapeHtml(quest.errand.speaker)}</button>`
         : status.id === "active"
-          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge || ctx.dungeonResting ? "disabled" : ""}>${dungeonButtonLabel(ctx)}</button>`
+          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge ? "disabled" : ""}>${DUNGEON_BUTTON_LABEL}</button>`
           : '<button class="btn btn-cream btn-large" type="button" disabled>✓ Quête terminée</button>';
     const statusLabel = { new: "Nouvelle quête", active: "Quête en cours", ready: "Objectif atteint !", done: "Quête terminée" }[status.id];
     return `<section class="quest-detail" aria-labelledby="quest-detail-title">

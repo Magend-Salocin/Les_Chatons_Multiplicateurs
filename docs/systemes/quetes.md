@@ -19,7 +19,7 @@ La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les co
 | 4 | Petit champion des tables | Gagner la table de 3 | 30 pièces et badge |
 | 5 | Les rouages oubliés | Gagner la table de 4 | 40 pièces et badge |
 | 6 | Sauveur du village | Battre le Roi des Souris | 50 pièces et badge |
-| 7 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois jours différents | 60 pièces et badge |
+| 7 | Gardien de l'Arbre à Chat | Terminer l'Arbre à Chat trois fois | 60 pièces et badge |
 
 Une quête qui demande une table est prête dès que la table est gagnée, même avant d'accepter la quête. Après le Roi, la conversation « Les pages du Trésor Royal » de Miaouline présente le Livre des Multiplications.
 

@@ -9,7 +9,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Domaine | Contenu en jeu |
 |---|---|
 | Villages | Sept villages reliés par la carte : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent. Chaque village après le premier a un marché de deux boutiques (soins et équipement) et un lieu de mini-jeu ouvert par un chapitre ; Taverne des Moustaches au village, au Port, dans les Collines et à la Bibliothèque |
-| Donjons | Sept donjons de 10 ou 11 salles : Arbre à Chat avec le Jardin des Croquettes, Crique des Moustaches, Épave du Grand Thon, Moulin des Engrenages, Sanctuaire des Racines, Grands Ouvrages et Archives de la Grande Tricoteuse (révision de toutes les tables). Pas de boutique : on s'équipe au village. Déplacement libre, salles ouvertes chapitre par chapitre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O., pièces divisées par deux après le premier passage réussi |
+| Donjons | Sept donjons de 10 ou 11 salles : Arbre à Chat avec le Jardin des Croquettes, Crique des Moustaches, Épave du Grand Thon, Moulin des Engrenages, Sanctuaire des Racines, Grands Ouvrages et Archives de la Grande Tricoteuse (révision de toutes les tables). Pas de boutique : on s'équipe au village. Déplacement libre, salles ouvertes chapitre par chapitre. Donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
 | Histoire | Arcs 1 à 7 jusqu'à la fin de l'aventure (réconciliation avec le Roi des Souris, Fête des étoiles), conversations de taverne, quêtes secondaires, missions de calcul et quêtes du jour par village. Les textes des arcs 4 à 7 sont provisoires |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à trois emplacements (arme, protection, porte-bonheur) avec un catalogue par arc, Carnet du héros |
 | Systèmes | Compétence active par métier, 15 alliés PNJ liés à des chapitres |
@@ -45,7 +45,7 @@ Objectif : une version que des enfants peuvent utiliser sans accompagnement.
 | Essai sur téléphone réel (Android et iOS si possible) | Humain | Parcours complet sans blocage ni débordement |
 | Installer le jeu sur téléphone et le lancer en mode avion | Humain | Le jeu démarre hors ligne, une nouvelle version arrive au lancement suivant |
 | Séance de jeu avec des enfants de 7 à 10 ans | Humain | Notes sur la difficulté, la lecture des textes et la durée d'une session |
-| Vérifier l'économie avec un passage réussi par jour | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
+| Vérifier l'économie sans limite de passages | Humain puis code | Pas d'accumulation de pièces trop rapide. Sinon, ajuster le partage par deux ou les prix |
 | Corriger les problèmes relevés | Code | Tests à jour, nouvelle version publiée |
 | Compléter l'adresse postale de la page À propos | Humain | Mentions légales complètes avant diffusion publique |
 
@@ -116,7 +116,7 @@ Chaque point demande d'abord une décision de conception, puis un document dans 
 
 - Jeu solo, un profil par chaton (15 décembre 2026).
 - Après un K.-O., le chaton garde ses gains et la mission recommence depuis l'entrée (15 décembre 2026).
-- Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0). Remplacé le 18 décembre (0.15.0) : un passage réussi par jour.
+- Donjons refaisables sans limite, équipement acheté une seule fois (16 décembre 2026, version 0.4.0). Remplacé le 18 décembre (0.15.0) : un passage réussi par jour. Remplacé le 25 décembre (0.69.0) : de nouveau sans limite.
 - On avance sur le gameplay ; les images finales remplaceront les emplacements `data-art-slot` plus tard (15 décembre 2026).
 - Hébergement sur GitHub Pages ; seuls les fichiers du jeu sont publiés (16 décembre 2026, version 0.5.0).
 - Jeu installable et jouable hors ligne ; les sauvegardes restent dans le localStorage (16 décembre 2026, version 0.5.0).

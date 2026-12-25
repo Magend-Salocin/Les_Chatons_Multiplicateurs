@@ -119,16 +119,13 @@ test("only the way to the Couloir des Pelotes is open until the first quest is c
   criqueRooms.forEach(function (room) { assert.equal(room.afterQuest, undefined); });
 });
 
-test("a dungeon completed today stays closed until tomorrow", function () {
+test("dungeons have no daily limit and old saves drop the daily dates", function () {
   const player = rules.createPlayer(data.characters[0]);
-  assert.ok(!rules.dungeonDoneToday(player, "arbre", "2026-12-18"));
-  player.dungeonsDoneOn.arbre = "2026-12-18";
-  assert.ok(rules.dungeonDoneToday(player, "arbre", "2026-12-18"));
-  assert.ok(!rules.dungeonDoneToday(player, "arbre", "2026-12-19"));
-  assert.ok(!rules.dungeonDoneToday(player, "crique", "2026-12-18"));
+  assert.equal(player.dungeonsDoneOn, undefined);
+  assert.equal(rules.dungeonDoneToday, undefined);
   const older = rules.createProfile("profile-a", data.characters[0]);
-  delete older.player.dungeonsDoneOn;
-  assert.deepEqual(rules.normalizeSavedGame(older, data.characters).player.dungeonsDoneOn, {});
+  older.player.dungeonsDoneOn = { arbre: "2026-12-18" };
+  assert.equal(rules.normalizeSavedGame(older, data.characters).player.dungeonsDoneOn, undefined);
 });
 
 test("each dungeon map has unique in-bounds positions, one entrance, one boss and one exit", function () {
@@ -1248,11 +1245,9 @@ test("errands are opened by a villager and ask correct multiplications", functio
 test("saves from the Épave move to the Crique des Moustaches", function () {
   const profile = rules.createProfile("p1", data.characters[0], "Plume", false);
   profile.player.completedDungeons = { arbre: 2, epave: 1 };
-  profile.player.dungeonsDoneOn = { epave: "2026-12-18" };
   profile.dungeonId = "epave";
   const saved = rules.normalizeSavedGame(JSON.parse(JSON.stringify(profile)), data.characters);
   assert.deepEqual(saved.player.completedDungeons, { arbre: 2, crique: 1 });
-  assert.deepEqual(saved.player.dungeonsDoneOn, { crique: "2026-12-18" });
   assert.equal(saved.dungeonId, "crique");
   assert.ok(!JSON.stringify(data.rooms).includes("épave"), "the port dungeon no longer takes place in the Épave");
 });

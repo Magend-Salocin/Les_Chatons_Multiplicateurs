@@ -253,7 +253,7 @@
       titleId: "winner-title",
       title: ctx.dungeon.winnerTitle,
       icon: "🏆",
-      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Les souris reviendront cette nuit : tu pourras y retourner demain.",
+      text: ctx.currentPlayer().name + " " + ctx.dungeon.winnerText + " Tu peux y retourner quand tu veux.",
       buttonLabel: "Rentrer au village",
       action: "continue-adventure"
     });

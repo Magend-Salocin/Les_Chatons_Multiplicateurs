@@ -199,7 +199,7 @@
       ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: 12, y: 52 } : null,
       ctx.places.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: ctx.places.quay.mapLabel || "Le Quai", x: ctx.places.workshop ? 42 : 12, y: ctx.places.workshop ? 60 : 52 } : null,
       ctx.places.post ? { id: "post", action: "village-post", icon: "📦", label: ctx.places.post.mapLabel || "Le Relais", x: ctx.places.workshop || ctx.places.quay ? 42 : 12, y: ctx.places.workshop || ctx.places.quay ? 60 : 52 } : null,
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting },
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 58, y: 86 },
       destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: boatSpot[0], y: boatSpot[1] } : null
     ].filter(Boolean);
     return `<section class="village-map-view" aria-labelledby="map-title">

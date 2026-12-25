@@ -89,7 +89,7 @@ Garde ce serveur de développement sur un réseau de confiance et arrête-le ave
 - Quêtes d'histoire et quêtes du jour sont détaillées dans le [système de quêtes](docs/systemes/quetes.md).
 - L'expérience gagnée permet de monter de niveau tous les 50 XP, avec +10 PV maximum à chaque niveau.
 - Après la défaite du Roi des Souris, atteindre la salle de victoire termine le donjon. Le chaton rentre au village en gardant pièces, objets, XP et badges.
-- Un donjon terminé reste fermé jusqu'au lendemain : les souris reviennent chaque nuit. Après un K.-O., on peut réessayer le même jour.
+- Les donjons se refont sans limite. Les pièces qu'un donjon rapporte sont divisées par deux après le premier passage réussi.
 - Au début, seuls l'entrée, la Salle des Griffoirs et le Couloir des Pelotes sont ouverts dans l'Arbre à Chat. Rapporter la pelote porte-bonheur au Tavernier Moustache ouvre le reste de l'arbre.
 - Le Port des Moustaches ouvre quand la table de 5 est réussie. Son donjon est la Crique des Moustaches, derrière le port ; l'Épave du Grand Thon est l'arc suivant : un village à part, ouvert une fois le phare rallumé, avec son donjon (tables 6 et 7) et Octave le Gardien.
 - Un équipement (collier, griffe, bouclier, coquille) ne s'achète qu'une fois. Il est équipé à l'achat et peut être retiré ou remis depuis le sac ; seul l'équipement porté donne son bonus. Les objets de soin s'achètent autant de fois que voulu.

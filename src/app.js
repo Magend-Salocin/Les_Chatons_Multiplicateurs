@@ -535,7 +535,6 @@
       keypadFeedback: keypadFeedback,
       profiles: setup.view === "setup" ? loadProfiles() : [],
       knockoutNotice: knockoutNotice,
-      dungeonResting: state && setup.view !== "setup" ? dungeonResting() : false,
       currentPlayer: currentPlayer,
       roomById: roomById,
       inventoryCount: inventoryCount,
@@ -734,14 +733,13 @@
     const dungeon = currentDungeon();
     player.dungeonsCompleted += 1;
     player.completedDungeons[dungeon.id] = (player.completedDungeons[dungeon.id] || 0) + 1;
-    player.dungeonsDoneOn[dungeon.id] = today();
     progressQuests(player, "complete-dungeon");
     progressQuests(player, "complete-" + dungeon.id);
     returnToVillage();
     logMessage(dungeon.name + " est terminé. " + player.name + " rentre au village.");
     render();
     window.scrollTo(0, 0);
-    announce("Bravo ! Le donjon est terminé. Les souris reviendront cette nuit : tu pourras y retourner demain.");
+    announce("Bravo ! Le donjon est terminé. Tu peux y retourner quand tu veux.");
   }
 
   function returnToVillage() {
@@ -756,10 +754,6 @@
     const dungeon = dungeons[currentVillage().dungeonId];
     // A run paused in another village's dungeon is abandoned.
     const resuming = state.dungeonInProgress && state.dungeonId === dungeon.id;
-    if (!resuming && dungeonResting()) {
-      announce("Tu as déjà terminé " + dungeon.name + " aujourd'hui. Les souris reviennent cette nuit : reviens demain !");
-      return;
-    }
     if (!resuming) rules.startDungeonRun(state, dungeon);
     state.area = "dungeon";
     resetInterface("room");
@@ -767,10 +761,6 @@
     render();
     window.scrollTo(0, 0);
     announce(resuming ? "Tu reprends ton exploration là où tu l'avais laissée." : "Le donjon t'attend. Bonne exploration !");
-  }
-
-  function dungeonResting() {
-    return Boolean(state) && rules.dungeonDoneToday(currentPlayer(), currentVillage().dungeonId, today());
   }
 
   function travelTo(villageId) {
