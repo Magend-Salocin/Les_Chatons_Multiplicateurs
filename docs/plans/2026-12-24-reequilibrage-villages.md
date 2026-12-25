@@ -18,26 +18,27 @@ Plan d'exécution autonome, validé le 24 décembre 2026. Chaque étape est un p
 
 1. **Avant** : `git status`. Si des fichiers modifiés n'appartiennent pas au plan, ne pas les toucher et ne commiter que les fichiers de l'étape (`git add <chemins>`, jamais `git add -A`).
 2. **Pendant** : suivre les conventions du dépôt (code en anglais pour les identifiants, textes et commentaires en français, fonctions courtes, `data.js` fait foi). Tout texte ou nom inventé porte un commentaire `// provisoire` dans le code et figure dans le compte rendu final.
-3. **Tests** : `node --test tests/game.test.js tests/taverne.test.js tests/livraison.test.js` au vert, plus les nouveaux tests de l'étape. Ajouter un test pour chaque règle nouvelle et pour chaque migration de sauvegarde.
+3. **Tests** : `node --test tests/game.test.js tests/taverne.test.js tests/livraison.test.js tests/economie.test.js` au vert, plus les nouveaux tests de l'étape. Ajouter un test pour chaque règle nouvelle et pour chaque migration de sauvegarde.
 4. **Vérification visuelle** quand l'étape touche l'interface : serveur local sur un port libre (jamais 8765, qui garde les données de l'utilisateur), Chrome au format téléphone (iframe 390 × 844), aucune erreur de console, pas de débordement horizontal. Effacer les données de test du port utilisé.
 5. **Publication** : nouvelle version mineure (section datée en haut de `CHANGELOG.md`, même numéro dans `a-propos.html`), commit en français `feat|fix|docs: … (0.X.0)` terminé par la ligne Co-Authored-By, puis `git push origin main`. Si le push est refusé : `git pull --rebase`, retester, repousser. Jamais de force push.
 6. **Cocher** l'étape dans ce fichier, dans le même commit.
 7. **En cas de blocage** (test impossible à faire passer, outil indisponible) : annuler les changements de l'étape, noter la raison sous l'étape, passer à l'étape suivante si elle n'en dépend pas.
 
-## Catalogue proposé (valeurs de départ, calées à l'étape 1)
+## Catalogue (calé à l'étape 1)
 
-Les prix et effets ci-dessous sont un point de départ : l'étape 1 les ajuste avec le simulateur, dans une marge de ±30 %. Les noms marqués * sont nouveaux et provisoires.
+Prix et effets calés par le simulateur (`docs/systemes/economie.md`). Les noms marqués * sont nouveaux et provisoires.
 
 | Arc | Village | Soins (boutique de soins) | Arme | Protection | Porte-bonheur |
 |---|---|---|---|---|---|
-| 1 | Chatons | Poisson grillé 10 PV (15), Pelote 15 PV (20), Potion 20 PV (30) | Griffe acérée : +1 dé (40) | Bouclier en carton : −5 dégâts (25) | Collier magique : +1 critique (50) |
-| 2 | Port | Soupe de la mer 30 PV (35) | Crochet de marin* : +1 dé, +3 dégâts (80) | Coquille solide : −7 (45) | — |
-| 3 | Épave | Thé des hublots* 35 PV (40) | Harpon du Grand Thon* : +1 dé, +6 (130) | Casque de scaphandre* : −9 (90) | Boussole porte-bonheur* : +1 critique, +10 % d'or des combats (150) |
-| 4 | Collines | Galette du meunier* 40 PV (45) | Marteau des moulins* : +1 dé, +9 (190) | Tablier de meunier* : −11 (140) | — |
-| 5 | Forêt | Miel des racines* 50 PV (55) | Griffes de ronce* : +1 dé, +12 (260) | Cape d'écorce* : −13 (200) | Trèfle de la forêt* : +2 critique (300) |
-| 6 | Montagnes | Soupe des cimes* 60 PV (65) | Pic des bâtisseurs* : +1 dé, +15 (340) | Armure de pierre* : −15 (270) | — |
-| 7 | Bibliothèque | Infusion des archives* 80 PV (85) | Plume d'Ariane* : +1 dé, +18 (430) | Reliure enchantée* : −17 (350) | Étoile d'Ariane* : +2 critique, +20 % d'or (450) |
+| 1 | Chatons | Poisson grillé 10 PV (15), Pelote 15 PV (20), Potion 20 PV (30) | Griffe acérée : +1 dé (60) | Bouclier en carton : −5 dégâts (40) | Collier magique : +1 critique (80) |
+| 2 | Port | Soupe de la mer 30 PV (35) | Crochet de marin* : +1 dé, +3 dégâts (280) | Coquille solide : −7 (190) | — |
+| 3 | Épave | Thé des hublots* 35 PV (40) | Harpon du Grand Thon* : +1 dé, +6 (320) | Casque de scaphandre* : −9 (220) | Boussole porte-bonheur* : +1 critique, +10 % d'or des combats (260) |
+| 4 | Collines | Galette du meunier* 40 PV (45) | Marteau des moulins* : +1 dé, +9 (350) | Tablier de meunier* : −11 (240) | — |
+| 5 | Forêt | Miel des racines* 50 PV (55) | Griffes de ronce* : +1 dé, +12 (380) | Cape d'écorce* : −13 (260) | Trèfle de la forêt* : +2 critique (280) |
+| 6 | Montagnes | Soupe des cimes* 60 PV (65) | Pic des bâtisseurs* : +1 dé, +15 (410) | Armure de pierre* : −15 (280) | — |
+| 7 | Bibliothèque | Infusion des archives* 80 PV (80) | Plume d'Ariane* : +1 dé, +18 (440) | Reliure enchantée* : −17 (300) | Étoile d'Ariane* : +2 critique, +20 % d'or (290) |
 
+- La Coquille solide passe de −8 à −7 dégâts pour garder une progression régulière.
 - Le bonus de dégâts s'ajoute **après** la multiplication (dés × critique) : il ne change pas le calcul demandé à l'enfant. Une arme n'ajoute jamais plus d'un dé, pour garder des multiplications raisonnables.
 - Chaque boutique de soins revend aussi les deux meilleurs soins des arcs précédents. Chaque boutique d'équipement propose l'arme et la protection de son arc, plus le porte-bonheur s'il y en a un.
 - Marchands : de préférence des PNJ déjà présents dans le village ou dans la bible narrative (`docs/lore/b_*.md`) ; sinon un nouveau PNJ provisoire.
@@ -60,7 +61,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 1 — Simulateur d'économie et cibles d'équilibrage
 
-- [ ] Publiée
+- [x] Publiée (0.57.0). Cible 3 relevée à 250 pièces (voir `docs/systemes/economie.md`).
 
 > Lis `docs/plans/2026-12-24-reequilibrage-villages.md` (règles communes). Crée `tools/simuler_economie.js` : un simulateur Node qui joue le parcours complet arc par arc (chapitres d'histoire, un passage de donjon par jour, deux séances de mini-jeux par jour) à partir de `src/data.js` et `src/game.js`, avec un joueur qui répond juste à 80 % et achète l'équipement de son arc dès qu'il le peut. Il affiche par arc : or gagné et dépensé, niveau et PV du héros, taux de victoire contre chaque boss avec 0, 1 et 2 soins. Écris `docs/systemes/economie.md` avec les cibles : (1) avec l'équipement de son arc, le héros bat le boss de l'arc dans 60 à 80 % des cas sans soin et dans 95 % des cas avec 2 soins ; (2) l'équipement d'un arc coûte à peu près l'or des chapitres de cet arc plus deux jours de jeu ; (3) au début d'un arc, un joueur qui a tout acheté garde moins de 150 pièces. Calcule les prix et effets définitifs du catalogue du plan (marge ±30 %) et reporte-les dans ce fichier à la place des valeurs de départ. Le simulateur doit fonctionner avec les données actuelles et avec le catalogue cible (données de test internes au simulateur tant que les étapes 2 et 3 ne sont pas faites).
 

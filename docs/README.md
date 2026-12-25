@@ -4,7 +4,7 @@
 |---|---|---|
 | [ROADMAP.md](ROADMAP.md) | Feuille de route : état actuel et jalons à venir | À jour |
 | [plans/](plans/) | Plans d'exécution en autonomie, une étape par version ([rééquilibrage des villages](plans/2026-12-24-reequilibrage-villages.md)) | En cours |
-| [systemes/](systemes/) | Règles de référence ([regles-de-reference.md](systemes/regles-de-reference.md)), combat, marchandage, quêtes, personnage, [mosaïques](systemes/mosaiques.md), [chargement](systemes/chargement.md), [livraison](systemes/livraison.md), [cartes](systemes/cartes.md) et leur [catalogue](systemes/cartes-catalogue.md), [compétences de métier](systemes/metiers.md), [alliés PNJ](systemes/allies.md), [Taverne des Moustaches](systemes/taverne.md) | Référence |
+| [systemes/](systemes/) | Règles de référence ([regles-de-reference.md](systemes/regles-de-reference.md)), combat, marchandage, quêtes, personnage, [mosaïques](systemes/mosaiques.md), [chargement](systemes/chargement.md), [livraison](systemes/livraison.md), [cartes](systemes/cartes.md) et leur [catalogue](systemes/cartes-catalogue.md), [compétences de métier](systemes/metiers.md), [alliés PNJ](systemes/allies.md), [Taverne des Moustaches](systemes/taverne.md), [économie et équilibrage](systemes/economie.md) | Référence |
 | [donjon/](donjon/) | Système de donjon, carte des salles, affichage d'une salle | Référence |
 | [lore/](lore/) | Bible narrative et questions ouvertes ([QUESTIONS.md](lore/QUESTIONS.md)) | En cours de validation |
 | [style/](style/) | Direction artistique et [prompts des images](style/prompts-images.md) à produire | Référence |

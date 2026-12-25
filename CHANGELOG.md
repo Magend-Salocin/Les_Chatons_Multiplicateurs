@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.57.0 — 25 décembre 2026
+
+- Simulateur d'économie (`node tools/simuler_economie.js`) : il joue les sept arcs et mesure l'or, le niveau du héros et les chances de terminer chaque donjon avec 0, 1 ou 2 soins.
+- Cibles d'équilibrage et catalogue d'articles calé par arc ([docs/systemes/economie.md](docs/systemes/economie.md)). Constat : avec les ennemis actuels, toutes les missions sont gagnées sans soin et l'or s'accumule.
+
 ## 0.56.0 — 24 décembre 2026
 
 - Plan d'exécution en huit étapes pour le rééquilibrage des sept villages : deux boutiques par village, équipement à trois emplacements, catalogue d'articles par arc, ennemis et récompenses recalés par simulation, mini-jeux existants dans chaque village avec des niveaux sur les tables de l'arc ([docs/plans/2026-12-24-reequilibrage-villages.md](docs/plans/2026-12-24-reequilibrage-villages.md)).
