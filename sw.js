@@ -35,11 +35,13 @@ self.addEventListener("activate", function (event) {
 
 // Version publiée : cache d'abord, réseau sinon.
 // Serveur local ("dev") : réseau d'abord, pour voir les modifications, et cache seulement hors ligne.
-// Une page (navigation) est toujours servie par index.html.
+// Une page (navigation) dont le chemin ne finit pas par .html est servie par index.html.
 self.addEventListener("fetch", function (event) {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  const key = request.mode === "navigate" && !request.url.endsWith(".html") ? "index.html" : request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Test the path, not the full address: a page opened with #profil=… (Taverne) is still that page.
+  const key = request.mode === "navigate" && !url.pathname.endsWith(".html") ? "index.html" : request;
 
   event.respondWith(caches.open(CACHE_NAME).then(function (cache) {
     function fromNetwork() {

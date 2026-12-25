@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.70.0 — 25 décembre 2026
+
+- Taverne des Moustaches : plus d'écran vide sur la version en ligne. Le cache hors ligne servait la page d'accueil du jeu à la place de la Taverne, à cause du `#profil=…` de son adresse.
+- Forge de Brindille : le soufflet s'arrête bien quand le doigt glisse hors du bouton, et l'appui long n'ouvre plus de menu sur téléphone.
+- Nouveau test : chaque niveau de mosaïque, de chargement et de tournée s'affiche dans tous ses états (en cours, question, victoire, défaite) et dans chaque village.
+
 ## 0.69.0 — 25 décembre 2026
 
 - Plus de limite de donjon par jour : un donjon terminé peut être refait aussitôt. Les pièces restent divisées par deux après le premier passage réussi.

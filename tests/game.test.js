@@ -2443,3 +2443,43 @@ test("a story chapter accepted late counts the rooms already searched, not the w
   const tableQuest = data.quests.find(function (entry) { return entry.trigger === "pass-table-8"; });
   assert.equal(rules.storyObjectiveProgress(tableQuest, { unlockedTables: [2, 8], visitedRooms: [], defeatedRooms: [] }, data.rooms, runState), tableQuest.target);
 });
+
+test("every mini-game level renders in every phase, in every village place", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews, setTimeout: setTimeout, clearTimeout: clearTimeout, devicePixelRatio: 1 } };
+  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.unlockedTables = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  player.completedQuests = data.quests.map(function (quest) { return quest.id; });
+  const kinds = {
+    workshop: { view: gameViews.mosaic.renderWorkshop, rules: mosaic, key: "mosaic", phases: ["play", "result", "lost"],
+      reward: function (level, run) { return mosaic.mosaicReward(level, run, 0); } },
+    quay: { view: gameViews.cargo.renderQuay, rules: cargo, key: "cargo", phases: ["play", "question", "result", "lost"],
+      reward: function (level) { return cargo.cargoReward(level, true, 0); } },
+    post: { view: gameViews.delivery.renderPlace, rules: delivery, key: "delivery", phases: ["play", "result", "lost"],
+      reward: function (level, run) { return delivery.deliveryReward(level, run, 0); } }
+  };
+  let rendered = 0;
+  data.villages.forEach(function (village) {
+    (village.places || []).forEach(function (place) {
+      const kind = kinds[place.kind];
+      const levels = rules.placeLevels(place, kind.rules.LEVELS);
+      assert.equal(levels.length, place.levelIds.length, village.id + " " + place.kind + " lists only known levels");
+      const ctx = { rules: rules, quests: data.quests, mosaicRules: mosaic, cargoRules: cargo, deliveryRules: delivery, workshop: place, quay: place, post: place };
+      ctx[kind.key] = null;
+      assert.ok(kind.view(ctx, player).length > 0, village.id + " " + place.kind + " list");
+      levels.forEach(function (level) {
+        const run = kind.rules.createRun(level, function () { return 0.4; });
+        kind.phases.forEach(function (phase) {
+          ctx[kind.key] = { levelId: level.id, phase: phase, run: run, running: false, notice: null, reward: phase === "result" ? kind.reward(level, run) : null };
+          const html = kind.view(ctx, player);
+          assert.ok(html.length > 100 && !/undefined|NaN/.test(html), village.id + " " + level.id + " " + phase);
+          rendered += 1;
+        });
+      });
+    });
+  });
+  assert.ok(rendered > 60);
+});
