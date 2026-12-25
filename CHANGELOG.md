@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.60.0 — 25 décembre 2026
+
+- Ennemis rééquilibrés pour les sept donjons : avec l'équipement de son arc, le chaton termine la mission dans 70 à 80 % des cas sans soin, et presque toujours avec deux soins. Les combats durent plus longtemps (2 à 3 attaques par ennemi, 5 à 6 contre un boss), donc plus de multiplications par passage.
+- Un ennemi qui revient dans un donjon plus lointain y est plus fort (souris, crabe, mouette).
+- Plus d'or en combat, et chaque ennemi laisse le soin de son arc. Galette, miel et soupe des cimes soignent davantage.
+- Le test `tests/economie.test.js` vérifie que chaque arc reste dans les cibles.
+
 ## 0.59.0 — 25 décembre 2026
 
 - Un marché dans chaque village : une boutique de soins et une boutique d'équipement au Port, à l'Épave, dans les Collines, la Forêt, les Montagnes et à la Bibliothèque (onze nouvelles boutiques).

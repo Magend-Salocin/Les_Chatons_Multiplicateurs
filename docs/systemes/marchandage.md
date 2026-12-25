@@ -86,11 +86,11 @@ Les marchands marqués * sont nouveaux et provisoires, comme les noms des articl
 |  | La Voilerie du Port | Cordage le voilier* | Crochet de marin (280), Coquille solide (190) |
 | Épave du Grand Thon | La Cambuse de l'Épave | Coquillette la cuisinière* | Thé des hublots (40), Soupe de la mer, Potion de soin |
 |  | L'Atelier du Scaphandrier | Boulon le scaphandrier* | Harpon du Grand Thon (320), Casque de scaphandre (220), Boussole porte-bonheur (260) |
-| Collines des Moulins | La Boulangerie des Moulins | Farinette la boulangère* | Galette du meunier (45), Thé des hublots, Soupe de la mer |
+| Collines des Moulins | La Boulangerie des Moulins | Farinette la boulangère* | Galette du meunier (50), Thé des hublots, Soupe de la mer |
 |  | La Forge des Engrenages | Mécano Miaou | Marteau des moulins (350), Tablier de meunier (240) |
-| Forêt Interdite | L'Herboristerie des Racines | Père Sureau le jardinier | Miel des racines (55), Galette du meunier, Thé des hublots |
+| Forêt Interdite | L'Herboristerie des Racines | Père Sureau le jardinier | Miel des racines (60), Galette du meunier, Thé des hublots |
 |  | L'Établi de Filou | Filou le renard | Griffes de ronce (380), Cape d'écorce (260), Trèfle de la forêt (280) |
-| Montagnes des Bâtisseurs | La Marmite des Cimes | Flocon | Soupe des cimes (65), Miel des racines, Galette du meunier |
+| Montagnes des Bâtisseurs | La Marmite des Cimes | Flocon | Soupe des cimes (70), Miel des racines, Galette du meunier |
 |  | Le Chantier des Bâtisseurs | Papi Rabot | Pic des bâtisseurs (410), Armure de pierre (280) |
 | Grande Bibliothèque | L'Infirmerie des Archives | Docteur Ronron | Infusion des archives (80), Soupe des cimes, Miel des racines |
 |  | Le Cabinet d'Ariane | Madame Page | Plume d'Ariane (440), Reliure enchantée (300), Étoile d'Ariane (290) |

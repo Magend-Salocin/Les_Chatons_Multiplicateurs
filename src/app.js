@@ -661,7 +661,7 @@
   }
 
   function startCombat(enemyKey, roomId) {
-    const enemy = Object.assign({}, enemies[enemyKey], { maxHp: enemies[enemyKey].hp });
+    const enemy = rules.enemyInDungeon(enemies, enemyKey, state.dungeonId);
     state.combat = {
       enemyKey: enemyKey,
       roomId: roomId,

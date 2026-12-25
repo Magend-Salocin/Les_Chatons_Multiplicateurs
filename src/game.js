@@ -89,6 +89,16 @@
     return { attack: attack, critical: critical };
   }
 
+  // An enemy met in several dungeons can be stronger in the later ones: inDungeon[dungeonId] overrides its stats there.
+  function enemyInDungeon(enemies, enemyKey, dungeonId) {
+    const base = enemies[enemyKey];
+    const override = (base.inDungeon || {})[dungeonId] || {};
+    const enemy = Object.assign({}, base, override);
+    delete enemy.inDungeon;
+    enemy.maxHp = enemy.hp;
+    return enemy;
+  }
+
   function rollEnemyAttack(enemy, random) {
     let total = enemy.attackBonus || 0;
     for (let index = 0; index < enemy.attackDice; index += 1) total += rollDie(6, random);
@@ -694,6 +704,7 @@
     connectedRooms: connectedRooms,
     rollAttack: rollAttack,
     rollEnemyAttack: rollEnemyAttack,
+    enemyInDungeon: enemyInDungeon,
     agree: agree,
     tableBadgeId: tableBadgeId,
     badgeName: badgeName,

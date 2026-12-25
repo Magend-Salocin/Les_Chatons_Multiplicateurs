@@ -5,6 +5,7 @@
 "use strict";
 
 const data = require("../src/data.js");
+const rules = require("../src/game.js");
 
 // Un arc par village, dans l'ordre de l'histoire.
 const ARC_VILLAGES = ["chatons", "port", "grand-thon", "collines", "foret", "montagnes", "bibliotheque"];
@@ -15,7 +16,7 @@ const EXTRA_DAYS = [2, 2, 2, 2, 2, 2, 2];
 const DAILY_QUEST_GOLD = 50;      // trois quêtes du jour, 15 à 20 pièces chacune
 const MINIGAME_SESSIONS = 2;      // séances de mini-jeux par jour
 const MINIGAME_GOLD = 12;         // gain moyen d'une séance (les mini-jeux rapportent moitié moins en rejeu)
-const HEAL_BELOW = 0.3;           // le héros boit un soin sous 30 % de ses PV
+const HEAL_BELOW = 0.3;           // le héros boit un soin sous 30 % de ses PV, ou quand le prochain coup peut le mettre K.-O.
 const TREASURE_HEAL = 10;
 
 // Catalogue cible du plan (docs/plans/2026-12-24-reequilibrage-villages.md), utilisé avec --cible
@@ -24,9 +25,9 @@ const TARGET_CATALOG = [
   { heal: { amount: 20, price: 30 }, weapon: { dice: 1, damage: 0, price: 60 }, armor: { defense: 5, price: 40 }, charm: { crit: 1, goldBonus: 0, price: 80 } },
   { heal: { amount: 30, price: 35 }, weapon: { dice: 1, damage: 3, price: 280 }, armor: { defense: 7, price: 190 } },
   { heal: { amount: 35, price: 40 }, weapon: { dice: 1, damage: 6, price: 320 }, armor: { defense: 9, price: 220 }, charm: { crit: 1, goldBonus: 0.1, price: 260 } },
-  { heal: { amount: 40, price: 45 }, weapon: { dice: 1, damage: 9, price: 350 }, armor: { defense: 11, price: 240 } },
-  { heal: { amount: 50, price: 55 }, weapon: { dice: 1, damage: 12, price: 380 }, armor: { defense: 13, price: 260 }, charm: { crit: 2, goldBonus: 0, price: 280 } },
-  { heal: { amount: 60, price: 65 }, weapon: { dice: 1, damage: 15, price: 410 }, armor: { defense: 15, price: 280 } },
+  { heal: { amount: 50, price: 50 }, weapon: { dice: 1, damage: 9, price: 350 }, armor: { defense: 11, price: 240 } },
+  { heal: { amount: 60, price: 60 }, weapon: { dice: 1, damage: 12, price: 380 }, armor: { defense: 13, price: 260 }, charm: { crit: 2, goldBonus: 0, price: 280 } },
+  { heal: { amount: 70, price: 70 }, weapon: { dice: 1, damage: 15, price: 410 }, armor: { defense: 15, price: 280 } },
   { heal: { amount: 80, price: 80 }, weapon: { dice: 1, damage: 18, price: 440 }, armor: { defense: 17, price: 300 }, charm: { crit: 2, goldBonus: 0.2, price: 290 } }
 ];
 
@@ -160,11 +161,12 @@ function enemyHit(enemy, random) {
 
 // Plays one fight; returns false when the hero is knocked out. Bosses only strike back after a wrong answer.
 function fight(gameData, enemyKey, hero, stats, run, accuracy, random) {
-  const enemy = gameData.enemies[enemyKey];
+  const enemy = rules.enemyInDungeon(gameData.enemies, enemyKey, run.dungeonId);
   let enemyHp = enemy.hp;
   run.rounds = run.rounds || 0;
   while (enemyHp > 0) {
-    if (hero.hp < stats.maxHp * HEAL_BELOW && run.heals > 0 && run.healAmount) {
+    const maxHit = enemy.attackDice * 6 + (enemy.attackBonus || 0) - stats.defense;
+    if ((hero.hp < stats.maxHp * HEAL_BELOW || hero.hp <= maxHit) && run.heals > 0 && run.healAmount) {
       hero.hp = Math.min(stats.maxHp, hero.hp + run.healAmount);
       run.heals -= 1;
       run.healsUsed += 1;
@@ -182,7 +184,7 @@ function fight(gameData, enemyKey, hero, stats, run, accuracy, random) {
 // One run of the dungeon from the entrance, with full HP: every fight, the treasures, then the boss.
 function playRun(gameData, dungeon, stats, heals, healAmount, accuracy, random) {
   const hero = { hp: stats.maxHp };
-  const run = { heals: heals, healAmount: healAmount, healsUsed: 0 };
+  const run = { heals: heals, healAmount: healAmount, healsUsed: 0, dungeonId: dungeon.id };
   for (let index = 0; index < dungeon.fights.length; index += 1) {
     if (!fight(gameData, dungeon.fights[index], hero, stats, run, accuracy, random)) return { won: false, run: run };
     if (index < dungeon.treasures) hero.hp = Math.min(stats.maxHp, hero.hp + TREASURE_HEAL);
@@ -207,7 +209,7 @@ function winRate(gameData, dungeon, stats, heals, healAmount, accuracy, games, s
 // --- Économie ---
 
 function runGold(gameData, dungeon, accuracy, replay) {
-  const enemies = dungeon.fights.concat([dungeon.boss]).reduce(function (total, key) { return total + gameData.enemies[key].reward; }, 0);
+  const enemies = dungeon.fights.concat([dungeon.boss]).reduce(function (total, key) { return total + rules.enemyInDungeon(gameData.enemies, key, dungeon.id).reward; }, 0);
   const found = 10 * dungeon.treasures + Math.round(10 * dungeon.quizzes * accuracy);
   const total = enemies + found;
   return replay ? Math.ceil(total / 2) : total;
@@ -252,7 +254,7 @@ function simulate(options) {
     const tableGold = ARC_TABLES[arc].reduce(function (total, table) { return total + tableTestGold(table); }, 0);
     const bonus = 1 + stats.goldBonus;
     const firstRun = Math.round(runGold(gameData, dungeon, accuracy, false) * bonus);
-    const beforeBoss = questGold - bossQuestGold + tableGold + firstRun - Math.round(gameData.enemies[dungeon.boss].reward * bonus);
+    const beforeBoss = questGold - bossQuestGold + tableGold + firstRun - Math.round(rules.enemyInDungeon(gameData.enemies, dungeon.boss, dungeon.id).reward * bonus);
     const extraDays = EXTRA_DAYS[arc];
     const dayGold = Math.round(runGold(gameData, dungeon, accuracy, true) * bonus) + DAILY_QUEST_GOLD + MINIGAME_SESSIONS * MINIGAME_GOLD;
     const income = questGold + tableGold + firstRun + extraDays * dayGold;

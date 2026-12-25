@@ -33,9 +33,9 @@ Prix et effets calés par le simulateur (`docs/systemes/economie.md`). Les noms 
 | 1 | Chatons | Poisson grillé 10 PV (15), Pelote 15 PV (20), Potion 20 PV (30) | Griffe acérée : +1 dé (60) | Bouclier en carton : −5 dégâts (40) | Collier magique : +1 critique (80) |
 | 2 | Port | Soupe de la mer 30 PV (35) | Crochet de marin* : +1 dé, +3 dégâts (280) | Coquille solide : −7 (190) | — |
 | 3 | Épave | Thé des hublots* 35 PV (40) | Harpon du Grand Thon* : +1 dé, +6 (320) | Casque de scaphandre* : −9 (220) | Boussole porte-bonheur* : +1 critique, +10 % d'or des combats (260) |
-| 4 | Collines | Galette du meunier* 40 PV (45) | Marteau des moulins* : +1 dé, +9 (350) | Tablier de meunier* : −11 (240) | — |
-| 5 | Forêt | Miel des racines* 50 PV (55) | Griffes de ronce* : +1 dé, +12 (380) | Cape d'écorce* : −13 (260) | Trèfle de la forêt* : +2 critique (280) |
-| 6 | Montagnes | Soupe des cimes* 60 PV (65) | Pic des bâtisseurs* : +1 dé, +15 (410) | Armure de pierre* : −15 (280) | — |
+| 4 | Collines | Galette du meunier* 50 PV (50) | Marteau des moulins* : +1 dé, +9 (350) | Tablier de meunier* : −11 (240) | — |
+| 5 | Forêt | Miel des racines* 60 PV (60) | Griffes de ronce* : +1 dé, +12 (380) | Cape d'écorce* : −13 (260) | Trèfle de la forêt* : +2 critique (280) |
+| 6 | Montagnes | Soupe des cimes* 70 PV (70) | Pic des bâtisseurs* : +1 dé, +15 (410) | Armure de pierre* : −15 (280) | — |
 | 7 | Bibliothèque | Infusion des archives* 80 PV (80) | Plume d'Ariane* : +1 dé, +18 (440) | Reliure enchantée* : −17 (300) | Étoile d'Ariane* : +2 critique, +20 % d'or (290) |
 
 - La Coquille solide passe de −8 à −7 dégâts pour garder une progression régulière.
@@ -79,7 +79,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 4 — Rééquilibrage des ennemis et des récompenses (arcs 1 à 7)
 
-- [ ] Publiée
+- [x] Publiée (0.60.0). Soins des arcs 4 à 6 renforcés (50, 60, 70 PV) pour atteindre 95 % avec 2 soins.
 
 > Lis le plan et `docs/systemes/economie.md`. Avec `tools/simuler_economie.js` et le catalogue réel, ajuste PV, dés et bonus d'attaque des ennemis, or des combats, objets laissés par les ennemis et récompenses des chapitres et quêtes secondaires des arcs 1 à 7 pour atteindre les cibles. Ne change pas les tables travaillées par chaque arc. Garde des écarts doux d'un arc à l'autre. Mets à jour les commentaires « provisoire » de `src/data.js` sur la force des ennemis quand une valeur est calée par la simulation, et reporte le tableau final (avant / après) dans `docs/systemes/economie.md`. Tests : les cibles du simulateur deviennent un test automatique (`tests/economie.test.js`) qui échoue si un arc sort des cibles.
 

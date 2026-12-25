@@ -36,3 +36,8 @@ test("les articles de src/data.js reprennent le catalogue calé par le simulateu
     });
   });
 });
+
+test("avec les données du jeu, chaque arc reste dans les cibles d'équilibrage", () => {
+  const arcs = economy.simulate({ games: 2000 });
+  assert.deepEqual(economy.checkTargets(arcs), []);
+});

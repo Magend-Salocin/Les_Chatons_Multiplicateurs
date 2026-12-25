@@ -298,6 +298,18 @@ function item(id) {
   return data.items.find(function (entry) { return entry.id === id; });
 }
 
+test("an enemy met again in a later dungeon uses its stronger stats there", function () {
+  const mouse = rules.enemyInDungeon(data.enemies, "mouse", "arbre");
+  const millMouse = rules.enemyInDungeon(data.enemies, "mouse", "collines-moulin");
+  assert.equal(mouse.hp, data.enemies.mouse.hp);
+  assert.equal(mouse.maxHp, mouse.hp);
+  assert.ok(millMouse.hp > mouse.hp && millMouse.attackBonus > mouse.attackBonus);
+  assert.equal(millMouse.maxHp, millMouse.hp);
+  assert.equal(millMouse.name, mouse.name, "same enemy, same name and quest trigger");
+  assert.equal(millMouse.inDungeon, undefined);
+  assert.equal(data.enemies.mouse.hp, mouse.hp, "the shared data is not changed");
+});
+
 test("each equipment slot holds one item, which can be taken off and put back", function () {
   const player = rules.createProfile("profile-a", data.characters[0]).player;
   assert.deepEqual(player.equipped, { weapon: null, armor: null, charm: null });
@@ -360,9 +372,8 @@ test("the croquette garden is connected to the existing dungeon", function () {
 
 test("the garden magpie awards a valid healing item", function () {
   const magpie = data.enemies.magpie;
-  assert.equal(magpie.hp, 40);
-  assert.equal(rules.rollEnemyAttack(magpie, function () { return 0; }), 9);
-  assert.equal(magpie.reward, 15);
+  assert.equal(rules.rollEnemyAttack(magpie, function () { return 0; }), magpie.attackDice + magpie.attackBonus, "each die rolls at least 1");
+  assert.ok(magpie.reward > 0);
   assert.ok(data.items.some(function (item) { return item.id === magpie.rewardItem; }));
 });
 

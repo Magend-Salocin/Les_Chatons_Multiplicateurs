@@ -270,16 +270,16 @@
     { id: "diving-helmet", name: "Casque de scaphandre", price: 220, icon: "🤿", description: "Protection : réduit les dégâts subis de 9 PV.", slot: "armor", defense: 9 },
     { id: "compass", name: "Boussole porte-bonheur", price: 260, icon: "🧭", description: "Porte-bonheur : +1 au dé de critique et 10 % d'or en plus après chaque combat.", slot: "charm", crit: 1, goldBonus: 0.1 },
     // Arc 4 : Collines des Moulins. Noms provisoires.
-    { id: "galette", name: "Galette du meunier", price: 45, icon: "🥞", description: "Rend 40 PV.", effect: "heal", amount: 40 },
+    { id: "galette", name: "Galette du meunier", price: 50, icon: "🥞", description: "Rend 50 PV.", effect: "heal", amount: 50 },
     { id: "mill-hammer", name: "Marteau des moulins", price: 350, icon: "🔨", description: "Arme : ajoute 1d6 aux dés d'attaque et 9 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 9 },
     { id: "miller-apron", name: "Tablier de meunier", price: 240, icon: "🥼", description: "Protection : réduit les dégâts subis de 11 PV.", slot: "armor", defense: 11 },
     // Arc 5 : Forêt Interdite. Noms provisoires.
-    { id: "honey", name: "Miel des racines", price: 55, icon: "🍯", description: "Rend 50 PV.", effect: "heal", amount: 50 },
+    { id: "honey", name: "Miel des racines", price: 60, icon: "🍯", description: "Rend 60 PV.", effect: "heal", amount: 60 },
     { id: "bramble-claws", name: "Griffes de ronce", price: 380, icon: "🌿", description: "Arme : ajoute 1d6 aux dés d'attaque et 12 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 12 },
     { id: "bark-cape", name: "Cape d'écorce", price: 260, icon: "🪵", description: "Protection : réduit les dégâts subis de 13 PV.", slot: "armor", defense: 13 },
     { id: "clover", name: "Trèfle de la forêt", price: 280, icon: "🍀", description: "Porte-bonheur : +2 au dé de critique (maximum 6).", slot: "charm", crit: 2 },
     // Arc 6 : Montagnes des Bâtisseurs. Noms provisoires.
-    { id: "peak-soup", name: "Soupe des cimes", price: 65, icon: "🥣", description: "Rend 60 PV.", effect: "heal", amount: 60 },
+    { id: "peak-soup", name: "Soupe des cimes", price: 70, icon: "🥣", description: "Rend 70 PV.", effect: "heal", amount: 70 },
     { id: "builder-pick", name: "Pic des bâtisseurs", price: 410, icon: "⛏️", description: "Arme : ajoute 1d6 aux dés d'attaque et 15 dégâts.", slot: "weapon", attackDice: 1, damageBonus: 15 },
     { id: "stone-armor", name: "Armure de pierre", price: 280, icon: "🪨", description: "Protection : réduit les dégâts subis de 15 PV.", slot: "armor", defense: 15 },
     // Arc 7 : Grande Bibliothèque. Noms provisoires.
@@ -1256,11 +1256,14 @@
     }
   ];
 
+  // Force calée par tools/simuler_economie.js (docs/systemes/economie.md) : avec l'équipement de son arc, le héros termine
+  // la mission dans 60 à 80 % des cas sans soin. Environ 2 à 3 attaques par ennemi, 5 à 6 contre un boss.
+  // inDungeon : statistiques d'un ennemi qui revient, plus fort, dans un donjon plus lointain.
   const enemies = {
-    mouse: { name: "Souris voleuse", hp: 30, attackDice: 2, reward: 10, rewardItem: "fish", icon: "🐭", image: "assets/visuel/game/ennemis/mouse.png", boss: false },
-    magpie: { name: "Pie chapardeuse", hp: 40, attackDice: 1, attackBonus: 8, reward: 15, rewardItem: "yarn", icon: "🐦", image: "assets/visuel/game/ennemis/magpie.png", boss: false },
+    mouse: { name: "Souris voleuse", hp: 150, attackDice: 2, attackBonus: 12, inDungeon: { "collines-moulin": { hp: 180, attackBonus: 50, reward: 35, rewardItem: "galette" }, "montagnes-ouvrages": { hp: 200, attackBonus: 71, reward: 40, rewardItem: "peak-soup" } }, reward: 20, rewardItem: "fish", icon: "🐭", image: "assets/visuel/game/ennemis/mouse.png", boss: false },
+    magpie: { name: "Pie chapardeuse", hp: 170, attackDice: 1, attackBonus: 16, reward: 25, rewardItem: "yarn", icon: "🐦", image: "assets/visuel/game/ennemis/magpie.png", boss: false },
     boss: {
-      name: "Roi des Souris", hp: 150, attackDice: 4, attackBonus: 5, reward: 80, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
+      name: "Roi des Souris", hp: 350, attackDice: 3, attackBonus: 12, reward: 100, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
       // One line per combat round, in order, then they repeat.
       lines: [
         "Halte-là ! Qui ose entrer dans la salle royale ? Regarde comme ma couronne brille !",
@@ -1270,13 +1273,13 @@
       ],
       defeatLine: "Noooon ! Les chatons qui connaissent les multiplications sont redoutables ! Bon… reprends une partie des Pelotes. Mais je garde ma couronne !"
     },
-    crab: { name: "Crabe pinceur", hp: 45, attackDice: 2, attackBonus: 3, reward: 15, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.png", boss: false },
-    seagull: { name: "Mouette rieuse", hp: 50, attackDice: 1, attackBonus: 10, reward: 18, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.png", boss: false },
-    captain: { name: "Capitaine Pince-d'Or", hp: 180, attackDice: 4, attackBonus: 7, reward: 100, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", image: "assets/visuel/game/ennemis/captain.png", boss: true,
+    crab: { name: "Crabe pinceur", hp: 160, attackDice: 2, attackBonus: 28, inDungeon: { "grand-thon": { hp: 165, attackBonus: 36, reward: 30, rewardItem: "tea" } }, reward: 25, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.png", boss: false },
+    seagull: { name: "Mouette rieuse", hp: 170, attackDice: 1, attackBonus: 32, inDungeon: { "grand-thon": { hp: 175, attackBonus: 40, reward: 35, rewardItem: "tea" } }, reward: 30, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.png", boss: false },
+    captain: { name: "Capitaine Pince-d'Or", hp: 360, attackDice: 3, attackBonus: 28, reward: 130, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", image: "assets/visuel/game/ennemis/captain.png", boss: true,
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."
     },
-    octopus: { name: "Octave le Gardien", hp: 170, attackDice: 4, attackBonus: 6, reward: 100, rewardItem: "invention-plan", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", boss: true,
+    octopus: { name: "Octave le Gardien", hp: 380, attackDice: 3, attackBonus: 36, reward: 140, rewardItem: "invention-plan", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", boss: true,
       lines: [
         "Qui descend dans ma cale ? Ce navire est mon refuge. Je ne laisserai personne le casser !",
         "J'ai huit bras pour veiller sur lui. Huit ! Et pas un seul pour les visiteurs qui cassent tout.",
@@ -1285,9 +1288,9 @@
       ],
       defeatLine: "D'accord, je te fais confiance : tu ne veux pas abîmer mon navire. Viens, je vais te montrer les vieux documents du capitaine."
     },
-    // Arc 4 : valeurs et répliques provisoires.
-    vole: { name: "Mulot Tournevis", hp: 55, attackDice: 2, attackBonus: 4, reward: 20, rewardItem: "potion", icon: "🐁", boss: false },
-    grumbler: { name: "Grand Grincheux", hp: 190, attackDice: 4, attackBonus: 7, reward: 110, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", boss: true,
+    // Arc 4 : répliques provisoires.
+    vole: { name: "Mulot Tournevis", hp: 180, attackDice: 2, attackBonus: 50, reward: 35, rewardItem: "galette", icon: "🐁", boss: false },
+    grumbler: { name: "Grand Grincheux", hp: 390, attackDice: 3, attackBonus: 50, reward: 150, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", boss: true,
       lines: [
         "Halte ! Personne n'entre dans mon moulin ! Les chatons cassent tout ce qu'ils touchent.",
         "Ces meules, je les graisse depuis cinquante ans. Pas question qu'on les abîme !",
@@ -1295,10 +1298,10 @@
       ],
       defeatLine: "Bon, bon… Tu veux réparer, pas casser. Viens, je vais te montrer ma salle secrète."
     },
-    // Arc 5 : valeurs et répliques provisoires, sans image pour l'instant.
-    squirrel: { name: "Écureuil chapardeur", hp: 55, attackDice: 2, attackBonus: 5, reward: 18, rewardItem: "yarn", icon: "🐿️", boss: false },
-    hedgehog: { name: "Hérisson grognon", hp: 60, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🦔", boss: false },
-    "moss-guardian": { name: "Gardien Mousseux", hp: 200, attackDice: 4, attackBonus: 8, reward: 110, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", boss: true,
+    // Arc 5 : répliques provisoires, sans image pour l'instant.
+    squirrel: { name: "Écureuil chapardeur", hp: 195, attackDice: 2, attackBonus: 61, reward: 35, rewardItem: "honey", icon: "🐿️", boss: false },
+    hedgehog: { name: "Hérisson grognon", hp: 205, attackDice: 2, attackBonus: 61, reward: 40, rewardItem: "honey", icon: "🦔", boss: false },
+    "moss-guardian": { name: "Gardien Mousseux", hp: 440, attackDice: 3, attackBonus: 61, reward: 160, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", boss: true,
       lines: [
         "Halte ! Personne ne touche aux trésors du sanctuaire !",
         "Les visiteurs arrachent les racines et emportent les graines. Je les connais !",
@@ -1306,8 +1309,8 @@
       ],
       defeatLine: "Oh… Tu ne voulais rien voler. Tu cherches le savoir des anciens. Prends cette Pelote, et prends soin de la forêt."
     },
-    ram: { name: "Bélier têtu", hp: 60, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🐏", boss: false },
-    ibex: { name: "Rocambole le Gardien", hp: 200, attackDice: 4, attackBonus: 8, reward: 110, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", boss: true,
+    ram: { name: "Bélier têtu", hp: 210, attackDice: 2, attackBonus: 71, reward: 40, rewardItem: "peak-soup", icon: "🐏", boss: false },
+    ibex: { name: "Rocambole le Gardien", hp: 460, attackDice: 3, attackBonus: 71, reward: 170, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", boss: true,
       lines: [
         "Halte ! Personne n'entre dans la Forteresse des Sommets. Je veille sur elle depuis toujours !",
         "Tu viens prendre les plans anciens, n'est-ce pas ? Ils sont bien trop précieux !",
@@ -1316,10 +1319,10 @@
       ],
       defeatLine: "Tu ne voulais pas voler les plans, tu voulais les comprendre ! Prends la Pelote. Et écoute bien : les archives les plus précieuses du royaume sont à la Grande Bibliothèque."
     },
-    bookworm: { name: "Ver gourmand", hp: 55, attackDice: 2, attackBonus: 6, reward: 20, rewardItem: "potion", icon: "🐛", boss: false },
+    bookworm: { name: "Ver gourmand", hp: 215, attackDice: 2, attackBonus: 118, reward: 55, rewardItem: "infusion", icon: "🐛", boss: false },
     // Le Roi des Souris revient pour l'arc final ; "boss" reste celui de l'Arbre à Chat.
     "mouse-king-final": {
-      name: "Roi des Souris", hp: 200, attackDice: 4, attackBonus: 8, reward: 120, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
+      name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
       lines: [
         "Ce livre est à moi ! Avec lui, je serai le roi le plus savant du royaume !",
         "Hum… 7 × 8 ? Euh… Ces pages sont pleines de nombres. Comment on s'en sert ?",
