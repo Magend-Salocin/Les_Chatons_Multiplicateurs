@@ -297,12 +297,12 @@
     { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.png", itemIds: ["claw", "shield"] },
     { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.png", itemIds: ["soup", "potion", "yarn"] },
     // Provisoire : Cordage le voilier et son portrait.
-    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/atlas-metiers/planche-03-haut-droite-pirate.png", itemIds: ["hook", "shell"] },
+    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.png", itemIds: ["hook", "shell"] },
     // Provisoire : Coquillette, Boulon et leurs portraits.
-    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-droite-tavernier.png", itemIds: ["tea", "soup", "potion"] },
-    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-gauche-barde.png", itemIds: ["harpoon", "diving-helmet", "compass"] },
+    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.png", itemIds: ["tea", "soup", "potion"] },
+    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.png", itemIds: ["harpoon", "diving-helmet", "compass"] },
     // Provisoire : Farinette et son portrait ; portrait provisoire de Mécano Miaou.
-    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/atlas-metiers/planche-04-haut-gauche-apothicaire.png", itemIds: ["galette", "tea", "soup"] },
+    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.png", itemIds: ["galette", "tea", "soup"] },
     { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache.png", itemIds: ["mill-hammer", "miller-apron"] },
     // Portraits provisoires de Père Sureau et de Filou.
     { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-droite-clerc.png", itemIds: ["honey", "galette", "tea"] },
@@ -345,7 +345,7 @@
       shopIds: ["galley", "diving-shop"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "epave-crates", levelIds: ["hublot", "cale"], name: "L'Atelier des Hublots", mapLabel: "L'Atelier",
-        keeper: "Père Hublot", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-droite-explorateur.png",
+        keeper: "Père Hublot", portrait: "assets/visuel/game/pnj/pnj-pere-hublot.png",
         cardText: "Mosaïques des tables de 6 et de 7 avec Père Hublot.",
         greeting: "Les souris ont barbouillé les vieux hublots du navire. Envoie tes souris alliées les nettoyer, pixel par pixel !"
       }],
@@ -354,7 +354,7 @@
       tavern: {
         name: "La Cabane du Hublot", keeper: "Père Hublot", icon: "🚢",
         greeting: "Un vieux mousse y garde les histoires du navire et regarde la mer par son hublot.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-droite-explorateur.png"
+        portrait: "assets/visuel/game/pnj/pnj-pere-hublot.png"
       }
     },
     {
