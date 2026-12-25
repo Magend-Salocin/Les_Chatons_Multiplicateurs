@@ -1097,12 +1097,15 @@ function playExactly(level) {
   return { run: run, result: result };
 }
 
-test("the ten mosaics fit the board, hide a portrait and can be cleared without waste", function () {
-  assert.equal(mosaic.LEVELS.length, 10);
-  assert.equal(new Set(mosaic.LEVELS.map(function (level) { return level.id; })).size, 10);
-  assert.equal(new Set(mosaic.LEVELS.map(function (level) { return level.picture.src; })).size, 10, "ten different portraits");
-  mosaic.LEVELS.forEach(function (level, index) {
+test("every mosaic fits the board, hides a portrait and can be cleared without waste", function () {
+  const workshopLevels = mosaic.LEVELS.slice(0, 10);
+  assert.equal(new Set(mosaic.LEVELS.map(function (level) { return level.id; })).size, mosaic.LEVELS.length);
+  assert.equal(new Set(workshopLevels.map(function (level) { return level.picture.src; })).size, 10, "ten different portraits at the Atelier");
+  workshopLevels.forEach(function (level, index) {
     assert.equal(level.table, index < 9 ? index + 2 : null, level.id + " follows the tables");
+  });
+  assert.deepEqual(mosaic.LEVELS.slice(10).map(function (level) { return level.table; }), [6, 7, 9, null], "the mosaics of the Épave and the Bibliothèque");
+  mosaic.LEVELS.forEach(function (level) {
     assert.ok(fs.existsSync(path.join(__dirname, "..", level.picture.src)), level.id + " portrait exists");
     const cells = new Set();
     level.blocks.forEach(function (block) {
@@ -1293,7 +1296,7 @@ test("every generated portrait and enemy image is on disk", function () {
 });
 
 test("cargo boats follow the port tables and order a multiplication", function () {
-  assert.deepEqual(cargo.LEVELS.map(function (level) { return level.table; }), [5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(cargo.LEVELS.map(function (level) { return level.table; }), [5, 6, 7, 8, 9, 10, 9, 10], "the port boats, then the Montagnes lifts");
   cargo.LEVELS.forEach(function (level) {
     assert.ok(level.lot >= 3 && level.lot <= 5, level.id + " lots fit the hold");
     assert.ok(level.colors <= cargo.COLOR_ORDER.length, level.id + " uses known colors");
@@ -1789,6 +1792,31 @@ test("mini-game places belong to their village and open with their chapter", fun
   assert.equal(rules.villagePlace(locked, "quay", player, defaults).name, "Quai secret");
   assert.equal(rules.villagePlace(locked, "quay", player, defaults).keeper, data.quay.keeper);
   assert.deepEqual(rules.placeLevels({ levelIds: ["voilier", "barque"] }, cargo.LEVELS).map(function (level) { return level.id; }), ["voilier", "barque"]);
+});
+
+test("the Épave, the Forêt, the Montagnes and the Bibliothèque open their mini-game place with a chapter", function () {
+  const defaults = { workshop: data.workshop, quay: data.quay, post: data.post };
+  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
+  const levels = { workshop: mosaic.LEVELS, quay: cargo.LEVELS, post: require("../src/minijeux/livraison/rules.js").LEVELS };
+  [["grand-thon", "workshop", "epave-crates", [6, 7]], ["foret", "post", "foret-seeds", [8, 9]],
+    ["montagnes", "quay", "montagnes-plans", [9, 10]], ["bibliotheque", "workshop", "bibliotheque-pages", [9, null]]].forEach(function (entry) {
+    const player = rules.createPlayer(data.characters[0]);
+    assert.equal(rules.villagePlace(village(entry[0]), entry[1], player, defaults), null, entry[0] + " is closed before its chapter");
+    player.completedQuests.push(entry[2]);
+    const place = rules.villagePlace(village(entry[0]), entry[1], player, defaults);
+    assert.notEqual(place.name, defaults[entry[1]].name, entry[0] + " has its own place");
+    assert.deepEqual(rules.placeLevels(place, levels[entry[1]]).map(function (level) { return level.table; }), entry[3], entry[0] + " works the tables of its arc");
+    const announce = data.conversations.find(function (conversation) {
+      return conversation.villageId === entry[0] && conversation.unlock.quest === entry[2] && !conversation.questId;
+    });
+    assert.ok(announce, entry[0] + " announces its mini-game at that chapter");
+    assert.ok(data.quests.some(function (quest) { return quest.type === "daily" && quest.villageId === entry[0] && /complete$/.test(quest.trigger); }), entry[0] + " has a daily quest for a mini-game");
+  });
+  const miniGames = require("../src/minijeux/launcher.js");
+  const player = rules.createPlayer(data.characters[0]);
+  player.completedQuests.push("mouse-king");
+  const yard = data.shops.find(function (shop) { return shop.id === "builders-yard"; });
+  assert.deepEqual(miniGames.gamesForShop(yard, player).map(function (game) { return game.id; }), ["forge"], "Papi Rabot has a forge too");
 });
 
 test("a tavern day pays the hero, half price after the first day of the same date", function () {

@@ -315,6 +315,7 @@
   ];
 
   // Each village has its tavern, its shops, its dungeon and its mini-game places (places, see GameRules.villagePlace).
+  // Places of the Épave, the Forêt, the Montagnes and the Bibliothèque: names, texts and portraits are provisional.
   // unlock: { table: n } once that table is won, or { dungeon: id } once that dungeon is completed; hint and label explain it.
   const villages = [
     {
@@ -342,6 +343,12 @@
     {
       id: "grand-thon", name: "Épave du Grand Thon", shortName: "Épave", icon: "🚢", travelIcon: "⛵", dungeonId: "grand-thon",
       shopIds: ["galley", "diving-shop"], classroom: false,
+      places: [{
+        kind: "workshop", unlockQuest: "epave-crates", levelIds: ["hublot", "cale"], name: "L'Atelier des Hublots", mapLabel: "L'Atelier",
+        keeper: "Père Hublot", portrait: "assets/visuel/game/atlas-metiers/planche-03-bas-droite-explorateur.png",
+        cardText: "Mosaïques des tables de 6 et de 7 avec Père Hublot.",
+        greeting: "Les souris ont barbouillé les vieux hublots du navire. Envoie tes souris alliées les nettoyer, pixel par pixel !"
+      }],
       unlock: { dungeon: "crique", hint: "Rallume le phare du port pour partir à la recherche du Grand Thon.", label: "Phare rallumé" },
       marketText: "Thé chaud et équipement des fonds marins.", welcome: "Ça sent le vieux bois mouillé !",
       tavern: {
@@ -367,6 +374,12 @@
     {
       id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", travelText: "Le sentier de la forêt est ouvert.", dungeonId: "foret-sanctuaire",
       shopIds: ["herbalist", "bark-workshop"], classroom: false,
+      places: [{
+        kind: "post", unlockQuest: "foret-seeds", levelIds: ["sentier-fougeres", "pont-racines"], name: "Le Relais des Sentiers", mapLabel: "Le Relais",
+        keeper: "Filou le renard", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png",
+        cardText: "Tournées des tables de 8 et de 9 sur les sentiers de la forêt.",
+        greeting: "Les habitants de la forêt ont faim, et moi je connais tous les raccourcis ! Attrape le bon colis, je m'occupe du chemin."
+      }],
       unlock: { dungeon: "collines-moulin", hint: "Explore le Moulin des Collines pour trouver le chemin de la Forêt Interdite.", label: "Moulin des Collines" },
       marketText: "Miel des racines et trouvailles de Filou.", welcome: "Ça sent la mousse et les feuilles !",
       tavern: {
@@ -378,6 +391,12 @@
     {
       id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", travelText: "Le chemin des montagnes est ouvert.", dungeonId: "montagnes-ouvrages",
       shopIds: ["peak-kitchen", "builders-yard"], classroom: false,
+      places: [{
+        kind: "quay", unlockQuest: "montagnes-plans", levelIds: ["monte-charge", "grand-chantier"], name: "Le Monte-charge des bâtisseurs", mapLabel: "Le Monte-charge",
+        keeper: "Les Marmottes bâtisseuses", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-gauche-alchimiste.png",
+        cardText: "Chargements des tables de 9 et de 10 avec les marmottes.",
+        greeting: "Hisse ! Les pelotes montent au chantier par paquets bien rangés. Range-les par couleur dans la nacelle, on s'occupe de la corde !"
+      }],
       unlock: { dungeon: "foret-sanctuaire", hint: "Rapporte la vieille carte du Sanctuaire des Racines pour trouver le chemin des montagnes.", label: "Carte des montagnes" },
       marketText: "Soupe des cimes et outils des bâtisseurs.", welcome: "Que de marches ! Le village grimpe jusqu'aux nuages.",
       tavern: {
@@ -390,6 +409,12 @@
     {
       id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", travelText: "La route de la Grande Bibliothèque est ouverte.", dungeonId: "bibliotheque-archives",
       shopIds: ["archive-remedies", "archive-treasures"], classroom: false,
+      places: [{
+        kind: "workshop", unlockQuest: "bibliotheque-pages", levelIds: ["vitrail-batisseurs", "vitrail-ariane"], name: "L'Atelier des Vitraux", mapLabel: "Les Vitraux",
+        keeper: "Dame Sépia", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png",
+        cardText: "Vitraux de révision des tables avec Dame Sépia.",
+        greeting: "Les vitraux de la Grande Bibliothèque racontent l'histoire d'Ariane. Les souris les ont couverts de taches : rends-leur leurs couleurs !"
+      }],
       unlock: { dungeon: "montagnes-ouvrages", hint: "Termine les grands ouvrages des Montagnes des Bâtisseurs pour rejoindre la Grande Bibliothèque.", label: "Montagnes franchies" },
       marketText: "Infusions et trésors d'Ariane.", welcome: "Chut ! Ici, même les pages chuchotent.",
       tavern: {
@@ -727,7 +752,12 @@
         success: "Tout est rangé ! Avec toi, même la plus grande bibliothèque devient facile à ranger."
       } },
     { id: "bibliotheque-papyrus", type: "side", villageId: "bibliotheque", name: "Les recettes de Papyrus", description: "Trouve le livre de recettes de Papyrus dans la Salle des Alchimistes.", icon: "⚗️", trigger: "bibliotheque-find-recipes", target: 1, reward: 45 },
-    { id: "bibliotheque-daily-worm", type: "daily", villageId: "bibliotheque", name: "Pages protégées", description: "Chasse le Ver gourmand de la Salle des Navigateurs.", icon: "🐛", trigger: "defeat-bookworm", target: 1, reward: 20 }
+    { id: "bibliotheque-daily-worm", type: "daily", villageId: "bibliotheque", name: "Pages protégées", description: "Chasse le Ver gourmand de la Salle des Navigateurs.", icon: "🐛", trigger: "defeat-bookworm", target: 1, reward: 20 },
+    // Une quête du jour par village nouveau vers son mini-jeu (textes provisoires). Le mini-jeu compte où qu'il soit joué.
+    { id: "epave-daily-mosaic", type: "daily", villageId: "grand-thon", name: "Hublots tout propres", description: "Termine une mosaïque, par exemple à l'Atelier des Hublots de l'Épave.", icon: "🪟", trigger: "mosaic-complete", target: 1, reward: 15 },
+    { id: "foret-daily-delivery", type: "daily", villageId: "foret", name: "Colis de la forêt", description: "Termine une tournée, par exemple au Relais des Sentiers de la forêt.", icon: "🌿", trigger: "delivery-complete", target: 1, reward: 15 },
+    { id: "montagnes-daily-cargo", type: "daily", villageId: "montagnes", name: "Pelotes au sommet", description: "Termine un chargement, par exemple au Monte-charge des bâtisseurs.", icon: "🛗", trigger: "cargo-complete", target: 1, reward: 15 },
+    { id: "bibliotheque-daily-mosaic", type: "daily", villageId: "bibliotheque", name: "Vitrail du jour", description: "Termine une mosaïque, par exemple à l'Atelier des Vitraux.", icon: "🌟", trigger: "mosaic-complete", target: 1, reward: 20 }
   ];
 
   // Unlock: "start", or { quest: id } once a story quest is claimed, or { dungeons | level | badges | table: n }.
@@ -1255,6 +1285,56 @@
         { speaker: "Roi des Souris", text: "Même pas une petite cuillère brillante ?" },
         { speaker: "Bernique la marchande", text: "Surtout pas mes cuillères !" },
         { speaker: "Tavernier Moustache", text: "Ha ha ha ! Allez, que la fête commence ! Merci pour tout, {petit héros|petite héroïne} : grâce à toi, le royaume brille de nouveau." }
+      ]
+    },
+    // Annonces des mini-jeux des villages, au chapitre qui les ouvre. Textes provisoires, à relire.
+    {
+      id: "port-kitchen", villageId: "port", title: "La cuisine du Phare", icon: "🍲", unlock: { quest: "port-crab" },
+      lines: [
+        { speaker: "Capitaine Barbe-Grise", text: "Mille sabords, tu as délogé ce crabe ! Les marins vont venir fêter ça, et ils ont toujours faim." },
+        { speaker: "Capitaine Barbe-Grise", text: "Mon vieil ami Moustache m'a confié ses recettes. Viens m'aider en cuisine : c'est la même taverne que la sienne, avec le bruit des vagues en plus !" }
+      ]
+    },
+    {
+      id: "epave-portholes", villageId: "grand-thon", title: "Les hublots barbouillés", icon: "🪟", unlock: { quest: "epave-crates" },
+      lines: [
+        { speaker: "Père Hublot", text: "Regarde mes hublots ! Les souris les ont couverts de taches de toutes les couleurs. On n'y voit plus la mer." },
+        { speaker: "Père Hublot", text: "Milo m'a montré son truc avec les souris alliées. J'ai ouvert un petit atelier à côté de ma cabane : à toi de les nettoyer avec la table de 6 et de 7 !" }
+      ]
+    },
+    {
+      id: "collines-kitchen", villageId: "collines", title: "Le pain du meunier", icon: "🌾", unlock: { quest: "collines-mulots" },
+      lines: [
+        { speaker: "Gustave le meunier", text: "Les Mulots Tournevis ont laissé ma cuisine sens dessus dessous, et les voyageurs arrivent pour le dîner." },
+        { speaker: "Gustave le meunier", text: "Tu sais tenir une taverne, paraît-il ? Moustache m'a prêté sa carte. Mets ton tablier, on ouvre !" }
+      ]
+    },
+    {
+      id: "foret-paths", villageId: "foret", title: "Les raccourcis de Filou", icon: "🦊", unlock: { quest: "foret-seeds" },
+      lines: [
+        { speaker: "Filou le renard", text: "Psst ! Avec toutes ces graines replantées, les habitants de la forêt ont de quoi cuisiner, mais personne ne livre les colis." },
+        { speaker: "Filou le renard", text: "Moi, je connais tous les sentiers. Toi, tu connais la table de 8 et de 9. Ensemble, on ouvre le Relais des Sentiers !" }
+      ]
+    },
+    {
+      id: "montagnes-lift", villageId: "montagnes", title: "Le monte-charge des marmottes", icon: "🛗", unlock: { quest: "montagnes-plans" },
+      lines: [
+        { speaker: "Les Marmottes bâtisseuses", text: "Hisse ! Grâce aux plans, on a réparé le vieux monte-charge. Il faut maintenant monter les pelotes au chantier." },
+        { speaker: "Maître Rocaille", text: "Les marmottes rangent les pelotes par paquets de 9 ou de 10. Va les aider au Monte-charge. Et Papi Rabot t'attend à sa forge du Chantier !" }
+      ]
+    },
+    {
+      id: "bibliotheque-windows", villageId: "bibliotheque", title: "Les vitraux de la Bibliothèque", icon: "🌟", unlock: { quest: "bibliotheque-pages" },
+      lines: [
+        { speaker: "Dame Sépia", text: "Les pages sont rangées, merci ! Mais regarde là-haut : les souris ont aussi barbouillé les vitraux de la grande salle." },
+        { speaker: "Dame Sépia", text: "Chaque vitrail demande toutes les tables à la fois. Viens à l'Atelier des Vitraux : c'est la plus belle des révisions !" }
+      ]
+    },
+    {
+      id: "bibliotheque-kitchen", villageId: "bibliotheque", title: "Le thé des archives", icon: "🍲", unlock: { quest: "bibliotheque-secret" },
+      lines: [
+        { speaker: "Dame Sépia", text: "Tant de lecteurs viennent voir la salle secrète d'Ariane ! Il faut les nourrir, et je ne sais faire que le thé." },
+        { speaker: "Dame Sépia", text: "Moustache dit que tu es {un vrai chef|une vraie cheffe}. Je t'ouvre la cuisine de la Salle des Archives." }
       ]
     }
   ];

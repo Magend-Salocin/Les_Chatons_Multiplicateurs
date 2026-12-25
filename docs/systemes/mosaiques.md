@@ -72,6 +72,19 @@ Chaque mosaïque est une liste de blocs rectangulaires sans chevauchement. Pour 
 
 Ouverture : une mosaïque s'ouvre quand sa table est gagnée (classe ou Trésor Royal). Le Coussin s'ouvre aussi dès que la quête « La pelote porte-bonheur » est rendue, pour qu'un nouveau chaton puisse jouer avant de gagner une table (`afterQuest` dans [src/minijeux/mosaique/rules.js](../../src/minijeux/mosaique/rules.js)). Le portrait du Roi s'ouvre après la Carte du Port.
 
+## Mosaïques des autres villages (0.62.0)
+
+Deux ateliers de plus, décrits dans `places` (`src/data.js`). Leurs mosaïques reprennent une mosaïque de l'Atelier vue dans un miroir, couleurs échangées (rouge → bleu → vert → jaune → rouge, violet inchangé) : chaque couleur garde ses pixels et ses souris, donc ses combinaisons exactes (`mirrorVariant` dans `rules.js`). Noms et portraits provisoires.
+
+| Atelier | Ouvert par | Mosaïque | D'après | Table |
+|---|---|---|---|---|
+| Atelier des Hublots (Épave, Père Hublot) | chapitre 1 de l'Épave | Le Hublot du Grand Thon | Le Chapeau perdu | 6 |
+| | | La Cale aux caisses | La Clochette | 7 |
+| Atelier des Vitraux (Bibliothèque, Dame Sépia) | chapitre 1 de la Bibliothèque | Le Vitrail des bâtisseurs | Le Blason du village | 9 |
+| | | Le Vitrail d'Ariane | Le Portrait du Roi des Souris | révision, ouverte avec le chapitre |
+
+La progression est commune : `completedMosaics` garde chaque mosaïque par son identifiant, quel que soit l'atelier.
+
 ## Or
 
 | Part | Montant |

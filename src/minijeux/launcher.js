@@ -11,7 +11,7 @@
   const GAMES = [
     {
       id: "forge", name: "La Forge de Brindille", icon: "🔥", page: "src/minijeux/forge/index.html",
-      unlockQuest: "mouse-king", shopIds: ["clawsmith"], label: "Forger avec {merchant}"
+      unlockQuest: "mouse-king", shopIds: ["clawsmith", "builders-yard"], label: "Forger avec {merchant}"
     },
     {
       id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html",

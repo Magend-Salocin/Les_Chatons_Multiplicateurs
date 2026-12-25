@@ -5,7 +5,7 @@ Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/mini
 | Village | Taverne | Hôte | Chapitre à rendre |
 |---|---|---|---|
 | Village des Chatons | Taverne des Pelotes | Tavernier Moustache | « La pelote porte-bonheur » |
-| Port des Moustaches | Taverne du Phare | Capitaine Barbe-Grise | « Le Crabe pinceur » |
+| Port des Moustaches | Taverne du Phare | Capitaine Barbe-Grise | « Le crabe de la cabine » (chapitre 2) |
 | Collines des Moulins | Taverne du Moulin | Gustave le meunier | chapitre 2 (les Mulots) |
 | Grande Bibliothèque | Salle des Archives | Dame Sépia | chapitre 3 (la salle secrète) |
 

@@ -41,6 +41,15 @@ Le port s'ouvre avec la table de 5 : le premier bateau est prêt dès l'arrivée
 
 Le nombre de lots commandés est la table du bateau.
 
+## Le Monte-charge des Montagnes (0.62.0)
+
+Les marmottes bâtisseuses tiennent un second quai, le Monte-charge des bâtisseurs, ouvert par le chapitre 1 des Montagnes. Deux chargements de plus, mêmes règles (noms provisoires) :
+
+| Chargement | Table | Pelotes par lot | Lots | Couleurs |
+|---|---|---|---|---|
+| Le monte-charge des marmottes | 9 | 4 | 9 | 4 |
+| Le grand chantier | 10 | 5 | 10 | 4 |
+
 ## Or
 
 10 pièces + 3 par numéro de bateau, + 5 si le compte final est juste. Un bateau déjà parti rapporte la moitié, arrondie au-dessus. Exemple : la barque, bien comptée la première fois, rapporte 13 + 5 = 18 pièces, puis 9.

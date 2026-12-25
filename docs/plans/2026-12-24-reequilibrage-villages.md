@@ -91,7 +91,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 6 — Niveaux de mini-jeux pour les nouveaux villages
 
-- [ ] Publiée
+- [x] Publiée (0.62.0)
 
 > Lis le plan et le tableau des mini-jeux. Ajoute les niveaux propres aux villages : Mosaïques « Hublots du Grand Thon » (tables 6 et 7) et « Vitraux des archives » (révision 2 à 10), Livraison « Sentiers de la forêt » (tables 8 et 9), Cargaison « Monte-charge des bâtisseurs » (tables 9 et 10), Taverne au Port, aux Collines et à la Bibliothèque, Forge au Refuge des Cimes. Les images de mosaïques manquantes utilisent un portrait existant en attendant l'étape 7. Récompenses en or alignées sur `docs/systemes/economie.md`. Chaque tavernier annonce son mini-jeu dans une conversation courte au moment du chapitre qui le débloque (texte provisoire), et une quête du jour par village nouveau renvoie vers son mini-jeu. Mets à jour les documents de chaque mini-jeu dans `docs/systemes/`. Relance le simulateur : l'or des mini-jeux ne doit pas faire sortir un arc des cibles.
 

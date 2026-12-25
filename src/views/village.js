@@ -164,7 +164,7 @@
     const back = ctx.mosaic ? { action: "mosaic-close", label: "Retour aux mosaïques" } : { action: "village-home", label: "Retour au village" };
     const ribbon = common.renderRibbon(ctx.workshop.name, { icon: "🐭", back: back, id: "village-title" });
     const speech = ctx.mosaic ? "" : common.renderSpeech(ctx.workshop.portrait, ctx.workshop.keeper, ctx.workshop.greeting, "speech--merchant");
-    return `${ctx.mosaic ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("workshop", ribbon, speech, "village-workshop")}
+    return `${ctx.mosaic ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("workshop", ribbon, speech, sceneSlot(ctx, "workshop"))}
       ${views.mosaic.renderWorkshop(ctx, player)}`;
   }
 

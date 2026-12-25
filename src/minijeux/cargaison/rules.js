@@ -23,14 +23,17 @@
   const FALL_STEP_MS = 50;
   const FALL_MIN_MS = 450;
 
-  // One level per table of the port (5 to 10). lot: balls per group; lots: groups ordered; colors: colors in play.
+  // One level per table of the port (5 to 10), then the levels of the Montagnes (9 and 10). lot: balls per group; lots: groups ordered; colors: colors in play.
   const LEVELS = [
     { id: "barque", name: "La barque de Bigorneau", icon: "🛶", table: 5, lot: 3, lots: 5, colors: 3 },
     { id: "canot", name: "Le canot du phare", icon: "🚣", table: 6, lot: 3, lots: 6, colors: 3 },
     { id: "goelette", name: "La goélette", icon: "⛵", table: 7, lot: 4, lots: 7, colors: 3 },
     { id: "chalutier", name: "Le chalutier", icon: "🚤", table: 8, lot: 4, lots: 8, colors: 4 },
     { id: "marchand", name: "Le navire marchand", icon: "🚢", table: 9, lot: 4, lots: 9, colors: 4 },
-    { id: "voilier", name: "Le Grand Voilier", icon: "🏴‍☠️", table: 10, lot: 5, lots: 10, colors: 4 }
+    { id: "voilier", name: "Le Grand Voilier", icon: "🏴‍☠️", table: 10, lot: 5, lots: 10, colors: 4 },
+    // Montagnes des Bâtisseurs : le Monte-charge (noms provisoires).
+    { id: "monte-charge", name: "Le monte-charge des marmottes", icon: "🛗", table: 9, lot: 4, lots: 9, colors: 4 },
+    { id: "grand-chantier", name: "Le grand chantier", icon: "🏗️", table: 10, lot: 5, lots: 10, colors: 4 }
   ];
 
   function createGrid() {

@@ -42,6 +42,15 @@ Chaque tournée s'ouvre quand l'épreuve de sa table est réussie. Les Collines 
 | 7 | Le sommet de la colline | 8 | 8 | 0,385 |
 | 8 | Le Grand Moulin | 9 | 8 | 0,40 |
 
+## Le Relais des Sentiers de la Forêt (0.62.0)
+
+Filou le renard tient un second relais, ouvert par le chapitre 2 de la Forêt. Deux tournées de plus, mêmes règles, un peu plus longues et plus rapides (noms provisoires) :
+
+| Tournée | Table | Colis |
+|---|---|---|
+| Le sentier des fougères | 8 | 9 |
+| Le pont des racines | 9 | 9 |
+
 ## Or
 
 10 pièces + 3 par numéro de tournée, + 5 sans aucun mauvais colis, + 1 par tranche de 5 croquettes. Une tournée déjà faite rapporte la moitié, arrondie au-dessus. Exemple : la rue du Moulin, sans faute avec 11 croquettes, rapporte 13 + 5 + 2 = 20 pièces, puis 10.

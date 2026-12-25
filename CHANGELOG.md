@@ -7,10 +7,18 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.62.0 — 25 décembre 2026
+
+- Nouveaux lieux de mini-jeux : l'Atelier des Hublots à l'Épave (2 mosaïques, après « Les caisses du Grand Thon »), le Relais des Sentiers dans la Forêt (2 tournées), le Monte-charge des bâtisseurs dans les Montagnes (2 chargements) et l'Atelier des Vitraux à la Bibliothèque (2 mosaïques, dont une de révision). Hôtes et textes provisoires.
+- Huit nouveaux niveaux, sur les tables 6 à 10, et une quête du jour par nouveau lieu.
+- Des conversations annoncent chaque nouveau lieu et chaque Taverne du village.
+- La Forge des Griffes propose aussi les articles du Chantier des bâtisseurs.
+- Le texte de la Cargaison ne parle plus du bateau, puisqu'elle se joue aussi en montagne.
+
 ## 0.61.0 — 25 décembre 2026
 
 - Chaque village décrit ses lieux de mini-jeux (`places` dans `src/data.js`) : sorte de mini-jeu, niveaux proposés, chapitre qui l'ouvre, et au besoin son propre nom et son propre hôte. L'Atelier des Mosaïques, le Quai de chargement et le Relais des Coursiers ne changent pas pour le joueur.
-- La Taverne des Moustaches s'ouvre aussi au Port (après « Le Crabe pinceur »), dans les Collines (après le chapitre 2) et à la Bibliothèque (après le chapitre 3). C'est la même partie partout ; le tavernier du village accueille le chef.
+- La Taverne des Moustaches s'ouvre aussi au Port (après « Le crabe de la cabine »), dans les Collines (après le chapitre 2) et à la Bibliothèque (après le chapitre 3). C'est la même partie partout ; le tavernier du village accueille le chef.
 
 ## 0.60.0 — 25 décembre 2026
 

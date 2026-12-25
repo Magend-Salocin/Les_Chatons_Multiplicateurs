@@ -194,6 +194,11 @@
     ctx.villages.forEach(function (village) { portraits[village.tavern.keeper] = village.tavern.portrait; });
     portraits[ctx.classroom.teacher] = ctx.classroom.portrait;
     portraits[ctx.workshop.keeper] = ctx.workshop.portrait;
+    ctx.villages.forEach(function (village) {
+      (village.places || []).forEach(function (place) {
+        if (place.keeper && place.portrait && !portraits[place.keeper]) portraits[place.keeper] = place.portrait;
+      });
+    });
     ctx.shops.forEach(function (shop) { portraits[shop.merchant] = shop.portrait; });
     const lines = conversation.lines.map(function (line) {
       const keeper = line.speaker === ctx.tavern.keeper;

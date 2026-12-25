@@ -4,12 +4,12 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 
 | Dossier | Mini-jeu | Sorte | Où on le trouve | Déblocage |
 | --- | --- | --- | --- | --- |
-| [mosaique/](mosaique/) | La Grande Dépixelisation | intégré | Atelier des Mosaïques (Village des Chatons) | par table, voir [règles](../../docs/systemes/mosaiques.md) |
-| [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches) | par table, voir [règles](../../docs/systemes/chargement.md) |
-| [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins) | par table, voir [règles](../../docs/systemes/livraison.md) |
+| [mosaique/](mosaique/) | La Grande Dépixelisation | intégré | Atelier des Mosaïques (Village des Chatons), Atelier des Hublots (Épave), Atelier des Vitraux (Bibliothèque) | par table, voir [règles](../../docs/systemes/mosaiques.md) |
+| [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches), Monte-charge des bâtisseurs (Montagnes) | par table, voir [règles](../../docs/systemes/chargement.md) |
+| [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins), Relais des Sentiers (Forêt) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
-| [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
-| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le Crabe pinceur », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
+| [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
+| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
 Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
 

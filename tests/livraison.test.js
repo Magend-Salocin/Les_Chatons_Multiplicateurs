@@ -22,9 +22,9 @@ function parcelRow(run) {
   return run.objects.filter(function (object) { return object.type === "parcel"; });
 }
 
-test("delivery rounds follow the tables 2 to 9 and open with their table", function () {
-  assert.deepEqual(delivery.LEVELS.map(function (level) { return level.table; }), [2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.deepEqual(delivery.LEVELS.map(function (level) { return level.orders; }), [5, 5, 6, 6, 7, 7, 8, 8]);
+test("delivery rounds follow the tables 2 to 9, then the forest rounds, and open with their table", function () {
+  assert.deepEqual(delivery.LEVELS.map(function (level) { return level.table; }), [2, 3, 4, 5, 6, 7, 8, 9, 8, 9]);
+  assert.deepEqual(delivery.LEVELS.map(function (level) { return level.orders; }), [5, 5, 6, 6, 7, 7, 8, 8, 9, 9]);
   delivery.LEVELS.slice(1).forEach(function (level, index) {
     assert.ok(level.speed > delivery.LEVELS[index].speed, level.id + " runs faster than the round before");
   });
@@ -152,7 +152,8 @@ test("the delivery screen lists the rounds, then shows the road, the result or t
   });
   const view = gameViews.delivery;
   const player = { unlockedTables: [2], completedDeliveries: { moulin: 1 } };
-  const ctx = { deliveryRules: delivery, delivery: null, rules: require("../src/game.js"), post: { levelIds: null } };
+  const collines = require("../src/data.js").villages.find(function (village) { return village.id === "collines"; });
+  const ctx = { deliveryRules: delivery, delivery: null, rules: require("../src/game.js"), post: collines.places[0] };
 
   const list = view.renderPlace(ctx, player);
   assert.equal((list.match(/data-action="delivery-open"/g) || []).length, 8);

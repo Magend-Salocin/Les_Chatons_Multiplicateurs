@@ -39,7 +39,7 @@
     }).join("");
     return `<section class="panel-card mosaic-card" aria-labelledby="cargo-list-title">
       <h2 class="panel-tab" id="cargo-list-title"><span aria-hidden="true">⛵</span> La Cargaison de Pelotes</h2>
-      <p>Des paires de pelotes tombent dans la cale. Déplace-les et tourne-les pour regrouper les couleurs : quand assez de pelotes de même couleur se touchent, Bigorneau en fait un lot et le charge sur le bateau. Remplis la commande avant que la cale déborde !</p>
+      <p>Des paires de pelotes tombent dans la cale. Déplace-les et tourne-les pour regrouper les couleurs : quand assez de pelotes de même couleur se touchent, elles forment un lot qui part au chargement. Remplis la commande avant que la cale déborde !</p>
       <div class="mosaic-level-list">${rows}</div>
     </section>`;
   }
@@ -117,7 +117,7 @@
   // The boat is full: the kitten counts the balls loaded, with the paw keypad.
   function renderQuestion(ctx, cargo) {
     const level = levelById(ctx, cargo.levelId);
-    return `<p class="mosaic-feedback is-correct mosaic-appear">Le bateau est plein ! Bigorneau demande : combien de pelotes as-tu chargées ? (${plural(cargo.run.lots, "lot", "lots")} de ${level.lot})</p>
+    return `<p class="mosaic-feedback is-correct mosaic-appear">Le chargement est complet ! Combien de pelotes as-tu chargées ? (${plural(cargo.run.lots, "lot", "lots")} de ${level.lot})</p>
       ${common.renderAnswerForm({ left: cargo.run.lots, right: level.lot }, "Valider")}`;
   }
 

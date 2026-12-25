@@ -108,6 +108,10 @@ Le test `tests/economie.test.js` échoue si un arc sort des cibles.
 
 Les grands nombres de la fin du jeu (ripostes de plus de 100 PV à la Bibliothèque) viennent des PV du héros : +10 PV par niveau, soit plus de 400 PV à l'arc 7. Les chiffres des ripostes ne sont jamais calculés par l'enfant.
 
+## Or des mini-jeux des villages (étape 6)
+
+Le simulateur compte deux séances de mini-jeux par jour à 12 pièces. Les nouveaux lieux (0.62.0) ajoutent deux niveaux chacun à l'Épave, en Forêt, dans les Montagnes et à la Bibliothèque : environ 80 pièces de plus la première fois, dans les arcs 3, 5, 6 et 7. Le reste après achats y est négatif ou faible (−48, −94, −74, −378) : même avec ces 80 pièces, il reste sous 250 au début de l'arc suivant. La Taverne au Port, dans les Collines et à la Bibliothèque partage le même compteur d'or par jour que celle du Village (moitié prix dès la deuxième journée).
+
 ## Constats sur les données actuelles
 
 - L'or s'accumule : sans nouveaux articles, il reste plus de 4 000 pièces à l'arc 7.

@@ -20,7 +20,7 @@
   const TURBO_COOLDOWN = 6;
   const TURBO_SPEED = 1.25;
 
-  // One round per table, 2 to 9; it opens with its table. orders: parcels to deliver.
+  // One round per table, 2 to 9, then the forest rounds (8 and 9); each opens with its table. orders: parcels to deliver.
   const LEVELS = [
     { id: "moulin", name: "La rue du Moulin", icon: "🌾", table: 2 },
     { id: "boulangerie", name: "La boulangerie", icon: "🥖", table: 3 },
@@ -29,7 +29,10 @@
     { id: "ferme", name: "La ferme des Collines", icon: "🐄", table: 6 },
     { id: "pont", name: "Le vieux pont", icon: "🌉", table: 7 },
     { id: "colline", name: "Le sommet de la colline", icon: "⛰️", table: 8 },
-    { id: "grand-moulin", name: "Le Grand Moulin", icon: "🏰", table: 9 }
+    { id: "grand-moulin", name: "Le Grand Moulin", icon: "🏰", table: 9 },
+    // Forêt Interdite : le Relais des Sentiers (noms provisoires).
+    { id: "sentier-fougeres", name: "Le sentier des fougères", icon: "🌿", table: 8 },
+    { id: "pont-racines", name: "Le pont des racines", icon: "🌉", table: 9 }
   ].map(function (level, index) {
     const number = index + 1;
     return Object.assign(level, {

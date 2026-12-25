@@ -82,6 +82,36 @@
         Y: [[2, 5], [3, 4], [2, 3]], P: [[2, 3], [3, 3]] } }
   ];
 
+  // Mosaics of the other villages: an existing mosaic seen in a mirror, with its colors swapped
+  // (red to blue, blue to green, green to yellow, yellow to red). Each color keeps its pixels and its mice,
+  // so the exact combinations of the original stay valid. Names and portraits are provisional.
+  const COLOR_SWAP = { R: "B", B: "G", G: "Y", Y: "R", P: "P" };
+  function mirrorVariant(baseId, fields) {
+    const base = LEVELS.find(function (level) { return level.id === baseId; });
+    const reserve = {};
+    Object.keys(base.reserve).forEach(function (color) {
+      reserve[COLOR_SWAP[color]] = base.reserve[color].map(function (mouse) { return mouse.slice(); });
+    });
+    return Object.assign({
+      table: base.table,
+      blocks: base.blocks.map(function (block) { return [COLOR_SWAP[block[0]], block[1], MOSAIC_SIZE - block[2] - block[4], block[3], block[4]]; }),
+      reserve: reserve
+    }, fields);
+  }
+
+  LEVELS.push(
+    // Épave du Grand Thon : Atelier des Hublots.
+    mirrorVariant("chapeau", { id: "hublot", name: "Le Hublot du Grand Thon", icon: "🪟",
+      picture: { name: "Père Hublot", src: PORTRAITS + "planche-03-bas-droite-explorateur.webp" } }),
+    mirrorVariant("clochette", { id: "cale", name: "La Cale aux caisses", icon: "📦",
+      picture: { name: "Coquillette la cuisinière", src: PORTRAITS + "planche-04-haut-droite-tavernier.webp" } }),
+    // Grande Bibliothèque : Atelier des Vitraux, révision.
+    mirrorVariant("blason", { id: "vitrail-batisseurs", name: "Le Vitrail des bâtisseurs", icon: "🏛️",
+      picture: { name: "Maître Rocaille", src: PORTRAITS + "planche-05-bas-gauche-forgeron.webp" } }),
+    mirrorVariant("roi", { id: "vitrail-ariane", name: "Le Vitrail d'Ariane", icon: "🌟", afterQuest: "bibliotheque-pages",
+      picture: { name: "Dame Sépia", src: PORTRAITS + "planche-05-haut-gauche-cartographe.webp" } })
+  );
+
   function createGrid(level) {
     const grid = Array.from({ length: BOARD_SIZE }, function () { return Array(BOARD_SIZE).fill(null); });
     level.blocks.forEach(function (block) {
