@@ -103,7 +103,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 8 — Parcours complet et compte rendu
 
-- [ ] Publiée
+- [x] Publiée (0.64.0)
 
 > Lis le plan. Rejoue le parcours complet avec le simulateur et, dans Chrome, vérifie sur un profil de test l'accès à chaque boutique et à chaque mini-jeu de chaque village, au bon chapitre. Corrige ce qui bloque. Mets à jour `docs/ROADMAP.md` (état actuel, ce qui reste à relire). Écris `docs/comptes-rendus/2026-12-25.md` : versions publiées, décisions prises seul, liste de tous les textes, noms et valeurs provisoires à relire, images manquantes, points à tester avec des enfants. Coche cette étape : le plan est terminé.
 

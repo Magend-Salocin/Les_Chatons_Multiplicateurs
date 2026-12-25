@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 24 décembre 2026, version 0.51.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 25 décembre 2026, version 0.64.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -8,16 +8,21 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Sept villages reliés par la carte : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent. Depuis 0.59.0, chaque village après le premier a un marché de deux boutiques (soins et équipement) |
+| Villages | Sept villages reliés par la carte : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent. Chaque village après le premier a un marché de deux boutiques (soins et équipement) et un lieu de mini-jeu ouvert par un chapitre ; Taverne des Moustaches au village, au Port, dans les Collines et à la Bibliothèque |
 | Donjons | Sept donjons de 10 ou 11 salles : Arbre à Chat avec le Jardin des Croquettes, Crique des Moustaches, Épave du Grand Thon, Moulin des Engrenages, Sanctuaire des Racines, Grands Ouvrages et Archives de la Grande Tricoteuse (révision de toutes les tables). Pas de boutique : on s'équipe au village. Déplacement libre, salles ouvertes chapitre par chapitre. Un passage réussi par jour et par donjon, nouvel essai possible après un K.-O., pièces divisées par deux après le premier passage réussi |
 | Histoire | Arcs 1 à 7 jusqu'à la fin de l'aventure (réconciliation avec le Roi des Souris, Fête des étoiles), conversations de taverne, quêtes secondaires, missions de calcul et quêtes du jour par village. Les textes des arcs 4 à 7 sont provisoires |
-| Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à porter ou retirer, Carnet du héros |
+| Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à trois emplacements (arme, protection, porte-bonheur) avec un catalogue par arc, Carnet du héros |
 | Systèmes | Compétence active par métier, 15 alliés PNJ liés à des chapitres |
-| Mini-jeux | La Grande Dépixelisation (10 mosaïques), le Quai de chargement du port, la partie de cartes contre les marchands |
+| Mini-jeux | La Grande Dépixelisation (14 mosaïques), la Cargaison de Pelotes (8 chargements), le Relais des Coursiers (10 tournées), la Taverne des Moustaches, la partie de cartes contre les marchands |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
-| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ des arcs 1 à 3 et de leurs ennemis, vignettes du marché et de la taverne. Les PNJ et ennemis des arcs 4 à 7 utilisent encore des découpes de l'atlas ou leur emoji |
+| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ des arcs 1 à 3 et de leurs ennemis, vignettes du marché et de la taverne. Les PNJ et ennemis des arcs 4 à 7 et les nouveaux marchands utilisent encore des découpes de l'atlas ou leur emoji |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
-| Qualité | 108 tests automatisés (`node --test tests/game.test.js`) |
+| Équilibrage | Simulateur d'économie (`node tools/simuler_economie.js`) : avec l'équipement de son arc, 70 à 80 % de missions réussies sans soin, au moins 95 % avec deux soins ([economie.md](systemes/economie.md)) |
+| Qualité | 156 tests automatisés (commande dans le README) |
+
+## Livré le 25 décembre 2026 : rééquilibrage des villages
+
+Plan [2026-12-24-reequilibrage-villages.md](plans/2026-12-24-reequilibrage-villages.md), compte rendu [2026-12-25.md](comptes-rendus/2026-12-25.md). Versions 0.57.0 à 0.64.0 : simulateur, équipement à trois emplacements, deux boutiques par village, ennemis rééquilibrés, lieux de mini-jeux par village, nouveaux niveaux. À relire : noms, textes et prix provisoires listés dans le compte rendu ; à tester avec des enfants : difficulté des arcs.
 
 ## Livré le 16 décembre 2026
 

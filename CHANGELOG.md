@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.64.0 — 25 décembre 2026
+
+- Parcours complet vérifié : boutiques et lieux de mini-jeux des sept villages, ouverts au bon chapitre ; simulateur dans les cibles pour les sept arcs.
+- Feuille de route mise à jour et compte rendu du rééquilibrage ([docs/comptes-rendus/2026-12-25.md](docs/comptes-rendus/2026-12-25.md)), avec la liste des noms, textes et valeurs provisoires à relire.
+
 ## 0.63.0 — 25 décembre 2026
 
 - File d'images : portraits à générer pour Père Hublot, Cordage, Coquillette, Boulon et Farinette, avec leurs prompts. Le quota de ChatGPT était épuisé : les nouveaux marchands gardent pour l'instant une découpe de l'atlas des métiers.
