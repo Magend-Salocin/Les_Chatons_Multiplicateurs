@@ -67,7 +67,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 2 — Équipement à trois emplacements
 
-- [ ] Publiée
+- [x] Publiée (0.58.0)
 
 > Lis le plan (règles communes, décisions). Remplace les bonus codés en dur (`claw`, `collar`, somme des défenses dans `src/app.js`) par un système générique : chaque objet d'équipement a `slot` (`weapon`, `armor`, `charm`) et ses effets (`attackDice`, `damageBonus`, `defense`, `crit`, `goldBonus`). Un seul objet équipé par emplacement : en équiper un autre retire le précédent. Les règles pures vont dans `src/game.js` (calcul des bonus, migration), l'affichage dans les vues existantes (inventaire : emplacement de chaque objet et objet équipé). Le bonus de dégâts s'ajoute après la multiplication. Migration des sauvegardes : garder le meilleur objet équipé de chaque emplacement, les autres restent dans l'inventaire. Les 4 équipements actuels reçoivent leur emplacement, sans changement d'effet. Mets à jour `docs/systemes/personnage.md` et `combat.md`. Tests : calcul des bonus, échange d'objet dans un emplacement, migration d'une ancienne sauvegarde avec bouclier et coquille équipés ensemble.
 

@@ -234,7 +234,7 @@
     }
     const legacy = window.localStorage.getItem(LEGACY_SAVE_KEY);
     if (!legacy) return [];
-    const migrated = rules.profilesFromLegacySave(JSON.parse(legacy), characters);
+    const migrated = rules.profilesFromLegacySave(JSON.parse(legacy), characters, items);
     writeProfiles(migrated);
     window.localStorage.removeItem(LEGACY_SAVE_KEY);
     return migrated;
@@ -290,7 +290,7 @@
   function loadProfiles() {
     try {
       return readProfiles().map(function (profile) {
-        const normalized = rules.normalizeSavedGame(profile, characters);
+        const normalized = rules.normalizeSavedGame(profile, characters, items);
         return normalized && restoreVillageLocation(normalized);
       }).filter(Boolean);
     } catch (error) {
@@ -422,7 +422,7 @@
   }
 
   function isEquipment(item) {
-    return Boolean(item) && item.effect !== "heal";
+    return Boolean(rules.slotOf(item));
   }
 
   function isEquipped(player, itemId) {
@@ -437,8 +437,12 @@
     return player.badges.indexOf(rules.tableBadgeId(table)) !== -1;
   }
 
+  function equipmentBonuses(player) {
+    return rules.equipmentBonuses(player, items);
+  }
+
   function playerCritBonus(player) {
-    return (isEquipped(player, "collar") ? 1 : 0) +
+    return equipmentBonuses(player).crit +
       player.badges.reduce(function (total, badgeId) {
         return total + (badges[badgeId] && badges[badgeId].crit || 0);
       }, 0);
@@ -653,9 +657,7 @@
   }
 
   function playerDefense(player) {
-    return items.filter(function (item) { return item.effect === "defense"; }).reduce(function (total, item) {
-      return total + (isEquipped(player, item.id) ? item.amount : 0);
-    }, 0);
+    return equipmentBonuses(player).defense;
   }
 
   function startCombat(enemyKey, roomId) {
@@ -697,13 +699,14 @@
 
   function prepareAttack() {
     const player = currentPlayer();
-    const bonusDice = isEquipped(player, "claw") ? 1 : 0;
-    const fresh = rules.rollFreshAttack(undefined, bonusDice, playerCritBonus(player), askedInRun());
+    const bonuses = equipmentBonuses(player);
+    const fresh = rules.rollFreshAttack(undefined, bonuses.attackDice, playerCritBonus(player), askedInRun());
     const attack = fresh.attack;
     const rawCrit = fresh.critical;
     rememberAsked(attack.total, rawCrit);
     state.combat.attack = attack;
     state.combat.critical = rawCrit;
+    state.combat.damageBonus = bonuses.damageBonus;
     state.combat.hint = null;
     state.combat.secondChance = false;
     if (state.timedMode) state.combat.deadline = Date.now() + state.combat.duration;
@@ -1025,6 +1028,8 @@
     }
     player.gold -= total;
     player.inventory[item.id] = inventoryCount(player, item.id) + 1;
+    // New equipment is worn at once, in place of the item of the same slot.
+    rules.equipItem(player, item);
     playEffect(answerCorrect ? "achat" : "achat-supplement");
     if (answerCorrect) progressQuests(player, "bargain-success");
     logMessage((answerCorrect ? "Bon marchandage" : "Supplément du marchand") + " : " + item.name + " acheté pour " + total + " pièces.");
@@ -1050,12 +1055,12 @@
     if (!fixedDamage) fight.damageMultiplier = 1;
     enemy.hp = Math.max(0, enemy.hp - appliedDamage);
     playEffect(answerCorrect ? "coup" : "coup-faible");
-    logMessage((fixedDamage ? "Coup de hache" : answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + (doubled ? " (Estoc : dégâts doublés)" : "") + " : " + appliedDamage + " PV infligés à " + enemy.name + ".");
+    logMessage((fixedDamage ? "Coup de hache" : answerCorrect ? "Calcul exact" : "Calcul incorrect, dégâts divisés par deux") + (doubled ? " (Estoc : dégâts doublés)" : "") + " : " + appliedDamage + " PV infligés à " + enemy.name + (!fixedDamage && fight.damageBonus ? ", dont " + fight.damageBonus + " grâce à l'arme" : "") + ".");
     if (enemy.hp === 0) {
       playEffect(enemy.boss ? "victoire-boss" : "victoire", 0.25);
       state.combatAnimation = "victory";
       state.combatResult = { enemyName: enemy.name, enemyIcon: enemy.icon, defeatLine: enemy.defeatLine || "" };
-      const gold = rules.dungeonGold(player, enemy.reward, state.dungeonId);
+      const gold = Math.round(rules.dungeonGold(player, enemy.reward, state.dungeonId) * (1 + equipmentBonuses(player).goldBonus));
       player.gold += gold;
       gainXp(player, enemy.boss ? 50 : 10);
       progressQuests(player, "defeat-" + (fight.enemyKey || (enemy.boss ? "boss" : "mouse")));
@@ -1169,7 +1174,7 @@
   function toggleEquipment(itemId) {
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === itemId; });
-    if (!isEquipment(item) || !rules.toggleEquipment(player, itemId)) return;
+    if (!isEquipment(item) || !rules.toggleEquipment(player, item)) return;
     const equipped = isEquipped(player, itemId);
     logMessage(player.name + (equipped ? " équipe " : " retire ") + item.name + ".");
     render();

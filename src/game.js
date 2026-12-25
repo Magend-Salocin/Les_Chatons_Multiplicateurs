@@ -10,6 +10,12 @@
 
   const SAVE_VERSION = 2;
 
+  const EQUIPMENT_SLOTS = ["weapon", "armor", "charm"];
+
+  function emptyEquipment() {
+    return { weapon: null, armor: null, charm: null };
+  }
+
   function rollDie(sides, random) {
     const source = random || Math.random;
     return Math.floor(source() * sides) + 1;
@@ -140,7 +146,7 @@
       roomId: 0,
       previousRoomId: 0,
       inventory: {},
-      unequipped: [],
+      equipped: emptyEquipment(),
       badges: [],
       activeQuests: [],
       completedQuests: [],
@@ -452,9 +458,10 @@
     return true;
   }
 
+  // The weapon's damage bonus (fight.damageBonus) is added after the multiplication asked to the child.
   function attackDamage(fight, answerCorrect, fixedDamage) {
     if (fixedDamage) return fixedDamage;
-    const damage = fight.attack.total * fight.critical;
+    const damage = fight.attack.total * fight.critical + (fight.damageBonus || 0);
     return (answerCorrect ? damage : Math.ceil(damage / 2)) * (fight.damageMultiplier || 1);
   }
 
@@ -463,17 +470,65 @@
     return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
   }
 
-  // Equipment the kitten owns is worn unless it was taken off in the bag.
-  function isEquipped(player, itemId) {
-    return (player.inventory[itemId] || 0) > 0 && player.unequipped.indexOf(itemId) === -1;
+  // --- Équipement (docs/systemes/personnage.md) : un objet par emplacement ---
+
+  function slotOf(item) {
+    return item && EQUIPMENT_SLOTS.indexOf(item.slot) !== -1 ? item.slot : null;
   }
 
-  function toggleEquipment(player, itemId) {
-    if (!player.inventory[itemId]) return false;
-    const index = player.unequipped.indexOf(itemId);
-    if (index === -1) player.unequipped.push(itemId);
-    else player.unequipped.splice(index, 1);
+  function isEquipped(player, itemId) {
+    const equipped = player.equipped || {};
+    return (player.inventory[itemId] || 0) > 0 && EQUIPMENT_SLOTS.some(function (slot) { return equipped[slot] === itemId; });
+  }
+
+  // Wears the item in its slot, in place of the one that was there.
+  function equipItem(player, item) {
+    const slot = slotOf(item);
+    if (!slot || !player.inventory[item.id]) return false;
+    player.equipped = Object.assign(emptyEquipment(), player.equipped);
+    player.equipped[slot] = item.id;
     return true;
+  }
+
+  function toggleEquipment(player, item) {
+    const slot = slotOf(item);
+    if (!slot || !player.inventory[item.id]) return false;
+    if (isEquipped(player, item.id)) {
+      player.equipped = Object.assign(emptyEquipment(), player.equipped);
+      player.equipped[slot] = null;
+      return true;
+    }
+    return equipItem(player, item);
+  }
+
+  // Sum of the bonuses of the worn items: attack dice, damage added after the multiplication,
+  // damage taken off each counter-attack, critical bonus and share of extra combat gold.
+  function equipmentBonuses(player, items) {
+    const bonuses = { attackDice: 0, damageBonus: 0, defense: 0, crit: 0, goldBonus: 0 };
+    EQUIPMENT_SLOTS.forEach(function (slot) {
+      const item = items.find(function (entry) { return entry.id === (player.equipped || {})[slot]; });
+      if (!item || !isEquipped(player, item.id)) return;
+      Object.keys(bonuses).forEach(function (key) { bonuses[key] += item[key] || 0; });
+    });
+    return bonuses;
+  }
+
+  // Saves before 0.58.0 wore every owned item unless it was taken off: each slot keeps the most
+  // expensive item that was worn, the others stay in the bag.
+  function migrateEquipment(player, items) {
+    if (player.equipped && typeof player.equipped === "object") {
+      player.equipped = Object.assign(emptyEquipment(), player.equipped);
+      return player;
+    }
+    const takenOff = Array.isArray(player.unequipped) ? player.unequipped : [];
+    player.equipped = emptyEquipment();
+    items.forEach(function (item) {
+      const slot = slotOf(item);
+      if (!slot || !(player.inventory[item.id] > 0) || takenOff.indexOf(item.id) !== -1) return;
+      const current = items.find(function (entry) { return entry.id === player.equipped[slot]; });
+      if (!current || item.price > current.price) player.equipped[slot] = item.id;
+    });
+    return player;
   }
 
   // A room with afterQuest stays closed until that quest is claimed, or once its dungeon has been completed (older saves).
@@ -538,13 +593,15 @@
     return Boolean(player) && typeof player.id === "string" && Number.isFinite(player.hp) && Number.isInteger(player.roomId);
   }
 
-  function normalizePlayer(player, characters) {
+  function normalizePlayer(player, characters, items) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "unequipped"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
+    migrateEquipment(normalized, items || []);
+    delete normalized.unequipped;
     normalized.gender = normalizeGender(normalized.gender);
     normalized.badges = normalized.badges.map(badgeIdFromSave).filter(function (id, index, list) { return list.indexOf(id) === index; });
     if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;
@@ -580,10 +637,11 @@
     return normalized;
   }
 
-  function normalizeSavedGame(saved, characters) {
+  // items: the game items, used to move older saves to one item per equipment slot.
+  function normalizeSavedGame(saved, characters, items) {
     if (!saved || saved.version !== SAVE_VERSION || typeof saved.profileId !== "string" || !isValidPlayer(saved.player)) return null;
     if (saved.area !== "village" && saved.area !== "dungeon") return null;
-    const normalized = Object.assign({}, saved, { player: normalizePlayer(saved.player, characters) });
+    const normalized = Object.assign({}, saved, { player: normalizePlayer(saved.player, characters, items) });
     if (saved.lastDungeonCompletedOn && !saved.player.dungeonsCompleted) {
       normalized.player.dungeonsCompleted = 1;
       if (!normalized.player.completedDungeons.arbre) normalized.player.completedDungeons.arbre = 1;
@@ -605,7 +663,7 @@
   }
 
   // Turns a former multiplayer save into one profile per kitten, back at the village.
-  function profilesFromLegacySave(saved, characters) {
+  function profilesFromLegacySave(saved, characters, items) {
     if (!saved || saved.version !== 1 || !Array.isArray(saved.players)) return [];
     return saved.players.filter(isValidPlayer).map(function (player, index) {
       return normalizeSavedGame({
@@ -622,7 +680,7 @@
         challenge: null,
         log: ["Ta sauvegarde a été convertie en profil de chaton."],
         timedMode: Boolean(saved.timedMode)
-      }, characters);
+      }, characters, items);
     });
   }
 
@@ -667,8 +725,12 @@
     canEnter: canEnter,
     dungeonDoneToday: dungeonDoneToday,
     localDateKey: localDateKey,
+    EQUIPMENT_SLOTS: EQUIPMENT_SLOTS,
+    slotOf: slotOf,
     isEquipped: isEquipped,
+    equipItem: equipItem,
     toggleEquipment: toggleEquipment,
+    equipmentBonuses: equipmentBonuses,
     accessibleRooms: accessibleRooms,
     advanceQuestProgress: advanceQuestProgress,
     countClaimableQuests: countClaimableQuests,

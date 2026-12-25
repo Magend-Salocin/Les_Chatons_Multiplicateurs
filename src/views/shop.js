@@ -11,7 +11,7 @@
 
   // Equipment is bought once; healing items can be bought again.
   function isOwnedEquipment(ctx, player, item) {
-    return item.effect !== "heal" && ctx.inventoryCount(player, item.id) > 0;
+    return ctx.isEquipment(item) && ctx.inventoryCount(player, item.id) > 0;
   }
 
   function priceLabel(ctx, player, item) {

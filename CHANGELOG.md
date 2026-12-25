@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.58.0 — 25 décembre 2026
+
+- Équipement à trois emplacements : une arme, une protection et un porte-bonheur portés à la fois. Un objet acheté est porté tout de suite, à la place de celui du même emplacement. Le Sac montre l'équipement porté.
+- Les bonus d'équipement ne sont plus codés en dur : chaque objet décrit ses dés d'attaque, ses dégâts en plus (ajoutés après la multiplication), sa protection, son bonus de critique et son bonus d'or.
+- Anciennes sauvegardes : chaque emplacement garde le meilleur objet porté (la Coquille solide plutôt que le Bouclier en carton), les autres restent dans le Sac.
+
 ## 0.57.0 — 25 décembre 2026
 
 - Simulateur d'économie (`node tools/simuler_economie.js`) : il joue les sept arcs et mesure l'or, le niveau du héros et les chances de terminer chaque donjon avec 0, 1 ou 2 soins.

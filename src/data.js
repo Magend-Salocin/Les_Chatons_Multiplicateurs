@@ -250,15 +250,17 @@
     archer: { id: "archer", name: "Vue lointaine", icon: "🏹", role: "Exploration", context: "exploration", effect: "reveal", distance: 2, description: "Révèle le contenu des salles situées à deux pas." }
   };
 
+  // Healing items have effect "heal". Equipment has a slot (weapon, armor or charm) and its bonuses:
+  // attackDice, damageBonus (added after the multiplication), defense, crit, goldBonus (share of extra combat gold).
   const items = [
     { id: "potion", name: "Potion de soin", price: 30, icon: "🧪", description: "Rend 20 PV.", effect: "heal", amount: 20 },
     { id: "fish", name: "Poisson grillé", price: 15, icon: "🐟", description: "Rend 10 PV.", effect: "heal", amount: 10 },
     { id: "yarn", name: "Pelote de laine", price: 20, icon: "🧶", description: "Rend 15 PV.", effect: "heal", amount: 15 },
-    { id: "collar", name: "Collier magique", price: 50, icon: "💎", description: "+1 au dé de critique (maximum 6).", effect: "crit", amount: 1 },
-    { id: "claw", name: "Griffe acérée", price: 40, icon: "🐾", description: "Ajoute 1d6 aux dés d'attaque.", effect: "attackDie", amount: 1 },
-    { id: "shield", name: "Bouclier en carton", price: 25, icon: "🛡️", description: "Réduit les dégâts subis de 5 PV.", effect: "defense", amount: 5 },
+    { id: "collar", name: "Collier magique", price: 50, icon: "💎", description: "+1 au dé de critique (maximum 6).", slot: "charm", crit: 1 },
+    { id: "claw", name: "Griffe acérée", price: 40, icon: "🐾", description: "Ajoute 1d6 aux dés d'attaque.", slot: "weapon", attackDice: 1 },
+    { id: "shield", name: "Bouclier en carton", price: 25, icon: "🛡️", description: "Réduit les dégâts subis de 5 PV.", slot: "armor", defense: 5 },
     { id: "soup", name: "Soupe de la mer", price: 35, icon: "🍲", description: "Rend 30 PV.", effect: "heal", amount: 30 },
-    { id: "shell", name: "Coquille solide", price: 45, icon: "🐚", description: "Réduit les dégâts subis de 8 PV.", effect: "defense", amount: 8 }
+    { id: "shell", name: "Coquille solide", price: 45, icon: "🐚", description: "Réduit les dégâts subis de 8 PV.", slot: "armor", defense: 8 }
   ];
 
   const shops = [

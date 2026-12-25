@@ -796,6 +796,13 @@ p { margin: 0; }
 
 /* ---------- Sac ---------- */
 
+.worn-equipment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.worn-equipment li { display: grid; justify-items: center; gap: 2px; min-width: 0; border: 2px dashed #e5cfa5; border-radius: 14px; background: #fffaf0; padding: 6px 4px; text-align: center; }
+.worn-equipment li.is-worn { border-style: solid; border-color: var(--green); background: #f1fae9; }
+.worn-equipment span { font-size: 1.6rem; line-height: 1; }
+.worn-equipment small { color: var(--ink-soft); font-size: .7rem; font-weight: 800; text-transform: uppercase; }
+.worn-equipment strong { max-width: 100%; overflow-wrap: anywhere; font-size: .78rem; line-height: 1.1; }
+.item-slot { display: block; color: var(--ink-soft); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
 .bag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .bag-slot {
   position: relative;

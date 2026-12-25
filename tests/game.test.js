@@ -294,16 +294,59 @@ test("local dates are keyed by the device calendar day", function () {
   assert.equal(rules.localDateKey(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
 });
 
-test("owned equipment is worn until it is taken off", function () {
+function item(id) {
+  return data.items.find(function (entry) { return entry.id === id; });
+}
+
+test("each equipment slot holds one item, which can be taken off and put back", function () {
   const player = rules.createProfile("profile-a", data.characters[0]).player;
-  assert.ok(!rules.isEquipped(player, "claw"));
-  assert.ok(!rules.toggleEquipment(player, "claw"), "an item not owned cannot be equipped");
+  assert.deepEqual(player.equipped, { weapon: null, armor: null, charm: null });
+  assert.ok(!rules.toggleEquipment(player, item("claw")), "an item not owned cannot be equipped");
+  assert.ok(!rules.toggleEquipment(player, item("potion")), "a healing item has no slot");
   player.inventory.claw = 1;
+  assert.ok(!rules.isEquipped(player, "claw"), "an owned item is not worn until it is equipped");
+  assert.ok(rules.toggleEquipment(player, item("claw")));
   assert.ok(rules.isEquipped(player, "claw"));
-  assert.ok(rules.toggleEquipment(player, "claw"));
+  assert.ok(rules.toggleEquipment(player, item("claw")));
   assert.ok(!rules.isEquipped(player, "claw"));
-  rules.toggleEquipment(player, "claw");
-  assert.ok(rules.isEquipped(player, "claw"));
+  assert.equal(player.equipped.weapon, null);
+});
+
+test("equipping an item replaces the one worn in the same slot", function () {
+  const player = rules.createProfile("profile-a", data.characters[0]).player;
+  player.inventory = { shield: 1, shell: 1, collar: 1 };
+  rules.equipItem(player, item("shield"));
+  rules.equipItem(player, item("collar"));
+  rules.equipItem(player, item("shell"));
+  assert.ok(rules.isEquipped(player, "shell"));
+  assert.ok(!rules.isEquipped(player, "shield"), "only one armor is worn");
+  assert.ok(rules.isEquipped(player, "collar"), "the other slots keep their item");
+});
+
+test("the bonuses of the worn items add up, the damage bonus after the multiplication", function () {
+  const player = rules.createProfile("profile-a", data.characters[0]).player;
+  const items = data.items.concat([{ id: "test-hook", name: "Crochet", price: 280, slot: "weapon", attackDice: 1, damageBonus: 3 }]);
+  player.inventory = { "test-hook": 1, shell: 1, collar: 1 };
+  ["test-hook", "shell", "collar"].forEach(function (id) { rules.equipItem(player, items.find(function (entry) { return entry.id === id; })); });
+  assert.deepEqual(rules.equipmentBonuses(player, items), { attackDice: 1, damageBonus: 3, defense: 8, crit: 1, goldBonus: 0 });
+  const fight = { attack: { total: 12 }, critical: 4, damageBonus: 3 };
+  assert.equal(rules.attackDamage(fight, true), 51);
+  assert.equal(rules.attackDamage(fight, false), 26, "a wrong answer halves the whole hit");
+  player.inventory["test-hook"] = 0;
+  assert.equal(rules.equipmentBonuses(player, items).damageBonus, 0, "an item no longer owned gives nothing");
+});
+
+test("older saves keep the best worn item of each slot", function () {
+  const saved = rules.createProfile("profile-a", data.characters[0]);
+  delete saved.player.equipped;
+  saved.player.inventory = { claw: 1, shield: 1, shell: 1, collar: 1, potion: 2 };
+  saved.player.unequipped = ["collar"];
+  const player = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters, data.items).player;
+  assert.deepEqual(player.equipped, { weapon: "claw", armor: "shell", charm: null });
+  assert.equal(player.inventory.shield, 1, "the other armor stays in the bag");
+  assert.equal(player.unequipped, undefined);
+  const again = rules.normalizeSavedGame(JSON.parse(JSON.stringify({ ...saved, player })), data.characters, data.items).player;
+  assert.deepEqual(again.equipped, player.equipped, "a migrated save keeps its choices");
 });
 
 test("the croquette garden is connected to the existing dungeon", function () {
@@ -503,7 +546,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
       mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
-      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipment: function (item) { return Boolean(rules.slotOf(item)); },
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null,
       selectedShopItemId: villageShopItemId,
@@ -594,16 +637,17 @@ test("the village shows its tabs, places and claimable reward badges", function 
   shopCooldown = false;
   village = data.villages[0];
   player.inventory = { collar: 1 };
-  player.unequipped = [];
+  player.equipped = { weapon: null, armor: null, charm: "collar" };
   villageShopItemId = "collar";
   const ownedShopPage = renderVillage([], "village", "shop");
   assert.match(ownedShopPage, /disabled>Collier magique déjà possédé/);
   assert.doesNotMatch(ownedShopPage, /data-shop-item="collar"/);
-  assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar" aria-pressed="true">Retirer/);
-  player.unequipped = ["collar"];
+  const bagPage = renderVillage([], "items");
+  assert.match(bagPage, /data-action="toggle-equip" data-item="collar" aria-pressed="true">Retirer/);
+  assert.match(bagPage, /<li class="is-worn"><span aria-hidden="true">💎<\/span><small>Porte-bonheur<\/small><strong>Collier magique<\/strong>/);
+  player.equipped = { weapon: null, armor: null, charm: null };
   assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar" aria-pressed="false">Équiper/);
   player.inventory = {};
-  player.unequipped = [];
   villageShopItemId = null;
 
   assert.doesNotMatch(villagePage, /data-action="travel"/, "trips start from the map, not from the square");
@@ -1356,7 +1400,7 @@ test("the Épave village renders without a market and with its tavern keeper", f
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
-      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipment: function (item) { return Boolean(rules.slotOf(item)); },
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
     }, player);
@@ -1720,7 +1764,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   const shopContext = {
     items: data.items, miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
-    inventoryCount: function () { return 0; }
+    inventoryCount: function () { return 0; }, isEquipment: function (entry) { return Boolean(rules.slotOf(entry)); }
   };
   const page = gameViews.shop.renderVillageShop(shopContext, shop("clawsmith"));
   assert.match(page, /data-action="cards-open" data-shop-id="clawsmith">/);
@@ -1931,7 +1975,7 @@ test("the Collines village renders its tavern without a market, with the way bac
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
-      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipment: function (item) { return Boolean(rules.slotOf(item)); },
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
     }, player);
@@ -2060,7 +2104,7 @@ test("the forest village renders without a market and with Sylve at the tavern",
       rules: rules, badges: data.badges, mobileView: mobileView || "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
-      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipment: function (item) { return Boolean(rules.slotOf(item)); },
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
     }, player);
@@ -2275,7 +2319,7 @@ test("the Grande Bibliothèque renders without a market and with its keeper", fu
       rules: rules, badges: data.badges, mobileView: "village",
       currentPlayer: function () { return player; },
       inventoryCount: function (owner, itemId) { return owner.inventory[itemId] || 0; },
-      isEquipment: function (item) { return item.effect !== "heal"; },
+      isEquipment: function (item) { return Boolean(rules.slotOf(item)); },
       isEquipped: function (owner, itemId) { return rules.isEquipped(owner, itemId); },
       selectedItemId: null, selectedShopItemId: null, shopCooldown: false, playerDiscount: function () { return 0; }
     }, player);

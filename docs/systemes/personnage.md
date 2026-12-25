@@ -3,6 +3,19 @@ Système de Personnage : Les Aventures des Chatons Multiplicateurs
 Mécanique de Quêtes
 Un système de progression où les chatons accomplissent des missions en maîtrisant les tables de multiplication, débloquant des récompenses et des zones secrètes !
 ________________________________________
+> **Équipement du chaton dans le jeu (depuis 0.58.0).** Trois emplacements, un objet porté dans chacun :
+>
+> | Emplacement | Effets possibles | Exemple |
+> |---|---|---|
+> | Arme | `attackDice` (dés d'attaque en plus, un au maximum), `damageBonus` (dégâts ajoutés après la multiplication) | Griffe acérée : +1 dé |
+> | Protection | `defense` (points retirés à chaque riposte) | Bouclier en carton : −5 |
+> | Porte-bonheur | `crit` (bonus au dé de critique, plafond 6), `goldBonus` (or des combats en plus) | Collier magique : +1 critique |
+>
+> - Un objet acheté est porté tout de suite, à la place de celui du même emplacement ; l'ancien reste dans le Sac.
+> - Dans le Sac, le bandeau « Équipement porté » montre les trois emplacements. « Retirer » vide l'emplacement, « Équiper » y remet l'objet.
+> - Sauvegardes d'avant 0.58.0 : tous les objets possédés étaient portés, sauf ceux retirés. Chaque emplacement garde le plus cher des objets qui étaient portés (par exemple la Coquille solide plutôt que le Bouclier en carton) ; les autres restent dans le Sac.
+> - Les règles sont dans `src/game.js` (`equipItem`, `toggleEquipment`, `equipmentBonuses`, migration dans `normalizeSavedGame`).
+
 > Ce document décrit Sylphie comme personnage conceptuel/PNJ. Elle n'est pas l'un des chatons jouables du prototype HTML. Les 8 chatons jouables ont des métiers/costumes provisoires à titre décoratif ; ils n'ont pas de compétences individuelles.
 
 Sylphie "L’Écho des Cartes" Vaelthar

@@ -75,7 +75,6 @@ function tableTestGold(table) {
 }
 
 // Equipment of the game data, by arc: the arc of an item is the arc of the first village whose shops sell it.
-// Items with a slot use its fields; older items are read from their effect.
 function catalogFromData(gameData) {
   const catalog = ARC_VILLAGES.map(function () { return {}; });
   gameData.villages.forEach(function (village) {
@@ -99,20 +98,20 @@ function catalogFromData(gameData) {
 }
 
 function addToCatalog(tier, item) {
-  const slot = item.slot || (item.effect === "attackDie" ? "weapon" : item.effect === "defense" ? "armor" : item.effect === "crit" ? "charm" : null);
   if (item.effect === "heal") {
     if (!tier.heal || item.amount > tier.heal.amount) tier.heal = { amount: item.amount, price: item.price };
     return;
   }
+  if (!item.slot) return;
   const entry = {
     price: item.price,
-    dice: item.attackDice || (item.effect === "attackDie" ? item.amount : 0),
+    dice: item.attackDice || 0,
     damage: item.damageBonus || 0,
-    defense: item.defense || (item.effect === "defense" ? item.amount : 0),
-    crit: item.crit || (item.effect === "crit" ? item.amount : 0),
+    defense: item.defense || 0,
+    crit: item.crit || 0,
     goldBonus: item.goldBonus || 0
   };
-  if (slot && (!tier[slot] || entry.price > tier[slot].price)) tier[slot] = entry;
+  if (!tier[item.slot] || entry.price > tier[item.slot].price) tier[item.slot] = entry;
 }
 
 // Best equipment and heal bought so far, arc by arc.
