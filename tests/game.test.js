@@ -1751,8 +1751,44 @@ test("the tavern game opens from the Village tavern after the first quest", func
   const place = miniGames.tavernPlace(village("chatons"));
   const tavernGame = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
   assert.equal(miniGames.buttonLabel(tavernGame, place), "Aider Tavernier Moustache en cuisine");
-  assert.equal(miniGames.pageUrl(tavernGame, place, "p 1"), "src/minijeux/taverne/index.html#profil=p%201", "one tavern save per profile");
+  assert.equal(miniGames.pageUrl(tavernGame, place, "p 1"), "src/minijeux/taverne/index.html#profil=p%201&hote=Tavernier%20Moustache", "one tavern save per profile, with its host");
   assert.equal(miniGames.pageUrl(tavernGame, place), "src/minijeux/taverne/index.html");
+});
+
+test("the tavern game also opens in the Port, the Collines and the Bibliothèque, each after its chapter", function () {
+  const miniGames = require("../src/minijeux/launcher.js");
+  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
+  const player = rules.createPlayer(data.characters[0]);
+  const tavernGame = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
+  [["port", "port-crab", "Capitaine Barbe-Grise"], ["collines", "collines-mulots", "Gustave le meunier"], ["bibliotheque", "bibliotheque-secret", "Dame Sépia"]].forEach(function (entry) {
+    assert.deepEqual(miniGames.gamesForTavern(village(entry[0]), player), [], entry[0] + " stays closed before its chapter");
+    player.completedQuests.push(entry[1]);
+    assert.deepEqual(miniGames.gamesForTavern(village(entry[0]), player).map(function (game) { return game.id; }), ["taverne"]);
+    const url = miniGames.pageUrl(tavernGame, miniGames.tavernPlace(village(entry[0])), "p1");
+    assert.equal(url, "src/minijeux/taverne/index.html#profil=p1&hote=" + encodeURIComponent(entry[2]), "same save, another host");
+  });
+  ["grand-thon", "foret", "montagnes"].forEach(function (id) {
+    assert.deepEqual(miniGames.gamesForTavern(village(id), player), []);
+  });
+});
+
+test("mini-game places belong to their village and open with their chapter", function () {
+  const defaults = { workshop: data.workshop, quay: data.quay, post: data.post };
+  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
+  const player = rules.createPlayer(data.characters[0]);
+  const workshop = rules.villagePlace(village("chatons"), "workshop", player, defaults);
+  assert.equal(workshop.name, data.workshop.name, "a place keeps the default name and keeper");
+  assert.equal(workshop.keeper, data.workshop.keeper);
+  assert.deepEqual(rules.placeLevels(workshop, mosaic.LEVELS).map(function (level) { return level.id; }), mosaic.LEVELS.slice(0, 10).map(function (level) { return level.id; }));
+  assert.equal(rules.villagePlace(village("chatons"), "quay", player, defaults), null);
+  assert.equal(rules.villagePlace(village("port"), "quay", player, defaults).keeper, data.quay.keeper);
+  assert.equal(rules.villagePlace(village("collines"), "post", player, defaults).keeper, data.post.keeper);
+  const locked = { id: "x", places: [{ kind: "quay", unlockQuest: "port-crab", name: "Quai secret" }] };
+  assert.equal(rules.villagePlace(locked, "quay", player, defaults), null, "a place stays hidden before its chapter");
+  player.completedQuests.push("port-crab");
+  assert.equal(rules.villagePlace(locked, "quay", player, defaults).name, "Quai secret");
+  assert.equal(rules.villagePlace(locked, "quay", player, defaults).keeper, data.quay.keeper);
+  assert.deepEqual(rules.placeLevels({ levelIds: ["voilier", "barque"] }, cargo.LEVELS).map(function (level) { return level.id; }), ["voilier", "barque"]);
 });
 
 test("a tavern day pays the hero, half price after the first day of the same date", function () {

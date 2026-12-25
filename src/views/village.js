@@ -103,9 +103,9 @@
           ariaLabel: claimableCount > 0 ? village.tavern.name + ". " + claimableLabel(claimableCount) + "." : ""
         })}
         ${village.classroom ? renderPlaceCard({ kind: "classroom", villageArt: village.id, action: "village-classroom", icon: "🏫", detail: "✖️", title: "La salle de classe", text: "Apprends et révise les tables de 1 à 10." }) : ""}
-        ${village.workshop ? renderPlaceCard({ kind: "workshop", villageArt: village.id, action: "village-workshop", icon: "🐭", detail: "🎨", title: "L'Atelier des Mosaïques", text: "Mini-jeux des souris de Rouille-Poil." }) : ""}
-        ${village.quay ? renderPlaceCard({ kind: "quay", villageArt: village.id, action: "village-quay", icon: "⛵", detail: "🧶", title: ctx.quay.name, text: "Charge les pelotes sur les bateaux avec Bigorneau." }) : ""}
-        ${village.post ? renderPlaceCard({ kind: "post", villageArt: village.id, action: "village-post", icon: "📦", detail: "🐟", title: ctx.post.name, text: "Livre les croquettes avec Pistache : attrape le colis au bon résultat." }) : ""}
+        ${ctx.places.workshop ? renderPlaceCard({ kind: "workshop", villageArt: village.id, action: "village-workshop", icon: "🐭", detail: "🎨", title: escapeHtml(ctx.places.workshop.name), text: escapeHtml(ctx.places.workshop.cardText || "Mini-jeux des souris de Rouille-Poil.") }) : ""}
+        ${ctx.places.quay ? renderPlaceCard({ kind: "quay", villageArt: village.id, action: "village-quay", icon: "⛵", detail: "🧶", title: escapeHtml(ctx.places.quay.name), text: escapeHtml(ctx.places.quay.cardText || "Charge les pelotes sur les bateaux avec Bigorneau.") }) : ""}
+        ${ctx.places.post ? renderPlaceCard({ kind: "post", villageArt: village.id, action: "village-post", icon: "📦", detail: "🐟", title: escapeHtml(ctx.places.post.name), text: escapeHtml(ctx.places.post.cardText || "Livre les croquettes avec Pistache : attrape le colis au bon résultat.") }) : ""}
       </nav>`;
   }
 
@@ -196,9 +196,9 @@
       village.shopIds.length ? { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 } : null,
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
-      village.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: "L'Atelier", x: 12, y: 52 } : null,
-      village.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: "Le Quai", x: 12, y: 52 } : null,
-      village.post ? { id: "post", action: "village-post", icon: "📦", label: "Le Relais", x: 12, y: 52 } : null,
+      ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: 12, y: 52 } : null,
+      ctx.places.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: ctx.places.quay.mapLabel || "Le Quai", x: ctx.places.workshop ? 42 : 12, y: ctx.places.workshop ? 60 : 52 } : null,
+      ctx.places.post ? { id: "post", action: "village-post", icon: "📦", label: ctx.places.post.mapLabel || "Le Relais", x: ctx.places.workshop || ctx.places.quay ? 42 : 12, y: ctx.places.workshop || ctx.places.quay ? 60 : 52 } : null,
       { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeonResting ? "🌙" : ctx.dungeon.icon, label: ctx.dungeonResting ? ctx.dungeon.name + " : à demain" : ctx.dungeon.name, x: 58, y: 86, disabled: ctx.dungeonResting },
       destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: boatSpot[0], y: boatSpot[1] } : null
     ].filter(Boolean);
@@ -206,7 +206,7 @@
       ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${village.workshop || village.quay || village.post ? " M22 76 C12 68 8 60 12 52" : ""}"/>
+          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${ctx.places.workshop || ctx.places.quay || ctx.places.post ? " M22 76 C12 68 8 60 12 52" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {
@@ -243,13 +243,28 @@
     if (location === "shop" || location === "market") return renderMarket(ctx, player);
     if (location === "tavern") return renderTavern(ctx);
     if (location === "classroom" && ctx.village.classroom) return renderClassroom(ctx);
-    if (location === "workshop" && ctx.village.workshop) return renderWorkshop(ctx, player);
-    if (location === "quay" && ctx.village.quay) return renderQuay(ctx, player);
-    if (location === "post" && ctx.village.post) return renderPost(ctx, player);
+    if (location === "workshop" && ctx.places.workshop) return renderWorkshop(ctx, player);
+    if (location === "quay" && ctx.places.quay) return renderQuay(ctx, player);
+    if (location === "post" && ctx.places.post) return renderPost(ctx, player);
     return renderSquare(ctx, player, claimableCount);
   }
 
-  views.village = function (ctx, player) {
+  // The open mini-game places of the village; inside the village, ctx.workshop, ctx.quay and ctx.post are those places
+  // (with their own name, keeper and levels) instead of the default ones.
+  function withVillagePlaces(ctx, player) {
+    const defaults = { workshop: ctx.workshop, quay: ctx.quay, post: ctx.post };
+    const places = {};
+    Object.keys(defaults).forEach(function (kind) { places[kind] = ctx.rules.villagePlace(ctx.village, kind, player, defaults); });
+    return Object.assign({}, ctx, {
+      places: places,
+      workshop: places.workshop || ctx.workshop,
+      quay: places.quay || ctx.quay,
+      post: places.post || ctx.post
+    });
+  }
+
+  views.village = function (baseCtx, player) {
+    const ctx = withVillagePlaces(baseCtx, player);
     const claimableCount = ctx.rules.countClaimableQuests(player.activeQuests);
     const activeTab = ctx.questDetailId ? "quests" : ctx.mobileView;
     const tabs = [

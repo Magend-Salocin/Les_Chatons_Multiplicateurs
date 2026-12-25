@@ -4,8 +4,9 @@
   "use strict";
 
   // unlockQuest: quête à avoir rendue à la taverne. shopIds: boutiques qui le proposent ("all" : toutes).
-  // villageIds: villages dont la taverne le propose ; {merchant} est alors le tavernier.
-  // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse.
+  // villages: villages dont la taverne le propose, avec le chapitre qui l'y ouvre ; {merchant} est alors le tavernier.
+  // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse,
+  // avec le nom de l'hôte (hote=) quand elle s'ouvre depuis une taverne.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
   const GAMES = [
     {
@@ -14,7 +15,9 @@
     },
     {
       id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html",
-      unlockQuest: "find-yarn", shopIds: [], villageIds: ["chatons"], label: "Aider {merchant} en cuisine", perProfile: true
+      shopIds: [], label: "Aider {merchant} en cuisine", perProfile: true,
+      // Une seule partie par profil : la même taverne progresse dans chaque village, seul l'hôte change.
+      villages: { chatons: "find-yarn", port: "port-crab", collines: "collines-mulots", bibliotheque: "bibliotheque-secret" }
     }
   ];
 
@@ -30,7 +33,8 @@
 
   function gamesForTavern(village, player) {
     return GAMES.filter(function (game) {
-      return (game.villageIds || []).indexOf(village.id) !== -1 && isUnlocked(game, player);
+      const quest = (game.villages || {})[village.id];
+      return Boolean(quest) && player.completedQuests.indexOf(quest) !== -1;
     });
   }
 
@@ -45,7 +49,9 @@
 
   function pageUrl(game, shop, profileId) {
     if (game.versusMerchant) return game.page + "#" + encodeURIComponent(shop.merchant);
-    if (game.perProfile && profileId) return game.page + "#profil=" + encodeURIComponent(profileId);
+    if (game.perProfile && profileId) {
+      return game.page + "#profil=" + encodeURIComponent(profileId) + (shop && shop.merchant ? "&hote=" + encodeURIComponent(shop.merchant) : "");
+    }
     return game.page;
   }
 

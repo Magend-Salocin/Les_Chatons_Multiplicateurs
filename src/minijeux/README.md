@@ -9,9 +9,24 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille) | même quête |
-| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | Taverne des Pelotes (Village des Chatons) | quête « La pelote porte-bonheur » rendue |
+| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le Crabe pinceur », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
 Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
+
+## Lieux de mini-jeux dans les villages
+
+Chaque village décrit ses lieux de mini-jeux intégrés dans `places` (`src/data.js`) :
+
+```js
+places: [{ kind: "quay", levelIds: ["barque", "canot"], unlockQuest: "port-crab", name: "…", keeper: "…", portrait: "…", greeting: "…", cardText: "…", mapLabel: "…" }]
+```
+
+- `kind` : `workshop` (Mosaïques), `quay` (Cargaison) ou `post` (Livraison) ; un lieu de chaque sorte par village au plus.
+- `levelIds` : niveaux proposés, dans l'ordre (tous les niveaux s'il est absent). Les niveaux sont définis dans le `rules.js` du mini-jeu ; leur progression (`completedMosaics`, `completedCargo`, `completedDeliveries`) est commune à tous les lieux.
+- `unlockQuest` : chapitre à rendre pour que le lieu apparaisse sur la place et sur la carte.
+- Les autres champs remplacent ceux du lieu par défaut (`workshop`, `quay`, `post` dans `src/data.js`).
+
+Règles : `GameRules.villagePlace(village, kind, player, defaults)` et `GameRules.placeLevels(place, levels)` dans [src/game.js](../game.js).
 
 ## Mini-jeu intégré
 
@@ -31,7 +46,7 @@ Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launc
 Pour en ajouter un :
 
 1. Créer `src/minijeux/<id>/index.html` (+ `styles.css`, `game.js`). La page doit fonctionner seule.
-2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage, boutiques (`shopIds`) ou tavernes de village (`villageIds`) qui le proposent, texte du bouton.
+2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage et boutiques (`shopIds`) qui le proposent, ou tavernes de village (`villages` : `{ <village>: <chapitre> }`), texte du bouton. Ouverte depuis une taverne, une page `perProfile` reçoit aussi le nom de l'hôte (`#profil=<id>&hote=<nom>`).
 3. Les fichiers sont publiés par [tools/build_site.py](../../tools/build_site.py) (`src/minijeux/*/index.html`, `**/*.css`, `**/*.js`). Des images éventuelles demandent un motif de plus dans ce script.
 
 Avec `versusMerchant`, le nom du commerçant passe après le `#` de l'adresse (`<id>/index.html#Brindille%20la%20forgeronne`) : le service worker sert `index.html` pour toute navigation qui ne finit pas par `.html`, un `?` casserait la page.

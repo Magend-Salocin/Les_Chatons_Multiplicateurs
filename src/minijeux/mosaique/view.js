@@ -26,7 +26,7 @@
   // A finished mosaic shows the portrait it was hiding.
   function renderLevelList(ctx, player) {
     const rules = ctx.mosaicRules;
-    const rows = rules.LEVELS.map(function (level) {
+    const rows = ctx.rules.placeLevels(ctx.workshop, rules.LEVELS).map(function (level, index) {
       const open = rules.levelUnlocked(level, player);
       const done = (player.completedMosaics || {})[level.id] || 0;
       const subtitle = !open ? lockHint(ctx, level)
@@ -34,7 +34,7 @@
       const icon = done ? `<img src="${level.picture.src}" alt="">` : open ? level.icon : "🔒";
       return `<button class="mosaic-level ${done ? "is-done" : ""}" type="button" data-action="mosaic-open" data-level-id="${level.id}" ${open ? "" : "disabled"}>
         <span class="mosaic-level-icon" aria-hidden="true">${icon}</span>
-        <span class="mosaic-level-copy"><strong>${rules.levelNumber(level)}. ${escapeHtml(level.name)}</strong><small>${escapeHtml(subtitle)}</small></span>
+        <span class="mosaic-level-copy"><strong>${index + 1}. ${escapeHtml(level.name)}</strong><small>${escapeHtml(subtitle)}</small></span>
         <span class="chevron-button" aria-hidden="true">›</span>
       </button>`;
     }).join("");

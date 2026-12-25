@@ -1,10 +1,19 @@
 # La Taverne des Moustaches (prototype)
 
-Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/minijeux/taverne/). Le bouton « Aider Tavernier Moustache en cuisine » de la Taverne des Pelotes l'ouvre en plein écran, une fois la quête « La pelote porte-bonheur » rendue. La page se joue aussi seule dans un navigateur.
+Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/minijeux/taverne/). Le bouton « Aider <tavernier> en cuisine » l'ouvre en plein écran depuis quatre tavernes, chacune après un chapitre (depuis 0.61.0) :
+
+| Village | Taverne | Hôte | Chapitre à rendre |
+|---|---|---|---|
+| Village des Chatons | Taverne des Pelotes | Tavernier Moustache | « La pelote porte-bonheur » |
+| Port des Moustaches | Taverne du Phare | Capitaine Barbe-Grise | « Le Crabe pinceur » |
+| Collines des Moulins | Taverne du Moulin | Gustave le meunier | chapitre 2 (les Mulots) |
+| Grande Bibliothèque | Salle des Archives | Dame Sépia | chapitre 3 (la salle secrète) |
+
+La partie est la même partout ; seul l'accueil change (`hote=` dans l'adresse, texte provisoire). La page se joue aussi seule dans un navigateur.
 
 ## Lien avec le jeu principal
 
-- **Une partie par profil.** Le lanceur passe le profil après le `#` de l'adresse (`index.html#profil=<id>`). La partie est gardée dans `localStorage`, clé `taverne-des-moustaches:<id>`. Ouverte seule, la page utilise la clé `taverne-des-moustaches`.
+- **Une partie par profil.** Le lanceur passe le profil après le `#` de l'adresse (`index.html#profil=<id>&hote=<tavernier>`). La partie est gardée dans `localStorage`, clé `taverne-des-moustaches:<id>`. Ouverte seule, la page utilise la clé `taverne-des-moustaches`.
 - **Or pour le héros.** À chaque bilan, la page envoie au jeu `{ game: "taverne", type: "day-complete", day, served, eventWon }` par `postMessage`. Le jeu verse l'or, sauvegarde, puis répond `{ type: "reward", gold, hero }`. La page l'affiche dans le bilan. Les messages ne sont acceptés que de la même origine et de la fenêtre du mini-jeu.
 - **Montant** (`tavernReward` dans [launcher.js](../../src/minijeux/launcher.js)) : 5 pièces plus 1 par client servi, 20 au plus, et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour calendaire, la moitié (arrondie au-dessus), comme les autres mini-jeux rejoués. Le compteur est `player.tavernRewards = { date, count }`.
 - Une journée annulée en pause n'envoie rien.

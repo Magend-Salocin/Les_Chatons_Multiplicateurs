@@ -251,6 +251,23 @@
     return villageUnlocked(villages.find(function (village) { return village.id === quest.villageId; }), player);
   }
 
+  // --- Lieux de mini-jeux (src/minijeux/README.md) ---
+  // village.places: { kind, unlockQuest, levelIds, and any field of the default place (name, keeper, portrait, greeting) }.
+  // kind: "workshop" (Mosaïques), "quay" (Cargaison) or "post" (Livraison); one place of each kind per village at most.
+  // defaults: the base place of each kind (GameData.workshop, quay, post).
+  function villagePlace(village, kind, player, defaults) {
+    const place = ((village && village.places) || []).find(function (entry) { return entry.kind === kind; });
+    if (!place) return null;
+    if (place.unlockQuest && (!player || (player.completedQuests || []).indexOf(place.unlockQuest) === -1)) return null;
+    return Object.assign({}, (defaults || {})[kind], place);
+  }
+
+  // The levels a place offers, in its order; every level when the place does not list them.
+  function placeLevels(place, levels) {
+    if (!place || !place.levelIds) return levels.slice();
+    return place.levelIds.map(function (id) { return levels.find(function (level) { return level.id === id; }); }).filter(Boolean);
+  }
+
   function dungeonRooms(rooms, dungeonId) {
     return rooms.filter(function (room) { return room.dungeon === dungeonId; });
   }
@@ -717,6 +734,8 @@
     villageUnlocked: villageUnlocked,
     questAvailable: questAvailable,
     dungeonRooms: dungeonRooms,
+    villagePlace: villagePlace,
+    placeLevels: placeLevels,
     conversationUnlocked: conversationUnlocked,
     drawDailyQuests: drawDailyQuests,
     refreshDailyQuests: refreshDailyQuests,

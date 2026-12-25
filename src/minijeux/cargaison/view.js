@@ -26,14 +26,14 @@
 
   function renderLevelList(ctx, player) {
     const rules = ctx.cargoRules;
-    const rows = rules.LEVELS.map(function (level) {
+    const rows = ctx.rules.placeLevels(ctx.quay, rules.LEVELS).map(function (level, index) {
       const open = rules.levelUnlocked(level, player);
       const done = (player.completedCargo || {})[level.id] || 0;
       const subtitle = !open ? "Gagne la table de " + level.table + " pour l'ouvrir."
         : "Commande : " + orderText(level) + (done ? " · parti " + plural(done, "fois", "fois") : "");
       return `<button class="mosaic-level ${done ? "is-done" : ""}" type="button" data-action="cargo-open" data-level-id="${level.id}" ${open ? "" : "disabled"}>
         <span class="mosaic-level-icon" aria-hidden="true">${open ? level.icon : "🔒"}</span>
-        <span class="mosaic-level-copy"><strong>${rules.levelNumber(level)}. ${escapeHtml(level.name)}</strong><small>${escapeHtml(subtitle)}</small></span>
+        <span class="mosaic-level-copy"><strong>${index + 1}. ${escapeHtml(level.name)}</strong><small>${escapeHtml(subtitle)}</small></span>
         <span class="chevron-button" aria-hidden="true">›</span>
       </button>`;
     }).join("");

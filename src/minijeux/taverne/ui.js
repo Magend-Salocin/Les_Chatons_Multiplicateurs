@@ -12,6 +12,9 @@
   // Ouverte depuis le jeu, la page reçoit le profil après le # (#profil=…) et lui envoie ses bilans.
   const profileMatch = /profil=([^&]+)/.exec(window.location.hash);
   const saveKey = R.saveKey(profileMatch ? decodeURIComponent(profileMatch[1]) : "");
+  // Hôte de la taverne du village d'où la page est ouverte (le Tavernier Moustache par défaut).
+  const hostMatch = /hote=([^&]+)/.exec(window.location.hash);
+  const host = hostMatch ? decodeURIComponent(hostMatch[1]) : "";
   const embedded = window.parent !== window;
   let state = loadGame();
   let screen = "title";      // title | hub | panel | service | report
@@ -112,10 +115,16 @@
 
   // ---------- Accueil ----------
 
+  // Texte provisoire pour les hôtes des autres villages.
+  function titleGreeting() {
+    if (!host || host === "Tavernier Moustache") return "Bienvenue, chef ! Ma taverne a besoin de toi.";
+    return "Bienvenue, chef ! " + esc(host) + " te prête sa cuisine : on y sert les plats de la Taverne des Moustaches.";
+  }
+
   function renderTitle() {
     return '<div class="title-screen">' +
       '<div class="title-sign"><span class="title-small">Les Chatons Multiplicateurs</span><h1>La Taverne<br>des Moustaches</h1></div>' +
-      '<div class="title-cat">' + FX.moustache("happy", 110) + '<div class="bubble">Bienvenue, chef ! Ma taverne a besoin de toi.</div></div>' +
+      '<div class="title-cat">' + FX.moustache("happy", 110) + '<div class="bubble">' + titleGreeting() + '</div></div>' +
       '<div class="title-actions">' +
       (state ? '<button class="btn btn-big btn-primary" data-action="continue">▶ Continuer · Jour ' + state.day + "</button>" : "") +
       '<button class="btn btn-big ' + (state ? "btn-ghost" : "btn-primary") + '" data-action="new-game">✨ Nouvelle partie</button>' +

@@ -152,7 +152,7 @@ test("the delivery screen lists the rounds, then shows the road, the result or t
   });
   const view = gameViews.delivery;
   const player = { unlockedTables: [2], completedDeliveries: { moulin: 1 } };
-  const ctx = { deliveryRules: delivery, delivery: null };
+  const ctx = { deliveryRules: delivery, delivery: null, rules: require("../src/game.js"), post: { levelIds: null } };
 
   const list = view.renderPlace(ctx, player);
   assert.equal((list.match(/data-action="delivery-open"/g) || []).length, 8);

@@ -274,11 +274,10 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
+    const placeKind = ["workshop", "quay", "post"].indexOf(profile.villageLocation) !== -1 ? profile.villageLocation : null;
     if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post"].indexOf(profile.villageLocation) === -1 ||
-        profile.villageLocation === "quay" && !villageById(profile.villageId).quay ||
-        profile.villageLocation === "post" && !villageById(profile.villageId).post ||
-        profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom ||
-        profile.villageLocation === "workshop" && !villageById(profile.villageId).workshop) {
+        placeKind && !rules.villagePlace(villageById(profile.villageId), placeKind, profile.player, PLACE_DEFAULTS) ||
+        profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom) {
       profile.villageLocation = "square";
     }
     if (profile.villageLocation === "shop" && villageById(profile.villageId).shopIds.indexOf(profile.villageShopId) === -1) {
@@ -385,6 +384,18 @@
 
   function currentVillage() {
     return villageById(state.villageId) || villages[0];
+  }
+
+  const PLACE_DEFAULTS = { workshop: workshop, quay: quay, post: post };
+
+  // The open mini-game place of this kind in the current village, or null.
+  function currentPlace(kind) {
+    return state ? rules.villagePlace(currentVillage(), kind, currentPlayer(), PLACE_DEFAULTS) : null;
+  }
+
+  // A level can be played here when the place of the village offers it and it is unlocked.
+  function placeOffers(kind, levels, level) {
+    return Boolean(level) && rules.placeLevels(currentPlace(kind), levels).indexOf(level) !== -1;
   }
 
   function currentDungeon() {
@@ -1209,7 +1220,7 @@
 
   function openMosaic(levelId) {
     const level = mosaicRules.LEVELS.find(function (entry) { return entry.id === levelId; });
-    if (!inWorkshop() || !level || !mosaicRules.levelUnlocked(level, currentPlayer())) return;
+    if (!inWorkshop() || !placeOffers("workshop", mosaicRules.LEVELS, level) || !mosaicRules.levelUnlocked(level, currentPlayer())) return;
     closeMosaic();
     mosaic = { levelId: level.id, phase: "play", run: mosaicRules.createRun(level), running: false, notice: null, reward: null };
     render();
@@ -1322,7 +1333,7 @@
 
   function openCargo(levelId) {
     const level = cargoRules.LEVELS.find(function (entry) { return entry.id === levelId; });
-    if (!onQuay() || !level || !cargoRules.levelUnlocked(level, currentPlayer())) return;
+    if (!onQuay() || !placeOffers("quay", cargoRules.LEVELS, level) || !cargoRules.levelUnlocked(level, currentPlayer())) return;
     closeCargo();
     cargo = { levelId: level.id, phase: "play", run: cargoRules.createRun(level), running: false, reward: null };
     render();
@@ -1449,7 +1460,7 @@
 
   function openDelivery(levelId) {
     const level = deliveryRules.LEVELS.find(function (entry) { return entry.id === levelId; });
-    if (!onPost() || !level || !deliveryRules.levelUnlocked(level, currentPlayer())) return;
+    if (!onPost() || !placeOffers("post", deliveryRules.LEVELS, level) || !deliveryRules.levelUnlocked(level, currentPlayer())) return;
     closeDelivery();
     delivery = { levelId: level.id, phase: "play", run: deliveryRules.createRun(level), running: false, reward: null };
     render();
@@ -1930,21 +1941,21 @@
           window.scrollTo(0, 0);
         }
       } else if (action === "village-workshop") {
-        if (state.area === "village" && currentVillage().workshop && !state.challenge && !state.winner) {
+        if (state.area === "village" && currentPlace("workshop") && !state.challenge && !state.winner) {
           state.villageLocation = "workshop";
           resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-quay") {
-        if (state.area === "village" && currentVillage().quay && !state.challenge && !state.winner) {
+        if (state.area === "village" && currentPlace("quay") && !state.challenge && !state.winner) {
           state.villageLocation = "quay";
           resetInterface("village");
           render();
           window.scrollTo(0, 0);
         }
       } else if (action === "village-post") {
-        if (state.area === "village" && currentVillage().post && !state.challenge && !state.winner) {
+        if (state.area === "village" && currentPlace("post") && !state.challenge && !state.winner) {
           state.villageLocation = "post";
           resetInterface("village");
           render();

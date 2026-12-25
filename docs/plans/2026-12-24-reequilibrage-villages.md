@@ -85,7 +85,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 5 — Lieux de mini-jeux par village
 
-- [ ] Publiée
+- [x] Publiée (0.61.0). Taverne de la Bibliothèque ouverte par le chapitre 3 (bibliotheque-secret).
 
 > Lis le plan (tableau des mini-jeux). Généralise l'accès aux mini-jeux : au lieu des drapeaux `workshop`, `quay`, `post` réservés à un village, chaque village décrit ses lieux de mini-jeux dans `src/data.js` (type de mini-jeu, nom du lieu, hôte, niveaux proposés, chapitre qui le débloque). Garde les lieux actuels identiques pour le joueur (mêmes noms, mêmes niveaux, même progression dans les sauvegardes). La Taverne des Moustaches s'ouvre depuis la taverne de chaque village indiqué, avec le tavernier du village comme hôte (nom passé à la page, même partie par profil). Mets à jour `src/minijeux/README.md`. Tests : chaque lieu existant rend comme avant, un lieu verrouillé n'apparaît pas avant son chapitre, compatibilité des sauvegardes.
 

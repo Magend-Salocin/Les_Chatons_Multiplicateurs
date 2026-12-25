@@ -314,12 +314,13 @@
     { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.png", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
   ];
 
-  // Each village has its tavern, its shops and its dungeon.
+  // Each village has its tavern, its shops, its dungeon and its mini-game places (places, see GameRules.villagePlace).
   // unlock: { table: n } once that table is won, or { dungeon: id } once that dungeon is completed; hint and label explain it.
   const villages = [
     {
       id: "chatons", name: "Village des Chatons", shortName: "Village", icon: "🏠", travelIcon: "🏡", dungeonId: "arbre",
-      shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true, workshop: true,
+      shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true,
+      places: [{ kind: "workshop", levelIds: ["coussin", "pelote", "poisson", "tasse", "chapeau", "clochette", "fromage", "blason", "carte", "roi"] }],
       marketText: "Poissons, pelotes et équipement.", welcome: "Bonjour !",
       tavern: {
         name: "La Taverne des Pelotes", keeper: "Tavernier Moustache", icon: "🍵",
@@ -329,7 +330,8 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "crique",
-      shopIds: ["harbor", "sailmaker"], classroom: false, quay: true, unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
+      shopIds: ["harbor", "sailmaker"], classroom: false,
+      places: [{ kind: "quay", levelIds: ["barque", "canot", "goelette", "chalutier", "marchand", "voilier"] }], unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
       marketText: "Soupe chaude, crochets et coquilles.", welcome: "Ça sent la mer !",
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
@@ -350,7 +352,8 @@
     },
     {
       id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
-      shopIds: ["bakery", "mill-forge"], classroom: false, post: true,
+      shopIds: ["bakery", "mill-forge"], classroom: false,
+      places: [{ kind: "post", levelIds: ["moulin", "boulangerie", "lavoir", "verger", "ferme", "pont", "colline", "grand-moulin"] }],
       unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
       marketText: "Galettes du meunier et outils des inventeurs.", welcome: "Les ailes des moulins grincent au vent !",
       tavern: {
