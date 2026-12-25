@@ -234,8 +234,7 @@
     }
     if (ctx.mobileView === "carte") return renderVillageMap(ctx, claimableCount);
     if (ctx.mobileView === "quests") return views.quests.renderQuestLog(ctx, player);
-    if (ctx.mobileView === "cat") return characterView.renderCat(ctx, player);
-    if (ctx.mobileView === "items") return characterView.renderBag(ctx, player);
+    if (ctx.mobileView === "cat" || ctx.mobileView === "items") return characterView.renderCat(ctx, player);
     if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
     const location = ctx.state.villageLocation || "square";
     const shop = ctx.shops.find(function (entry) { return entry.id === ctx.state.villageShopId; });
@@ -277,8 +276,7 @@
         badge: claimableCount,
         ariaLabel: claimableCount > 0 ? "Quêtes : " + claimableLabel(claimableCount) : ""
       },
-      { id: "cat", label: "Chaton", icon: "🐱" },
-      { id: "items", label: "Sac", icon: "🎒" }
+      { id: "cat", label: "Chaton", icon: "🐱", active: activeTab === "cat" || activeTab === "items" }
     ];
     return `<div class="screen village-view" data-mobile-view="${ctx.mobileView}">${renderVillageContent(ctx, player, claimableCount)}</div>
       ${common.renderBottomNav(tabs, activeTab, "Navigation du village")}`;

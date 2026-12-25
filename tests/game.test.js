@@ -570,9 +570,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "quests"), /quest-log-dungeon" type="button" data-action="enter-dungeon"/);
   assert.doesNotMatch(villagePage, /village-place-badge/);
   assert.match(villagePage, /data-view="village" aria-current="page"/);
-  ["village", "carte", "quests", "cat", "items"].forEach(function (tab) {
+  ["village", "carte", "quests", "cat"].forEach(function (tab) {
     assert.match(villagePage, new RegExp('data-action="mobile-view" data-view="' + tab + '"'));
   });
+  assert.doesNotMatch(villagePage, /data-view="items"/, "the bag is on the cat page");
   ["village-market", "village-tavern", "village-classroom", "village-workshop"].forEach(function (action) {
     assert.match(villagePage, new RegExp('data-action="' + action + '"'));
   });

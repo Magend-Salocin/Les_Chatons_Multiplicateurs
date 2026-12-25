@@ -67,11 +67,9 @@
     </div>`;
   }
 
-  // options.withBag: the bag follows the sheet (dungeon), and its "Utiliser" buttons replace the heal chips.
-  function renderCat(ctx, player, options) {
-    const withBag = Boolean(options && options.withBag);
+  // The cat page: sheet, then the bag (heals are used from there), then the notebook.
+  function renderCat(ctx, player) {
     const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
-    const healButtons = withBag ? "" : renderItemActions(ctx, player);
     return `<section class="cat-view" aria-labelledby="cat-title">
       ${common.renderRibbon("{Mon Chaton|Ma Chatonne}", { id: "cat-title" })}
       <div class="cat-hero">
@@ -92,9 +90,8 @@
           <li><span aria-hidden="true">🏅</span>${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</li>
         </ul>
         <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
-        ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
       </div>
-      ${withBag ? `<div class="panel-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>` : ""}
+      <div class="panel-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>
       ${renderNotebook(ctx, player)}
     </section>`;
   }
@@ -118,13 +115,6 @@
         ? { id: itemId, icon: item.icon, name: item.name, description: item.description, count: player.inventory[itemId], heal: item.effect === "heal", equipment: ctx.isEquipment(item), slot: item.slot, equipped: ctx.isEquipped(player, itemId) }
         : { id: itemId, icon: "👑", name: "Couronne légendaire", description: "Le trésor du Roi des Souris.", count: player.inventory[itemId], heal: false, equipment: false, equipped: false };
     });
-  }
-
-  function renderBag(ctx, player) {
-    return `<section class="bag-view" aria-labelledby="bag-title">
-      ${common.renderRibbon("Mon Sac", { id: "bag-title" })}
-      <div class="panel-card">${renderBagContent(ctx, player)}</div>
-    </section>`;
   }
 
   function renderBagContent(ctx, player) {
@@ -178,7 +168,6 @@
     renderExploreHint: renderExploreHint,
     renderCat: renderCat,
     renderNotebook: renderNotebook,
-    renderBag: renderBag,
     renderJournal: renderJournal,
     logIcon: logIcon
   };

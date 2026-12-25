@@ -345,7 +345,7 @@
 
   function renderDungeonContent(ctx, player, movableIds) {
     if (ctx.mobileView === "map") return renderPlan(ctx, player, movableIds);
-    if (ctx.mobileView === "cat" || ctx.mobileView === "items") return characterView.renderCat(ctx, player, { withBag: true });
+    if (ctx.mobileView === "cat" || ctx.mobileView === "items") return characterView.renderCat(ctx, player);
     if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
     return renderRoomScreen(ctx, player, movableIds);
   }
