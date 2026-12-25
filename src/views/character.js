@@ -67,9 +67,11 @@
     </div>`;
   }
 
-  function renderCat(ctx, player) {
+  // options.withBag: the bag follows the sheet (dungeon), and its "Utiliser" buttons replace the heal chips.
+  function renderCat(ctx, player, options) {
+    const withBag = Boolean(options && options.withBag);
     const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
-    const healButtons = renderItemActions(ctx, player);
+    const healButtons = withBag ? "" : renderItemActions(ctx, player);
     return `<section class="cat-view" aria-labelledby="cat-title">
       ${common.renderRibbon("{Mon Chaton|Ma Chatonne}", { id: "cat-title" })}
       <div class="cat-hero">
@@ -92,6 +94,7 @@
         <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
         ${healButtons ? `<div class="chip-row" aria-label="Objets de soin">${healButtons}</div>` : ""}
       </div>
+      ${withBag ? `<div class="panel-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>` : ""}
       ${renderNotebook(ctx, player)}
     </section>`;
   }
@@ -118,6 +121,13 @@
   }
 
   function renderBag(ctx, player) {
+    return `<section class="bag-view" aria-labelledby="bag-title">
+      ${common.renderRibbon("Mon Sac", { id: "bag-title" })}
+      <div class="panel-card">${renderBagContent(ctx, player)}</div>
+    </section>`;
+  }
+
+  function renderBagContent(ctx, player) {
     const entries = bagEntries(ctx, player);
     const selected = entries.find(function (entry) { return entry.id === ctx.selectedItemId; }) || entries[0];
     const detail = selected
@@ -128,9 +138,7 @@
           ${selected.equipment ? `<button class="btn ${selected.equipped ? "btn-cream" : "btn-green"} btn-small" type="button" data-action="toggle-equip" data-item="${selected.id}" aria-pressed="${selected.equipped}">${selected.equipped ? "Retirer" : "Équiper"}</button>` : ""}
         </article>`
       : '<p class="empty-state">Ton sac est vide. Achète des objets au marché ou gagne-les dans le donjon.</p>';
-    return `<section class="bag-view" aria-labelledby="bag-title">
-      ${common.renderRibbon("Mon Sac", { id: "bag-title" })}
-      <div class="panel-card">
+    return `
         ${renderWornEquipment(ctx, player)}
         ${entries.length ? `<div class="bag-grid">${entries.map(function (entry) {
           const active = selected && entry.id === selected.id;
@@ -145,9 +153,7 @@
         <h2 class="section-title">Badges</h2>
         <div class="chip-row">${player.badges.length
           ? player.badges.map(function (badgeId) { return `<span class="badge-chip">🏅 ${escapeHtml(ctx.rules.badgeName(badgeId, ctx.badges))}</span>`; }).join("")
-          : '<span class="hint">Aucun badge pour le moment. Réussis une épreuve de table au Trésor Royal.</span>'}</div>
-      </div>
-    </section>`;
+          : '<span class="hint">Aucun badge pour le moment. Réussis une épreuve de table au Trésor Royal.</span>'}</div>`;
   }
 
   function logIcon(line) {

@@ -72,12 +72,15 @@
     </div>`;
   }
 
+  // A tab opens a page (data-view = its id) or, with tab.action, runs another action.
+  // tab.active overrides the active state, for a tab that stands for several pages.
   function renderBottomNav(tabs, activeId, label) {
     return `<nav class="bottom-nav" aria-label="${escapeHtml(label)}" style="--tab-count:${tabs.length}">
       ${tabs.map(function (tab) {
-        const active = tab.id === activeId;
+        const active = tab.active !== undefined ? tab.active : tab.id === activeId;
         const badge = tab.badge ? `<i class="nav-badge" aria-hidden="true">${tab.badge}</i>` : "";
-        return `<button class="nav-tab ${active ? "active" : ""}" type="button" data-action="mobile-view" data-view="${tab.id}" aria-current="${active ? "page" : "false"}"${tab.ariaLabel ? ` aria-label="${escapeHtml(tab.ariaLabel)}"` : ""}>
+        const target = tab.action ? `data-action="${tab.action}"` : `data-action="mobile-view" data-view="${tab.id}"`;
+        return `<button class="nav-tab ${active ? "active" : ""} ${tab.modifier || ""}" type="button" ${target} aria-current="${active ? "page" : "false"}"${tab.disabled ? " disabled" : ""}${tab.ariaLabel ? ` aria-label="${escapeHtml(tab.ariaLabel)}"` : ""}>
           <span class="nav-icon" aria-hidden="true">${tab.icon}${badge}</span><span class="nav-label">${tab.label}</span>
         </button>`;
       }).join("")}

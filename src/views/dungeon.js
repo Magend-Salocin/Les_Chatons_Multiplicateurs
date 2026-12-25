@@ -345,8 +345,7 @@
 
   function renderDungeonContent(ctx, player, movableIds) {
     if (ctx.mobileView === "map") return renderPlan(ctx, player, movableIds);
-    if (ctx.mobileView === "cat") return characterView.renderCat(ctx, player);
-    if (ctx.mobileView === "items") return characterView.renderBag(ctx, player);
+    if (ctx.mobileView === "cat" || ctx.mobileView === "items") return characterView.renderCat(ctx, player, { withBag: true });
     if (ctx.mobileView === "journal") return characterView.renderJournal(ctx);
     return renderRoomScreen(ctx, player, movableIds);
   }
@@ -356,12 +355,17 @@
     const movableIds = !ctx.state.challenge && !ctx.state.winner && ctx.state.arrivingRoomId == null
       ? ctx.rules.accessibleRooms(player, ctx.state, ctx.rooms)
       : [];
+    const view = ctx.mobileView;
+    const locked = Boolean(ctx.state.challenge || ctx.state.winner || ctx.state.arrivingRoomId != null);
+    // One tab for the room and the plan: it names the page it opens, so it is never shown as active.
+    const placeTab = view === "room"
+      ? { id: "map", label: "Plan", icon: "🗺️", active: false, ariaLabel: "Afficher le plan du donjon" }
+      : { id: "room", label: "Salle", icon: "🚪", active: false, ariaLabel: "Revenir à la salle" };
     const tabs = [
-      { id: "room", label: "Salle", icon: "🚪" },
-      { id: "map", label: "Plan", icon: "🗺️" },
-      { id: "cat", label: "Chaton", icon: "🐱" },
-      { id: "items", label: "Sac", icon: "🎒" },
-      { id: "journal", label: "Journal", icon: "📖" }
+      placeTab,
+      { id: "cat", label: "Chaton", icon: "🐱", active: view === "cat" || view === "items" },
+      { id: "journal", label: "Journal", icon: "📖" },
+      { id: "quit", label: "Quitter", icon: "🏡", action: "return-village", disabled: locked, modifier: "nav-tab--quit", ariaLabel: "Quitter le donjon et rentrer au village" }
     ];
     return `<div class="screen dungeon-view" data-mobile-view="${ctx.mobileView}">
         ${renderDungeonContent(ctx, player, movableIds)}

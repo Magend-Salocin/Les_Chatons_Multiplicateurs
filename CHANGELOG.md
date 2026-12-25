@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.66.0 — 25 décembre 2026
+
+- Donjon : la barre du bas passe à quatre boutons. Un seul bouton pour la salle et le plan (il affiche « Plan » dans la salle et « Salle » ailleurs), Chaton qui regroupe la fiche et le sac, Journal, et Quitter en bas à droite pour rentrer au village.
+- Combat : les objets de soin ne sont plus listés sous les personnages. Un bouton 🎒, à côté des dés, ouvre une fenêtre pour choisir l'objet ; la fenêtre se ferme après usage.
+
 ## 0.65.0 — 25 décembre 2026
 
 - Nouveaux portraits dessinés pour Père Hublot (Atelier et Cabane du Hublot), Cordage le voilier, Coquillette la cuisinière, Boulon le scaphandrier et Farinette la boulangère, à la place des découpes de l'atlas des métiers.

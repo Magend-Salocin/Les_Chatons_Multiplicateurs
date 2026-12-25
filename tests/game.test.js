@@ -1038,12 +1038,15 @@ test("a quest that keeps the dungeon closed sends the kitten back to the tavern"
     });
   }
   const searching = renderRoom([{ id: "find-yarn", progress: 0, readyToClaim: false }]);
-  assert.doesNotMatch(searching, /data-action="return-village"/);
+  assert.doesNotMatch(searching, /room-return/);
+  assert.equal((searching.match(/class="nav-tab /g) || []).length, 4, "plan, chaton, journal and quit tabs");
+  assert.match(searching, /data-view="map"[^>]*aria-label="Afficher le plan du donjon"/, "the room page offers the plan");
+  assert.match(searching, /data-action="return-village"[^>]*aria-label="Quitter le donjon/, "the quit tab goes back to the village");
   assert.match(searching, /Tavernier Moustache t'attend à la taverne/, "a locked door says who opens it");
   const found = renderRoom([{ id: "find-yarn", progress: 1, readyToClaim: true }]);
   assert.match(found, /data-action="return-village">🏡 Rentrer voir Tavernier Moustache/);
   assert.match(found, /room-speech__line">[^<]*Tavernier Moustache/, "the kitten says where to go");
-  assert.doesNotMatch(renderRoom([{ id: "daily-quiz", progress: 1, readyToClaim: true }]), /data-action="return-village"/, "only a blocking quest calls the kitten home");
+  assert.doesNotMatch(renderRoom([{ id: "daily-quiz", progress: 1, readyToClaim: true }]), /room-return/, "only a blocking quest calls the kitten home");
 });
 
 test("notifications sit outside the rendered game and use a known sound", function () {

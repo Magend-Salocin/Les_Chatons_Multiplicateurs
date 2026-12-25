@@ -41,6 +41,7 @@
   // Dernière phrase du chaton déjà babillée : il ne répète pas sa voix à chaque rendu.
   let lastCatLine = "";
   let selectedItemId = null;
+  let combatItemsOpen = false;
   let selectedShopItemId = null;
   let shopCooldown = false;
   // Result of the last classroom answer, shown once by the paw keypad.
@@ -528,6 +529,7 @@
       catPoked: Boolean(state) && catPokedAt === catMomentKey(),
       questReward: questReward,
       selectedItemId: selectedItemId,
+      combatItemsOpen: combatItemsOpen && Boolean(state && state.combat),
       selectedShopItemId: selectedShopItemId,
       shopCooldown: shopCooldown,
       keypadFeedback: keypadFeedback,
@@ -672,6 +674,7 @@
   }
 
   function startCombat(enemyKey, roomId) {
+    combatItemsOpen = false;
     const enemy = rules.enemyInDungeon(enemies, enemyKey, state.dungeonId);
     state.combat = {
       enemyKey: enemyKey,
@@ -1174,6 +1177,7 @@
     const healed = Math.min(item.amount, player.maxHp - player.hp);
     player.hp += healed;
     playEffect("soin");
+    combatItemsOpen = false;
     logMessage(player.name + " utilise " + item.name + " et récupère " + healed + " PV.");
     if (state.combat) {
       state.combatAnimation = "healing";
@@ -2047,6 +2051,10 @@
         returnToTablePicker();
       } else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
+      else if (action === "combat-items" || action === "close-combat-items") {
+        combatItemsOpen = action === "combat-items" && Boolean(state && state.combat);
+        render();
+      }
       else if (action === "toggle-equip") toggleEquipment(actionButton.dataset.item);
       else if (action === "reroll-attack") rerollAttack();
       else if (action === "use-skill") useSkill();

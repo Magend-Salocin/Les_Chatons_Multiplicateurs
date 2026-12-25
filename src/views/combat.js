@@ -19,6 +19,16 @@
       ? '<button class="btn btn-blue btn-small" type="button" data-action="reroll-attack">🎲 Relancer un dé</button>' : "";
     const abilityButtons = views.common.renderAbilityButtons(ctx, ["combat", "calcul"]);
     const healButtons = views.character.renderItemActions(ctx, player);
+    const healCount = ctx.items.reduce(function (sum, item) { return item.effect === "heal" ? sum + ctx.inventoryCount(player, item.id) : sum; }, 0);
+    const itemsButton = `<button class="btn btn-cream btn-small combat-items-button" type="button" data-action="combat-items" aria-haspopup="dialog" aria-expanded="${Boolean(ctx.combatItemsOpen)}" ${healCount ? "" : "disabled"} aria-label="Objets de soin : ${healCount}">🎒 ${healCount}</button>`;
+    const itemsPopup = ctx.combatItemsOpen && healCount
+      ? `<div class="combat-items-popup" role="dialog" aria-modal="true" aria-labelledby="combat-items-title">
+          <h3 id="combat-items-title">Mes objets</h3>
+          <div class="combat-items-list">${healButtons}</div>
+          ${player.hp >= player.maxHp ? '<p class="hint">Tes PV sont au maximum.</p>' : ""}
+          <button class="btn btn-blue btn-small" type="button" data-action="close-combat-items">Fermer</button>
+        </div>`
+      : "";
     const playerAnimation = ctx.combatAnimation === "start" ? "combat-figure--enter-player"
       : ctx.combatAnimation === "counter" ? "combat-figure--counter"
         : ctx.combatAnimation === "impact" ? "combat-figure--attack"
@@ -53,10 +63,14 @@
         ${hpBar("enemy", enemy.name, enemy.hp, enemy.maxHp)}
       </div>
       ${views.common.renderCountdown(fight)}
-      <p class="combat-dice">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ×${fight.critical}</p>
+      <div class="combat-dice-row">
+        <p class="combat-dice">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ×${fight.critical}</p>
+        ${itemsButton}
+      </div>
       ${views.common.renderSkillNotes(fight)}
       ${abilityButtons}
-      ${rerollButton || healButtons ? `<div class="chip-row chip-row--center">${rerollButton}${healButtons}</div>` : ""}
+      ${rerollButton ? `<div class="chip-row chip-row--center">${rerollButton}</div>` : ""}
+      ${itemsPopup}
       ${views.common.renderAnswerForm({ left: fight.attack.total, right: fight.critical }, "Infliger les dégâts")}`;
     return views.common.modalFrame(ctx, "Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Combien de dégâts donnes-tu ?`, body, false, false);
   };
