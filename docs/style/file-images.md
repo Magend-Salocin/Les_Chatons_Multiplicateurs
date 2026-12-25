@@ -31,6 +31,18 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 - [x] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
 - [x] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port
 
+## Nouveaux marchands et hôtes (plan de rééquilibrage, 0.59.0 à 0.62.0)
+
+État au 25 décembre 2026 : aucune image générée, quota ChatGPT épuisé dès la première demande. Les découpes de l'atlas restent en place en attendant.
+
+Prioritaires : ils remplacent des découpes de l'atlas. Les autres nouveaux marchands (Mécano Miaou, Père Sureau, Filou, Flocon, Papi Rabot, les Marmottes, Dame Sépia) sont déjà dans la section « Personnages des arcs 4 à 7 » ; leur image remplace aussi le `portrait` de leur boutique ou de leur lieu.
+
+- [ ] `pnj/pnj-pere-hublot.png` | 3 | planche-03-bas-droite-explorateur.png | `portrait` de l'Atelier des Hublots (lieu `workshop` du Grand Thon)
+- [ ] `pnj/merchant-sailmaker.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de `sailmaker`
+- [ ] `pnj/merchant-galley.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de `galley`
+- [ ] `pnj/merchant-diving-shop.png` | 3 | planche-04-bas-gauche-barde.png | `portrait` de `diving-shop`
+- [ ] `pnj/merchant-bakery.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de `bakery`
+
 ## Vignettes des lieux
 
 Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une découpe de l'atlas. Le prompt demande de reprendre le trait et la palette du décor, mais de dessiner le lieu seul en icône. Sortie : `place-{kind}.png` détouré (512 px de côté au plus) et `place-{kind}.webp` (192 px) chargé par le jeu.

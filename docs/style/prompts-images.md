@@ -198,6 +198,11 @@ Expression accueillante, pose qui invite à entrer dans la boutique ou à discut
 | `pnj-pere-sureau.png` | Père Sureau le jardinier : vieux chat blanc et roux souriant, grand chapeau de paille, tablier vert, sécateur à la ceinture, gourde de tisane à la patte. |
 | `pnj-maitre-rocaille.png` | Maître Rocaille, tavernier des Montagnes : vieux chat tailleur de pierre robuste, barbe grise poussiéreuse, tablier de cuir, burin et maillet. |
 | `pnj-dame-sepia.png` | Dame Sépia, gardienne des archives de la Grande Bibliothèque : vieille chatte mystérieuse et bienveillante, châle couleur sépia, lunettes rondes, tient une lanterne dorée. |
+| `pnj-pere-hublot.png` | Père Hublot, vieux marin de l'Épave : chat tigré brun aux moustaches broussailleuses, vieux caban rapiécé, bonnet de laine, un chiffon dans une patte et un hublot de cuivre sous le bras. |
+| `merchant-sailmaker.png` | Cordage le voilier : chat noir et blanc souriant, marinière, rouleau de corde sur l'épaule, grosse aiguille de voilier à la patte, pan de voile blanche plié sous le bras. |
+| `merchant-galley.png` | Coquillette la cuisinière de l'Épave : petite chatte tricolore joyeuse, tablier rayé bleu et blanc, foulard de marin, théière fumante à la patte. |
+| `merchant-diving-shop.png` | Boulon le scaphandrier : chat gris costaud et calme, combinaison de plongée en toile, casque de scaphandrier en cuivre tenu sous le bras, palmes à la ceinture. |
+| `merchant-bakery.png` | Farinette la boulangère des Collines : chatte rousse dynamique, foulard à fleurs, tablier jaune saupoudré de farine, panier rempli de galettes dorées. |
 
 ### 3 bis. PNJ qui ne sont pas des chats
 

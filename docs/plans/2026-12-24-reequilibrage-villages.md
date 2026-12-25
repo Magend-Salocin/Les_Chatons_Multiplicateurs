@@ -97,7 +97,7 @@ Les nouveaux marchands proposent automatiquement les Cartes, comme les anciens.
 
 ### Étape 7 — Portraits des nouveaux marchands
 
-- [ ] Publiée
+- [x] Publiée (0.63.0) : quota ChatGPT épuisé, images restantes dans la file
 
 > Lis le plan. Utilise le skill `generer-images` pour produire les portraits des nouveaux marchands et hôtes (et les images de mosaïques manquantes si le temps le permet), dans le style de `docs/style/style-visuel.md`, aux chemins prévus par `docs/style/file-images.md` (ajoute-les à la file avec leurs prompts). Branche chaque image dans `src/data.js` et vérifie le rendu. Si ChatGPT n'est pas disponible (session fermée, quota, erreur répétée), arrête cette étape, garde les icônes provisoires et note la liste des images restantes dans la file d'images.
 

@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.63.0 — 25 décembre 2026
+
+- File d'images : portraits à générer pour Père Hublot, Cordage, Coquillette, Boulon et Farinette, avec leurs prompts. Le quota de ChatGPT était épuisé : les nouveaux marchands gardent pour l'instant une découpe de l'atlas des métiers.
+
 ## 0.62.0 — 25 décembre 2026
 
 - Nouveaux lieux de mini-jeux : l'Atelier des Hublots à l'Épave (2 mosaïques, après « Les caisses du Grand Thon »), le Relais des Sentiers dans la Forêt (2 tournées), le Monte-charge des bâtisseurs dans les Montagnes (2 chargements) et l'Atelier des Vitraux à la Bibliothèque (2 mosaïques, dont une de révision). Hôtes et textes provisoires.
