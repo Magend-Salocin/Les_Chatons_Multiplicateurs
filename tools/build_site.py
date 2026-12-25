@@ -31,7 +31,6 @@ SITE_FILES = [
     "build/icon-180.png",
     "build/icon-192.png",
     "build/icon.png",
-    "assets/visuel/concept/card/card_player_0[1-8].jpg",
     "assets/visuel/game/atlas-metiers/*.png",
     "src/minijeux/mosaique/images/*.webp",
     "assets/visuel/game/donjon/Salle_ (1).png",

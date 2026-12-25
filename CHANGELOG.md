@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.68.0 — 25 décembre 2026
+
+- Publication réparée : depuis 0.38.0, la mise en ligne échouait car elle cherchait les anciennes cartes de chatons supprimées du projet. Les chatons utilisent leur portrait de métier partout, et les cartes ne sont plus publiées.
+
 ## 0.67.0 — 25 décembre 2026
 
 - Village : l'onglet Chaton regroupe la fiche et le sac, comme au donjon. La barre du bas passe à quatre onglets (Village, Carte, Quêtes, Chaton).

@@ -15,8 +15,8 @@
     { id: "cat-08", name: "{Chaton|Chatonne} 8", jobName: "{Chevalier|Chevalière}", jobImage: "planche-02-bas-droite-chevalier.png", jobDescription: "Protège les pelotes du royaume." }
   ].map(function (character, index) {
     character.jobId = JOB_IDS[index];
-    character.image = "assets/visuel/concept/card/card_player_" + String(index + 1).padStart(2, "0") + ".jpg";
     character.jobImage = "assets/visuel/game/atlas-metiers/" + character.jobImage;
+    character.image = character.jobImage;
     return character;
   });
 
