@@ -27,4 +27,10 @@ Le contenu des fichiers de référence, rangé par thème pour travailler sur le
 | [07-pistes.md](07-pistes.md) | Idées hors référence, non validées |
 | [QUESTIONS.md](QUESTIONS.md) | Points à trancher et écarts entre le lore et le jeu |
 
+## Cartes
+
+[map/](map/) contient la carte du royaume ([00-royaume.svg](map/00-royaume.svg)) et une carte par région (`01-chatons.svg` à `07-bibliotheque.svg`) : lieux du village à gauche, plan du donjon à droite, tables, boss et condition d'ouverture en bas.
+
+Les noms et les plans de donjon viennent de [src/data.js](../../src/data.js) ; la géographie (côte à l'ouest, forêt au nord, montagnes au nord-est) est un choix de carte, le lore ne donne pas d'orientation. Après un changement des données : `node tools/build_lore_maps.js`.
+
 Le texte exact des conversations en jeu est dans `conversations` de [src/data.js](../../src/data.js). La première proposition de lore est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).
