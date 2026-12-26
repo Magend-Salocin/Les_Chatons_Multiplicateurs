@@ -42,9 +42,9 @@ La file d'attente est [docs/style/file-images.md](../../../docs/style/file-image
 2. Détourer : `python tools/detour_cutouts.py assets/visuel/game/<dossier>/source <scratchpad>/<dossier> "NOM.png"`.
 3. Recadrer sur le dessin et réduire à 648 px de haut :
    ```python
-   im = Image.open(src).convert("RGBA"); im = im.crop(im.getbbox())
+   im = Image.open("<scratchpad>/<dossier>/NOM.webp").convert("RGBA"); im = im.crop(im.getbbox())
    im = im.resize((round(im.width * 648 / im.height), 648), Image.LANCZOS)
-   im.save("assets/visuel/game/<dossier>/NOM.png", optimize=True)
+   im.save("assets/visuel/game/<dossier>/NOM.webp", "WEBP", quality=90, alpha_quality=100, method=6)
    ```
    Regarder le résultat avec Read.
 4. Brancher selon la colonne « branchement » de la file :

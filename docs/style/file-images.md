@@ -6,30 +6,30 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 
 ## Habitants sans portrait
 
-- [x] `pnj/pnj-biscotte.png` | 3 | planche-05-haut-droite-cuisinier.png | `villagerPortraits["Biscotte la boulangère"]`
-- [x] `pnj/pnj-docteur-ronron.png` | 3 | planche-04-haut-gauche-apothicaire.png | `villagerPortraits["Docteur Ronron"]`
-- [x] `pnj/pnj-madame-page.png` | 3 | planche-02-haut-droite-clerc.png | `villagerPortraits["Madame Page"]`
-- [x] `pnj/pnj-mamie-mitaine.png` | 3 | planche-04-bas-gauche-barde.png | `villagerPortraits["Mamie Mitaine"]`
-- [x] `pnj/pnj-bigorneau.png` | 3 | planche-03-haut-droite-pirate.png | `villagerPortraits["Matelot Bigorneau"]`
+- [x] `pnj/pnj-biscotte.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `villagerPortraits["Biscotte la boulangère"]`
+- [x] `pnj/pnj-docteur-ronron.webp` | 3 | planche-04-haut-gauche-apothicaire.webp | `villagerPortraits["Docteur Ronron"]`
+- [x] `pnj/pnj-madame-page.webp` | 3 | planche-02-haut-droite-clerc.webp | `villagerPortraits["Madame Page"]`
+- [x] `pnj/pnj-mamie-mitaine.webp` | 3 | planche-04-bas-gauche-barde.webp | `villagerPortraits["Mamie Mitaine"]`
+- [x] `pnj/pnj-bigorneau.webp` | 3 | planche-03-haut-droite-pirate.webp | `villagerPortraits["Matelot Bigorneau"]`
 
 ## Ennemis
 
-- [x] `ennemis/mouse.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.mouse.image`
-- [x] `ennemis/magpie.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.magpie.image`
-- [x] `ennemis/boss.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.boss.image`
-- [x] `ennemis/crab.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.crab.image`
-- [x] `ennemis/seagull.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.seagull.image`
-- [x] `ennemis/captain.png` | 4 | planche-03-haut-droite-pirate.png | `enemies.captain.image`
+- [x] `ennemis/mouse.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.mouse.image`
+- [x] `ennemis/magpie.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.magpie.image`
+- [x] `ennemis/boss.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.boss.image`
+- [x] `ennemis/crab.webp` | 4 | planche-03-haut-droite-pirate.webp | `enemies.crab.image`
+- [x] `ennemis/seagull.webp` | 4 | planche-03-haut-droite-pirate.webp | `enemies.seagull.image`
+- [x] `ennemis/captain.webp` | 4 | planche-03-haut-droite-pirate.webp | `enemies.captain.image`
 
 ## Marchands et habitants déjà illustrés par une découpe de l'atlas
 
-- [x] `pnj/merchant-fishmonger.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de la boutique `fishmonger`
-- [x] `pnj/merchant-yarnshop.png` | 3 | planche-03-bas-gauche-barde.png | `portrait` de `yarnshop` et de l'atelier
-- [x] `pnj/merchant-clawsmith.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de `clawsmith`
-- [x] `pnj/merchant-harbor.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de `harbor`
-- [x] `pnj/pnj-tavernier.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de la taverne des chatons
-- [x] `pnj/pnj-professeure.png` | 3 | planche-01-haut-droite-mage.png | `portrait` de la classe
-- [x] `pnj/pnj-capitaine.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de la taverne du port
+- [x] `pnj/merchant-fishmonger.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `portrait` de la boutique `fishmonger`
+- [x] `pnj/merchant-yarnshop.webp` | 3 | planche-03-bas-gauche-barde.webp | `portrait` de `yarnshop` et de l'atelier
+- [x] `pnj/merchant-clawsmith.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `portrait` de `clawsmith`
+- [x] `pnj/merchant-harbor.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `portrait` de `harbor`
+- [x] `pnj/pnj-tavernier.webp` | 3 | planche-04-haut-droite-tavernier.webp | `portrait` de la taverne des chatons
+- [x] `pnj/pnj-professeure.webp` | 3 | planche-01-haut-droite-mage.webp | `portrait` de la classe
+- [x] `pnj/pnj-capitaine.webp` | 3 | planche-03-haut-droite-pirate.webp | `portrait` de la taverne du port
 
 ## Nouveaux marchands et hôtes (plan de rééquilibrage, 0.59.0 à 0.62.0)
 
@@ -37,11 +37,11 @@ Colonnes : fichier, section du prompt, image de référence jointe (dans `assets
 
 Prioritaires : ils remplacent des découpes de l'atlas. Les autres nouveaux marchands (Mécano Miaou, Père Sureau, Filou, Flocon, Papi Rabot, les Marmottes, Dame Sépia) sont déjà dans la section « Personnages des arcs 4 à 7 » ; leur image remplace aussi le `portrait` de leur boutique ou de leur lieu.
 
-- [x] `pnj/pnj-pere-hublot.png` | 3 | planche-03-bas-droite-explorateur.png | `portrait` de l'Atelier des Hublots (lieu `workshop` du Grand Thon)
-- [x] `pnj/merchant-sailmaker.png` | 3 | planche-03-haut-droite-pirate.png | `portrait` de `sailmaker`
-- [x] `pnj/merchant-galley.png` | 3 | planche-04-haut-droite-tavernier.png | `portrait` de `galley`
-- [x] `pnj/merchant-diving-shop.png` | 3 | planche-04-bas-gauche-barde.png | `portrait` de `diving-shop`
-- [x] `pnj/merchant-bakery.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de `bakery`
+- [x] `pnj/pnj-pere-hublot.webp` | 3 | planche-03-bas-droite-explorateur.webp | `portrait` de l'Atelier des Hublots (lieu `workshop` du Grand Thon)
+- [x] `pnj/merchant-sailmaker.webp` | 3 | planche-03-haut-droite-pirate.webp | `portrait` de `sailmaker`
+- [x] `pnj/merchant-galley.webp` | 3 | planche-04-haut-droite-tavernier.webp | `portrait` de `galley`
+- [x] `pnj/merchant-diving-shop.webp` | 3 | planche-04-bas-gauche-barde.webp | `portrait` de `diving-shop`
+- [x] `pnj/merchant-bakery.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `portrait` de `bakery`
 
 ## Vignettes des lieux
 
@@ -58,76 +58,76 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 
 Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section 3 bis concerne les PNJ qui ne sont pas des chats. Un tavernier a deux branchements : le `portrait` de la taverne et `villagerPortraits` pour les conversations.
 
-- [ ] `pnj/pnj-gustave.png` | 3 | planche-05-haut-droite-cuisinier.png | `portrait` de la taverne des Collines et `villagerPortraits["Gustave le meunier"]`
-- [ ] `pnj/pnj-sylve.png` | 3 | planche-05-bas-droite-apothicaire-aventurier.png | `portrait` de la taverne de la Forêt et `villagerPortraits["Sylve la gardienne"]`
-- [ ] `pnj/pnj-maitre-rocaille.png` | 3 | planche-05-bas-gauche-forgeron.png | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
-- [ ] `pnj/pnj-dame-sepia.png` | 3 | planche-05-haut-gauche-cartographe.png | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
-- [ ] `ennemis/grumbler.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.grumbler.image`
-- [ ] `ennemis/moss-guardian.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies["moss-guardian"].image`
-- [ ] `ennemis/ibex.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies.ibex.image`
-- [ ] `ennemis/mouse-king-final.png` | 4 | planche-02-bas-droite-chevalier.png | `enemies["mouse-king-final"].image`
-- [ ] `ennemis/vole.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.vole.image`
-- [ ] `ennemis/squirrel.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.squirrel.image`
-- [ ] `ennemis/hedgehog.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.hedgehog.image`
-- [ ] `ennemis/ram.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.ram.image`
-- [ ] `ennemis/bookworm.png` | 4 | planche-02-bas-gauche-voleur-eclaireur.png | `enemies.bookworm.image`
-- [ ] `pnj/pnj-mecano-miaou.png` | 3 | planche-05-haut-gauche-cartographe.png | `villagerPortraits["Mécano Miaou"]`
-- [ ] `pnj/pnj-papi-rabot.png` | 3 | planche-05-bas-gauche-forgeron.png | `villagerPortraits["Papi Rabot"]`
-- [ ] `pnj/pnj-pere-sureau.png` | 3 | planche-05-haut-droite-cuisinier.png | `villagerPortraits["Père Sureau le jardinier"]`
-- [ ] `pnj/pnj-rouille-poil.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Rouille-Poil"]`
-- [ ] `pnj/pnj-filou.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Filou le renard"]`
-- [ ] `pnj/pnj-flocon.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Flocon"]`
-- [ ] `pnj/pnj-marmottes.png` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.png | `villagerPortraits["Les Marmottes bâtisseuses"]`
+- [ ] `pnj/pnj-gustave.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `portrait` de la taverne des Collines et `villagerPortraits["Gustave le meunier"]`
+- [ ] `pnj/pnj-sylve.webp` | 3 | planche-05-bas-droite-apothicaire-aventurier.webp | `portrait` de la taverne de la Forêt et `villagerPortraits["Sylve la gardienne"]`
+- [ ] `pnj/pnj-maitre-rocaille.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
+- [ ] `pnj/pnj-dame-sepia.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
+- [ ] `ennemis/grumbler.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.grumbler.image`
+- [ ] `ennemis/moss-guardian.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["moss-guardian"].image`
+- [ ] `ennemis/ibex.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.ibex.image`
+- [ ] `ennemis/mouse-king-final.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["mouse-king-final"].image`
+- [ ] `ennemis/vole.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.vole.image`
+- [ ] `ennemis/squirrel.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.squirrel.image`
+- [ ] `ennemis/hedgehog.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.hedgehog.image`
+- [ ] `ennemis/ram.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.ram.image`
+- [ ] `ennemis/bookworm.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.bookworm.image`
+- [ ] `pnj/pnj-mecano-miaou.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `villagerPortraits["Mécano Miaou"]`
+- [ ] `pnj/pnj-papi-rabot.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `villagerPortraits["Papi Rabot"]`
+- [ ] `pnj/pnj-pere-sureau.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `villagerPortraits["Père Sureau le jardinier"]`
+- [ ] `pnj/pnj-rouille-poil.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Rouille-Poil"]`
+- [ ] `pnj/pnj-filou.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Filou le renard"]`
+- [ ] `pnj/pnj-flocon.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Flocon"]`
+- [ ] `pnj/pnj-marmottes.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Les Marmottes bâtisseuses"]`
 
 ## Salle de l'Épave
 
-Référence : `assets/visuel/game/donjon/Salle_ (1).png`, dont il faut garder la géométrie (portes, angles). Pas de détourage : image opaque, recadrée en 512 × 512. Vérifier la position des portes avant de brancher (voir la section 5.1 de prompts-images.md).
+Référence : `assets/visuel/game/donjon/Salle_ (1).webp`, dont il faut garder la géométrie (portes, angles). Pas de détourage : image opaque, recadrée en 512 × 512. Vérifier la position des portes avant de brancher (voir la section 5.1 de prompts-images.md).
 
-- [ ] `donjon/salle-epave.png` | 5.1 | Salle_ (1).png | `ROOM_IMAGE` par donjon dans `src/views/dungeon.js` (aujourd'hui une seule image pour tous)
+- [ ] `donjon/salle-epave.webp` | 5.1 | Salle_ (1).webp | `ROOM_IMAGE` par donjon dans `src/views/dungeon.js` (aujourd'hui une seule image pour tous)
 
 ## Objets de donjon
 
-Un objet par image, détouré, 192 px de côté au plus, rangé dans le dossier indiqué. Référence : `assets/visuel/game/donjon/donjon-items-atlas.png`. Quand toutes les images d'un groupe sont faites, les assembler dans l'atlas du groupe (grille de 192 px, comme `donjon-items-atlas.png`) et étendre `SPRITE_KINDS` de `src/views/dungeon.js`, qui ne gère que l'Arbre à Chat.
+Un objet par image, détouré, 192 px de côté au plus, rangé dans le dossier indiqué. Référence : `assets/visuel/game/donjon/donjon-items-atlas.webp`. Quand toutes les images d'un groupe sont faites, les assembler dans l'atlas du groupe (grille de 192 px, comme `donjon-items-atlas.webp`) et étendre `SPRITE_KINDS` de `src/views/dungeon.js`, qui ne gère que l'Arbre à Chat.
 
-Jardin des Croquettes, atlas `donjon/jardin-items-atlas.png` :
+Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp` :
 
-- [ ] `donjon/jardin/clearing.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
-- [ ] `donjon/jardin/bridge.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
-- [ ] `donjon/jardin/magpie.png` | 5.2 | donjon-items-atlas.png | atlas du Jardin
+- [ ] `donjon/jardin/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [ ] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [ ] `donjon/jardin/magpie.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
 
-Épave du Grand Thon, atlas `donjon/epave-items-atlas.png` :
+Épave du Grand Thon, atlas `donjon/epave-items-atlas.webp` :
 
-- [ ] `donjon/epave/start.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/quiz.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/fight-crab.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/treasure.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/shop.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/quest.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/fight-seagull.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/clearing.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/boss.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
-- [ ] `donjon/epave/victory.png` | 5.2 | donjon-items-atlas.png | atlas de l'Épave
+- [ ] `donjon/epave/start.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/quiz.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/fight-crab.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/treasure.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/shop.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/quest.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/fight-seagull.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/boss.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
+- [ ] `donjon/epave/victory.webp` | 5.2 | donjon-items-atlas.webp | atlas de l'Épave
 
 ## Objets et trophées
 
 Même traitement que les objets de donjon, même référence. Quand un groupe est complet, l'assembler dans son atlas et l'afficher sur les cartes concernées.
 
-Objets de boutique, atlas `objets/items-atlas.png` (cartes de la boutique et du sac) :
+Objets de boutique, atlas `objets/items-atlas.webp` (cartes de la boutique et du sac) :
 
-- [ ] `objets/items/potion.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/fish.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/yarn.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/collar.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/claw.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/shield.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/soup.png` | 6.1 | donjon-items-atlas.png | atlas des objets
-- [ ] `objets/items/shell.png` | 6.1 | donjon-items-atlas.png | atlas des objets
+- [ ] `objets/items/potion.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/fish.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/yarn.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/collar.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/claw.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/shield.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/soup.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
+- [ ] `objets/items/shell.webp` | 6.1 | donjon-items-atlas.webp | atlas des objets
 
-Trophées et objets de quête, atlas `objets/trophees-atlas.png` (journal, quêtes) :
+Trophées et objets de quête, atlas `objets/trophees-atlas.webp` (journal, quêtes) :
 
-- [ ] `objets/trophees/crown.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
-- [ ] `objets/trophees/lighthouse-yarn.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
-- [ ] `objets/trophees/lucky-yarn.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
-- [ ] `objets/trophees/pearl.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
-- [ ] `objets/trophees/hat.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
-- [ ] `objets/trophees/bottle.png` | 6.2 | donjon-items-atlas.png | atlas des trophées
+- [ ] `objets/trophees/crown.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées
+- [ ] `objets/trophees/lighthouse-yarn.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées
+- [ ] `objets/trophees/lucky-yarn.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées
+- [ ] `objets/trophees/pearl.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées
+- [ ] `objets/trophees/hat.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées
+- [ ] `objets/trophees/bottle.webp` | 6.2 | donjon-items-atlas.webp | atlas des trophées

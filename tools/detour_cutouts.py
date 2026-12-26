@@ -82,13 +82,13 @@ def detour(src, dst):
     a = np.maximum(alpha, 1e-3)[..., None]
     color = np.clip((rgb - 255 * (1 - a)) / a, 0, 255)
     out = np.dstack([color, alpha * 255]).round().astype(np.uint8)
-    Image.fromarray(out, "RGBA").save(dst, optimize=True)
+    Image.fromarray(out, "RGBA").save(dst, "WEBP", lossless=True, method=6)
 
 if __name__ == "__main__":
-    # Optional third argument: file pattern, "planche-*.png" by default.
+    # Optional third argument: file pattern, "planche-*.png" by default. Writes lossless WebP.
     src_dir, dst_dir = Path(sys.argv[1]), Path(sys.argv[2])
     pattern = sys.argv[3] if len(sys.argv) > 3 else "planche-*.png"
     dst_dir.mkdir(parents=True, exist_ok=True)
     for src in sorted(src_dir.glob(pattern)):
-        detour(src, dst_dir / src.name)
+        detour(src, dst_dir / (src.stem + ".webp"))
         print(src.name)

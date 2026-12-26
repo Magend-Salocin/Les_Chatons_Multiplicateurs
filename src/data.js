@@ -5,14 +5,14 @@
   const JOB_IDS = ["epeiste", "mage", "archer", "guerrier", "alchimiste", "clerc", "voleur", "chevalier"];
 
   const characters = [
-    { id: "cat-01", name: "{Chaton|Chatonne} 1", jobName: "Épéiste", jobImage: "planche-01-haut-gauche-epeiste.png", jobDescription: "Aime se lancer dans l'aventure." },
-    { id: "cat-02", name: "{Chaton|Chatonne} 2", jobName: "Mage", jobImage: "planche-01-haut-droite-mage.png", jobDescription: "Rêve de découvrir les mystères." },
-    { id: "cat-03", name: "{Chaton|Chatonne} 3", jobName: "{Archer|Archère}", jobImage: "planche-01-bas-gauche-archer.png", jobDescription: "Observe les chemins avant de partir." },
-    { id: "cat-04", name: "{Chaton|Chatonne} 4", jobName: "{Guerrier|Guerrière} à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.png", jobDescription: "Toujours {prêt|prête} à aider ses amis." },
-    { id: "cat-05", name: "{Chaton|Chatonne} 5", jobName: "Alchimiste", jobImage: "planche-02-haut-gauche-alchimiste.png", jobDescription: "Collectionne fioles et idées." },
-    { id: "cat-06", name: "{Chaton|Chatonne} 6", jobName: "Clerc", jobImage: "planche-02-haut-droite-clerc.png", jobDescription: "Encourage ses amis à continuer." },
-    { id: "cat-07", name: "{Chaton|Chatonne} 7", jobName: "{Voleur éclaireur|Voleuse éclaireuse}", jobImage: "planche-02-bas-gauche-voleur-eclaireur.png", jobDescription: "Repère les passages cachés." },
-    { id: "cat-08", name: "{Chaton|Chatonne} 8", jobName: "{Chevalier|Chevalière}", jobImage: "planche-02-bas-droite-chevalier.png", jobDescription: "Protège les pelotes du royaume." }
+    { id: "cat-01", name: "{Chaton|Chatonne} 1", jobName: "Épéiste", jobImage: "planche-01-haut-gauche-epeiste.webp", jobDescription: "Aime se lancer dans l'aventure." },
+    { id: "cat-02", name: "{Chaton|Chatonne} 2", jobName: "Mage", jobImage: "planche-01-haut-droite-mage.webp", jobDescription: "Rêve de découvrir les mystères." },
+    { id: "cat-03", name: "{Chaton|Chatonne} 3", jobName: "{Archer|Archère}", jobImage: "planche-01-bas-gauche-archer.webp", jobDescription: "Observe les chemins avant de partir." },
+    { id: "cat-04", name: "{Chaton|Chatonne} 4", jobName: "{Guerrier|Guerrière} à la hache", jobImage: "planche-01-bas-droite-guerrier-a-la-hache.webp", jobDescription: "Toujours {prêt|prête} à aider ses amis." },
+    { id: "cat-05", name: "{Chaton|Chatonne} 5", jobName: "Alchimiste", jobImage: "planche-02-haut-gauche-alchimiste.webp", jobDescription: "Collectionne fioles et idées." },
+    { id: "cat-06", name: "{Chaton|Chatonne} 6", jobName: "Clerc", jobImage: "planche-02-haut-droite-clerc.webp", jobDescription: "Encourage ses amis à continuer." },
+    { id: "cat-07", name: "{Chaton|Chatonne} 7", jobName: "{Voleur éclaireur|Voleuse éclaireuse}", jobImage: "planche-02-bas-gauche-voleur-eclaireur.webp", jobDescription: "Repère les passages cachés." },
+    { id: "cat-08", name: "{Chaton|Chatonne} 8", jobName: "{Chevalier|Chevalière}", jobImage: "planche-02-bas-droite-chevalier.webp", jobDescription: "Protège les pelotes du royaume." }
   ].map(function (character, index) {
     character.jobId = JOB_IDS[index];
     character.jobImage = "assets/visuel/game/atlas-metiers/" + character.jobImage;
@@ -292,26 +292,26 @@
   // Two shops per village from the Port on (care and equipment); each care shop also sells the two best heals of earlier arcs.
   // Merchants are villagers of the place when one fits; new merchants and their portraits are provisional.
   const shops = [
-    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.png", itemIds: ["potion", "fish"] },
-    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.png", itemIds: ["yarn", "collar"] },
-    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.png", itemIds: ["claw", "shield"] },
-    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.png", itemIds: ["soup", "potion", "yarn"] },
+    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.webp", itemIds: ["potion", "fish"] },
+    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.webp", itemIds: ["yarn", "collar"] },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.webp", itemIds: ["claw", "shield"] },
+    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.webp", itemIds: ["soup", "potion", "yarn"] },
     // Provisoire : Cordage le voilier et son portrait.
-    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.png", itemIds: ["hook", "shell"] },
+    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.webp", itemIds: ["hook", "shell"] },
     // Provisoire : Coquillette, Boulon et leurs portraits.
-    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.png", itemIds: ["tea", "soup", "potion"] },
-    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.png", itemIds: ["harpoon", "diving-helmet", "compass"] },
+    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.webp", itemIds: ["tea", "soup", "potion"] },
+    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.webp", itemIds: ["harpoon", "diving-helmet", "compass"] },
     // Provisoire : Farinette et son portrait ; portrait provisoire de Mécano Miaou.
-    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.png", itemIds: ["galette", "tea", "soup"] },
-    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache.png", itemIds: ["mill-hammer", "miller-apron"] },
+    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"] },
+    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache.webp", itemIds: ["mill-hammer", "miller-apron"] },
     // Portraits provisoires de Père Sureau et de Filou.
-    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-droite-clerc.png", itemIds: ["honey", "galette", "tea"] },
-    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png", itemIds: ["bramble-claws", "bark-cape", "clover"] },
+    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-droite-clerc.webp", itemIds: ["honey", "galette", "tea"] },
+    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp", itemIds: ["bramble-claws", "bark-cape", "clover"] },
     // Portraits provisoires de Flocon et de Papi Rabot.
-    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-droite-chevalier-aux-potions.png", itemIds: ["peak-soup", "honey", "galette"] },
-    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png", itemIds: ["builder-pick", "stone-armor"] },
-    { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.png", itemIds: ["infusion", "peak-soup", "honey"] },
-    { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.png", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
+    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-droite-chevalier-aux-potions.webp", itemIds: ["peak-soup", "honey", "galette"] },
+    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.webp", itemIds: ["builder-pick", "stone-armor"] },
+    { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"] },
+    { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
   ];
 
   // Each village has its tavern, its shops, its dungeon and its mini-game places (places, see GameRules.villagePlace).
@@ -326,7 +326,7 @@
       tavern: {
         name: "La Taverne des Pelotes", keeper: "Tavernier Moustache", icon: "🍵",
         greeting: "Les voyageurs y racontent leurs aventures et affichent des quêtes.",
-        portrait: "assets/visuel/game/pnj/pnj-tavernier.png"
+        portrait: "assets/visuel/game/pnj/pnj-tavernier.webp"
       }
     },
     {
@@ -337,7 +337,7 @@
       tavern: {
         name: "La Taverne du Phare", keeper: "Capitaine Barbe-Grise", icon: "⚓",
         greeting: "Ici, les marins racontent leurs voyages et cherchent de l'aide.",
-        portrait: "assets/visuel/game/pnj/pnj-capitaine.png"
+        portrait: "assets/visuel/game/pnj/pnj-capitaine.webp"
       }
     },
     {
@@ -345,7 +345,7 @@
       shopIds: ["galley", "diving-shop"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "epave-crates", levelIds: ["hublot", "cale"], name: "L'Atelier des Hublots", mapLabel: "L'Atelier",
-        keeper: "Père Hublot", portrait: "assets/visuel/game/pnj/pnj-pere-hublot.png",
+        keeper: "Père Hublot", portrait: "assets/visuel/game/pnj/pnj-pere-hublot.webp",
         cardText: "Mosaïques des tables de 6 et de 7 avec Père Hublot.",
         greeting: "Les souris ont barbouillé les vieux hublots du navire. Envoie tes souris alliées les nettoyer, pixel par pixel !"
       }],
@@ -354,7 +354,7 @@
       tavern: {
         name: "La Cabane du Hublot", keeper: "Père Hublot", icon: "🚢",
         greeting: "Un vieux mousse y garde les histoires du navire et regarde la mer par son hublot.",
-        portrait: "assets/visuel/game/pnj/pnj-pere-hublot.png"
+        portrait: "assets/visuel/game/pnj/pnj-pere-hublot.webp"
       }
     },
     {
@@ -367,7 +367,7 @@
         name: "La Taverne du Moulin", keeper: "Gustave le meunier", icon: "🌾",
         greeting: "Le meunier y sert du pain chaud et raconte l'histoire des moulins.",
         // Provisoire : portrait du cuisinier en attendant celui de Gustave.
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.png"
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.webp"
       }
     },
     // Arc 5 : ouverte par le Moulin des Collines (arc 4). Portrait provisoire, en attendant celui de Sylve.
@@ -376,7 +376,7 @@
       shopIds: ["herbalist", "bark-workshop"], classroom: false,
       places: [{
         kind: "post", unlockQuest: "foret-seeds", levelIds: ["sentier-fougeres", "pont-racines"], name: "Le Relais des Sentiers", mapLabel: "Le Relais",
-        keeper: "Filou le renard", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png",
+        keeper: "Filou le renard", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp",
         cardText: "Tournées des tables de 8 et de 9 sur les sentiers de la forêt.",
         greeting: "Les habitants de la forêt ont faim, et moi je connais tous les raccourcis ! Attrape le bon colis, je m'occupe du chemin."
       }],
@@ -385,7 +385,7 @@
       tavern: {
         name: "Le Refuge des Racines", keeper: "Sylve la gardienne", icon: "🌿",
         greeting: "Sous un vieux chêne, Sylve veille sur les anciens chemins de la forêt.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-droite-apothicaire-aventurier.png"
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-droite-apothicaire-aventurier.webp"
       }
     },
     {
@@ -393,7 +393,7 @@
       shopIds: ["peak-kitchen", "builders-yard"], classroom: false,
       places: [{
         kind: "quay", unlockQuest: "montagnes-plans", levelIds: ["monte-charge", "grand-chantier"], name: "Le Monte-charge des bâtisseurs", mapLabel: "Le Monte-charge",
-        keeper: "Les Marmottes bâtisseuses", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-gauche-alchimiste.png",
+        keeper: "Les Marmottes bâtisseuses", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-gauche-alchimiste.webp",
         cardText: "Chargements des tables de 9 et de 10 avec les marmottes.",
         greeting: "Hisse ! Les pelotes montent au chantier par paquets bien rangés. Range-les par couleur dans la nacelle, on s'occupe de la corde !"
       }],
@@ -402,7 +402,7 @@
       tavern: {
         name: "Le Refuge des Cimes", keeper: "Maître Rocaille", icon: "🪨",
         greeting: "Un vieux tailleur de pierre y sert la soupe chaude et raconte l'histoire des grands ouvrages.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.png"
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.webp"
       }
     },
     // Arc 7. Portrait provisoire de Dame Sépia, en attendant le sien.
@@ -411,7 +411,7 @@
       shopIds: ["archive-remedies", "archive-treasures"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "bibliotheque-pages", levelIds: ["vitrail-batisseurs", "vitrail-ariane"], name: "L'Atelier des Vitraux", mapLabel: "Les Vitraux",
-        keeper: "Dame Sépia", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png",
+        keeper: "Dame Sépia", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.webp",
         cardText: "Vitraux de révision des tables avec Dame Sépia.",
         greeting: "Les vitraux de la Grande Bibliothèque racontent l'histoire d'Ariane. Les souris les ont couverts de taches : rends-leur leurs couleurs !"
       }],
@@ -420,7 +420,7 @@
       tavern: {
         name: "La Salle des Archives", keeper: "Dame Sépia", icon: "🕯️",
         greeting: "La gardienne des archives veille sur les livres de toutes les générations et sur leurs secrets.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.png"
+        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.webp"
       }
     }
   ];
@@ -428,7 +428,7 @@
   const classroom = {
     name: "Salle de classe",
     teacher: "Professeure Miaouline",
-    portrait: "assets/visuel/game/pnj/pnj-professeure.png"
+    portrait: "assets/visuel/game/pnj/pnj-professeure.webp"
   };
 
   // Classroom lessons, one per table: the idea of the table, tricks to remember it, and its hardest results.
@@ -564,7 +564,7 @@
   const workshop = {
     name: "L'Atelier des Mosaïques",
     keeper: "Milo le tricoteur",
-    portrait: "assets/visuel/game/pnj/merchant-yarnshop.png",
+    portrait: "assets/visuel/game/pnj/merchant-yarnshop.webp",
     greeting: "Les souris du Roi se cachent dans mes anciens motifs. Mes souris alliées vont les déloger, pixel par pixel !"
   };
 
@@ -572,7 +572,7 @@
   const quay = {
     name: "Le Quai de chargement",
     keeper: "Matelot Bigorneau",
-    portrait: "assets/visuel/game/pnj/pnj-bigorneau.png",
+    portrait: "assets/visuel/game/pnj/pnj-bigorneau.webp",
     greeting: "Ohé, moussaillon ! Les bateaux attendent leurs pelotes. Range-les par couleur dans la cale : quand assez de pelotes se touchent, je les emballe !"
   };
 
@@ -581,7 +581,7 @@
   const post = {
     name: "Le Relais des Coursiers",
     keeper: "Pistache la coursière",
-    portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.png",
+    portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp",
     greeting: "Tout le monde a faim dans les Collines ! Lis la commande, trouve le colis avec le bon résultat et attrape-le au vol."
   };
 
@@ -1343,10 +1343,10 @@
   // la mission dans 60 à 80 % des cas sans soin. Environ 2 à 3 attaques par ennemi, 5 à 6 contre un boss.
   // inDungeon : statistiques d'un ennemi qui revient, plus fort, dans un donjon plus lointain.
   const enemies = {
-    mouse: { name: "Souris voleuse", hp: 150, attackDice: 2, attackBonus: 12, inDungeon: { "collines-moulin": { hp: 180, attackBonus: 50, reward: 35, rewardItem: "galette" }, "montagnes-ouvrages": { hp: 200, attackBonus: 71, reward: 40, rewardItem: "peak-soup" } }, reward: 20, rewardItem: "fish", icon: "🐭", image: "assets/visuel/game/ennemis/mouse.png", boss: false },
-    magpie: { name: "Pie chapardeuse", hp: 170, attackDice: 1, attackBonus: 16, reward: 25, rewardItem: "yarn", icon: "🐦", image: "assets/visuel/game/ennemis/magpie.png", boss: false },
+    mouse: { name: "Souris voleuse", hp: 150, attackDice: 2, attackBonus: 12, inDungeon: { "collines-moulin": { hp: 180, attackBonus: 50, reward: 35, rewardItem: "galette" }, "montagnes-ouvrages": { hp: 200, attackBonus: 71, reward: 40, rewardItem: "peak-soup" } }, reward: 20, rewardItem: "fish", icon: "🐭", image: "assets/visuel/game/ennemis/mouse.webp", boss: false },
+    magpie: { name: "Pie chapardeuse", hp: 170, attackDice: 1, attackBonus: 16, reward: 25, rewardItem: "yarn", icon: "🐦", image: "assets/visuel/game/ennemis/magpie.webp", boss: false },
     boss: {
-      name: "Roi des Souris", hp: 350, attackDice: 3, attackBonus: 12, reward: 100, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
+      name: "Roi des Souris", hp: 350, attackDice: 3, attackBonus: 12, reward: 100, rewardItem: "star-yarns", trophyName: "une partie des Pelotes Étoilées", icon: "👑", image: "assets/visuel/game/ennemis/boss.webp", boss: true,
       // One line per combat round, in order, then they repeat.
       lines: [
         "Halte-là ! Qui ose entrer dans la salle royale ? Regarde comme ma couronne brille !",
@@ -1356,9 +1356,9 @@
       ],
       defeatLine: "Noooon ! Les chatons qui connaissent les multiplications sont redoutables ! Bon… reprends une partie des Pelotes. Mais je garde ma couronne !"
     },
-    crab: { name: "Crabe pinceur", hp: 160, attackDice: 2, attackBonus: 28, inDungeon: { "grand-thon": { hp: 165, attackBonus: 36, reward: 30, rewardItem: "tea" } }, reward: 25, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.png", boss: false },
-    seagull: { name: "Mouette rieuse", hp: 170, attackDice: 1, attackBonus: 32, inDungeon: { "grand-thon": { hp: 175, attackBonus: 40, reward: 35, rewardItem: "tea" } }, reward: 30, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.png", boss: false },
-    captain: { name: "Capitaine Pince-d'Or", hp: 360, attackDice: 3, attackBonus: 28, reward: 130, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", image: "assets/visuel/game/ennemis/captain.png", boss: true,
+    crab: { name: "Crabe pinceur", hp: 160, attackDice: 2, attackBonus: 28, inDungeon: { "grand-thon": { hp: 165, attackBonus: 36, reward: 30, rewardItem: "tea" } }, reward: 25, rewardItem: "fish", icon: "🦀", image: "assets/visuel/game/ennemis/crab.webp", boss: false },
+    seagull: { name: "Mouette rieuse", hp: 170, attackDice: 1, attackBonus: 32, inDungeon: { "grand-thon": { hp: 175, attackBonus: 40, reward: 35, rewardItem: "tea" } }, reward: 30, rewardItem: "soup", icon: "🕊️", image: "assets/visuel/game/ennemis/seagull.webp", boss: false },
+    captain: { name: "Capitaine Pince-d'Or", hp: 360, attackDice: 3, attackBonus: 28, reward: 130, rewardItem: "lighthouse-yarn", trophyName: "la Pelote Étoilée du phare", icon: "🦞", image: "assets/visuel/game/ennemis/captain.webp", boss: true,
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."
     },
@@ -1405,7 +1405,7 @@
     bookworm: { name: "Ver gourmand", hp: 215, attackDice: 2, attackBonus: 118, reward: 55, rewardItem: "infusion", icon: "🐛", boss: false },
     // Le Roi des Souris revient pour l'arc final ; "boss" reste celui de l'Arbre à Chat.
     "mouse-king-final": {
-      name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.png", boss: true,
+      name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.webp", boss: true,
       lines: [
         "Ce livre est à moi ! Avec lui, je serai le roi le plus savant du royaume !",
         "Hum… 7 × 8 ? Euh… Ces pages sont pleines de nombres. Comment on s'en sert ?",
@@ -1435,12 +1435,12 @@
 
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
   const villagerPortraits = {
-    "Biscotte la boulangère": "assets/visuel/game/pnj/pnj-biscotte.png",
-    "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.png",
-    "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.png",
-    "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.png",
-    "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.png",
-    "Roi des Souris": "assets/visuel/game/ennemis/boss.png"
+    "Biscotte la boulangère": "assets/visuel/game/pnj/pnj-biscotte.webp",
+    "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.webp",
+    "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.webp",
+    "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.webp",
+    "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.webp",
+    "Roi des Souris": "assets/visuel/game/ennemis/boss.webp"
   };
 
   // Carnet du héros: each entry appears once its condition is met.

@@ -2,18 +2,18 @@
 
 ## Fichiers
 
-- `atlas-metiers-chatons.png` : planche contact légendée des 20 découpes.
-- `planche-NN-position-metier.png` : image individuelle d'un personnage et de son métier.
+- `atlas-metiers-chatons.webp` : planche contact légendée des 20 découpes.
+- `planche-NN-position-metier.webp` : image individuelle d'un personnage et de son métier.
 
 Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables. Les sources n'ont pas été modifiées.
 
-Les découpes `planche-*.png` ont un fond transparent, obtenu avec [tools/detour_cutouts.py](../../../../tools/detour_cutouts.py) : le blanc relié aux bords devient transparent, les grains de papier isolés sont retirés et les blancs intérieurs du dessin (yeux, reflets) sont conservés. Les zones crème peintes dans le dessin, comme l'intérieur de l'arc de l'archer, restent visibles. Pour une nouvelle découpe sur fond blanc :
+Les découpes `planche-*.webp` ont un fond transparent, obtenu avec [tools/detour_cutouts.py](../../../../tools/detour_cutouts.py) : le blanc relié aux bords devient transparent, les grains de papier isolés sont retirés et les blancs intérieurs du dessin (yeux, reflets) sont conservés. Les zones crème peintes dans le dessin, comme l'intérieur de l'arc de l'archer, restent visibles. Pour une nouvelle découpe sur fond blanc :
 
 ```sh
 python tools/detour_cutouts.py dossier/source assets/visuel/game/atlas-metiers
 ```
 
-`atlas-metiers-chatons.png` garde son fond papier.
+`atlas-metiers-chatons.webp` garde son fond papier.
 
 ## Métiers proposés
 
@@ -21,11 +21,11 @@ Les noms ci-dessous décrivent les costumes et accessoires visibles. Ils servent
 
 | Planche source | Haut gauche | Haut droite | Bas gauche | Bas droite |
 | --- | --- | --- | --- | --- |
-| `ChatGPT Image 7 oct. 2025, 13_22_55.png` | Épéiste | Mage | Archer | Guerrier à la hache |
-| `ChatGPT Image 7 oct. 2025, 13_23_59.png` | Alchimiste | Clerc | Voleur éclaireur | Chevalier |
-| `ChatGPT Image 7 oct. 2025, 13_30_54.png` | Épéiste | Pirate | Barde | Explorateur |
-| `ChatGPT Image 13 oct. 2025, 12_33_46.png` | Apothicaire | Tavernier | Barde | Chevalier aux potions |
-| `ChatGPT Image 13 oct. 2025, 12_44_15.png` | Cartographe | Cuisinier | Forgeron | Apothicaire aventurier |
+| `ChatGPT Image 7 oct. 2025, 13_22_55.webp` | Épéiste | Mage | Archer | Guerrier à la hache |
+| `ChatGPT Image 7 oct. 2025, 13_23_59.webp` | Alchimiste | Clerc | Voleur éclaireur | Chevalier |
+| `ChatGPT Image 7 oct. 2025, 13_30_54.webp` | Épéiste | Pirate | Barde | Explorateur |
+| `ChatGPT Image 13 oct. 2025, 12_33_46.webp` | Apothicaire | Tavernier | Barde | Chevalier aux potions |
+| `ChatGPT Image 13 oct. 2025, 12_44_15.webp` | Cartographe | Cuisinier | Forgeron | Apothicaire aventurier |
 
 ## Utilisation provisoire dans le prototype
 

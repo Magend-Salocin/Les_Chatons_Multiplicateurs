@@ -31,14 +31,14 @@ SITE_FILES = [
     "build/icon-180.png",
     "build/icon-192.png",
     "build/icon.png",
-    "assets/visuel/game/atlas-metiers/*.png",
+    "assets/visuel/game/atlas-metiers/*.webp",
     "src/minijeux/mosaique/images/*.webp",
-    "assets/visuel/game/donjon/Salle_ (1).png",
-    "assets/visuel/game/donjon/donjon-items-atlas.png",
+    "assets/visuel/game/donjon/Salle_ (1).webp",
+    "assets/visuel/game/donjon/donjon-items-atlas.webp",
     "assets/visuel/game/village/*.webp",
     "assets/visuel/game/village/*.svg",
-    "assets/visuel/game/pnj/*.png",
-    "assets/visuel/game/ennemis/*.png",
+    "assets/visuel/game/pnj/*.webp",
+    "assets/visuel/game/ennemis/*.webp",
 ]
 
 

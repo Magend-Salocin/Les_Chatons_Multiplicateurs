@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.75.0 — 26 décembre 2026
+
+- Toutes les images passent en WebP (portraits, ennemis, atlas des métiers, salle et objets du donjon, planches sources, maquettes et images du lore) : 72 Mo → 17 Mo, et un jeu plus léger à charger. Seules les icônes restent en PNG, comme l'exigent iOS et le manifeste.
+- `tools/detour_cutouts.py` produit directement du WebP.
+
 ## 0.74.0 — 26 décembre 2026
 
 - Captures des mini-jeux refaites, en WebP (8,1 Mo → 2,4 Mo), avec la livraison en plus.

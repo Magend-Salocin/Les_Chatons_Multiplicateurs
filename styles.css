@@ -986,7 +986,7 @@ p { margin: 0; }
 .room-sprite {
   display: block;
   aspect-ratio: 1;
-  background-image: url("assets/visuel/game/donjon/donjon-items-atlas.png");
+  background-image: url("assets/visuel/game/donjon/donjon-items-atlas.webp");
   background-repeat: no-repeat;
   background-size: 400% 400%;
   filter: drop-shadow(0 6px 3px rgba(60,35,15,.35));
@@ -1026,7 +1026,7 @@ p { margin: 0; }
   cursor: pointer;
   touch-action: manipulation;
 }
-/* Centrées sur les portes dessinées dans Salle_ (1).png. */
+/* Centrées sur les portes dessinées dans Salle_ (1).webp. */
 .room-exit--north { top: 11%; left: 50%; transform: translate(-50%, -50%); }
 .room-exit--south { top: 91%; left: 50%; transform: translate(-50%, -50%); }
 .room-exit--east { top: 50%; left: 91%; transform: translate(-50%, -50%); }

@@ -2,7 +2,7 @@
 
 Usage : python tools/mosaic_portraits.py
 Lit les portraits nommés dans src/minijeux/mosaique/rules.js (PORTRAITS + "nom.webp") et les fabrique à partir
-des découpes assets/visuel/game/atlas-metiers/nom.png. Le carré permet de découper le portrait
+des découpes assets/visuel/game/atlas-metiers/nom.webp. Le carré permet de découper le portrait
 en 10 × 10 cases exactes, une par pixel de la mosaïque.
 """
 
@@ -37,7 +37,7 @@ def main():
         sys.exit("Aucun portrait trouvé dans src/minijeux/mosaique/rules.js")
     TARGETS.mkdir(parents=True, exist_ok=True)
     for name in names:
-        square_portrait(SOURCES / f"{name}.png", TARGETS / f"{name}.webp")
+        square_portrait(SOURCES / f"{name}.webp", TARGETS / f"{name}.webp")
 
 
 if __name__ == "__main__":

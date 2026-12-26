@@ -4,7 +4,7 @@ Réglages de la vue « Salle » (onglet Salle du donjon), validés le 15 décemb
 
 ## Principe
 
-La salle utilise l'image `assets/visuel/game/donjon/Salle_ (1).png` (512 × 512). Toutes les tailles sont exprimées par rapport à la largeur de la salle, grâce à `container-type: inline-size` sur `.room-frame-wrap`. Le rendu reste donc proportionné sur toutes les largeurs d'écran.
+La salle utilise l'image `assets/visuel/game/donjon/Salle_ (1).webp` (512 × 512). Toutes les tailles sont exprimées par rapport à la largeur de la salle, grâce à `container-type: inline-size` sur `.room-frame-wrap`. Le rendu reste donc proportionné sur toutes les largeurs d'écran.
 
 L'échelle de référence est la porte dessinée dans l'image : elle mesure environ 16 % de la largeur de la salle. Un objet plus petit qu'un chaton (une pelote) doit être plus petit qu'une porte ; un meuble (une table, un trône) peut être environ deux fois plus large.
 

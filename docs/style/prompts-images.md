@@ -34,16 +34,16 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.webp` | 1024 × 640 | Opaque | `village-tavern` | Intégrée |
 | 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.webp` | 1024 × 640 | Opaque | `port-tavern` | Intégrée |
 | 6 | Salle de classe | `assets/visuel/game/village/village-classroom.webp` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
-| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
+| 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.webp` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
 | 7 bis | Marché du Port | `assets/visuel/game/village/port-market.webp` | 1024 × 640 | Opaque | `port-market` | Intégrée |
-| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512, WebP 192 | Transparent | `PLACE_IMAGES` | En cours ([file](file-images.md)) |
-| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | Intégrée |
-| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
-| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.png` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
-| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
-| 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.png` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
-| 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.png` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
-| 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.png` | 768 × 512 | Transparent | Journal, quêtes | À faire |
+| 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.webp` | 512 × 512, WebP 192 | Transparent | `PLACE_IMAGES` | En cours ([file](file-images.md)) |
+| 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.webp` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | Intégrée |
+| 10 | Ennemis | `assets/visuel/game/ennemis/{id}.webp` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
+| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.webp` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
+| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.webp` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
+| 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.webp` | 768 × 512 | Transparent | Journal, quêtes | À faire |
 
 Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
 
@@ -119,7 +119,7 @@ Lumière du matin. Aucun personnage.
 
 ### 1.7 Intérieurs des boutiques
 
-Une image par boutique, fichier `shop-{id}.png`. Garder le centre libre : le marchand (section 3) y sera superposé.
+Une image par boutique, fichier `shop-{id}.webp`. Garder le centre libre : le marchand (section 3) y sera superposé.
 
 ```text
 Décor de jeu, intérieur, format paysage 16:10. Centre de l'image dégagé derrière le comptoir pour y placer un personnage.
@@ -157,14 +157,14 @@ Lisible même affichée à 64 pixels de large : formes simples, peu de détails,
 
 | Fichier | Remplacer `[LIEU]` par |
 |---|---|
-| `place-market.png` | Un étal de marché avec un auvent rayé jaune et rouge, des poissons et des pelotes posés dessus. |
-| `place-tavern.png` | Une petite taverne en forme de panier avec une enseigne en forme de tasse fumante et une fenêtre éclairée. |
-| `place-classroom.png` | Une petite école avec une cloche sur le toit et un tableau noir devant la porte. |
-| `place-travel.png` | Un panneau indicateur en bois avec deux flèches, une vers une maison, une vers un voilier. |
-| `place-workshop.png` | Un petit atelier en bois avec une porte en forme de trou de souris, un chevalet et une mosaïque de carreaux colorés posée devant. |
-| `place-quay.png` | Un ponton en bois avec un petit voilier amarré, un filet et une caisse remplie de pelotes de laine colorées prêtes à embarquer. |
-| `place-dungeon-arbre.png` | Un arbre à chat géant et un peu inquiétant, avec une porte ronde à sa base et des traces de pattes. |
-| `place-dungeon-epave.png` | Un vieux bateau échoué en forme de thon, coque trouée, algues et coquillages. |
+| `place-market.webp` | Un étal de marché avec un auvent rayé jaune et rouge, des poissons et des pelotes posés dessus. |
+| `place-tavern.webp` | Une petite taverne en forme de panier avec une enseigne en forme de tasse fumante et une fenêtre éclairée. |
+| `place-classroom.webp` | Une petite école avec une cloche sur le toit et un tableau noir devant la porte. |
+| `place-travel.webp` | Un panneau indicateur en bois avec deux flèches, une vers une maison, une vers un voilier. |
+| `place-workshop.webp` | Un petit atelier en bois avec une porte en forme de trou de souris, un chevalet et une mosaïque de carreaux colorés posée devant. |
+| `place-quay.webp` | Un ponton en bois avec un petit voilier amarré, un filet et une caisse remplie de pelotes de laine colorées prêtes à embarquer. |
+| `place-dungeon-arbre.webp` | Un arbre à chat géant et un peu inquiétant, avec une porte ronde à sa base et des traces de pattes. |
+| `place-dungeon-epave.webp` | Un vieux bateau échoué en forme de thon, coque trouée, algues et coquillages. |
 
 ## 3. Marchands et PNJ
 
@@ -179,30 +179,30 @@ Expression accueillante, pose qui invite à entrer dans la boutique ou à discut
 
 | Fichier | Remplacer `[PERSONNAGE]` par |
 |---|---|
-| `merchant-fishmonger.png` | Mina la poissonnière : chatte rousse généreuse, tablier bleu, foulard dans les cheveux, tient un gros poisson brillant dans une patte. |
-| `merchant-yarnshop.png` | Milo le tricoteur : chat gris rêveur aux grands yeux, écharpe tricotée multicolore, aiguilles à tricoter derrière l'oreille, une pelote étoilée dans les pattes. |
-| `merchant-clawsmith.png` | Brindille la forgeronne : chatte tigrée musclée et pratique, tablier de cuir, lunettes de forge sur le front, marteau sur l'épaule. |
-| `merchant-harbor.png` | Bernique la marchande : chatte calico débrouillarde, ciré jaune, bandana, louche à la main au-dessus d'une marmite de soupe. |
-| `pnj-tavernier.png` | Tavernier Moustache : vieux chat roux à grandes moustaches blanches, ancien explorateur, gilet de cuir, torchon sur l'épaule, tête nue (il a perdu son chapeau). |
-| `pnj-professeure.png` | Professeure Miaouline : chatte siamoise souriante pleine d'humour, lunettes rondes, robe violette, baguette de maîtresse en forme de craie. |
-| `pnj-capitaine.png` | Capitaine Barbe-Grise : vieux chat marin bourru mais protecteur, barbe grise touffue, caban bleu marine, casquette de capitaine, pipe éteinte. |
-| `pnj-mamie-mitaine.png` | Mamie Mitaine, la doyenne du village, observatrice : vieille chatte à la fourrure blanche un peu ébouriffée, châle tricoté aux couleurs vives, petites lunettes rondes, debout appuyée sur une canne, une tasse de thé fumante dans l'autre patte. |
-| `pnj-bigorneau.png` | Matelot Bigorneau, jeune chat marin bavard : marinière rayée, bonnet rouge, sac de voyage sur l'épaule, longue-vue à la ceinture. |
-| `pnj-docteur-ronron.png` | Docteur Ronron, l'apothicaire : vieux chat gris tigré savant et un peu distrait, petites lunettes sur le bout du nez, blouse verte à grandes poches pleines de fioles, tient un vieux grimoire de recettes d'où dépassent des notes. |
-| `pnj-madame-page.png` | Madame Page, la bibliothécaire : chatte noire élégante aux yeux verts, chignon tenu par un crayon, gilet bordeaux, lunettes en demi-lune au bout d'une chaînette, serre contre elle une pile de vieux livres. |
-| `pnj-biscotte.png` | Biscotte la boulangère : chatte crème et dorée toute ronde et joyeuse, joues farinées, toque blanche et tablier blanc taché de farine, tient une grande plaque de petits pains dorés tout juste sortis du four. |
-| `pnj-gustave.png` | Gustave le meunier, tavernier des Collines : vieux chat gris enfariné et jovial, bonnet de meunier, tablier blanc poudré de farine, un sac de farine sur l'épaule. |
-| `pnj-mecano-miaou.png` | Mécano Miaou, l'inventeur : chat roux énergique, lunettes de protection relevées sur le front, salopette bleue, tournevis à la patte, petits rouages dorés accrochés à la ceinture. |
-| `pnj-papi-rabot.png` | Papi Rabot, le vieux charpentier : chat brun âgé et calme, moustaches blanches, crayon sur l'oreille, mètre pliant en bois dans une patte, rabot dans l'autre. |
-| `pnj-sylve.png` | Sylve la gardienne, tavernière de la Forêt Interdite : chatte tigrée vert mousse au regard doux, cape de feuilles, bâton de bois noueux orné d'une petite lanterne. |
-| `pnj-pere-sureau.png` | Père Sureau le jardinier : vieux chat blanc et roux souriant, grand chapeau de paille, tablier vert, sécateur à la ceinture, gourde de tisane à la patte. |
-| `pnj-maitre-rocaille.png` | Maître Rocaille, tavernier des Montagnes : vieux chat tailleur de pierre robuste, barbe grise poussiéreuse, tablier de cuir, burin et maillet. |
-| `pnj-dame-sepia.png` | Dame Sépia, gardienne des archives de la Grande Bibliothèque : vieille chatte mystérieuse et bienveillante, châle couleur sépia, lunettes rondes, tient une lanterne dorée. |
-| `pnj-pere-hublot.png` | Père Hublot, vieux marin de l'Épave : chat tigré brun aux moustaches broussailleuses, vieux caban rapiécé, bonnet de laine, un chiffon dans une patte et un hublot de cuivre sous le bras. |
-| `merchant-sailmaker.png` | Cordage le voilier : chat noir et blanc souriant, marinière, rouleau de corde sur l'épaule, grosse aiguille de voilier à la patte, pan de voile blanche plié sous le bras. |
-| `merchant-galley.png` | Coquillette la cuisinière de l'Épave : petite chatte tricolore joyeuse, tablier rayé bleu et blanc, foulard de marin, théière fumante à la patte. |
-| `merchant-diving-shop.png` | Boulon le scaphandrier : chat gris costaud et calme, combinaison de plongée en toile, casque de scaphandrier en cuivre tenu sous le bras, palmes à la ceinture. |
-| `merchant-bakery.png` | Farinette la boulangère des Collines : chatte rousse dynamique, foulard à fleurs, tablier jaune saupoudré de farine, panier rempli de galettes dorées. |
+| `merchant-fishmonger.webp` | Mina la poissonnière : chatte rousse généreuse, tablier bleu, foulard dans les cheveux, tient un gros poisson brillant dans une patte. |
+| `merchant-yarnshop.webp` | Milo le tricoteur : chat gris rêveur aux grands yeux, écharpe tricotée multicolore, aiguilles à tricoter derrière l'oreille, une pelote étoilée dans les pattes. |
+| `merchant-clawsmith.webp` | Brindille la forgeronne : chatte tigrée musclée et pratique, tablier de cuir, lunettes de forge sur le front, marteau sur l'épaule. |
+| `merchant-harbor.webp` | Bernique la marchande : chatte calico débrouillarde, ciré jaune, bandana, louche à la main au-dessus d'une marmite de soupe. |
+| `pnj-tavernier.webp` | Tavernier Moustache : vieux chat roux à grandes moustaches blanches, ancien explorateur, gilet de cuir, torchon sur l'épaule, tête nue (il a perdu son chapeau). |
+| `pnj-professeure.webp` | Professeure Miaouline : chatte siamoise souriante pleine d'humour, lunettes rondes, robe violette, baguette de maîtresse en forme de craie. |
+| `pnj-capitaine.webp` | Capitaine Barbe-Grise : vieux chat marin bourru mais protecteur, barbe grise touffue, caban bleu marine, casquette de capitaine, pipe éteinte. |
+| `pnj-mamie-mitaine.webp` | Mamie Mitaine, la doyenne du village, observatrice : vieille chatte à la fourrure blanche un peu ébouriffée, châle tricoté aux couleurs vives, petites lunettes rondes, debout appuyée sur une canne, une tasse de thé fumante dans l'autre patte. |
+| `pnj-bigorneau.webp` | Matelot Bigorneau, jeune chat marin bavard : marinière rayée, bonnet rouge, sac de voyage sur l'épaule, longue-vue à la ceinture. |
+| `pnj-docteur-ronron.webp` | Docteur Ronron, l'apothicaire : vieux chat gris tigré savant et un peu distrait, petites lunettes sur le bout du nez, blouse verte à grandes poches pleines de fioles, tient un vieux grimoire de recettes d'où dépassent des notes. |
+| `pnj-madame-page.webp` | Madame Page, la bibliothécaire : chatte noire élégante aux yeux verts, chignon tenu par un crayon, gilet bordeaux, lunettes en demi-lune au bout d'une chaînette, serre contre elle une pile de vieux livres. |
+| `pnj-biscotte.webp` | Biscotte la boulangère : chatte crème et dorée toute ronde et joyeuse, joues farinées, toque blanche et tablier blanc taché de farine, tient une grande plaque de petits pains dorés tout juste sortis du four. |
+| `pnj-gustave.webp` | Gustave le meunier, tavernier des Collines : vieux chat gris enfariné et jovial, bonnet de meunier, tablier blanc poudré de farine, un sac de farine sur l'épaule. |
+| `pnj-mecano-miaou.webp` | Mécano Miaou, l'inventeur : chat roux énergique, lunettes de protection relevées sur le front, salopette bleue, tournevis à la patte, petits rouages dorés accrochés à la ceinture. |
+| `pnj-papi-rabot.webp` | Papi Rabot, le vieux charpentier : chat brun âgé et calme, moustaches blanches, crayon sur l'oreille, mètre pliant en bois dans une patte, rabot dans l'autre. |
+| `pnj-sylve.webp` | Sylve la gardienne, tavernière de la Forêt Interdite : chatte tigrée vert mousse au regard doux, cape de feuilles, bâton de bois noueux orné d'une petite lanterne. |
+| `pnj-pere-sureau.webp` | Père Sureau le jardinier : vieux chat blanc et roux souriant, grand chapeau de paille, tablier vert, sécateur à la ceinture, gourde de tisane à la patte. |
+| `pnj-maitre-rocaille.webp` | Maître Rocaille, tavernier des Montagnes : vieux chat tailleur de pierre robuste, barbe grise poussiéreuse, tablier de cuir, burin et maillet. |
+| `pnj-dame-sepia.webp` | Dame Sépia, gardienne des archives de la Grande Bibliothèque : vieille chatte mystérieuse et bienveillante, châle couleur sépia, lunettes rondes, tient une lanterne dorée. |
+| `pnj-pere-hublot.webp` | Père Hublot, vieux marin de l'Épave : chat tigré brun aux moustaches broussailleuses, vieux caban rapiécé, bonnet de laine, un chiffon dans une patte et un hublot de cuivre sous le bras. |
+| `merchant-sailmaker.webp` | Cordage le voilier : chat noir et blanc souriant, marinière, rouleau de corde sur l'épaule, grosse aiguille de voilier à la patte, pan de voile blanche plié sous le bras. |
+| `merchant-galley.webp` | Coquillette la cuisinière de l'Épave : petite chatte tricolore joyeuse, tablier rayé bleu et blanc, foulard de marin, théière fumante à la patte. |
+| `merchant-diving-shop.webp` | Boulon le scaphandrier : chat gris costaud et calme, combinaison de plongée en toile, casque de scaphandrier en cuivre tenu sous le bras, palmes à la ceinture. |
+| `merchant-bakery.webp` | Farinette la boulangère des Collines : chatte rousse dynamique, foulard à fleurs, tablier jaune saupoudré de farine, panier rempli de galettes dorées. |
 
 ### 3 bis. PNJ qui ne sont pas des chats
 
@@ -217,10 +217,10 @@ Expression accueillante, pose qui invite à discuter.
 
 | Fichier | Remplacer `[PERSONNAGE]` par |
 |---|---|
-| `pnj-rouille-poil.png` | Rouille-Poil, souris bricoleuse amie des chatons : petite souris grise souriante, foulard rouge, sacoche pleine de boulons et de vieilles pièces, une clé à molette dans la patte. |
-| `pnj-filou.png` | Filou le renard, collectionneur de graines : jeune renard roux malicieux, gilet vert à poches débordantes de graines, une loupe à la patte. |
-| `pnj-flocon.png` | Flocon, chèvre des montagnes : petite chèvre blanche joyeuse, clochette dorée au cou, debout sur un petit rocher. |
-| `pnj-marmottes.png` | Les Marmottes bâtisseuses : trois marmottes rondes et souriantes côte à côte, petits casques de chantier, une pelle, une brouette de pierres. |
+| `pnj-rouille-poil.webp` | Rouille-Poil, souris bricoleuse amie des chatons : petite souris grise souriante, foulard rouge, sacoche pleine de boulons et de vieilles pièces, une clé à molette dans la patte. |
+| `pnj-filou.webp` | Filou le renard, collectionneur de graines : jeune renard roux malicieux, gilet vert à poches débordantes de graines, une loupe à la patte. |
+| `pnj-flocon.webp` | Flocon, chèvre des montagnes : petite chèvre blanche joyeuse, clochette dorée au cou, debout sur un petit rocher. |
+| `pnj-marmottes.webp` | Les Marmottes bâtisseuses : trois marmottes rondes et souriantes côte à côte, petits casques de chantier, une pelle, une brouette de pierres. |
 
 ## 4. Ennemis
 
@@ -234,27 +234,27 @@ Style « mignon mais menaçant », jamais effrayant pour un enfant de 7 ans.
 
 | Fichier | Remplacer `[ENNEMI]` par |
 |---|---|
-| `mouse.png` | La Souris voleuse : petite souris grise en couleurs pastel, cape rose, sac de butin rempli de croquettes sur le dos, yeux malicieux, sourire en coin. |
-| `magpie.png` | La Pie chapardeuse : pie noire et blanche aux reflets bleus, attirée par ce qui brille, tient une cuillère dorée et une croquette dans le bec, regard malin. |
-| `boss.png` | Le Roi des Souris, boss : grosse souris vaniteuse, couronne dorée trop grande, cape violette en lambeaux bordée d'or, sceptre en morceau de fromage, assis sur un trône en fromage. Couleurs sombres (violet, rouge foncé) avec détails dorés. |
-| `crab.png` | Le Crabe pinceur : petit crabe rouge-orangé, une pince plus grosse que l'autre levée, petit bandana, yeux sur pédoncules qui louchent. |
-| `seagull.png` | La Mouette rieuse : mouette blanche et grise qui éclate de rire, bec jaune, collier de cuillères volées autour du cou. |
-| `captain.png` | Le Capitaine Pince-d'Or, boss : crabe géant rouge sombre, pinces dorées, tricorne de pirate, longue-vue, tient contre lui une pelote de laine qui brille comme une étoile. Couleurs sombres avec détails dorés. |
-| `vole.png` | Le Mulot Tournevis : mulot brun espiègle, salopette rapiécée, brandit un grand tournevis, des boulons plein les poches. |
-| `grumbler.png` | Le Grand Grincheux, boss : vieux chat meunier grognon, sourcils broussailleux froncés, tablier taché d'huile, burette d'huile à la patte, devant une grande roue dentée. Couleurs sombres avec détails dorés. |
-| `squirrel.png` | L'Écureuil chapardeur : écureuil roux vif, joues gonflées, serre une brassée de graines brillantes contre lui. |
-| `hedgehog.png` | Le Hérisson grognon : hérisson brun à moitié roulé en boule, piquants dressés, petit nez boudeur. |
-| `moss-guardian.png` | Le Gardien Mousseux, boss : grande créature ronde de mousse et de feuilles, yeux lumineux bienveillants mais sévères, petites fleurs sur la tête, racines en guise de pieds. Couleurs vert sombre avec détails dorés. |
-| `ram.png` | Le Bélier têtu : petit bélier laineux à l'air buté, tête baissée, cornes enroulées. |
-| `ibex.png` | Rocambole le Gardien, boss : grand bouquetin fier aux immenses cornes enroulées, cape de pierre et de lichen, sabots solides. Couleurs gris et bleu nuit avec détails dorés. |
-| `bookworm.png` | Le Ver gourmand : ver vert rigolo à lunettes rondes, qui sort d'un gros livre grignoté, une miette de page à la bouche. |
-| `mouse-king-final.png` | Le Roi des Souris dans la bibliothèque, boss final : la même grosse souris à la couronne dorée trop grande que `boss.png`, cape violette, serre contre lui un grand livre doré, air perplexe plutôt que méchant. |
+| `mouse.webp` | La Souris voleuse : petite souris grise en couleurs pastel, cape rose, sac de butin rempli de croquettes sur le dos, yeux malicieux, sourire en coin. |
+| `magpie.webp` | La Pie chapardeuse : pie noire et blanche aux reflets bleus, attirée par ce qui brille, tient une cuillère dorée et une croquette dans le bec, regard malin. |
+| `boss.webp` | Le Roi des Souris, boss : grosse souris vaniteuse, couronne dorée trop grande, cape violette en lambeaux bordée d'or, sceptre en morceau de fromage, assis sur un trône en fromage. Couleurs sombres (violet, rouge foncé) avec détails dorés. |
+| `crab.webp` | Le Crabe pinceur : petit crabe rouge-orangé, une pince plus grosse que l'autre levée, petit bandana, yeux sur pédoncules qui louchent. |
+| `seagull.webp` | La Mouette rieuse : mouette blanche et grise qui éclate de rire, bec jaune, collier de cuillères volées autour du cou. |
+| `captain.webp` | Le Capitaine Pince-d'Or, boss : crabe géant rouge sombre, pinces dorées, tricorne de pirate, longue-vue, tient contre lui une pelote de laine qui brille comme une étoile. Couleurs sombres avec détails dorés. |
+| `vole.webp` | Le Mulot Tournevis : mulot brun espiègle, salopette rapiécée, brandit un grand tournevis, des boulons plein les poches. |
+| `grumbler.webp` | Le Grand Grincheux, boss : vieux chat meunier grognon, sourcils broussailleux froncés, tablier taché d'huile, burette d'huile à la patte, devant une grande roue dentée. Couleurs sombres avec détails dorés. |
+| `squirrel.webp` | L'Écureuil chapardeur : écureuil roux vif, joues gonflées, serre une brassée de graines brillantes contre lui. |
+| `hedgehog.webp` | Le Hérisson grognon : hérisson brun à moitié roulé en boule, piquants dressés, petit nez boudeur. |
+| `moss-guardian.webp` | Le Gardien Mousseux, boss : grande créature ronde de mousse et de feuilles, yeux lumineux bienveillants mais sévères, petites fleurs sur la tête, racines en guise de pieds. Couleurs vert sombre avec détails dorés. |
+| `ram.webp` | Le Bélier têtu : petit bélier laineux à l'air buté, tête baissée, cornes enroulées. |
+| `ibex.webp` | Rocambole le Gardien, boss : grand bouquetin fier aux immenses cornes enroulées, cape de pierre et de lichen, sabots solides. Couleurs gris et bleu nuit avec détails dorés. |
+| `bookworm.webp` | Le Ver gourmand : ver vert rigolo à lunettes rondes, qui sort d'un gros livre grignoté, une miette de page à la bouche. |
+| `mouse-king-final.webp` | Le Roi des Souris dans la bibliothèque, boss final : la même grosse souris à la couronne dorée trop grande que `boss.webp`, cape violette, serre contre lui un grand livre doré, air perplexe plutôt que méchant. |
 
 ## 5. Donjons
 
 ### 5.1 Salle de l'Épave
 
-Doit reprendre exactement la géométrie de `Salle_ (1).png` : les flèches de sortie et les caches de portes sont positionnés en pourcentage (voir [affichage-salle.md](../donjon/affichage-salle.md)). Joindre `Salle_ (1).png` au prompt comme référence.
+Doit reprendre exactement la géométrie de `Salle_ (1).webp` : les flèches de sortie et les caches de portes sont positionnés en pourcentage (voir [affichage-salle.md](../donjon/affichage-salle.md)). Joindre `Salle_ (1).webp` au prompt comme référence.
 
 ```text
 Vue de dessus d'une salle de donjon carrée, format 1:1, même cadrage et même géométrie que l'image de référence jointe.
@@ -268,7 +268,7 @@ Vérifier après génération que les portes tombent bien aux positions ci-dessu
 
 ### 5.2 Atlas d'objets
 
-Grille de 4 × 4 cases de 192 px (768 × 768), comme [donjon-items-atlas.png](../../assets/visuel/game/donjon/donjon-items-atlas.png). Les générateurs respectent mal les grilles : il est plus fiable de générer chaque objet seul puis d'assembler l'atlas.
+Grille de 4 × 4 cases de 192 px (768 × 768), comme [donjon-items-atlas.webp](../../assets/visuel/game/donjon/donjon-items-atlas.webp). Les générateurs respectent mal les grilles : il est plus fiable de générer chaque objet seul puis d'assembler l'atlas.
 
 ```text
 Objet de décor de donjon vu de dessus en légère perspective, isolé et centré sur fond blanc uni, sans ombre portée au sol.
@@ -337,6 +337,6 @@ Même prompt qu'en 6.1. Seuls `crown` et `lighthouse-yarn` existent dans [src/da
 
 ## Hors périmètre
 
-- **Portraits des 8 chatons jouables** : les cartes `card_player_*.jpg` et les découpes de métiers existent déjà. Leur remplacement attend la décision sur les métiers (point 5 de la feuille de route).
+- **Portraits des 8 chatons jouables** : les cartes `card_player_*.webp` et les découpes de métiers existent déjà. Leur remplacement attend la décision sur les métiers (point 5 de la feuille de route).
 - **Plan du donjon** : les cases réutilisent les atlas d'objets ; aucune image dédiée n'est nécessaire.
 - **Forêt Interdite** : seulement évoquée dans le lore, pas encore de contenu à illustrer.

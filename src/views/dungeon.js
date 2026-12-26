@@ -5,7 +5,7 @@
   const common = views.common;
   const escapeHtml = common.escapeHtml;
   const characterView = views.character;
-  const ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).png";
+  const ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).webp";
   const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "quest", "boss", "victory"];
   const doorDirections = {
     north: { x: 0, y: -1, arrow: "↑", label: "haut" },
