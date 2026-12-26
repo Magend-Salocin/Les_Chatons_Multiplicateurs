@@ -2,7 +2,6 @@
 
 ## Fichiers
 
-- `atlas-metiers-chatons.webp` : planche contact légendée des 20 découpes.
 - `planche-NN-position-metier.webp` : image individuelle d'un personnage et de son métier.
 
 Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables. Les sources n'ont pas été modifiées.
@@ -12,8 +11,6 @@ Les découpes `planche-*.webp` ont un fond transparent, obtenu avec [tools/detou
 ```sh
 python tools/detour_cutouts.py dossier/source assets/visuel/game/atlas-metiers
 ```
-
-`atlas-metiers-chatons.webp` garde son fond papier.
 
 ## Métiers proposés
 
