@@ -3,3 +3,6 @@
 
 # Site construit par tools/build_site.py
 _site/
+
+# Cache Python
+__pycache__/
