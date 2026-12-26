@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.77.0 — 26 décembre 2026
+
+- Suppression des cinq planches ChatGPT d'origine de l'atlas des métiers : le jeu n'utilise que les découpes. Elles restent dans l'historique git.
+
 ## 0.76.0 — 26 décembre 2026
 
 - Suppression de deux images de l'atlas des métiers que le jeu n'affichait pas (la planche contact et un second épéiste), qui étaient publiées en ligne pour rien.

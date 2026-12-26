@@ -4,7 +4,7 @@
 
 - `planche-NN-position-metier.webp` : image individuelle d'un personnage et de son métier.
 
-Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables. Les sources n'ont pas été modifiées.
+Les découpes proviennent des quatre quadrants des planches originales (haut gauche, haut droite, bas gauche, bas droite). Elles sont recadrées autour du personnage avec jusqu'à 24 pixels de marge de sécurité afin de réduire les espaces blancs variables. Les planches originales ne sont plus dans le dépôt depuis la version 0.77.0 ; elles restent récupérables dans l'historique git (dossier `assets/pnj/`).
 
 Les découpes `planche-*.webp` ont un fond transparent, obtenu avec [tools/detour_cutouts.py](../../../../tools/detour_cutouts.py) : le blanc relié aux bords devient transparent, les grains de papier isolés sont retirés et les blancs intérieurs du dessin (yeux, reflets) sont conservés. Les zones crème peintes dans le dessin, comme l'intérieur de l'arc de l'archer, restent visibles. Pour une nouvelle découpe sur fond blanc :
 
@@ -16,13 +16,13 @@ python tools/detour_cutouts.py dossier/source assets/visuel/game/atlas-metiers
 
 Les noms ci-dessous décrivent les costumes et accessoires visibles. Ils servent de repères provisoires et ne définissent pas encore le canon des personnages.
 
-| Planche source | Haut gauche | Haut droite | Bas gauche | Bas droite |
+| Planche | Haut gauche | Haut droite | Bas gauche | Bas droite |
 | --- | --- | --- | --- | --- |
-| `ChatGPT Image 7 oct. 2025, 13_22_55.webp` | Épéiste | Mage | Archer | Guerrier à la hache |
-| `ChatGPT Image 7 oct. 2025, 13_23_59.webp` | Alchimiste | Clerc | Voleur éclaireur | Chevalier |
-| `ChatGPT Image 7 oct. 2025, 13_30_54.webp` | Épéiste | Pirate | Barde | Explorateur |
-| `ChatGPT Image 13 oct. 2025, 12_33_46.webp` | Apothicaire | Tavernier | Barde | Chevalier aux potions |
-| `ChatGPT Image 13 oct. 2025, 12_44_15.webp` | Cartographe | Cuisinier | Forgeron | Apothicaire aventurier |
+| `planche-01` | Épéiste | Mage | Archer | Guerrier à la hache |
+| `planche-02` | Alchimiste | Clerc | Voleur éclaireur | Chevalier |
+| `planche-03` | Épéiste | Pirate | Barde | Explorateur |
+| `planche-04` | Apothicaire | Tavernier | Barde | Chevalier aux potions |
+| `planche-05` | Cartographe | Cuisinier | Forgeron | Apothicaire aventurier |
 
 ## Utilisation provisoire dans le prototype
 
