@@ -30,7 +30,10 @@
   // shown everywhere (travel). A card without an image keeps its emoji.
   const PLACE_IMAGES = {
     "chatons-market": "place-market.webp",
-    "chatons-tavern": "place-tavern.webp"
+    "chatons-tavern": "place-tavern.webp",
+    "chatons-classroom": "place-classroom.webp",
+    "chatons-workshop": "place-workshop.webp",
+    "port-quay": "place-quay.webp"
   };
 
   // The first village keeps the historical "village-" prefix; the others use their id.

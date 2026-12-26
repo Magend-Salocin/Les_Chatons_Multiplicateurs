@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.71.0 — 26 décembre 2026
+
+- Vignettes illustrées pour la salle de classe et l'atelier des mosaïques du Village des Chatons, et pour le ponton du Port des Moustaches.
+
 ## 0.70.0 — 25 décembre 2026
 
 - Taverne des Moustaches : plus d'écran vide sur la version en ligne. Le cache hors ligne servait la page d'accueil du jeu à la place de la Taverne, à cause du `#profil=…` de son adresse.
