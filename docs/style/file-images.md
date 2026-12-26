@@ -45,14 +45,14 @@ Prioritaires : ils remplacent des découpes de l'atlas. Les autres nouveaux marc
 
 ## Vignettes des lieux
 
-Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une découpe de l'atlas. Le prompt demande de reprendre le trait et la palette du décor, mais de dessiner le lieu seul en icône. Sortie : `place-{kind}.png` détouré (512 px de côté au plus) et `place-{kind}.webp` (192 px) chargé par le jeu.
+Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une découpe de l'atlas. Le prompt demande de reprendre le trait et la palette du décor, mais de dessiner le lieu seul en icône. Sortie : `place-{kind}.webp` détouré (192 px) chargé par le jeu ; le PNG intermédiaire n'est pas conservé.
 
-- [x] `village/place-market.png` | 2 | village-market.png | `PLACE_IMAGES["chatons-market"]` de `src/views/village.js`
-- [x] `village/place-tavern.png` | 2 | village-tavern.png | `PLACE_IMAGES["chatons-tavern"]`
-- [x] `village/place-classroom.png` | 2 | village-classroom.png | `PLACE_IMAGES["chatons-classroom"]`
-- [x] `village/place-workshop.png` | 2 | village-square.png | `PLACE_IMAGES["chatons-workshop"]`
-- [x] `village/place-quay.png` | 2 | port-square.png | `PLACE_IMAGES["port-quay"]`
-- [x] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel` (toutes les destinations)
+- [x] `village/place-market.webp` | 2 | village-market.webp | `PLACE_IMAGES["chatons-market"]` de `src/views/village.js`
+- [x] `village/place-tavern.webp` | 2 | village-tavern.webp | `PLACE_IMAGES["chatons-tavern"]`
+- [x] `village/place-classroom.webp` | 2 | village-classroom.webp | `PLACE_IMAGES["chatons-classroom"]`
+- [x] `village/place-workshop.webp` | 2 | village-square.webp | `PLACE_IMAGES["chatons-workshop"]`
+- [x] `village/place-quay.webp` | 2 | port-square.webp | `PLACE_IMAGES["port-quay"]`
+- [x] `village/place-travel.webp` | 2 | port-square.webp | `PLACE_IMAGES.travel` (toutes les destinations)
 
 ## Personnages des arcs 4 à 7
 

@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.74.0 — 26 décembre 2026
+
+- Captures des mini-jeux refaites, en WebP (8,1 Mo → 2,4 Mo), avec la livraison en plus.
+- Décors du village : seuls les WebP chargés par le jeu sont gardés, les PNG sources sont supprimés.
+- Suppression du brouillon brut du lore, repris dans les fichiers de référence.
+
 ## 0.73.0 — 26 décembre 2026
 
 - Nettoyage du dépôt : suppression de deux images de donjon jamais utilisées, d'un doublon de planche source et d'un cache Python versionné par erreur.

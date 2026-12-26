@@ -122,10 +122,10 @@ async function main() {
       await cdp.send("Emulation.setDeviceMetricsOverride", Object.assign({}, device, { height: height }));
       await wait(300);
     }
-    const image = await cdp.send("Page.captureScreenshot", { format: "png" });
-    fs.writeFileSync(path.join(OUT, name + ".png"), Buffer.from(image.data, "base64"));
+    const image = await cdp.send("Page.captureScreenshot", { format: "webp", quality: 85 });
+    fs.writeFileSync(path.join(OUT, name + ".webp"), Buffer.from(image.data, "base64"));
     if (fullPage) await cdp.send("Emulation.setDeviceMetricsOverride", device);
-    console.log("  " + name + ".png");
+    console.log("  " + name + ".webp");
   }
 
   // Test kitten: every table won and every story chapter claimed. place: { villageId, villageLocation, villageShopId }.

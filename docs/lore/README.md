@@ -27,4 +27,4 @@ Le contenu des fichiers de référence, rangé par thème pour travailler sur le
 | [07-pistes.md](07-pistes.md) | Idées hors référence, non validées |
 | [QUESTIONS.md](QUESTIONS.md) | Points à trancher et écarts entre le lore et le jeu |
 
-Le texte exact des conversations en jeu est dans `conversations` de [src/data.js](../../src/data.js). [brouillon.md](brouillon.md) est le brouillon brut d'où viennent les fichiers de référence. La première proposition de lore est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).
+Le texte exact des conversations en jeu est dans `conversations` de [src/data.js](../../src/data.js). La première proposition de lore est archivée dans [docs/archive](../archive/lore-proposition-2026-12-15.md).

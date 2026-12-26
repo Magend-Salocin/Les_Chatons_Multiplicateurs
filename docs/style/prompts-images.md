@@ -28,14 +28,14 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 
 | # | Image | Fichier | Format | Fond | Branchement | État |
 |---|---|---|---|---|---|---|
-| 1 | Place du Village des Chatons | `assets/visuel/game/village/village-square.png` | 1024 × 640 | Opaque | `village-square` | Intégrée |
-| 2 | Place du Port des Moustaches | `assets/visuel/game/village/port-square.png` | 1024 × 640 | Opaque | `port-square` | Intégrée |
-| 3 | Marché | `assets/visuel/game/village/village-market.png` | 1024 × 640 | Opaque | `village-market` | Intégrée |
-| 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.png` | 1024 × 640 | Opaque | `village-tavern` | Intégrée |
-| 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.png` | 1024 × 640 | Opaque | `port-tavern` | Intégrée |
-| 6 | Salle de classe | `assets/visuel/game/village/village-classroom.png` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
+| 1 | Place du Village des Chatons | `assets/visuel/game/village/village-square.webp` | 1024 × 640 | Opaque | `village-square` | Intégrée |
+| 2 | Place du Port des Moustaches | `assets/visuel/game/village/port-square.webp` | 1024 × 640 | Opaque | `port-square` | Intégrée |
+| 3 | Marché | `assets/visuel/game/village/village-market.webp` | 1024 × 640 | Opaque | `village-market` | Intégrée |
+| 4 | Taverne des Pelotes | `assets/visuel/game/village/village-tavern.webp` | 1024 × 640 | Opaque | `village-tavern` | Intégrée |
+| 5 | Taverne du Phare | `assets/visuel/game/village/port-tavern.webp` | 1024 × 640 | Opaque | `port-tavern` | Intégrée |
+| 6 | Salle de classe | `assets/visuel/game/village/village-classroom.webp` | 1024 × 640 | Opaque | `village-classroom` | Intégrée |
 | 7 | Intérieurs des 4 boutiques | `assets/visuel/game/village/shop-{id}.png` | 1024 × 640 | Opaque | `village-shop-{id}` | Intégrée |
-| 7 bis | Marché du Port | `assets/visuel/game/village/port-market.png` | 1024 × 640 | Opaque | `port-market` | Intégrée |
+| 7 bis | Marché du Port | `assets/visuel/game/village/port-market.webp` | 1024 × 640 | Opaque | `port-market` | Intégrée |
 | 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.png` | 512 × 512, WebP 192 | Transparent | `PLACE_IMAGES` | En cours ([file](file-images.md)) |
 | 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.png` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | Intégrée |
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.png` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
@@ -136,7 +136,7 @@ Aucun personnage.
 
 ### 1.8 Marché du Port
 
-Le marché du port (emplacement `port-market`, fichier `port-market.png`) est intégré.
+Le marché du port (emplacement `port-market`, fichier `port-market.webp`) est intégré.
 
 ```text
 Décor de jeu vu de face, format paysage 16:10.

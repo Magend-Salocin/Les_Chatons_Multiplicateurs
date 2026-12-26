@@ -62,7 +62,7 @@ Objectif : un jeu fidèle aux fichiers b_ de [lore/](lore/README.md). Liste dét
 | J2.4 | Arc 1 en 7 chapitres : « Les premières cachettes » et « Les mécanismes oubliés », passé du Roi au combat, pages du Trésor Royal, badges (dont ceux des tables accordés, avec conversion des sauvegardes), partie des Pelotes rendue, Biscotte et Docteur Ronron, conversations et quêtes secondaires manquantes | Code | Fait en 0.16.0, 0.17.0 et 0.18.0 |
 | J2.5 | Arc 2 : Grotte aux Perles, cabine du Crabe, nid de la Mouette et cachette de Pince-d'Or au port, hors de l'Épave ; transition « Le navire disparu » ; phare qui montre au loin la Forêt ; bibliothèque de Madame Page au village | Code | Fait en 0.19.0 |
 | J2.6 | Carnet du héros et récompenses narratives des tables | Code | Fait en 0.20.0 |
-| J2.7 | Supprimer le brouillon [lore/brouillon.md](lore/brouillon.md) | Humain | Fichiers de référence suffisants |
+| J2.7 | Supprimer le brouillon lore/brouillon.md | Humain | Fait en 0.74.0 |
 
 ### J3. Visuels
 

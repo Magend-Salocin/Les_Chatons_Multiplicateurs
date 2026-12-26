@@ -1,8 +1,8 @@
 """Convertit les décors PNG d'un dossier en WebP 1024 × 640 pour le jeu.
 
 Usage : python tools/optimize_scenes.py [dossier]
-Par défaut : assets/visuel/game/village. Les PNG d'origine sont conservés comme sources ;
-le jeu charge les .webp, environ 20 fois plus légers.
+Par défaut : assets/visuel/game/village. Le jeu charge les .webp, environ 20 fois plus légers ;
+les PNG ne sont pas conservés dans le dépôt : les supprimer après conversion.
 """
 
 import sys
