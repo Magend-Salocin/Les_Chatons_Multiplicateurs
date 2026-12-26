@@ -52,7 +52,7 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 - [x] `village/place-classroom.png` | 2 | village-classroom.png | `PLACE_IMAGES["chatons-classroom"]`
 - [x] `village/place-workshop.png` | 2 | village-square.png | `PLACE_IMAGES["chatons-workshop"]`
 - [x] `village/place-quay.png` | 2 | port-square.png | `PLACE_IMAGES["port-quay"]`
-- [ ] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel` (toutes les destinations)
+- [x] `village/place-travel.png` | 2 | port-square.png | `PLACE_IMAGES.travel` (toutes les destinations)
 
 ## Personnages des arcs 4 à 7
 

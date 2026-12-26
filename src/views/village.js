@@ -33,7 +33,8 @@
     "chatons-tavern": "place-tavern.webp",
     "chatons-classroom": "place-classroom.webp",
     "chatons-workshop": "place-workshop.webp",
-    "port-quay": "place-quay.webp"
+    "port-quay": "place-quay.webp",
+    travel: "place-travel.webp"
   };
 
   // The first village keeps the historical "village-" prefix; the others use their id.

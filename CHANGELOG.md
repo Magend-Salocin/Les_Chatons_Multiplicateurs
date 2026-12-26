@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.72.0 — 26 décembre 2026
+
+- Vignette illustrée pour les cartes de voyage vers les autres villages : un panneau indicateur en bois, vers la maison et vers le voilier.
+
 ## 0.71.0 — 26 décembre 2026
 
 - Vignettes illustrées pour la salle de classe et l'atelier des mosaïques du Village des Chatons, et pour le ponton du Port des Moustaches.
