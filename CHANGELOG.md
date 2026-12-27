@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.81.0 — 27 décembre 2026
+
+- Nouvelle publication du site : celle de la 0.79.0 (combat sur petit écran, bouton ⚡) avait échoué chez GitHub. Aucun changement dans le jeu.
+
 ## 0.80.0 — 27 décembre 2026
 
 - Nouveaux portraits de Gustave le meunier, Sylve la gardienne, Maître Rocaille et Dame Sépia, dans leur taverne et dans les conversations. Dame Sépia apparaît aussi à l'Atelier des Vitraux.
