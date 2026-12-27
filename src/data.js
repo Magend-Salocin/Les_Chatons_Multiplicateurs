@@ -366,11 +366,10 @@
       tavern: {
         name: "La Taverne du Moulin", keeper: "Gustave le meunier", icon: "🌾",
         greeting: "Le meunier y sert du pain chaud et raconte l'histoire des moulins.",
-        // Provisoire : portrait du cuisinier en attendant celui de Gustave.
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-droite-cuisinier.webp"
+        portrait: "assets/visuel/game/pnj/pnj-gustave.webp"
       }
     },
-    // Arc 5 : ouverte par le Moulin des Collines (arc 4). Portrait provisoire, en attendant celui de Sylve.
+    // Arc 5 : ouverte par le Moulin des Collines (arc 4).
     {
       id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", travelText: "Le sentier de la forêt est ouvert.", dungeonId: "foret-sanctuaire",
       shopIds: ["herbalist", "bark-workshop"], classroom: false,
@@ -385,7 +384,7 @@
       tavern: {
         name: "Le Refuge des Racines", keeper: "Sylve la gardienne", icon: "🌿",
         greeting: "Sous un vieux chêne, Sylve veille sur les anciens chemins de la forêt.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-droite-apothicaire-aventurier.webp"
+        portrait: "assets/visuel/game/pnj/pnj-sylve.webp"
       }
     },
     {
@@ -402,16 +401,16 @@
       tavern: {
         name: "Le Refuge des Cimes", keeper: "Maître Rocaille", icon: "🪨",
         greeting: "Un vieux tailleur de pierre y sert la soupe chaude et raconte l'histoire des grands ouvrages.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.webp"
+        portrait: "assets/visuel/game/pnj/pnj-maitre-rocaille.webp"
       }
     },
-    // Arc 7. Portrait provisoire de Dame Sépia, en attendant le sien.
+    // Arc 7.
     {
       id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", travelText: "La route de la Grande Bibliothèque est ouverte.", dungeonId: "bibliotheque-archives",
       shopIds: ["archive-remedies", "archive-treasures"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "bibliotheque-pages", levelIds: ["vitrail-batisseurs", "vitrail-ariane"], name: "L'Atelier des Vitraux", mapLabel: "Les Vitraux",
-        keeper: "Dame Sépia", portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.webp",
+        keeper: "Dame Sépia", portrait: "assets/visuel/game/pnj/pnj-dame-sepia.webp",
         cardText: "Vitraux de révision des tables avec Dame Sépia.",
         greeting: "Les vitraux de la Grande Bibliothèque racontent l'histoire d'Ariane. Les souris les ont couverts de taches : rends-leur leurs couleurs !"
       }],
@@ -420,7 +419,7 @@
       tavern: {
         name: "La Salle des Archives", keeper: "Dame Sépia", icon: "🕯️",
         greeting: "La gardienne des archives veille sur les livres de toutes les générations et sur leurs secrets.",
-        portrait: "assets/visuel/game/atlas-metiers/planche-05-haut-gauche-cartographe.webp"
+        portrait: "assets/visuel/game/pnj/pnj-dame-sepia.webp"
       }
     }
   ];
@@ -1373,7 +1372,7 @@
     },
     // Arc 4 : répliques provisoires.
     vole: { name: "Mulot Tournevis", hp: 180, attackDice: 2, attackBonus: 50, reward: 35, rewardItem: "galette", icon: "🐁", boss: false },
-    grumbler: { name: "Grand Grincheux", hp: 390, attackDice: 3, attackBonus: 50, reward: 150, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", boss: true,
+    grumbler: { name: "Grand Grincheux", hp: 390, attackDice: 3, attackBonus: 50, reward: 150, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", image: "assets/visuel/game/ennemis/grumbler.webp", boss: true,
       lines: [
         "Halte ! Personne n'entre dans mon moulin ! Les chatons cassent tout ce qu'ils touchent.",
         "Ces meules, je les graisse depuis cinquante ans. Pas question qu'on les abîme !",
@@ -1436,11 +1435,15 @@
   // Portraits of villagers who are neither keepers nor merchants, by conversation speaker.
   const villagerPortraits = {
     "Biscotte la boulangère": "assets/visuel/game/pnj/pnj-biscotte.webp",
+    "Dame Sépia": "assets/visuel/game/pnj/pnj-dame-sepia.webp",
     "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.webp",
+    "Gustave le meunier": "assets/visuel/game/pnj/pnj-gustave.webp",
     "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.webp",
+    "Maître Rocaille": "assets/visuel/game/pnj/pnj-maitre-rocaille.webp",
     "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.webp",
     "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.webp",
-    "Roi des Souris": "assets/visuel/game/ennemis/boss.webp"
+    "Roi des Souris": "assets/visuel/game/ennemis/boss.webp",
+    "Sylve la gardienne": "assets/visuel/game/pnj/pnj-sylve.webp"
   };
 
   // Carnet du héros: each entry appears once its condition is met.

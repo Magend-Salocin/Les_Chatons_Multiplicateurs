@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.80.0 — 27 décembre 2026
+
+- Nouveaux portraits de Gustave le meunier, Sylve la gardienne, Maître Rocaille et Dame Sépia, dans leur taverne et dans les conversations. Dame Sépia apparaît aussi à l'Atelier des Vitraux.
+- Combat : le Grand Grincheux, boss du Moulin des Engrenages, a son illustration à la place de l'emoji.
+
 ## 0.78.0 — 26 décembre 2026
 
 - Cartes de voyage du lore en SVG dans `docs/lore/map/` : la carte du royaume avec la route des 7 régions, puis une carte par région (lieux du village et plan du donjon). Elles sont générées depuis les données du jeu par `tools/build_lore_maps.js`.

@@ -58,11 +58,11 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 
 Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section 3 bis concerne les PNJ qui ne sont pas des chats. Un tavernier a deux branchements : le `portrait` de la taverne et `villagerPortraits` pour les conversations.
 
-- [ ] `pnj/pnj-gustave.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `portrait` de la taverne des Collines et `villagerPortraits["Gustave le meunier"]`
-- [ ] `pnj/pnj-sylve.webp` | 3 | planche-05-bas-droite-apothicaire-aventurier.webp | `portrait` de la taverne de la Forêt et `villagerPortraits["Sylve la gardienne"]`
-- [ ] `pnj/pnj-maitre-rocaille.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
-- [ ] `pnj/pnj-dame-sepia.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
-- [ ] `ennemis/grumbler.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.grumbler.image`
+- [x] `pnj/pnj-gustave.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `portrait` de la taverne des Collines et `villagerPortraits["Gustave le meunier"]`
+- [x] `pnj/pnj-sylve.webp` | 3 | planche-05-bas-droite-apothicaire-aventurier.webp | `portrait` de la taverne de la Forêt et `villagerPortraits["Sylve la gardienne"]`
+- [x] `pnj/pnj-maitre-rocaille.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
+- [x] `pnj/pnj-dame-sepia.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
+- [x] `ennemis/grumbler.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.grumbler.image`
 - [ ] `ennemis/moss-guardian.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["moss-guardian"].image`
 - [ ] `ennemis/ibex.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.ibex.image`
 - [ ] `ennemis/mouse-king-final.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["mouse-king-final"].image`
