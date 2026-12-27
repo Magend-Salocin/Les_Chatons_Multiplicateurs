@@ -9,6 +9,8 @@ ________________________________________
 >
 > **Équipement (depuis 0.58.0) :** le chaton porte un objet par emplacement : une arme, une protection, un porte-bonheur. L'arme ajoute des dés d'attaque (`attackDice`, jamais plus d'un) et un bonus de dégâts (`damageBonus`) ajouté **après** la multiplication : le calcul demandé reste (somme des dés) × critique, puis le bonus s'ajoute aux dégâts ; une mauvaise réponse divise le coup entier par deux. La protection retire ses points (`defense`) à chaque riposte. Le porte-bonheur ajoute au dé de critique (`crit`, plafond 6) et peut augmenter l'or gagné en combat (`goldBonus`, en part : 0,1 = +10 %). Voir [personnage.md](personnage.md).
 >
+> **Petit écran (depuis 0.79.0) :** d'un tour à l'autre, le pavé de chiffres garde sa place à l'écran : la fenêtre ne remonte pas en haut après une réponse. Les objets de soin (🎒) et les capacités (⚡ : métier, allié, relance d'un dé) s'ouvrent chacun dans une petite fenêtre, refermée dès qu'on en utilise une ou un.
+>
 > Valeurs calées par le simulateur (0.60.0, [economie.md](economie.md)). Un ennemi qui revient dans un donjon plus lointain y est plus fort (`inDungeon` dans `src/data.js`). Les boss lancent 3 dés, les autres 1 ou 2, plus un bonus.
 >
 > | Ennemi du jeu | Donjon | PV | Attaque | Récompense |

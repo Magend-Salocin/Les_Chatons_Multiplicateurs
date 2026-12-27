@@ -41,7 +41,8 @@
   // Dernière phrase du chaton déjà babillée : il ne répète pas sa voix à chaque rendu.
   let lastCatLine = "";
   let selectedItemId = null;
-  let combatItemsOpen = false;
+  // Window open over the combat: "items" (bag), "abilities" or null.
+  let combatPopup = null;
   let selectedShopItemId = null;
   let shopCooldown = false;
   // Result of the last classroom answer, shown once by the paw keypad.
@@ -529,7 +530,7 @@
       catPoked: Boolean(state) && catPokedAt === catMomentKey(),
       questReward: questReward,
       selectedItemId: selectedItemId,
-      combatItemsOpen: combatItemsOpen && Boolean(state && state.combat),
+      combatPopup: state && state.combat ? combatPopup : null,
       selectedShopItemId: selectedShopItemId,
       shopCooldown: shopCooldown,
       keypadFeedback: keypadFeedback,
@@ -574,9 +575,34 @@
     return "village";
   }
 
+  // The answer keypad closes its window: measured from the bottom, it stays under the finger
+  // even when the text above it changes height (docs/systemes/combat.md).
+  // The bag and abilities popups open at the top of the window, then the keypad finds its place again.
+  let renderedChallenge = null;
+  let keypadFromBottom = null;
+
+  function keypadWindow() {
+    const form = app.querySelector("[data-keypad-form]");
+    return form && form.closest(".modal-card");
+  }
+
+  function rememberKeypadScroll() {
+    const card = keypadWindow();
+    if (!card || !state || state.challenge !== renderedChallenge) keypadFromBottom = null;
+    else if (!card.querySelector(".combat-popup")) keypadFromBottom = card.scrollHeight - card.scrollTop;
+  }
+
+  function restoreKeypadScroll() {
+    const card = keypadWindow();
+    if (card && keypadFromBottom !== null && !card.querySelector(".combat-popup")) card.scrollTop = card.scrollHeight - keypadFromBottom;
+    renderedChallenge = state ? state.challenge : null;
+  }
+
   function render() {
     if (state) refreshDailyQuests();
+    rememberKeypadScroll();
     app.innerHTML = agreeWithPlayer(views.game(createViewContext()));
+    restoreKeypadScroll();
     // The road is a canvas: a new page starts blank until it is drawn.
     drawDelivery();
     keypadFeedback = null;
@@ -673,7 +699,7 @@
   }
 
   function startCombat(enemyKey, roomId) {
-    combatItemsOpen = false;
+    combatPopup = null;
     const enemy = rules.enemyInDungeon(enemies, enemyKey, state.dungeonId);
     state.combat = {
       enemyKey: enemyKey,
@@ -1128,6 +1154,7 @@
   // Applies a job skill or an ally's help (docs/systemes/metiers.md, docs/systemes/allies.md): once per dungeon run each.
   function activateAbility(ability, usedFlag, intro) {
     const player = currentPlayer();
+    combatPopup = null;
     const result = rules.applySkill(player, state, ability, currentRooms(), usedFlag);
     playEffect(result.effect === "heal" ? "soin" : "relance");
     logMessage(intro);
@@ -1167,7 +1194,7 @@
     const healed = Math.min(item.amount, player.maxHp - player.hp);
     player.hp += healed;
     playEffect("soin");
-    combatItemsOpen = false;
+    combatPopup = null;
     logMessage(player.name + " utilise " + item.name + " et récupère " + healed + " PV.");
     if (state.combat) {
       state.combatAnimation = "healing";
@@ -1192,6 +1219,7 @@
     attack.dice[0] = rules.rollDie(6);
     attack.total = attack.dice.reduce(function (sum, die) { return sum + die; }, 0);
     currentPlayer().rerollUsed = true;
+    combatPopup = null;
     playEffect("relance");
     logMessage(currentPlayer().name + " utilise le badge Esprit Vif pour relancer un dé.");
     render();
@@ -2041,8 +2069,8 @@
         returnToTablePicker();
       } else if (action === "close-modal") closeChallenge();
       else if (action === "use-item") useItem(actionButton.dataset.item);
-      else if (action === "combat-items" || action === "close-combat-items") {
-        combatItemsOpen = action === "combat-items" && Boolean(state && state.combat);
+      else if (action === "combat-popup" || action === "close-combat-popup") {
+        combatPopup = action === "combat-popup" ? actionButton.dataset.popup : null;
         render();
       }
       else if (action === "toggle-equip") toggleEquipment(actionButton.dataset.item);

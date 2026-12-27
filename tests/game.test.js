@@ -1612,14 +1612,18 @@ test("the plan hides unknown rooms until a skill reveals them, and fights show t
   fightState(knight.profile);
   knight.profile.combat.enemy = Object.assign({ name: "Souris", icon: "🐭", boss: false, lines: [] }, knight.profile.combat.enemy);
   knight.profile.combat.round = 1;
-  const combat = gameViews.combat({
+  const knightCtx = {
     state: knight.profile, combatAnimation: null, combatResult: null,
     skill: knight.skill, skillReason: rules.skillBlockedReason(knight.player, knight.profile, knight.skill, knight.rooms),
     currentPlayer: function () { return knight.player; },
     hasBadge: function () { return false; }, inventoryCount: function () { return 0; },
     isEquipment: function () { return false; }, isEquipped: function () { return false; }, items: data.items, rules: rules,
     common: gameViews.common
-  });
+  };
+  const closed = gameViews.combat(knightCtx);
+  assert.match(closed, /data-popup="abilities"[^>]*>⚡ 1</, "the button counts the abilities that are ready");
+  assert.ok(!closed.includes('data-action="use-skill"'), "the skill waits in the abilities popup");
+  const combat = gameViews.combat(Object.assign({ combatPopup: "abilities" }, knightCtx));
   assert.match(combat, /data-action="use-skill"[^>]*>🛡️ Bouclier de pelote/);
 });
 
@@ -1714,7 +1718,7 @@ test("the ally button and banner appear where the ally helps", function () {
   s.profile.combat.round = 1;
   function combatCtx(reason) {
     return {
-      state: s.profile, combatAnimation: null, combatResult: null,
+      state: s.profile, combatPopup: "abilities", combatAnimation: null, combatResult: null,
       skill: s.skill, skillReason: null, ally: ally, allyReason: reason,
       currentPlayer: function () { return s.player; },
       hasBadge: function () { return false; }, inventoryCount: function () { return 0; },

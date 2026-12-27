@@ -10,25 +10,55 @@
     </div>`;
   }
 
+  // Job skill, ally's help and dice reroll: what the abilities popup offers.
+  function combatAbilities(ctx, player) {
+    const contexts = ["combat", "calcul"];
+    const abilities = [];
+    const skillButton = views.common.renderSkillButton(ctx, contexts);
+    if (skillButton) abilities.push({ button: skillButton, description: ctx.skill.description, ready: !ctx.skillReason });
+    const allyButton = views.common.renderAllyButton(ctx, contexts);
+    if (allyButton) abilities.push({ button: allyButton, description: ctx.ally.description, ready: !ctx.allyReason });
+    if (ctx.hasBadge(player, 4) && !player.rerollUsed) {
+      abilities.push({
+        button: '<button class="btn btn-blue btn-small" type="button" data-action="reroll-attack">🎲 Relancer un dé</button>',
+        description: "Relance le premier dé d'attaque.",
+        ready: true
+      });
+    }
+    return abilities;
+  }
+
+  function popupButton(ctx, popup, icon, label, count, disabled) {
+    return `<button class="btn btn-cream btn-small combat-popup-button" type="button" data-action="combat-popup" data-popup="${popup}" aria-haspopup="dialog" aria-expanded="${ctx.combatPopup === popup}" ${disabled ? "disabled" : ""} aria-label="${label} : ${count}">${icon} ${count}</button>`;
+  }
+
+  function renderPopup(title, content, note) {
+    return `<div class="combat-popup" role="dialog" aria-modal="true" aria-labelledby="combat-popup-title">
+      <h3 id="combat-popup-title">${title}</h3>
+      <div class="combat-popup-list">${content}</div>
+      ${note ? `<p class="hint">${note}</p>` : ""}
+      <button class="btn btn-blue btn-small" type="button" data-action="close-combat-popup">Fermer</button>
+    </div>`;
+  }
+
   views.combat = function (ctx) {
     const fight = ctx.state.combat;
     if (!fight) return "";
     const player = ctx.currentPlayer();
     const enemy = fight.enemy;
-    const rerollButton = ctx.hasBadge(player, 4) && !player.rerollUsed
-      ? '<button class="btn btn-blue btn-small" type="button" data-action="reroll-attack">🎲 Relancer un dé</button>' : "";
-    const abilityButtons = views.common.renderAbilityButtons(ctx, ["combat", "calcul"]);
-    const healButtons = views.character.renderItemActions(ctx, player);
     const healCount = ctx.items.reduce(function (sum, item) { return item.effect === "heal" ? sum + ctx.inventoryCount(player, item.id) : sum; }, 0);
-    const itemsButton = `<button class="btn btn-cream btn-small combat-items-button" type="button" data-action="combat-items" aria-haspopup="dialog" aria-expanded="${Boolean(ctx.combatItemsOpen)}" ${healCount ? "" : "disabled"} aria-label="Objets de soin : ${healCount}">🎒 ${healCount}</button>`;
-    const itemsPopup = ctx.combatItemsOpen && healCount
-      ? `<div class="combat-items-popup" role="dialog" aria-modal="true" aria-labelledby="combat-items-title">
-          <h3 id="combat-items-title">Mes objets</h3>
-          <div class="combat-items-list">${healButtons}</div>
-          ${player.hp >= player.maxHp ? '<p class="hint">Tes PV sont au maximum.</p>' : ""}
-          <button class="btn btn-blue btn-small" type="button" data-action="close-combat-items">Fermer</button>
-        </div>`
-      : "";
+    const abilities = combatAbilities(ctx, player);
+    const readyCount = abilities.filter(function (ability) { return ability.ready; }).length;
+    const popupButtons = popupButton(ctx, "items", "🎒", "Objets de soin", healCount, !healCount)
+      + (abilities.length ? popupButton(ctx, "abilities", "⚡", "Capacités prêtes", readyCount, false) : "");
+    let popup = "";
+    if (ctx.combatPopup === "items" && healCount) {
+      popup = renderPopup("Mes objets", views.character.renderItemActions(ctx, player), player.hp >= player.maxHp ? "Tes PV sont au maximum." : "");
+    } else if (ctx.combatPopup === "abilities" && abilities.length) {
+      popup = renderPopup("Mes capacités", abilities.map(function (ability) {
+        return `<div class="combat-ability">${ability.button}<p class="hint">${escapeHtml(ability.description)}</p></div>`;
+      }).join(""), "");
+    }
     const playerAnimation = ctx.combatAnimation === "start" ? "combat-figure--enter-player"
       : ctx.combatAnimation === "counter" ? "combat-figure--counter"
         : ctx.combatAnimation === "impact" ? "combat-figure--attack"
@@ -64,13 +94,11 @@
       </div>
       ${views.common.renderCountdown(fight)}
       <div class="combat-dice-row">
-        <p class="combat-dice">Dés d'attaque : ${fight.attack.dice.join(" + ")} = ${fight.attack.total} · Critique : ×${fight.critical}</p>
-        ${itemsButton}
+        <p class="combat-dice">Dés : ${fight.attack.dice.join(" + ")} = ${fight.attack.total}<br>Critique : ×${fight.critical}</p>
+        ${popupButtons}
       </div>
       ${views.common.renderSkillNotes(fight)}
-      ${abilityButtons}
-      ${rerollButton ? `<div class="chip-row chip-row--center">${rerollButton}</div>` : ""}
-      ${itemsPopup}
+      ${popup}
       ${views.common.renderAnswerForm({ left: fight.attack.total, right: fight.critical }, "Infliger les dégâts")}`;
     return views.common.modalFrame(ctx, "Combat : " + escapeHtml(enemy.name), `Tour de combat ${fight.round}. Combien de dégâts donnes-tu ?`, body, false, false);
   };
