@@ -1383,7 +1383,7 @@
     // Arc 5 : répliques provisoires, sans image pour l'instant.
     squirrel: { name: "Écureuil chapardeur", hp: 195, attackDice: 2, attackBonus: 61, reward: 35, rewardItem: "honey", icon: "🐿️", boss: false },
     hedgehog: { name: "Hérisson grognon", hp: 205, attackDice: 2, attackBonus: 61, reward: 40, rewardItem: "honey", icon: "🦔", boss: false },
-    "moss-guardian": { name: "Gardien Mousseux", hp: 440, attackDice: 3, attackBonus: 61, reward: 160, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", boss: true,
+    "moss-guardian": { name: "Gardien Mousseux", hp: 440, attackDice: 3, attackBonus: 61, reward: 160, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", image: "assets/visuel/game/ennemis/moss-guardian.webp", boss: true,
       lines: [
         "Halte ! Personne ne touche aux trésors du sanctuaire !",
         "Les visiteurs arrachent les racines et emportent les graines. Je les connais !",
@@ -1392,7 +1392,7 @@
       defeatLine: "Oh… Tu ne voulais rien voler. Tu cherches le savoir des anciens. Prends cette Pelote, et prends soin de la forêt."
     },
     ram: { name: "Bélier têtu", hp: 210, attackDice: 2, attackBonus: 71, reward: 40, rewardItem: "peak-soup", icon: "🐏", boss: false },
-    ibex: { name: "Rocambole le Gardien", hp: 460, attackDice: 3, attackBonus: 71, reward: 170, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", boss: true,
+    ibex: { name: "Rocambole le Gardien", hp: 460, attackDice: 3, attackBonus: 71, reward: 170, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", image: "assets/visuel/game/ennemis/ibex.webp", boss: true,
       lines: [
         "Halte ! Personne n'entre dans la Forteresse des Sommets. Je veille sur elle depuis toujours !",
         "Tu viens prendre les plans anciens, n'est-ce pas ? Ils sont bien trop précieux !",
@@ -1404,7 +1404,7 @@
     bookworm: { name: "Ver gourmand", hp: 215, attackDice: 2, attackBonus: 118, reward: 55, rewardItem: "infusion", icon: "🐛", boss: false },
     // Le Roi des Souris revient pour l'arc final ; "boss" reste celui de l'Arbre à Chat.
     "mouse-king-final": {
-      name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/boss.webp", boss: true,
+      name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/mouse-king-final.webp", boss: true,
       lines: [
         "Ce livre est à moi ! Avec lui, je serai le roi le plus savant du royaume !",
         "Hum… 7 × 8 ? Euh… Ces pages sont pleines de nombres. Comment on s'en sert ?",

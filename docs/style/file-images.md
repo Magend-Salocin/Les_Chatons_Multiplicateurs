@@ -63,9 +63,9 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 - [x] `pnj/pnj-maitre-rocaille.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `portrait` de la taverne des Montagnes et `villagerPortraits["Maître Rocaille"]`
 - [x] `pnj/pnj-dame-sepia.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `portrait` de la taverne de la Bibliothèque et `villagerPortraits["Dame Sépia"]`
 - [x] `ennemis/grumbler.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.grumbler.image`
-- [ ] `ennemis/moss-guardian.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["moss-guardian"].image`
-- [ ] `ennemis/ibex.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.ibex.image`
-- [ ] `ennemis/mouse-king-final.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["mouse-king-final"].image`
+- [x] `ennemis/moss-guardian.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["moss-guardian"].image`
+- [x] `ennemis/ibex.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.ibex.image`
+- [x] `ennemis/mouse-king-final.webp` | 4 | ennemis/boss.webp (même souris) | `enemies["mouse-king-final"].image`
 - [ ] `ennemis/vole.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.vole.image`
 - [ ] `ennemis/squirrel.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.squirrel.image`
 - [ ] `ennemis/hedgehog.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.hedgehog.image`
