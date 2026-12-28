@@ -54,7 +54,7 @@ Référence : le décor du lieu dans `assets/visuel/game/village/`, et non une d
 - [x] `village/place-quay.webp` | 2 | port-square.webp | `PLACE_IMAGES["port-quay"]`
 - [x] `village/place-travel.webp` | 2 | port-square.webp | `PLACE_IMAGES.travel` (toutes les destinations)
 
-## Personnages des arcs 4 à 7
+## Personnages des arcs 3 à 7
 
 Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section 3 bis concerne les PNJ qui ne sont pas des chats. Un tavernier a deux branchements : le `portrait` de la taverne et `villagerPortraits` pour les conversations.
 
@@ -69,11 +69,12 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 - [x] `ennemis/vole.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.vole.image`
 - [x] `ennemis/squirrel.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.squirrel.image`
 - [x] `ennemis/hedgehog.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.hedgehog.image`
-- [ ] `ennemis/ram.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.ram.image`
-- [ ] `ennemis/bookworm.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.bookworm.image`
-- [ ] `pnj/pnj-mecano-miaou.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `villagerPortraits["Mécano Miaou"]`
-- [ ] `pnj/pnj-papi-rabot.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `villagerPortraits["Papi Rabot"]`
-- [ ] `pnj/pnj-pere-sureau.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `villagerPortraits["Père Sureau le jardinier"]`
+- [x] `ennemis/octopus.webp` | 4 | planche-03-haut-droite-pirate.webp | `enemies.octopus.image`
+- [x] `ennemis/ram.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.ram.image`
+- [x] `ennemis/bookworm.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.bookworm.image`
+- [x] `pnj/pnj-mecano-miaou.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `villagerPortraits["Mécano Miaou"]`
+- [x] `pnj/pnj-papi-rabot.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `villagerPortraits["Papi Rabot"]`
+- [x] `pnj/pnj-pere-sureau.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `villagerPortraits["Père Sureau le jardinier"]`
 - [ ] `pnj/pnj-rouille-poil.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Rouille-Poil"]`
 - [ ] `pnj/pnj-filou.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Filou le renard"]`
 - [ ] `pnj/pnj-flocon.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Flocon"]`

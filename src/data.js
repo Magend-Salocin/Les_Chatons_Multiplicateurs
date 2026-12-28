@@ -301,15 +301,15 @@
     // Provisoire : Coquillette, Boulon et leurs portraits.
     { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.webp", itemIds: ["tea", "soup", "potion"] },
     { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.webp", itemIds: ["harpoon", "diving-helmet", "compass"] },
-    // Provisoire : Farinette et son portrait ; portrait provisoire de Mécano Miaou.
+    // Provisoire : Farinette et son portrait.
     { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"] },
-    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache.webp", itemIds: ["mill-hammer", "miller-apron"] },
-    // Portraits provisoires de Père Sureau et de Filou.
-    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-droite-clerc.webp", itemIds: ["honey", "galette", "tea"] },
+    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/pnj/pnj-mecano-miaou.webp", itemIds: ["mill-hammer", "miller-apron"] },
+    // Portrait provisoire de Filou.
+    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/pnj/pnj-pere-sureau.webp", itemIds: ["honey", "galette", "tea"] },
     { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp", itemIds: ["bramble-claws", "bark-cape", "clover"] },
-    // Portraits provisoires de Flocon et de Papi Rabot.
+    // Portrait provisoire de Flocon.
     { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-droite-chevalier-aux-potions.webp", itemIds: ["peak-soup", "honey", "galette"] },
-    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/atlas-metiers/planche-05-bas-gauche-forgeron.webp", itemIds: ["builder-pick", "stone-armor"] },
+    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp", itemIds: ["builder-pick", "stone-armor"] },
     { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"] },
     { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
   ];
@@ -1361,7 +1361,7 @@
       lines: ["Cette pelote est à moi ! Elle fait briller mon trésor !", "Mes pinces sont les plus puissantes de toutes les mers !"],
       defeatLine: "Bon, bon… Cette Pelote sera plus utile au phare que dans ma cachette."
     },
-    octopus: { name: "Octave le Gardien", hp: 380, attackDice: 3, attackBonus: 36, reward: 140, rewardItem: "invention-plan", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", boss: true,
+    octopus: { name: "Octave le Gardien", hp: 380, attackDice: 3, attackBonus: 36, reward: 140, rewardItem: "invention-plan", trophyName: "un plan d'invention du Grand Thon", icon: "🐙", image: "assets/visuel/game/ennemis/octopus.webp", boss: true,
       lines: [
         "Qui descend dans ma cale ? Ce navire est mon refuge. Je ne laisserai personne le casser !",
         "J'ai huit bras pour veiller sur lui. Huit ! Et pas un seul pour les visiteurs qui cassent tout.",
@@ -1391,7 +1391,7 @@
       ],
       defeatLine: "Oh… Tu ne voulais rien voler. Tu cherches le savoir des anciens. Prends cette Pelote, et prends soin de la forêt."
     },
-    ram: { name: "Bélier têtu", hp: 210, attackDice: 2, attackBonus: 71, reward: 40, rewardItem: "peak-soup", icon: "🐏", boss: false },
+    ram: { name: "Bélier têtu", hp: 210, attackDice: 2, attackBonus: 71, reward: 40, rewardItem: "peak-soup", icon: "🐏", image: "assets/visuel/game/ennemis/ram.webp", boss: false },
     ibex: { name: "Rocambole le Gardien", hp: 460, attackDice: 3, attackBonus: 71, reward: 170, rewardItem: "montagnes-star-yarn", trophyName: "la Pelote Étoilée de la forteresse", icon: "🐐", image: "assets/visuel/game/ennemis/ibex.webp", boss: true,
       lines: [
         "Halte ! Personne n'entre dans la Forteresse des Sommets. Je veille sur elle depuis toujours !",
@@ -1401,7 +1401,7 @@
       ],
       defeatLine: "Tu ne voulais pas voler les plans, tu voulais les comprendre ! Prends la Pelote. Et écoute bien : les archives les plus précieuses du royaume sont à la Grande Bibliothèque."
     },
-    bookworm: { name: "Ver gourmand", hp: 215, attackDice: 2, attackBonus: 118, reward: 55, rewardItem: "infusion", icon: "🐛", boss: false },
+    bookworm: { name: "Ver gourmand", hp: 215, attackDice: 2, attackBonus: 118, reward: 55, rewardItem: "infusion", icon: "🐛", image: "assets/visuel/game/ennemis/bookworm.webp", boss: false },
     // Le Roi des Souris revient pour l'arc final ; "boss" reste celui de l'Arbre à Chat.
     "mouse-king-final": {
       name: "Roi des Souris", hp: 470, attackDice: 3, attackBonus: 118, reward: 200, rewardItem: "ariane-last-page", trophyName: "la dernière page du Livre des Multiplications", icon: "👑", image: "assets/visuel/game/ennemis/mouse-king-final.webp", boss: true,
@@ -1442,6 +1442,9 @@
     "Maître Rocaille": "assets/visuel/game/pnj/pnj-maitre-rocaille.webp",
     "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.webp",
     "Matelot Bigorneau": "assets/visuel/game/pnj/pnj-bigorneau.webp",
+    "Mécano Miaou": "assets/visuel/game/pnj/pnj-mecano-miaou.webp",
+    "Papi Rabot": "assets/visuel/game/pnj/pnj-papi-rabot.webp",
+    "Père Sureau le jardinier": "assets/visuel/game/pnj/pnj-pere-sureau.webp",
     "Roi des Souris": "assets/visuel/game/ennemis/boss.webp",
     "Sylve la gardienne": "assets/visuel/game/pnj/pnj-sylve.webp"
   };

@@ -240,6 +240,7 @@ Style « mignon mais menaçant », jamais effrayant pour un enfant de 7 ans.
 | `crab.webp` | Le Crabe pinceur : petit crabe rouge-orangé, une pince plus grosse que l'autre levée, petit bandana, yeux sur pédoncules qui louchent. |
 | `seagull.webp` | La Mouette rieuse : mouette blanche et grise qui éclate de rire, bec jaune, collier de cuillères volées autour du cou. |
 | `captain.webp` | Le Capitaine Pince-d'Or, boss : crabe géant rouge sombre, pinces dorées, tricorne de pirate, longue-vue, tient contre lui une pelote de laine qui brille comme une étoile. Couleurs sombres avec détails dorés. |
+| `octopus.webp` | Octave le Gardien, boss : grande pieuvre à huit bras, gardienne d'une épave, air sévère mais pas méchant, vieille casquette de capitaine, une lanterne dans un bras, un plan roulé et un gros engrenage protégés dans d'autres. Couleurs sombres (violet, bleu nuit) avec détails dorés. |
 | `vole.webp` | Le Mulot Tournevis : mulot brun espiègle, salopette rapiécée, brandit un grand tournevis, des boulons plein les poches. |
 | `grumbler.webp` | Le Grand Grincheux, boss : vieux chat meunier grognon, sourcils broussailleux froncés, tablier taché d'huile, burette d'huile à la patte, devant une grande roue dentée. Couleurs sombres avec détails dorés. |
 | `squirrel.webp` | L'Écureuil chapardeur : écureuil roux vif, joues gonflées, serre une brassée de graines brillantes contre lui. |
