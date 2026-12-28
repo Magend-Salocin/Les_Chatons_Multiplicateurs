@@ -66,9 +66,9 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 - [x] `ennemis/moss-guardian.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies["moss-guardian"].image`
 - [x] `ennemis/ibex.webp` | 4 | planche-02-bas-droite-chevalier.webp | `enemies.ibex.image`
 - [x] `ennemis/mouse-king-final.webp` | 4 | ennemis/boss.webp (même souris) | `enemies["mouse-king-final"].image`
-- [ ] `ennemis/vole.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.vole.image`
-- [ ] `ennemis/squirrel.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.squirrel.image`
-- [ ] `ennemis/hedgehog.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.hedgehog.image`
+- [x] `ennemis/vole.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.vole.image`
+- [x] `ennemis/squirrel.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.squirrel.image`
+- [x] `ennemis/hedgehog.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.hedgehog.image`
 - [ ] `ennemis/ram.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.ram.image`
 - [ ] `ennemis/bookworm.webp` | 4 | planche-02-bas-gauche-voleur-eclaireur.webp | `enemies.bookworm.image`
 - [ ] `pnj/pnj-mecano-miaou.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `villagerPortraits["Mécano Miaou"]`

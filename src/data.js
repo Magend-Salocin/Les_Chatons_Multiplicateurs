@@ -1371,7 +1371,7 @@
       defeatLine: "D'accord, je te fais confiance : tu ne veux pas abîmer mon navire. Viens, je vais te montrer les vieux documents du capitaine."
     },
     // Arc 4 : répliques provisoires.
-    vole: { name: "Mulot Tournevis", hp: 180, attackDice: 2, attackBonus: 50, reward: 35, rewardItem: "galette", icon: "🐁", boss: false },
+    vole: { name: "Mulot Tournevis", hp: 180, attackDice: 2, attackBonus: 50, reward: 35, rewardItem: "galette", icon: "🐁", image: "assets/visuel/game/ennemis/vole.webp", boss: false },
     grumbler: { name: "Grand Grincheux", hp: 390, attackDice: 3, attackBonus: 50, reward: 150, rewardItem: "collines-blue-yarn", trophyName: "la Pelote Bleue du Grand Moulin", icon: "😾", image: "assets/visuel/game/ennemis/grumbler.webp", boss: true,
       lines: [
         "Halte ! Personne n'entre dans mon moulin ! Les chatons cassent tout ce qu'ils touchent.",
@@ -1380,9 +1380,9 @@
       ],
       defeatLine: "Bon, bon… Tu veux réparer, pas casser. Viens, je vais te montrer ma salle secrète."
     },
-    // Arc 5 : répliques provisoires, sans image pour l'instant.
-    squirrel: { name: "Écureuil chapardeur", hp: 195, attackDice: 2, attackBonus: 61, reward: 35, rewardItem: "honey", icon: "🐿️", boss: false },
-    hedgehog: { name: "Hérisson grognon", hp: 205, attackDice: 2, attackBonus: 61, reward: 40, rewardItem: "honey", icon: "🦔", boss: false },
+    // Arc 5 : répliques provisoires.
+    squirrel: { name: "Écureuil chapardeur", hp: 195, attackDice: 2, attackBonus: 61, reward: 35, rewardItem: "honey", icon: "🐿️", image: "assets/visuel/game/ennemis/squirrel.webp", boss: false },
+    hedgehog: { name: "Hérisson grognon", hp: 205, attackDice: 2, attackBonus: 61, reward: 40, rewardItem: "honey", icon: "🦔", image: "assets/visuel/game/ennemis/hedgehog.webp", boss: false },
     "moss-guardian": { name: "Gardien Mousseux", hp: 440, attackDice: 3, attackBonus: 61, reward: 160, rewardItem: "foret-yarn", trophyName: "la Pelote des jardins et une page du Livre des Multiplications", icon: "🌿", image: "assets/visuel/game/ennemis/moss-guardian.webp", boss: true,
       lines: [
         "Halte ! Personne ne touche aux trésors du sanctuaire !",

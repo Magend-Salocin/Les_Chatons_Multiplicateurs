@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.83.0 — 28 décembre 2026
+
+- Combat : le Mulot Tournevis (Collines), l'Écureuil chapardeur et le Hérisson grognon (Forêt Interdite) ont leur illustration à la place de l'emoji.
+
 ## 0.82.0 — 27 décembre 2026
 
 - Combat : le Gardien Mousseux (Forêt Interdite) et Rocambole le Gardien (Montagnes des Bâtisseurs) ont leur illustration à la place de l'emoji.
