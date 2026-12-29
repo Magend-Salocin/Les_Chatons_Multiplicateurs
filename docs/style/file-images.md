@@ -79,6 +79,7 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 - [ ] `pnj/pnj-filou.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Filou le renard"]`
 - [ ] `pnj/pnj-flocon.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Flocon"]`
 - [ ] `pnj/pnj-marmottes.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Les Marmottes bâtisseuses"]`
+- [ ] `pnj/pnj-pistache.webp` | 3 | planche-03-bas-droite-explorateur.webp | `portrait` du Relais des Coursiers (`post`) dans `src/data.js`
 
 ## Salle de l'Épave
 

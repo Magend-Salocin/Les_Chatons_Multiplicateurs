@@ -203,6 +203,7 @@ Expression accueillante, pose qui invite à entrer dans la boutique ou à discut
 | `merchant-galley.webp` | Coquillette la cuisinière de l'Épave : petite chatte tricolore joyeuse, tablier rayé bleu et blanc, foulard de marin, théière fumante à la patte. |
 | `merchant-diving-shop.webp` | Boulon le scaphandrier : chat gris costaud et calme, combinaison de plongée en toile, casque de scaphandrier en cuivre tenu sous le bras, palmes à la ceinture. |
 | `merchant-bakery.webp` | Farinette la boulangère des Collines : chatte rousse dynamique, foulard à fleurs, tablier jaune saupoudré de farine, panier rempli de galettes dorées. |
+| `pnj-pistache.webp` | Pistache la coursière du Relais des Collines : jeune chatte beige et brune, vive et sportive, casquette de coursière verte, foulard jaune au vent, grande sacoche en bandoulière pleine de sachets de croquettes, un colis ficelé dans une patte, prête à s'élancer. |
 
 ### 3 bis. PNJ qui ne sont pas des chats
 
