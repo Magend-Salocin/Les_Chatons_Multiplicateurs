@@ -34,6 +34,7 @@ SITE_FILES = [
     "assets/visuel/game/atlas-metiers/*.webp",
     "src/minijeux/mosaique/images/*.webp",
     "assets/visuel/game/donjon/Salle_ (1).webp",
+    "assets/visuel/game/donjon/salle-epave.webp",
     "assets/visuel/game/donjon/donjon-items-atlas.webp",
     "assets/visuel/game/village/*.webp",
     "assets/visuel/game/village/*.svg",

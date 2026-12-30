@@ -982,6 +982,11 @@ p { margin: 0; }
 .room-wall--south { clip-path: inset(79% 37% 0 37%); background-position: -24cqw 0; }
 .room-wall--west { clip-path: inset(37% 79% 37% 0); background-position: 0 -24cqw; }
 .room-wall--east { clip-path: inset(37% 0 37% 79%); background-position: 0 -24cqw; }
+/* Épave : zones plus serrées et décalage de 20 %, pour recopier un hublot entier sans couper les cordages, les algues ni les flaques. */
+.room-frame--grand-thon .room-wall--north { clip-path: inset(0 41.5% 82% 41.5%); background-position: -20cqw 0; }
+.room-frame--grand-thon .room-wall--south { clip-path: inset(85.5% 41.5% 0 41.5%); background-position: -20cqw 0; }
+.room-frame--grand-thon .room-wall--west { clip-path: inset(41% 86% 41% 0); background-position: 0 20.3cqw; }
+.room-frame--grand-thon .room-wall--east { clip-path: inset(41% 0 41.2% 86%); background-position: 0 -19.7cqw; }
 @keyframes room-enter { from { opacity: .4; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .room-sprite {
   display: block;

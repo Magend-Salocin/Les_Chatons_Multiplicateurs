@@ -85,16 +85,16 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 
 Référence : `assets/visuel/game/donjon/Salle_ (1).webp`, dont il faut garder la géométrie (portes, angles). Pas de détourage : image opaque, recadrée en 512 × 512. Vérifier la position des portes avant de brancher (voir la section 5.1 de prompts-images.md).
 
-- [ ] `donjon/salle-epave.webp` | 5.1 | Salle_ (1).webp | `ROOM_IMAGE` par donjon dans `src/views/dungeon.js` (aujourd'hui une seule image pour tous)
+- [x] `donjon/salle-epave.webp` | 5.1 | Salle_ (1).webp | `ROOM_IMAGES["grand-thon"]` dans `src/views/dungeon.js`
 
 ## Objets de donjon
 
 Un objet par image, détouré, 192 px de côté au plus, rangé dans le dossier indiqué. Référence : `assets/visuel/game/donjon/donjon-items-atlas.webp`. Quand toutes les images d'un groupe sont faites, les assembler dans l'atlas du groupe (grille de 192 px, comme `donjon-items-atlas.webp`) et étendre `SPRITE_KINDS` de `src/views/dungeon.js`, qui ne gère que l'Arbre à Chat.
 
-Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp` :
+Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp`. `clearing` et `bridge` sont déjà générés et détourés dans `donjon/jardin/` : ne pas les refaire. Il manque `magpie` pour assembler et brancher l'atlas.
 
-- [ ] `donjon/jardin/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
-- [ ] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [ ] `donjon/jardin/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin (image prête, à brancher)
+- [ ] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin (image prête, à brancher)
 - [ ] `donjon/jardin/magpie.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
 
 Épave du Grand Thon, atlas `donjon/epave-items-atlas.webp` :

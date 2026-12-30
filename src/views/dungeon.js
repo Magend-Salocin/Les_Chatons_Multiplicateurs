@@ -5,7 +5,9 @@
   const common = views.common;
   const escapeHtml = common.escapeHtml;
   const characterView = views.character;
-  const ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).webp";
+  const DEFAULT_ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).webp";
+  // Room backgrounds by dungeon. The doors must sit at the same place as in the default image.
+  const ROOM_IMAGES = { "grand-thon": "assets/visuel/game/donjon/salle-epave.webp" };
   const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "quest", "boss", "victory"];
   const doorDirections = {
     north: { x: 0, y: -1, arrow: "↑", label: "haut" },
@@ -34,6 +36,10 @@
     return room.dungeon === "arbre" && SPRITE_KINDS.indexOf(room.kind) !== -1
       ? `<span class="room-sprite decor-${room.kind} ${modifier}" aria-hidden="true"></span>`
       : `<span class="room-emoji ${modifier}" aria-hidden="true">${room.icon}</span>`;
+  }
+
+  function roomImage(room) {
+    return ROOM_IMAGES[room.dungeon] || DEFAULT_ROOM_IMAGE;
   }
 
   function enemyName(ctx, room) {
@@ -264,7 +270,7 @@
       <div class="room-stage">
         <h2 class="ribbon ribbon--room" id="room-title">${escapeHtml(room.name)}</h2>
         <div class="room-frame-wrap">
-          <div class="room-frame ${ctx.roomAnimation === "enter" ? "room-frame--enter" : ""}" style="background-image:url('${ROOM_IMAGE}')" role="img" aria-label="Salle : ${escapeHtml(room.name)}">
+          <div class="room-frame room-frame--${room.dungeon} ${ctx.roomAnimation === "enter" ? "room-frame--enter" : ""}" style="background-image:url('${roomImage(room)}')" role="img" aria-label="Salle : ${escapeHtml(room.name)}">
             ${renderWallPatches(room)}
             ${renderRoomObject(room, "room-frame-object")}
           </div>
@@ -298,7 +304,7 @@
     const directions = room.doors.map(function (door) { return doorDirections[door] && doorDirections[door].label; }).filter(Boolean);
     if (!known) {
       const unknownState = isAvailable ? " Accessible." : isLocked ? " Verrouillée. " + lockedHelper(ctx, room) : "";
-      return `<button class="map-tile map-tile--unknown ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""}" type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"
+      return `<button class="map-tile map-tile--unknown ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""}" type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${roomImage(room)}')"
         data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="Salle inconnue.${unknownState} Portes : ${directions.join(", ")}.">
         ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
         <span class="room-emoji map-tile-object" aria-hidden="true">❓</span>
@@ -308,7 +314,7 @@
     const state = isCurrent ? "Tu es ici. " : isAvailable ? "Accessible. " : isLocked ? "Verrouillée. " + lockedHelper(ctx, room) + " " : visited ? "Déjà visitée. " : revealed ? "Repérée par une compétence. " : "";
     const label = `${room.name}. ${state}${room.description} Portes : ${directions.join(", ")}.`;
     return `<button class="map-tile map-tile--${roomTone(room)} ${isCurrent ? "current" : ""} ${isAvailable ? "available" : ""} ${isLocked ? "locked" : ""} ${visited ? "visited" : ""} ${revealed && !visited ? "revealed" : ""}"
-      type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${ROOM_IMAGE}')"
+      type="button" style="grid-column:${room.x + 1};grid-row:${room.y + 1};background-image:url('${roomImage(room)}')"
       data-room-id="${room.id}" ${isAvailable ? "" : "disabled"} aria-label="${escapeHtml(label)}">
       ${room.doors.map(function (direction) { return `<span class="map-link map-link--${direction}" aria-hidden="true"></span>`; }).join("")}
       ${renderRoomObject(room, "map-tile-object")}

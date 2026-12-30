@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.86.0 — 30 décembre 2026
+
+- Donjon : les salles de l'Épave du Grand Thon ont leur propre décor, l'intérieur d'un vieux bateau avec hublots, cordages, algues et flaques d'eau, dans la salle et sur le plan.
+
 ## 0.85.0 — 30 décembre 2026
 
 - Nouveaux portraits de Rouille-Poil, Filou le renard, Flocon, les Marmottes bâtisseuses et Pistache la coursière, dans leurs lieux et dans les conversations. Tous les personnages du jeu ont maintenant leur illustration.

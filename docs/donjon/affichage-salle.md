@@ -4,7 +4,7 @@ Réglages de la vue « Salle » (onglet Salle du donjon), validés le 15 décemb
 
 ## Principe
 
-La salle utilise l'image `assets/visuel/game/donjon/Salle_ (1).webp` (512 × 512). Toutes les tailles sont exprimées par rapport à la largeur de la salle, grâce à `container-type: inline-size` sur `.room-frame-wrap`. Le rendu reste donc proportionné sur toutes les largeurs d'écran.
+La salle utilise l'image `assets/visuel/game/donjon/Salle_ (1).webp` (512 × 512), sauf l'Épave du Grand Thon qui a la sienne, `salle-epave.webp`. Les images par donjon sont dans `ROOM_IMAGES` ([src/views/dungeon.js](../../src/views/dungeon.js)) et doivent garder les portes au même endroit. Toutes les tailles sont exprimées par rapport à la largeur de la salle, grâce à `container-type: inline-size` sur `.room-frame-wrap`. Le rendu reste donc proportionné sur toutes les largeurs d'écran.
 
 L'échelle de référence est la porte dessinée dans l'image : elle mesure environ 16 % de la largeur de la salle. Un objet plus petit qu'un chaton (une pelote) doit être plus petit qu'une porte ; un meuble (une table, un trône) peut être environ deux fois plus large.
 
@@ -66,6 +66,8 @@ Réglages à respecter si on les modifie :
 - la zone masquée doit couvrir tout le cadre de porte, qui dépasse un peu de la porte (avec 39 %, un trait du cadre restait visible) ;
 - le décalage doit être assez grand pour que le pan de mur recopié ne contienne pas le bord de la porte (avec 20 %, le cadre réapparaissait dans la copie) ;
 - il doit rester assez petit pour ne pas atteindre l'angle de la salle, vers 88 %.
+
+L'image de l'Épave a ses propres réglages (`.room-frame--grand-thon .room-wall--…`) : son décor de murs est plus chargé, donc la zone est plus serrée et le décalage d'environ 20 % recopie un hublot entier.
 
 Le plan n'est pas concerné : ses cases montrent encore les quatre portes, et les liaisons sont indiquées par `.map-link`.
 

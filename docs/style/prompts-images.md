@@ -39,13 +39,13 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 8 | Vignettes des lieux | `assets/visuel/game/village/place-{kind}.webp` | 512 × 512, WebP 192 | Transparent | `PLACE_IMAGES` | En cours ([file](file-images.md)) |
 | 9 | Marchands et PNJ | `assets/visuel/game/pnj/{id}.webp` | 1024 × 1024 | Transparent | `merchant-{id}`, portraits | Intégrée |
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.webp` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
-| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.webp` | 512 × 512 | Opaque | `ROOM_IMAGE` par donjon | À faire |
-| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.webp` | 512 × 512 | Opaque | `ROOM_IMAGES` | Intégrée |
+| 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | En cours ([file](file-images.md)) |
 | 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
 | 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.webp` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
 | 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.webp` | 768 × 512 | Transparent | Journal, quêtes | À faire |
 
-Les images 11 à 13 demandent d'étendre `ROOM_IMAGE` et `SPRITE_KINDS` dans [src/views/dungeon.js](../../src/views/dungeon.js), qui ne gèrent que l'Arbre à Chat.
+Les images 12 et 13 demandent d'étendre `SPRITE_KINDS` dans [src/views/dungeon.js](../../src/views/dungeon.js), qui ne gère que l'Arbre à Chat.
 
 ## 1. Décors du village
 
