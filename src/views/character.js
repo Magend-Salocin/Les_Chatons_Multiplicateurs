@@ -91,59 +91,180 @@
         </ul>
         <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
       </div>
-      <div class="panel-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>
+      <div class="panel-card bag-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>
       ${renderNotebook(ctx, player)}
     </section>`;
   }
 
-  const SLOT_LABELS = { weapon: { icon: "🗡️", name: "Arme" }, armor: { icon: "🛡️", name: "Protection" }, charm: { icon: "🍀", name: "Porte-bonheur" } };
+  const SLOT_LABELS = {
+    weapon: { icon: "🗡️", name: "Arme", worn: "Arme portée", empty: "Choisis une arme dans ton sac pour frapper plus fort." },
+    armor: { icon: "🛡️", name: "Protection", worn: "Protection portée", empty: "Choisis une protection dans ton sac pour recevoir moins de dégâts." },
+    charm: { icon: "🍀", name: "Porte-bonheur", worn: "Porte-bonheur porté", empty: "Choisis un porte-bonheur dans ton sac pour avoir plus de chance." }
+  };
+  const BADGE_TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const BAG_TABS = [
+    { id: "equipment", label: "Équipement" },
+    { id: "items", label: "Objets" },
+    { id: "badges", label: "Badges" }
+  ];
 
-  // The three equipment slots and the item worn in each one.
-  function renderWornEquipment(ctx, player) {
-    const equipped = player.equipped || {};
-    return `<ul class="worn-equipment" aria-label="Équipement porté">${ctx.rules.EQUIPMENT_SLOTS.map(function (slot) {
-      const item = ctx.items.find(function (entry) { return entry.id === equipped[slot]; });
-      const worn = item && ctx.isEquipped(player, item.id);
-      return `<li class="${worn ? "is-worn" : ""}"><span aria-hidden="true">${worn ? item.icon : SLOT_LABELS[slot].icon}</span><small>${SLOT_LABELS[slot].name}</small><strong>${worn ? escapeHtml(item.name) : "Rien"}</strong></li>`;
-    }).join("")}</ul>`;
+  // "Arme : ajoute 1d6…" becomes "Ajoute 1d6…": the card already names the slot.
+  function effectText(item) {
+    const text = item.slot ? item.description.replace(SLOT_LABELS[item.slot].name + " : ", "") : item.description;
+    return text.charAt(0).toUpperCase() + text.slice(1);
   }
 
-  function bagEntries(ctx, player) {
+  function itemEntry(item, count) {
+    return { id: item.id, icon: item.icon, name: item.name, description: effectText(item), slot: item.slot, price: item.price, count: count, heal: item.effect === "heal" };
+  }
+
+  function ownedEntries(ctx, player) {
     return Object.keys(player.inventory).filter(function (itemId) { return player.inventory[itemId] > 0; }).map(function (itemId) {
       const item = ctx.items.find(function (candidate) { return candidate.id === itemId; });
-      return item
-        ? { id: itemId, icon: item.icon, name: item.name, description: item.description, count: player.inventory[itemId], heal: item.effect === "heal", equipment: ctx.isEquipment(item), slot: item.slot, equipped: ctx.isEquipped(player, itemId) }
-        : { id: itemId, icon: "👑", name: "Couronne légendaire", description: "Le trésor du Roi des Souris.", count: player.inventory[itemId], heal: false, equipment: false, equipped: false };
+      return item ? itemEntry(item, player.inventory[itemId])
+        : { id: itemId, icon: "👑", name: "Couronne légendaire", description: "Le trésor du Roi des Souris.", count: player.inventory[itemId] };
     });
   }
 
+  // One tile per slot, worn item or empty.
+  function slotEntries(ctx, player, owned) {
+    return ctx.rules.EQUIPMENT_SLOTS.map(function (slot) {
+      const worn = owned.find(function (entry) { return entry.slot === slot && ctx.isEquipped(player, entry.id); });
+      const label = SLOT_LABELS[slot];
+      return worn
+        ? Object.assign({}, worn, { worn: true, status: label.worn })
+        : { id: "slot-" + slot, slot: slot, icon: label.icon, name: label.name, description: label.empty, empty: true, status: "Emplacement vide" };
+    });
+  }
+
+  // Equipment left in the bag, slot by slot, the best first.
+  function spareEntries(ctx, player, owned) {
+    const slots = ctx.rules.EQUIPMENT_SLOTS;
+    return owned.filter(function (entry) { return entry.slot && !ctx.isEquipped(player, entry.id); })
+      .sort(function (a, b) { return slots.indexOf(a.slot) - slots.indexOf(b.slot) || b.price - a.price; })
+      .map(function (entry) { return Object.assign(entry, { status: SLOT_LABELS[entry.slot].name + " dans le sac" }); });
+  }
+
+  function badgeEffect(badge) {
+    if (badge.maxHp) return "+" + badge.maxHp + " PV au maximum.";
+    if (badge.crit) return "+" + badge.crit + " au dé de critique.";
+    if (badge.reroll) return "Tu peux relancer les dés une fois pendant un combat.";
+    if (badge.discount) return Math.round(badge.discount * 100) + " % de remise chez les marchands.";
+    return "";
+  }
+
+  // Every badge of the game: tables first, then the story ones, whose names stay secret until they are won.
+  function badgeEntries(ctx, player) {
+    const tables = BADGE_TABLES.map(function (table) {
+      return { id: ctx.rules.tableBadgeId(table), icon: "×" + table, table: true, goal: "Réussis l'épreuve de la table de " + table + " pour le gagner." };
+    });
+    const stories = ctx.quests.filter(function (quest) { return quest.badge; }).map(function (quest) {
+      return { id: quest.badge, icon: quest.icon, goal: "Continue l'aventure pour découvrir ce badge.", won: "Gagné avec la quête « " + quest.name + " »." };
+    });
+    return tables.concat(stories).map(function (entry) {
+      const owned = player.badges.indexOf(entry.id) !== -1;
+      const name = ctx.rules.badgeName(entry.id, ctx.badges);
+      const effect = badgeEffect(ctx.badges[entry.id] || {});
+      return {
+        id: entry.id,
+        icon: owned || entry.table ? entry.icon : "?",
+        name: owned || entry.table ? name : "Badge mystère",
+        description: owned ? effect || entry.won || "Bravo, tu connais cette table !" : (effect ? effect + " " : "") + entry.goal,
+        status: owned ? "Gagné" : "À gagner",
+        badge: true,
+        locked: !owned
+      };
+    });
+  }
+
+  // The same tile for a worn item, an item of the bag and a badge.
+  function renderTile(entry, selected) {
+    const active = selected && entry.id === selected.id;
+    const classes = [active ? "active" : "", entry.badge ? "is-badge" : "", entry.worn || entry.badge && !entry.locked ? "is-owned" : "", entry.empty || entry.locked ? "is-missing" : ""];
+    const mark = entry.heal || entry.count > 1 ? "×" + entry.count : entry.worn || entry.badge && !entry.locked ? "✓" : entry.locked ? "🔒" : "";
+    return `<button class="bag-slot ${classes.filter(Boolean).join(" ")}" type="button" data-action="select-item" data-item="${entry.id}" aria-pressed="${Boolean(active)}" aria-label="${escapeHtml(entry.name)}, ${entry.status}">
+      <span aria-hidden="true">${entry.icon}</span>${mark ? `<b aria-hidden="true">${mark}</b>` : ""}
+    </button>`;
+  }
+
+  function renderTiles(entries, selected) {
+    return `<div class="bag-grid">${entries.map(function (entry) { return renderTile(entry, selected); }).join("")}</div>`;
+  }
+
+  function renderDetailAction(player, entry) {
+    if (entry.heal) {
+      return `<button class="btn btn-green btn-small" type="button" data-action="use-item" data-item="${entry.id}" ${player.hp < player.maxHp ? "" : "disabled"}>Utiliser</button>`;
+    }
+    if (!entry.slot || entry.empty) return "";
+    return `<button class="btn ${entry.worn ? "btn-cream" : "btn-green"} btn-small" type="button" data-action="toggle-equip" data-item="${entry.id}">${entry.worn ? "Retirer" : "Équiper"}</button>`;
+  }
+
+  // What the selected tile is, and what can be done with it.
+  function renderDetail(player, entry, note) {
+    return `<article class="item-detail ${entry.locked || entry.empty ? "is-missing" : ""}" aria-live="polite">
+      <span class="item-detail-icon ${entry.badge ? "is-badge" : ""}" aria-hidden="true">${entry.icon}</span>
+      <div><small class="item-status">${entry.status}</small><strong>${escapeHtml(entry.name)}</strong></div>
+      ${renderDetailAction(player, entry)}
+      <p>${escapeHtml(entry.description)}${note ? " " + escapeHtml(note) : ""}</p>
+    </article>`;
+  }
+
+  function selectedEntry(ctx, entries) {
+    return entries.find(function (entry) { return entry.id === ctx.selectedItemId; }) || entries[0];
+  }
+
+  function renderEquipmentBonuses(ctx, player) {
+    const bonuses = ctx.rules.equipmentBonuses(player, ctx.items);
+    const chips = [
+      bonuses.attackDice ? "🎲 +" + bonuses.attackDice + " dé d'attaque" : "",
+      bonuses.damageBonus ? "⚔️ +" + bonuses.damageBonus + " dégâts" : "",
+      bonuses.defense ? "🛡️ −" + bonuses.defense + " dégâts reçus" : "",
+      bonuses.crit ? "🎯 +" + bonuses.crit + " critique" : "",
+      bonuses.goldBonus ? "🪙 +" + Math.round(bonuses.goldBonus * 100) + " % d'or" : ""
+    ].filter(Boolean);
+    return chips.length ? `<div class="chip-row bag-bonuses" aria-label="Bonus de l'équipement porté">${chips.map(function (chip) { return `<span class="badge-chip">${chip}</span>`; }).join("")}</div>` : "";
+  }
+
+  function renderEquipmentTab(ctx, player) {
+    const owned = ownedEntries(ctx, player);
+    const slots = slotEntries(ctx, player, owned);
+    const spare = spareEntries(ctx, player, owned);
+    // The card opens on a real item when there is one: worn first, then in the bag.
+    const worn = slots.filter(function (entry) { return entry.worn; });
+    const selected = selectedEntry(ctx, worn.concat(spare, slots));
+    const replaced = !selected.worn && !selected.empty && slots.find(function (entry) { return entry.slot === selected.slot && entry.worn; });
+    return `<h3 class="bag-heading">Sur {mon chaton|ma chatonne}</h3>
+      <div class="worn-equipment">${slots.map(function (entry) {
+        return `<div>${renderTile(entry, selected)}<small aria-hidden="true">${SLOT_LABELS[entry.slot].name}</small></div>`;
+      }).join("")}</div>
+      ${renderEquipmentBonuses(ctx, player)}
+      <h3 class="bag-heading">Dans le sac</h3>
+      ${spare.length ? renderTiles(spare, selected) : '<p class="hint">Aucun autre équipement. Les marchands en vendent !</p>'}
+      ${renderDetail(player, selected, replaced ? "Remplace : " + replaced.name + "." : "")}`;
+  }
+
+  function renderItemsTab(ctx, player) {
+    const entries = ownedEntries(ctx, player).filter(function (entry) { return !entry.slot; })
+      .map(function (entry) { return Object.assign(entry, { status: entry.count + " dans le sac" }); });
+    if (!entries.length) return '<p class="empty-state">Aucun objet pour le moment. Les marchands vendent de quoi reprendre des forces !</p>';
+    const selected = selectedEntry(ctx, entries);
+    return renderTiles(entries, selected) + renderDetail(player, selected, selected.heal && player.hp >= player.maxHp ? "Tu as déjà tous tes PV." : "");
+  }
+
+  function renderBadgesTab(ctx, player) {
+    const entries = badgeEntries(ctx, player);
+    const selected = selectedEntry(ctx, entries);
+    const won = entries.filter(function (entry) { return !entry.locked; }).length;
+    return `<h3 class="bag-heading">Badges gagnés <small>${won} / ${entries.length}</small></h3>
+      ${renderTiles(entries, selected)}
+      ${renderDetail(player, selected)}`;
+  }
+
+  // Equipment, items and badges share the same principle: touch a tile, read its card, act from the card.
   function renderBagContent(ctx, player) {
-    const entries = bagEntries(ctx, player);
-    const selected = entries.find(function (entry) { return entry.id === ctx.selectedItemId; }) || entries[0];
-    const detail = selected
-      ? `<article class="item-detail" aria-live="polite">
-          <span class="item-detail-icon" aria-hidden="true">${selected.icon}</span>
-          <div><strong>${escapeHtml(selected.name)}</strong>${selected.equipment ? `<small class="item-slot">${SLOT_LABELS[selected.slot].name}</small>` : ""}<p>${escapeHtml(selected.description)}</p></div>
-          ${selected.heal ? `<button class="btn btn-green btn-small" type="button" data-action="use-item" data-item="${selected.id}" ${player.hp < player.maxHp ? "" : "disabled"}>Utiliser</button>` : ""}
-          ${selected.equipment ? `<button class="btn ${selected.equipped ? "btn-cream" : "btn-green"} btn-small" type="button" data-action="toggle-equip" data-item="${selected.id}" aria-pressed="${selected.equipped}">${selected.equipped ? "Retirer" : "Équiper"}</button>` : ""}
-        </article>`
-      : '<p class="empty-state">Ton sac est vide. Achète des objets au marché ou gagne-les dans le donjon.</p>';
-    return `
-        ${renderWornEquipment(ctx, player)}
-        ${entries.length ? `<div class="bag-grid">${entries.map(function (entry) {
-          const active = selected && entry.id === selected.id;
-          const status = entry.equipment ? (entry.equipped ? "équipé" : "non équipé") : entry.count;
-          return `<button class="bag-slot ${active ? "active" : ""} ${entry.equipped ? "is-equipped" : ""}" type="button" data-action="select-item" data-item="${entry.id}" aria-pressed="${active}" aria-label="${escapeHtml(entry.name)}, ${status}">
-            <span aria-hidden="true">${entry.icon}</span>${entry.equipment
-              ? (entry.equipped ? '<b class="bag-slot-equipped" aria-hidden="true">✓</b>' : "")
-              : `<b aria-hidden="true">×${entry.count}</b>`}
-          </button>`;
-        }).join("")}</div>` : ""}
-        ${detail}
-        <h2 class="section-title">Badges</h2>
-        <div class="chip-row">${player.badges.length
-          ? player.badges.map(function (badgeId) { return `<span class="badge-chip">🏅 ${escapeHtml(ctx.rules.badgeName(badgeId, ctx.badges))}</span>`; }).join("")
-          : '<span class="hint">Aucun badge pour le moment. Réussis une épreuve de table au Trésor Royal.</span>'}</div>`;
+    const active = BAG_TABS.some(function (tab) { return tab.id === ctx.bagTab; }) ? ctx.bagTab : "equipment";
+    const content = { equipment: renderEquipmentTab, items: renderItemsTab, badges: renderBadgesTab }[active](ctx, player);
+    return common.renderTabs("bag-tab", "Contenu du sac", BAG_TABS, active) + `<div class="bag-content">${content}</div>`;
   }
 
   function logIcon(line) {

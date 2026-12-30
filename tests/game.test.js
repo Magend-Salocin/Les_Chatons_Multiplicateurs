@@ -637,7 +637,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   player.unlockedTables = [];
   delete player.completedMosaics;
   assert.doesNotMatch(villagePage, /Équipe/);
-  assert.match(renderVillage([], "items"), /Ton sac est vide/);
+  assert.match(renderVillage([], "items"), /Aucun autre équipement/);
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
   assert.match(shopPage, /data-action="shop-buy" data-item-id="potion" >Acheter<small>30 pièces/);
@@ -655,10 +655,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(ownedShopPage, /disabled>Collier magique déjà possédé/);
   assert.doesNotMatch(ownedShopPage, /data-action="shop-(buy|bargain)"/);
   const bagPage = renderVillage([], "items");
-  assert.match(bagPage, /data-action="toggle-equip" data-item="collar" aria-pressed="true">Retirer/);
-  assert.match(bagPage, /<li class="is-worn"><span aria-hidden="true">💎<\/span><small>Porte-bonheur<\/small><strong>Collier magique<\/strong>/);
+  assert.match(bagPage, /data-action="toggle-equip" data-item="collar">Retirer/);
+  assert.match(bagPage, /class="bag-slot active is-owned"[^>]*data-item="collar"[^>]*aria-label="Collier magique, Porte-bonheur porté"/);
   player.equipped = { weapon: null, armor: null, charm: null };
-  assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar" aria-pressed="false">Équiper/);
+  assert.match(renderVillage([], "items"), /data-action="toggle-equip" data-item="collar">Équiper/);
   player.inventory = {};
   villageShopItemId = null;
 
@@ -854,6 +854,44 @@ test("every merchant answers the three questions of the Dialogue tab", function 
   data.shops.forEach(function (shop) {
     ["craft", "village", "tip"].forEach(function (topic) { assert.ok(shop.talk[topic], shop.id + " answers " + topic); });
   });
+});
+
+test("equipment, items and badges share the same tiles and card on the kitten page", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "character.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.inventory = { claw: 1, hook: 1, potion: 2 };
+  player.equipped = { weapon: "claw", armor: null, charm: null };
+  player.badges = ["table-3", "savior"];
+  function page(tab, selected) {
+    return gameViews.character.renderCat({
+      state: { area: "village" }, items: data.items, quests: data.quests, badges: data.badges, notebook: data.notebook, conversations: data.conversations,
+      rules: rules, bagTab: tab, selectedItemId: selected, isEquipped: rules.isEquipped
+    }, player);
+  }
+  const detail = function (html) { return /<article class="item-detail[\s\S]*?<\/article>/.exec(html)[0]; };
+
+  const equipment = page("equipment", null);
+  assert.equal((equipment.match(/data-action="select-item" data-item="claw"/g) || []).length, 1, "a worn item is shown once, in its slot");
+  assert.doesNotMatch(equipment, /data-item="potion"/, "heals are in their own tab");
+  assert.match(detail(equipment), /Arme portée[\s\S]*data-action="toggle-equip" data-item="claw">Retirer/);
+  assert.match(detail(page("equipment", "hook")), /data-item="hook">Équiper[\s\S]*Remplace : Griffe acérée\./);
+  assert.doesNotMatch(detail(page("equipment", "slot-armor")), /<button/, "an empty slot has nothing to take off");
+
+  assert.match(detail(page("items", null)), /2 dans le sac[\s\S]*data-action="use-item" data-item="potion" disabled[\s\S]*tous tes PV/);
+
+  const badgePage = page("badges", "table-3");
+  const badgeCount = 9 + data.quests.filter(function (quest) { return quest.badge; }).length;
+  assert.equal((badgePage.match(/class="bag-slot /g) || []).length, badgeCount);
+  assert.match(badgePage, new RegExp("2 / " + badgeCount));
+  assert.match(detail(badgePage), /Gagné<[\s\S]*Griffe Affûtée[\s\S]*\+1 au dé de critique/);
+  assert.match(detail(page("badges", "table-7")), /À gagner<[\s\S]*épreuve de la table de 7/);
+  assert.match(detail(page("badges", "guardian")), /Badge mystère/);
+  assert.doesNotMatch(page("badges", "guardian"), /Arbre à Chat/, "a story badge keeps its name secret until it is won");
+  Object.keys(data.badges).forEach(function (id) { assert.ok(badgePage.includes('data-item="' + id + '"'), id + " has a tile"); });
 });
 
 test("merchants keep memories that the story quests open one after the other", function () {

@@ -805,33 +805,57 @@ p { margin: 0; }
 
 /* ---------- Sac ---------- */
 
-.worn-equipment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
-.worn-equipment li { display: grid; justify-items: center; gap: 2px; min-width: 0; border: 2px dashed #e5cfa5; border-radius: 14px; background: #fffaf0; padding: 6px 4px; text-align: center; }
-.worn-equipment li.is-worn { border-style: solid; border-color: var(--green); background: #f1fae9; }
-.worn-equipment span { font-size: 1.6rem; line-height: 1; }
-.worn-equipment small { color: var(--ink-soft); font-size: .7rem; font-weight: 800; text-transform: uppercase; }
-.worn-equipment strong { max-width: 100%; overflow-wrap: anywhere; font-size: .78rem; line-height: 1.1; }
-.item-slot { display: block; color: var(--ink-soft); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
-.bag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bag-content { display: grid; gap: 12px; margin-top: 14px; }
+.bag-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0; font: 800 1.05rem/1.2 var(--font-title); }
+.bag-heading small { color: var(--ink-soft); font-size: .95rem; }
+.worn-equipment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.worn-equipment > div { display: grid; align-content: start; gap: 7px; min-width: 0; text-align: center; }
+.worn-equipment .bag-slot { height: 76px; aspect-ratio: auto; }
+.worn-equipment small { color: var(--ink-soft); font-size: .8rem; font-weight: 800; }
+.bag-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .bag-slot {
   position: relative;
   display: grid;
+  width: 100%;
   aspect-ratio: 1;
   place-items: center;
   border: 3px solid #f1e0c0;
   border-radius: 18px;
   background: linear-gradient(180deg, #fff, #fff6e3);
-  font-size: 2.6rem;
+  color: inherit;
+  font-size: 2.2rem;
+  line-height: 1;
   box-shadow: 0 3px 0 var(--card-shadow);
   cursor: pointer;
 }
-.bag-slot b { position: absolute; right: 8px; bottom: 4px; font: 800 1rem/1 var(--font-title); }
-.bag-slot.active { border-color: var(--green); background: #f1fae9; }
-.bag-slot .bag-slot-equipped { color: var(--green); }
-.item-detail { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px; }
+.bag-slot:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-shadow); }
+.bag-slot b { position: absolute; right: 6px; bottom: 4px; font: 800 .95rem/1 var(--font-title); }
+.bag-slot.is-owned { border-color: #bfe3a8; background: #f1fae9; }
+.bag-slot.is-owned b { color: var(--green-dark); }
+.bag-slot.is-missing { border-style: dashed; background: #fbf5e8; box-shadow: none; }
+.bag-slot.is-missing > span { opacity: .45; }
+.bag-slot.is-missing b { font-size: .8rem; }
+.bag-slot.active { border-color: var(--orange); border-style: solid; box-shadow: 0 0 0 3px #fbd58d; }
+/* A badge is a medal: the table or the picture of the quest in a gold disc. */
+.bag-slot.is-badge > span, .item-detail-icon.is-badge {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 3px solid #d99a26;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #ffd066 70%);
+  color: #5a3508;
+  font: 800 1.15rem/1 var(--font-title);
+}
+.bag-slot.is-badge.is-missing > span, .item-detail.is-missing .is-badge { border-color: #b9aa91; background: #e9e1d2; color: var(--ink-soft); opacity: .8; }
+/* The card stays in sight above the navigation while the tiles scroll. */
+.item-detail { position: sticky; bottom: 76px; z-index: 2; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; border: 2px solid #e8cf9f; border-radius: 18px; background: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(90, 55, 20, .16); }
 .item-detail-icon { font-size: 2.4rem; text-align: center; }
-.item-detail strong { font: 800 1.2rem/1.1 var(--font-title); }
-.item-detail p { color: var(--ink-soft); font-size: .85rem; font-weight: 700; }
+.item-detail.is-missing .item-detail-icon:not(.is-badge) { opacity: .45; }
+.item-detail strong { display: block; font: 800 1.1rem/1.15 var(--font-title); overflow-wrap: anywhere; }
+.item-detail p { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: .85rem; font-weight: 700; }
+.item-status { display: block; color: var(--ink-soft); font-size: .78rem; font-weight: 800; }
 
 /* ---------- Journal ---------- */
 
@@ -1475,6 +1499,9 @@ p { margin: 0; }
 /* ---------- Adaptations ---------- */
 
 @media (max-width: 380px) {
+  .bag-slot.is-badge > span { width: 36px; height: 36px; font-size: .95rem; transform: translate(-3px, -4px); }
+  .bag-slot.is-badge b { right: 3px; bottom: 2px; }
+  .worn-equipment small { font-size: .74rem; }
   .place-card { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .place-art { width: 76px; height: 64px; }
   .place-copy strong { font-size: 1.15rem; }

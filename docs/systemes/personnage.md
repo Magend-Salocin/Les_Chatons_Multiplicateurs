@@ -12,7 +12,9 @@ ________________________________________
 > | Porte-bonheur | `crit` (bonus au dé de critique, plafond 6), `goldBonus` (or des combats en plus) | Collier magique : +1 critique |
 >
 > - Un objet acheté est porté tout de suite, à la place de celui du même emplacement ; l'ancien reste dans le Sac.
-> - Dans le Sac, le bandeau « Équipement porté » montre les trois emplacements. « Retirer » vide l'emplacement, « Équiper » y remet l'objet.
+> - La page « Mon Chaton » range le Sac en trois onglets, « Équipement », « Objets » et « Badges », sur le même principe : on touche une tuile, sa fiche dit ce que c'est et propose l'action. La fiche reste visible au-dessus de la navigation.
+> - « Équipement » montre les trois emplacements et le total de leurs bonus, puis les équipements restés dans le sac. Un objet porté n'apparaît que dans son emplacement. « Retirer » le remet dans le sac, « Équiper » le met à la place de celui que la fiche annonce.
+> - « Badges » montre tous les badges du jeu, gagnés ou à gagner, avec leur effet. Un badge de table dit quelle épreuve réussir ; un badge d'histoire reste « Badge mystère » tant qu'il n'est pas gagné.
 > - Sauvegardes d'avant 0.58.0 : tous les objets possédés étaient portés, sauf ceux retirés. Chaque emplacement garde le plus cher des objets qui étaient portés (par exemple la Coquille solide plutôt que le Bouclier en carton) ; les autres restent dans le Sac.
 > - Les règles sont dans `src/game.js` (`equipItem`, `toggleEquipment`, `equipmentBonuses`, migration dans `normalizeSavedGame`).
 

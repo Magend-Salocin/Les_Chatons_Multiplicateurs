@@ -51,6 +51,7 @@
   // Dernière phrase du chaton déjà babillée : il ne répète pas sa voix à chaque rendu.
   let lastCatLine = "";
   let selectedItemId = null;
+  let bagTab = "equipment";
   // Window open over the combat: "items" (bag), "abilities" or null.
   let combatPopup = null;
   let selectedShopItemId = null;
@@ -407,6 +408,7 @@
     questDetailId = null;
     questReward = null;
     selectedItemId = null;
+    bagTab = "equipment";
     selectedShopItemId = null;
     shopTab = "sale";
     shopTopic = null;
@@ -582,6 +584,7 @@
       catPoked: Boolean(state) && catPokedAt === catMomentKey(),
       questReward: questReward,
       selectedItemId: selectedItemId,
+      bagTab: bagTab,
       combatPopup: state && state.combat ? combatPopup : null,
       selectedShopItemId: selectedShopItemId,
       shopCooldown: shopCooldown,
@@ -1292,6 +1295,9 @@
     const item = items.find(function (entry) { return entry.id === itemId; });
     if (!isEquipment(item) || !rules.toggleEquipment(player, item)) return;
     const equipped = isEquipped(player, itemId);
+    // The card stays on this item: one more touch undoes the change.
+    selectedItemId = itemId;
+    playEffect(equipped ? "equiper" : "retirer");
     logMessage(player.name + (equipped ? " équipe " : " retire ") + item.name + ".");
     render();
     announce(item.name + (equipped ? " équipé." : " retiré."));
@@ -2076,6 +2082,10 @@
         render();
       } else if (action === "close-quest-reward") {
         questReward = null;
+        render();
+      } else if (action === "bag-tab") {
+        bagTab = actionButton.dataset.tab;
+        selectedItemId = null;
         render();
       } else if (action === "select-item") {
         selectedItemId = actionButton.dataset.item;
