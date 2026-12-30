@@ -97,18 +97,18 @@ Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp`. `clearing` et `br
 - [ ] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin (image prête, à brancher)
 - [ ] `donjon/jardin/magpie.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
 
-Crique des Moustaches (donjon `crique`), atlas `donjon/crique-items-atlas.webp`. `shop` est en dernier : aucune salle de la Crique ne l'utilise aujourd'hui.
+Crique des Moustaches (donjon `crique`), atlas `donjon/crique-items-atlas.webp`.
 
 - [ ] `donjon/crique/start.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/quiz.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/fight-crab.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/treasure.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
+- [ ] `donjon/crique/passage.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/quest.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/fight-seagull.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/boss.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/victory.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/shop.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 
 ## Objets et trophées
 

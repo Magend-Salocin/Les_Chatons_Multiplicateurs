@@ -294,12 +294,12 @@ Crique des Moustaches (donjon `crique`) :
 | `quiz` | Une pile de tonneaux cerclés de fer. |
 | `fight` (crabe) | Une couchette de mousse renversée avec des traces de pinces. |
 | `treasure` | Une huître ouverte contenant une perle nacrée. |
+| `passage` | Un gros rocher arrondi couvert de coquillages, avec un peu d'algues à sa base. |
 | `quest` | Une table de cartographe avec une boussole et des cartes roulées. |
 | `fight` (mouette) | Un nid de mouette en cordages avec des cuillères volées. |
 | `clearing` | Un coffre de capitaine entrouvert avec une bouteille à la mer. |
 | `boss` | Un trône en coquillages géants. |
 | `victory` | La lanterne du phare qui brille. |
-| `shop` | Un petit étal de marin avec une marmite et des coquillages. |
 
 ## 6. Objets
 
