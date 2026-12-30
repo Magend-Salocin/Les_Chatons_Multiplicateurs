@@ -252,7 +252,7 @@
           </button>`;
         }).join("")}
       </div>
-      <p class="map-caption">Touche un lieu pour t'y rendre. ${escapeHtml(ctx.dungeon.name)} mène au donjon.</p>
+      <p class="map-caption">Touche un lieu pour t'y rendre. Pour le donjon, touche « ${escapeHtml(ctx.dungeon.name)} ».</p>
       ${destinations.length ? `<nav class="place-list map-trips" id="map-trips" aria-labelledby="map-trips-title">
         <h2 class="map-trips-title" id="map-trips-title">🧭 Voyager</h2>
         ${destinations.map(renderTravelCard).join("")}
