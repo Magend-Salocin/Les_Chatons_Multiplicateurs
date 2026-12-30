@@ -41,7 +41,7 @@ Aucun texte, aucune lettre, aucun chiffre, aucune signature, aucun filigrane dan
 | 10 | Ennemis | `assets/visuel/game/ennemis/{id}.webp` | 1024 × 1024 | Transparent | Écran de combat | Intégrée |
 | 11 | Salle de l'Épave | `assets/visuel/game/donjon/salle-epave.webp` | 512 × 512 | Opaque | `ROOM_IMAGES` | Intégrée |
 | 12 | Atlas d'objets du Jardin | `assets/visuel/game/donjon/jardin-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | En cours ([file](file-images.md)) |
-| 13 | Atlas d'objets de l'Épave | `assets/visuel/game/donjon/epave-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
+| 13 | Atlas d'objets de la Crique | `assets/visuel/game/donjon/crique-items-atlas.webp` | 768 × 768 | Transparent | `SPRITE_KINDS` | À faire |
 | 14 | Objets de boutique | `assets/visuel/game/objets/items-atlas.webp` | 1024 × 512 | Transparent | Cartes de la boutique et du sac | À faire |
 | 15 | Trophées et objets de quête | `assets/visuel/game/objets/trophees-atlas.webp` | 768 × 512 | Transparent | Journal, quêtes | À faire |
 
@@ -286,7 +286,7 @@ Jardin des Croquettes (salles de l'Arbre à Chat sans objet aujourd'hui) :
 | `bridge` | Un petit pont de ficelle tressée entre deux piquets. |
 | `magpie` | Un nid de pie rempli de croquettes et d'objets brillants (cuillère, bouton doré). |
 
-Épave du Grand Thon :
+Crique des Moustaches (donjon `crique`) :
 
 | `kind` | Remplacer `[OBJET]` par |
 |---|---|
@@ -294,12 +294,12 @@ Jardin des Croquettes (salles de l'Arbre à Chat sans objet aujourd'hui) :
 | `quiz` | Une pile de tonneaux cerclés de fer. |
 | `fight` (crabe) | Une couchette de mousse renversée avec des traces de pinces. |
 | `treasure` | Une huître ouverte contenant une perle nacrée. |
-| `shop` | Un petit étal de marin avec une marmite et des coquillages. |
 | `quest` | Une table de cartographe avec une boussole et des cartes roulées. |
 | `fight` (mouette) | Un nid de mouette en cordages avec des cuillères volées. |
 | `clearing` | Un coffre de capitaine entrouvert avec une bouteille à la mer. |
 | `boss` | Un trône en coquillages géants. |
 | `victory` | La lanterne du phare qui brille. |
+| `shop` | Un petit étal de marin avec une marmite et des coquillages. |
 
 ## 6. Objets
 
