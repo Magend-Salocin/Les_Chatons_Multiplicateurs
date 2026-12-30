@@ -304,11 +304,9 @@
     // Provisoire : Farinette et son portrait.
     { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"] },
     { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/pnj/pnj-mecano-miaou.webp", itemIds: ["mill-hammer", "miller-apron"] },
-    // Portrait provisoire de Filou.
     { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/pnj/pnj-pere-sureau.webp", itemIds: ["honey", "galette", "tea"] },
-    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp", itemIds: ["bramble-claws", "bark-cape", "clover"] },
-    // Portrait provisoire de Flocon.
-    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/atlas-metiers/planche-04-bas-droite-chevalier-aux-potions.webp", itemIds: ["peak-soup", "honey", "galette"] },
+    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/pnj/pnj-filou.webp", itemIds: ["bramble-claws", "bark-cape", "clover"] },
+    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/pnj/pnj-flocon.webp", itemIds: ["peak-soup", "honey", "galette"] },
     { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp", itemIds: ["builder-pick", "stone-armor"] },
     { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"] },
     { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
@@ -375,7 +373,7 @@
       shopIds: ["herbalist", "bark-workshop"], classroom: false,
       places: [{
         kind: "post", unlockQuest: "foret-seeds", levelIds: ["sentier-fougeres", "pont-racines"], name: "Le Relais des Sentiers", mapLabel: "Le Relais",
-        keeper: "Filou le renard", portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp",
+        keeper: "Filou le renard", portrait: "assets/visuel/game/pnj/pnj-filou.webp",
         cardText: "Tournées des tables de 8 et de 9 sur les sentiers de la forêt.",
         greeting: "Les habitants de la forêt ont faim, et moi je connais tous les raccourcis ! Attrape le bon colis, je m'occupe du chemin."
       }],
@@ -392,7 +390,7 @@
       shopIds: ["peak-kitchen", "builders-yard"], classroom: false,
       places: [{
         kind: "quay", unlockQuest: "montagnes-plans", levelIds: ["monte-charge", "grand-chantier"], name: "Le Monte-charge des bâtisseurs", mapLabel: "Le Monte-charge",
-        keeper: "Les Marmottes bâtisseuses", portrait: "assets/visuel/game/atlas-metiers/planche-02-haut-gauche-alchimiste.webp",
+        keeper: "Les Marmottes bâtisseuses", portrait: "assets/visuel/game/pnj/pnj-marmottes.webp",
         cardText: "Chargements des tables de 9 et de 10 avec les marmottes.",
         greeting: "Hisse ! Les pelotes montent au chantier par paquets bien rangés. Range-les par couleur dans la nacelle, on s'occupe de la corde !"
       }],
@@ -576,11 +574,10 @@
   };
 
   // La Livraison de croquettes, in the Collines: the rounds themselves are in src/minijeux/livraison/rules.js.
-  // Provisional keeper and portrait, until the Collines get their own courier.
   const post = {
     name: "Le Relais des Coursiers",
     keeper: "Pistache la coursière",
-    portrait: "assets/visuel/game/atlas-metiers/planche-02-bas-gauche-voleur-eclaireur.webp",
+    portrait: "assets/visuel/game/pnj/pnj-pistache.webp",
     greeting: "Tout le monde a faim dans les Collines ! Lis la commande, trouve le colis avec le bon résultat et attrape-le au vol."
   };
 
@@ -1437,7 +1434,10 @@
     "Biscotte la boulangère": "assets/visuel/game/pnj/pnj-biscotte.webp",
     "Dame Sépia": "assets/visuel/game/pnj/pnj-dame-sepia.webp",
     "Docteur Ronron": "assets/visuel/game/pnj/pnj-docteur-ronron.webp",
+    "Filou le renard": "assets/visuel/game/pnj/pnj-filou.webp",
+    "Flocon": "assets/visuel/game/pnj/pnj-flocon.webp",
     "Gustave le meunier": "assets/visuel/game/pnj/pnj-gustave.webp",
+    "Les Marmottes bâtisseuses": "assets/visuel/game/pnj/pnj-marmottes.webp",
     "Madame Page": "assets/visuel/game/pnj/pnj-madame-page.webp",
     "Maître Rocaille": "assets/visuel/game/pnj/pnj-maitre-rocaille.webp",
     "Mamie Mitaine": "assets/visuel/game/pnj/pnj-mamie-mitaine.webp",
@@ -1446,6 +1446,7 @@
     "Papi Rabot": "assets/visuel/game/pnj/pnj-papi-rabot.webp",
     "Père Sureau le jardinier": "assets/visuel/game/pnj/pnj-pere-sureau.webp",
     "Roi des Souris": "assets/visuel/game/ennemis/boss.webp",
+    "Rouille-Poil": "assets/visuel/game/pnj/pnj-rouille-poil.webp",
     "Sylve la gardienne": "assets/visuel/game/pnj/pnj-sylve.webp"
   };
 

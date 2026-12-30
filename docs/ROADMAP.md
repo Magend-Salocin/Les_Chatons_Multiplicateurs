@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 28 décembre 2026, version 0.84.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 30 décembre 2026, version 0.85.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -15,7 +15,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Systèmes | Compétence active par métier, 15 alliés PNJ liés à des chapitres |
 | Mini-jeux | La Grande Dépixelisation (14 mosaïques), la Cargaison de Pelotes (8 chargements), le Relais des Coursiers (10 tournées), la Taverne des Moustaches, la partie de cartes contre les marchands |
 | Combat | Dé de combat, défis de multiplication, animations courtes, respect de la réduction des animations |
-| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ des arcs 1 à 3, vignettes du marché et de la taverne. Tous les ennemis et tous les taverniers sont illustrés. Rouille-Poil, Filou, Flocon, Pistache et les Marmottes bâtisseuses utilisent encore une découpe de l'atlas ou leur emoji |
+| Habillage | Musique et effets synthétisés, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ, vignettes du marché et de la taverne. Tous les ennemis et tous les taverniers sont illustrés. |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
 | Équilibrage | Simulateur d'économie (`node tools/simuler_economie.js`) : avec l'équipement de son arc, 70 à 80 % de missions réussies sans soin, au moins 95 % avec deux soins ([economie.md](systemes/economie.md)) |
 | Qualité | 156 tests automatisés (commande dans le README) |

@@ -75,11 +75,11 @@ Prioritaires : ils remplacent des découpes de l'atlas ou des emojis. La section
 - [x] `pnj/pnj-mecano-miaou.webp` | 3 | planche-05-haut-gauche-cartographe.webp | `villagerPortraits["Mécano Miaou"]`
 - [x] `pnj/pnj-papi-rabot.webp` | 3 | planche-05-bas-gauche-forgeron.webp | `villagerPortraits["Papi Rabot"]`
 - [x] `pnj/pnj-pere-sureau.webp` | 3 | planche-05-haut-droite-cuisinier.webp | `villagerPortraits["Père Sureau le jardinier"]`
-- [ ] `pnj/pnj-rouille-poil.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Rouille-Poil"]`
-- [ ] `pnj/pnj-filou.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Filou le renard"]`
-- [ ] `pnj/pnj-flocon.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Flocon"]`
-- [ ] `pnj/pnj-marmottes.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Les Marmottes bâtisseuses"]`
-- [ ] `pnj/pnj-pistache.webp` | 3 | planche-03-bas-droite-explorateur.webp | `portrait` du Relais des Coursiers (`post`) dans `src/data.js`
+- [x] `pnj/pnj-rouille-poil.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Rouille-Poil"]`
+- [x] `pnj/pnj-filou.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Filou le renard"]`
+- [x] `pnj/pnj-flocon.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Flocon"]`
+- [x] `pnj/pnj-marmottes.webp` | 3 bis | planche-02-bas-gauche-voleur-eclaireur.webp | `villagerPortraits["Les Marmottes bâtisseuses"]`
+- [x] `pnj/pnj-pistache.webp` | 3 | planche-03-bas-droite-explorateur.webp | `portrait` du Relais des Coursiers (`post`) dans `src/data.js`
 
 ## Salle de l'Épave
 

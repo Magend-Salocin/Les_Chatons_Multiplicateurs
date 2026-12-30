@@ -7,6 +7,10 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.85.0 — 30 décembre 2026
+
+- Nouveaux portraits de Rouille-Poil, Filou le renard, Flocon, les Marmottes bâtisseuses et Pistache la coursière, dans leurs lieux et dans les conversations. Tous les personnages du jeu ont maintenant leur illustration.
+
 ## 0.84.0 — 28 décembre 2026
 
 - Combat : Octave le Gardien (Épave du Grand Thon), le Bélier têtu (Montagnes) et le Ver gourmand (Grande Bibliothèque) ont leur illustration. Plus aucun ennemi n'est représenté par un emoji.
