@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.97.0 — 30 décembre 2026
+
+- README : réécrit, plus court et à jour, avec une partie pour jouer et une partie pour développer.
+- Règles de référence : départ, progression et compétences de métier mis à jour.
+
 ## 0.96.0 — 30 décembre 2026
 
 - README : présentation du jeu, lien pour jouer en ligne et trois captures d'écran.

@@ -10,13 +10,20 @@ Ce document est issu de la conception d'un jeu de société à plusieurs joueurs
 - Pas de limite de passages : un donjon terminé peut être refait aussitôt (depuis 0.69.0). Les pièces qu'il rapporte sont divisées par deux après le premier passage réussi. Une exploration interrompue reprend là où elle s'était arrêtée.
 - K.-O. : le chaton rentre au village, ses PV sont restaurés et la mission recommence depuis l'entrée du donjon. Ce qu'il a gagné est conservé.
 - Les mécaniques collectives (quêtes coopératives, attaques combinées) sont remplacées par des alliés PNJ temporaires, scénarisés dans les futurs donjons : par exemple un PNJ qui arrive pendant un combat difficile.
-- Les métiers des chatons restent décoratifs ; leurs effets seront définis plus tard.
+- Chaque chaton a une compétence active, donnée par son métier : voir les [compétences de métier](metiers.md).
+
+## Départ et progression
+
+- Un chaton commence avec 100 PV et 50 pièces, sans table gagnée. Les tables se gagnent dans l'ordre, de 2 à 10 ; la salle de classe permet de réviser toutes les tables.
+- Il monte d'un niveau tous les 50 XP, avec 10 PV maximum de plus à chaque niveau.
+- Une bonne réponse au défi de salle rapporte 10 pièces ; une mauvaise réponse renvoie dans la salle précédente.
+- Après le premier passage réussi dans un donjon, seules ses pièces sont divisées par deux : l'XP et les objets restent entiers.
+- Un équipement ne s'achète qu'une fois et ne donne son bonus que s'il est porté. Les objets de soin s'achètent autant de fois que voulu.
 
 ## Autres règles
 
 - Prix et marchandage : voir le [système de marchandage](../systemes/marchandage.md).
 - Le chrono est facultatif et désactivé par défaut ; s'il est activé, il dure 30 secondes en combat et 15 secondes en boutique.
-- Les chatons n'ont pas encore de compétence individuelle. Les bonus jouables viennent des badges et des objets.
 - Si le joueur ne peut pas payer le total après marchandage, l'achat est annulé sans frais.
 
 Le reste de ce document contient des idées et exemples de conception ; ils ne sont pas des règles actives s'ils ne correspondent pas aux règles de référence ci-dessus.
