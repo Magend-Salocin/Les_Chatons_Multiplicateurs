@@ -759,6 +759,8 @@ button.chevron-button { width: 44px; height: 44px; }
 .map-node {
   position: absolute;
   display: grid;
+  width: max-content;
+  max-width: 140px;
   justify-items: center;
   gap: 2px;
   border: 0;
@@ -782,13 +784,24 @@ button.chevron-button { width: 44px; height: 44px; }
   box-shadow: 0 4px 0 rgba(74,46,27,.25);
 }
 .map-node-icon .nav-badge { position: absolute; top: -6px; right: -6px; }
-.map-node-label { border: 2px solid var(--card-line); border-radius: 12px; background: #fffdf6; padding: 3px 9px; font: 800 .92rem/1.1 var(--font-title); white-space: nowrap; box-shadow: 0 2px 0 var(--card-shadow); }
+.map-node-label { border: 2px solid var(--card-line); border-radius: 12px; background: #fffdf6; padding: 3px 9px; font: 800 .92rem/1.1 var(--font-title); text-wrap: balance; box-shadow: 0 2px 0 var(--card-shadow); }
+.map-node--dungeon { max-width: 172px; }
 .map-node.is-here .map-node-icon { border-color: #ffd43b; box-shadow: 0 0 0 4px rgba(255,212,59,.45), 0 4px 0 rgba(74,46,27,.25); }
 .map-node-here { position: absolute; top: -16px; left: -12px; font-size: 1.5rem; animation: character-bob 1.6s ease-in-out infinite; }
 .map-caption { color: var(--ink-soft); font-size: .88rem; font-weight: 800; text-align: center; }
 .map-node--travel .map-node-label { border-color: #6aa8d8; background: #e8f4ff; }
 .map-trips { scroll-margin-top: 90px; }
 .map-trips-title { margin: 0; font: 800 1.15rem/1.2 var(--font-title); }
+/* Trips are a list to scan, up to six of them: smaller cards than the places of the village. */
+.map-trips { gap: 8px; }
+.map-trips .place-card { min-height: 60px; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; border-width: 2px; border-radius: 16px; padding: 5px 10px 5px 6px; box-shadow: 0 3px 0 var(--card-shadow); }
+.map-trips .place-art { width: 52px; height: 46px; border-radius: 11px; }
+.map-trips .place-art > span:first-child { font-size: 1.5rem; }
+.map-trips .place-art i { right: 2px; bottom: 1px; font-size: .85rem; }
+.map-trips .place-copy { gap: 1px; }
+.map-trips .place-copy strong { font-size: 1.02rem; line-height: 1.15; }
+.map-trips .place-copy small { font-size: .8rem; line-height: 1.25; }
+.map-trips .chevron-button { width: 30px; height: 30px; }
 
 /* ---------- Équipe ---------- */
 
@@ -1521,6 +1534,8 @@ button.chevron-button { width: 44px; height: 44px; }
   .bag-slot.is-badge > span { width: 36px; height: 36px; font-size: .95rem; transform: translate(-3px, -4px); }
   .bag-slot.is-badge b { right: 3px; bottom: 2px; }
   .worn-equipment small { font-size: .74rem; }
+  .map-node-icon { width: 54px; height: 54px; font-size: 1.7rem; }
+  .map-node-label { padding-inline: 7px; font-size: .86rem; }
   .place-card { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .place-art { width: 76px; height: 64px; }
   .place-copy strong { font-size: 1.15rem; }

@@ -217,25 +217,29 @@
     const village = ctx.village;
     const location = ctx.state.villageLocation === "shop" ? "market" : ctx.state.villageLocation || "square";
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
-    // A single boat on the map leads to the list of trips, under the map.
-    const boatSpot = village.classroom ? [84, 74] : [72, 56];
+    // The spots leave room for every label on a 320 px wide phone. A second mini-game place goes to the middle of the map.
+    const secondPlace = { x: 48, y: 52 };
+    const firstPlace = { x: 24, y: 42 };
+    const quaySpot = ctx.places.workshop ? secondPlace : firstPlace;
+    const postSpot = ctx.places.workshop || ctx.places.quay ? secondPlace : firstPlace;
     const destinations = travelDestinations(ctx, ctx.currentPlayer());
     const places = [
-      { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 76 },
-      village.shopIds.length ? { id: "market", action: "village-market", icon: "🧺", label: "Le Marché", x: 28, y: 30 } : null,
-      { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
-      village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
-      ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: 12, y: 52 } : null,
-      ctx.places.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: ctx.places.quay.mapLabel || "Le Quai", x: ctx.places.workshop ? 42 : 12, y: ctx.places.workshop ? 60 : 52 } : null,
-      ctx.places.post ? { id: "post", action: "village-post", icon: "📦", label: ctx.places.post.mapLabel || "Le Relais", x: ctx.places.workshop || ctx.places.quay ? 42 : 12, y: ctx.places.workshop || ctx.places.quay ? 60 : 52 } : null,
-      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 58, y: 86 },
-      destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: boatSpot[0], y: boatSpot[1] } : null
+      { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 71 },
+      village.shopIds.length ? { id: "market", action: "village-market", icon: "🧺", label: "Le Marché", x: 30, y: 16 } : null,
+      { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 16, badge: claimableCount },
+      village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 78, y: 41 } : null,
+      ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: firstPlace.x, y: firstPlace.y } : null,
+      ctx.places.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: ctx.places.quay.mapLabel || "Le Quai", x: quaySpot.x, y: quaySpot.y } : null,
+      ctx.places.post ? { id: "post", action: "village-post", icon: "📦", label: ctx.places.post.mapLabel || "Le Relais", x: postSpot.x, y: postSpot.y } : null,
+      { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 54, y: 83 },
+      // A single compass on the map leads to the list of trips, under the map.
+      destinations.length ? { id: "travel", action: "show-trips", icon: "🧭", label: "Voyager", ariaLabel: "Voyager vers un autre village", x: 84, y: 67 } : null
     ].filter(Boolean);
     return `<section class="village-map-view" aria-labelledby="map-title">
       ${common.renderRibbon("Carte : " + village.shortName, { id: "map-title" })}
       <div class="village-map">
         <svg class="village-map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 76 C30 60 18 44 28 30 C38 18 60 12 74 22 M28 30 C44 40 60 44 72 56 M22 76 C34 84 46 90 58 86 C66 82 70 70 72 56${village.classroom ? " M72 56 C76 64 80 70 84 74" : ""}${ctx.places.workshop || ctx.places.quay || ctx.places.post ? " M22 76 C12 68 8 60 12 52" : ""}"/>
+          <path d="M22 71 C20 60 22 52 24 42 C24 32 24 22 30 16 C44 8 60 8 74 16 C82 24 80 32 78 41 C80 50 84 58 84 67 C80 78 66 82 54 80 C42 82 30 80 22 71${village.classroom ? " M30 16 C44 30 62 36 78 41" : ""}"/>
         </svg>
         <div class="village-map-river" aria-hidden="true"></div>
         ${places.map(function (place) {

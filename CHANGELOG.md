@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.94.0 — 30 décembre 2026
+
+- Voyager : les panneaux des destinations sont plus petits, les six tiennent sur un écran de téléphone.
+- Carte : les lieux sont mieux espacés dans les sept villages. Leurs noms ne se chevauchent plus et ne sont plus coupés au bord, même à 320 px de large.
+
 ## 0.93.0 — 30 décembre 2026
 
 - Lisibilité : les boutons verts et bleus sont plus foncés, leur texte blanc se lit mieux. Les flèches des portes du donjon et les pattes « valider » et « M'entraîner » suivent le même vert.
