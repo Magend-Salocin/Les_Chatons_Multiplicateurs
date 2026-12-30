@@ -64,7 +64,7 @@
           <label><input type="radio" name="hero-gender" value="chaton" ${ctx.setup.gender === "chatonne" ? "" : "checked"}> <span>Un chaton</span></label>
           <label><input type="radio" name="hero-gender" value="chatonne" ${ctx.setup.gender === "chatonne" ? "checked" : ""}> <span>Une chatonne</span></label>
         </fieldset>
-        <label class="timer-option"><input id="timed-mode" type="checkbox"> <span>Défi chrono (facultatif) : 30 s en combat, 15 s au marchandage</span></label>
+        <label class="timer-option"><input id="timed-mode" type="checkbox"> <span>Défi chrono (facultatif) : 30 s en combat, 15 s pour négocier</span></label>
         <button class="btn btn-orange btn-large" type="submit">🐾 Commencer l'aventure</button>
       </form>
       <p class="hint">Chaque chaton a sa propre sauvegarde et commence avec 100 ❤️ et 50 pièces.</p>

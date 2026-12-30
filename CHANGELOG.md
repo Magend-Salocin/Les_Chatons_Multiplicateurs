@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.87.0 — 30 décembre 2026
+
+- Musique : cinq mini-jeux ont leur propre morceau, aux instruments à cordes. « Berceuse du port » pour la Cargaison de Pelotes, « Chemin de campagne » pour la Livraison de croquettes, « Harpe de bibliothèque » pour la partie de cartes, « Violon de la taverne » pour la Taverne des Moustaches et « Le violoncelle de Brindille » pour la Forge.
+- Tavernes : un onglet « Jukebox » permet d'écouter les dix musiques du jeu. Le morceau choisi joue tant que le chaton reste à la taverne.
+- Boutiques : trois onglets, « Vente », « Dialogue » et « Mini-jeux ». Chaque marchand répond à trois questions, sur son métier, son village et avec un conseil (textes provisoires).
+- Boutiques : deux boutons pour chaque objet. « Acheter » fait payer le prix affiché, sans calcul. « Négocier » pose une multiplication : 20 % de remise si elle est juste, 10 % de supplément sinon, à la place de l'ancien supplément au dé.
+
 ## 0.86.0 — 30 décembre 2026
 
 - Donjon : les salles de l'Épave du Grand Thon ont leur propre décor, l'intérieur d'un vieux bateau avec hublots, cordages, algues et flaques d'eau, dans la salle et sur le plan.

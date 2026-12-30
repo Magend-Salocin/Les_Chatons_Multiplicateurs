@@ -638,11 +638,12 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "items"), /Ton sac est vide/);
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
-  assert.match(shopPage, /data-shop-item="potion"[^>]*>Acheter Potion de soin/);
+  assert.match(shopPage, /data-action="shop-buy" data-item-id="potion" >Acheter<small>30 pièces/);
+  assert.match(shopPage, /data-action="shop-bargain" data-item-id="potion" >Négocier<small>24 pièces si tu réussis/);
   player.inventory = { potion: 1 };
-  assert.match(renderVillage([], "village", "shop"), /data-shop-item="potion"[^>]*>Acheter Potion de soin/, "healing items can be bought again");
+  assert.match(renderVillage([], "village", "shop"), /data-action="shop-buy" data-item-id="potion" >Acheter/, "healing items can be bought again");
   shopCooldown = true;
-  assert.match(renderVillage([], "village", "shop"), /data-shop-item="potion" disabled>Acheter Potion de soin/, "the button rests just after a purchase");
+  assert.match(renderVillage([], "village", "shop"), /data-item-id="potion" disabled>Acheter[\s\S]*data-item-id="potion" disabled>Négocier/, "the buttons rest just after a purchase");
   shopCooldown = false;
   village = data.villages[0];
   player.inventory = { collar: 1 };
@@ -650,7 +651,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   villageShopItemId = "collar";
   const ownedShopPage = renderVillage([], "village", "shop");
   assert.match(ownedShopPage, /disabled>Collier magique déjà possédé/);
-  assert.doesNotMatch(ownedShopPage, /data-shop-item="collar"/);
+  assert.doesNotMatch(ownedShopPage, /data-action="shop-(buy|bargain)"/);
   const bagPage = renderVillage([], "items");
   assert.match(bagPage, /data-action="toggle-equip" data-item="collar" aria-pressed="true">Retirer/);
   assert.match(bagPage, /<li class="is-worn"><span aria-hidden="true">💎<\/span><small>Porte-bonheur<\/small><strong>Collier magique<\/strong>/);
@@ -837,6 +838,22 @@ test("table tests unlock in order from 2 to 10", function () {
   assert.equal(rules.nextTable([2, 3, 4, 5, 6, 7, 8, 9, 10]), null);
 });
 
+test("negotiating takes a fifth off the price, or adds a tenth after a wrong answer", function () {
+  assert.equal(rules.bargainPrice(30, true), 24);
+  assert.equal(rules.bargainPrice(30, false), 33);
+  assert.equal(rules.bargainPrice(15, true), 12);
+  assert.equal(rules.bargainPrice(15, false), 16);
+  data.items.filter(function (item) { return item.price; }).forEach(function (item) {
+    assert.ok(rules.bargainPrice(item.price, true) < item.price && rules.bargainPrice(item.price, false) > item.price, item.id + " is worth negotiating, with a risk");
+  });
+});
+
+test("every merchant answers the three questions of the Dialogue tab", function () {
+  data.shops.forEach(function (shop) {
+    ["craft", "village", "tip"].forEach(function (topic) { assert.ok(shop.talk[topic], shop.id + " answers " + topic); });
+  });
+});
+
 test("bargaining uses a mastered table, or the table of 2 at first", function () {
   assert.equal(rules.bargainTable([]), 2);
   assert.equal(rules.bargainTable([1]), 2);
@@ -940,14 +957,46 @@ test("the about page shows the latest changelog version and supplied legal conta
   assert.doesNotMatch(homePage, /a-propos\.html/, "no permanent footer under the game");
 });
 
-test("the five music tracks compile with full-length parts", function () {
+test("the music tracks compile with full-length parts", function () {
   const sound = require("../src/sound/index.js");
-  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier"]);
+  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier", "cargaison", "livraison", "cartes", "taverne", "forge"]);
   Object.keys(sound.TRACKS).forEach(function (id) {
     const track = sound.compileTrack(id, sound.TRACKS[id]);
     assert.equal(track.melody.length, track.length);
     assert.ok(track.melody.some(Boolean), id + " has melody notes");
   });
+});
+
+test("every music track is loaded by the page and each standalone mini-game has its own", function () {
+  const sound = require("../src/sound/index.js");
+  const miniGames = require("../src/minijeux/launcher.js");
+  const homePage = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const trackIds = sound.tracks.map(function (track) { return track.id; });
+  trackIds.forEach(function (id) { assert.ok(homePage.includes("src/sound/soundtracks/" + id + ".js"), id + " is loaded"); });
+  miniGames.GAMES.forEach(function (game) { assert.ok(trackIds.includes(game.music), game.id + " has a known track"); });
+  assert.equal(miniGames.openMusic(), null, "no mini-game music while no page is open");
+});
+
+test("the tavern jukebox offers every track and follows the music setting", function () {
+  const sound = require("../src/sound/index.js");
+  const jukeboxIds = data.jukebox.map(function (entry) { return entry.trackId; });
+  assert.deepEqual(jukeboxIds.slice().sort(), sound.tracks.map(function (track) { return track.id; }).sort());
+  const context = { window: { GameViews: { quests: { unheardCount: function () { return 0; } }, character: {} } } };
+  ["common.js", "village.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../src/views", file), "utf8"), context);
+  });
+  const village = data.villages[0];
+  const render = function (musicEnabled) {
+    return context.window.GameViews.village({
+      state: { villageLocation: "tavern" }, village: village, tavern: village.tavern, tavernTab: "jukebox", mobileView: "village",
+      shops: data.shops, conversations: [], rules: rules, currentPlayer: function () { return {}; },
+      jukebox: [{ id: "forge", icon: "🔥", title: "Le violoncelle de Brindille", text: "La Forge" }], jukeboxTrackId: "forge", musicEnabled: musicEnabled
+    }, rules.createPlayer(data.characters[0]));
+  };
+  assert.match(render(true), /data-track-id="forge" aria-pressed="true"/);
+  assert.doesNotMatch(render(true), /toggle-music/);
+  assert.match(render(false), /data-track-id="forge" aria-pressed="false" disabled/);
+  assert.match(render(false), /data-action="toggle-music"/);
 });
 
 test("every sound effect used by the game exists", function () {
@@ -1052,7 +1101,7 @@ test("notifications sit outside the rendered game and use a known sound", functi
   const source = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
   assert.match(homePage, /<div id="toasts" class="toast-stack" aria-hidden="true"><\/div>/);
   assert.match(homePage, /src\/sound\/effects\/interface\.js/);
-  const purchase = source.slice(source.indexOf("function completePurchase("), source.indexOf("function resolveAttack("));
+  const purchase = source.slice(source.indexOf("function receivePurchase("), source.indexOf("function resolveAttack("));
   assert.match(purchase, /notify\("Dans ton sac/);
   assert.match(purchase, /startShopCooldown\(\)/);
 });
@@ -1867,7 +1916,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
   });
   const shopContext = {
-    items: data.items, miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
+    items: data.items, rules: rules, shopTab: "games", miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
     inventoryCount: function () { return 0; }, isEquipment: function (entry) { return Boolean(rules.slotOf(entry)); }
   };
@@ -1876,6 +1925,13 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   shopContext.state.challenge = { kind: "shop" };
   assert.match(gameViews.shop.renderVillageShop(shopContext, shop("clawsmith")), /data-action="cards-open" data-shop-id="clawsmith" disabled/, "no card game during a purchase calculation");
   assert.match(page, /Forger avec Brindille la forgeronne/);
+  player.completedQuests = [];
+  assert.match(gameViews.shop.renderVillageShop(shopContext, shop("clawsmith")), /Bats le Roi des Souris/, "the tab says how to open the games");
+  shopContext.shopTab = "talk";
+  shopContext.shopTopic = "tip";
+  const talkPage = gameViews.shop.renderVillageShop(shopContext, shop("clawsmith"));
+  assert.match(talkPage, /data-topic="tip" aria-expanded="true"/);
+  assert.match(talkPage, /réfléchis avant de frapper/);
 });
 
 // Same sequence on every run: a seeded generator.

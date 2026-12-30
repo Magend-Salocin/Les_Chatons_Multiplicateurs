@@ -28,6 +28,16 @@ places: [{ kind: "quay", levelIds: ["barque", "canot"], unlockQuest: "port-crab"
 
 Règles : `GameRules.villagePlace(village, kind, player, defaults)` et `GameRules.placeLevels(place, levels)` dans [src/game.js](../game.js).
 
+## Musique
+
+Chaque mini-jeu a son morceau dans [src/sound/soundtracks/](../sound/soundtracks/), joué par le jeu et coupé par son réglage de musique.
+
+- Lieux de village : `PLACE_MUSIC` dans [src/app.js](../app.js). Le morceau commence dès l'entrée dans le lieu.
+- Partie de cartes : `cartes`, pendant la partie seulement.
+- Pages autonomes : champ `music` de `GAMES` dans [launcher.js](launcher.js). À la fermeture, le morceau du lieu reprend.
+
+Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste de [src/sound/index.js](../sound/index.js) et dans `jukebox` de [src/data.js](../data.js), qui remplit le jukebox des tavernes.
+
 ## Mini-jeu intégré
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
@@ -46,7 +56,7 @@ Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launc
 Pour en ajouter un :
 
 1. Créer `src/minijeux/<id>/index.html` (+ `styles.css`, `game.js`). La page doit fonctionner seule.
-2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage et boutiques (`shopIds`) qui le proposent, ou tavernes de village (`villages` : `{ <village>: <chapitre> }`), texte du bouton. Ouverte depuis une taverne, une page `perProfile` reçoit aussi le nom de l'hôte (`#profil=<id>&hote=<nom>`).
+2. Ajouter une entrée à `GAMES` dans [launcher.js](launcher.js) : quête de déblocage et boutiques (`shopIds`) qui le proposent, ou tavernes de village (`villages` : `{ <village>: <chapitre> }`), texte du bouton, morceau (`music`). Ouverte depuis une taverne, une page `perProfile` reçoit aussi le nom de l'hôte (`#profil=<id>&hote=<nom>`).
 3. Les fichiers sont publiés par [tools/build_site.py](../../tools/build_site.py) (`src/minijeux/*/index.html`, `**/*.css`, `**/*.js`). Des images éventuelles demandent un motif de plus dans ce script.
 
 Avec `versusMerchant`, le nom du commerçant passe après le `#` de l'adresse (`<id>/index.html#Brindille%20la%20forgeronne`) : le service worker sert `index.html` pour toute navigation qui ne finit pas par `.html`, un `?` casserait la page.

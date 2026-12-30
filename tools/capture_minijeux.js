@@ -190,6 +190,7 @@ async function main() {
 
   console.log("Mini-jeux de la boutique et jeu de cartes");
   await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });
+  await click('[data-action="shop-tab"][data-tab="games"]');
   await shot("boutique-boutons-minijeux", true);
   await click('[data-action="cards-open"]');
   await wait(400);

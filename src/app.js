@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
@@ -23,6 +23,8 @@
   const CAT_WALK_MS = 700;
   // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
+  // Music of the village places that host a mini-game.
+  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison" };
   const setup = { character: characters[0], gender: "chaton", view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -32,7 +34,12 @@
   let settingsOpen = false;
   let questDetailId = null;
   let questReward = null;
+  // Open tab of the shop ("sale", "talk" or "games") and question asked to the merchant.
+  let shopTab = "sale";
+  let shopTopic = null;
   let tavernTab = "quests";
+  // Track picked on the tavern jukebox: it plays until the kitten leaves the tavern.
+  let jukeboxTrackId = null;
   let conversationId = null;
   let catChatter = 0;
   let catTalk = false;
@@ -174,8 +181,8 @@
       logMessage("Temps écoulé : les dégâts de l'attaque sont divisés par deux.");
       resolveAttack(false);
     } else if (state.challenge.kind === "shop") {
-      logMessage("Temps écoulé pendant le marchandage.");
-      completePurchase(false);
+      logMessage("Temps écoulé pendant la négociation.");
+      completeBargain(false);
     }
     render();
   }
@@ -364,7 +371,10 @@
     questReward = null;
     selectedItemId = null;
     selectedShopItemId = null;
+    shopTab = "sale";
+    shopTopic = null;
     tavernTab = "quests";
+    jukeboxTrackId = null;
     conversationId = null;
     closeMosaic();
     closeCargo();
@@ -523,7 +533,11 @@
       settingsOpen: settingsOpen,
       questDetailId: questDetailId,
       conversations: conversations,
+      shopTab: shopTab,
+      shopTopic: shopTopic,
       tavernTab: tavernTab,
+      jukebox: jukeboxTracks(),
+      jukeboxTrackId: jukeboxTrackId,
       conversationId: conversationId,
       catChatter: catChatter,
       catTalk: catTalk,
@@ -564,15 +578,32 @@
     lastCatLine = text;
   }
 
+  // Titles come from the scores themselves; without the sound engine the jukebox is hidden.
+  function jukeboxTracks() {
+    if (!window.GameSound) return [];
+    return jukebox.map(function (entry) {
+      const track = window.GameSound.tracks.find(function (candidate) { return candidate.id === entry.trackId; });
+      return { id: entry.trackId, icon: entry.icon, title: track.title, text: entry.text };
+    });
+  }
+
   function currentMusicTrack() {
+    const miniGameTrack = miniGames.openMusic();
+    if (miniGameTrack) return miniGameTrack;
     if (!state || setup.view === "setup") return "village";
     const challengeKind = state.challenge && state.challenge.kind;
     if (challengeKind === "combat") return "combat";
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
     if (state.area === "dungeon") return "donjon";
+    if (state.villageLocation === "tavern" && jukeboxTrackId) return jukeboxTrackId;
+    if (mobileView === "village" && state.villageLocation === "shop" && cards) return "cartes";
     if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
-    if (mobileView === "village" && ["workshop", "quay", "post"].indexOf(state.villageLocation) !== -1) return "atelier";
+    if (mobileView === "village" && PLACE_MUSIC[state.villageLocation]) return PLACE_MUSIC[state.villageLocation];
     return "village";
+  }
+
+  function playCurrentMusic() {
+    if (window.GameSound) window.GameSound.play(currentMusicTrack());
   }
 
   // The answer keypad closes its window: measured from the bottom, it stays under the finger
@@ -606,7 +637,7 @@
     // The road is a canvas: a new page starts blank until it is drawn.
     drawDelivery();
     keypadFeedback = null;
-    if (window.GameSound) window.GameSound.play(currentMusicTrack());
+    playCurrentMusic();
     if (state && state.combatAnimation) {
       state.combatAnimation = null;
       state.combatResult = null;
@@ -858,7 +889,7 @@
       resolveAttack(correct);
     } else if (challenge.kind === "shop") {
       showAnswerFeedback(challenge.question.left, challenge.question.right, value);
-      completePurchase(value === challenge.question.answer);
+      completeBargain(value === challenge.question.answer);
     } else if (challenge.kind === "errand") {
       answerErrand(challenge, value);
     } else if (challenge.kind === "quest-test") {
@@ -1009,61 +1040,76 @@
     render();
   }
 
-  function chooseShopItem(itemId) {
+  // The item of the open shop that the kitten can pay for, with its displayed price; null (with a message) otherwise.
+  function purchasableItem(itemId, bargaining) {
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === itemId; });
-    const shopId = state.challenge && state.challenge.kind === "shop"
-      ? state.challenge.shopId
-      : state.area === "village" && state.villageLocation === "shop"
-        ? state.villageShopId
-        : null;
-    const shop = shops.find(function (entry) { return entry.id === shopId; });
-    if (!item || !shop || shop.itemIds.indexOf(item.id) === -1 || shopCooldown) return;
+    const shop = inShop() && shops.find(function (entry) { return entry.id === state.villageShopId; });
+    if (!item || !shop || shop.itemIds.indexOf(item.id) === -1 || shopCooldown) return null;
     if (ownsEquipment(player, item)) {
       notify("Tu as déjà " + item.name + " dans ton sac.", { icon: item.icon });
-      return;
+      return null;
     }
     const price = Math.floor(item.price * (1 - playerDiscount(player)));
-    if (player.gold < price) {
+    const needed = bargaining ? rules.bargainPrice(price, true) : price;
+    if (player.gold < needed) {
       playEffect("achat-refuse");
-      notify("Il te manque " + (price - player.gold) + " pièces pour " + item.name + ".", { icon: "🪙", tone: "warning" });
-      return;
+      notify("Il te manque " + (needed - player.gold) + " pièces pour " + item.name + ".", { icon: "🪙", tone: "warning" });
+      return null;
     }
+    return { item: item, price: price };
+  }
+
+  function buyShopItem(itemId) {
+    const purchase = purchasableItem(itemId, false);
+    if (!purchase) return;
+    receivePurchase(purchase.item, purchase.price, "", "achat");
+    render();
+  }
+
+  function bargainShopItem(itemId) {
+    const purchase = purchasableItem(itemId, true);
+    if (!purchase) return;
     playEffect("marchandage");
     state.challenge = {
       kind: "shop",
-      shopId: shop.id,
-      itemId: item.id,
-      price: price,
-      question: rules.createQuestion(rules.bargainTable(player.unlockedTables)),
+      shopId: state.villageShopId,
+      itemId: purchase.item.id,
+      price: purchase.price,
+      question: rules.createQuestion(rules.bargainTable(currentPlayer().unlockedTables)),
       duration: 15000,
       deadline: state.timedMode ? Date.now() + 15000 : null
     };
     render();
   }
 
-  function completePurchase(answerCorrect) {
+  function completeBargain(answerCorrect) {
     const challenge = state.challenge;
     const player = currentPlayer();
     const item = items.find(function (entry) { return entry.id === challenge.itemId; });
-    if (!item || ownsEquipment(player, item)) return;
-    let total = challenge.price;
-    if (!answerCorrect) total += challenge.price * rules.rollDie(6);
     state.challenge = null;
+    if (!item || ownsEquipment(player, item)) return;
+    const total = rules.bargainPrice(challenge.price, answerCorrect);
     if (player.gold < total) {
       playEffect("achat-refuse");
-      logMessage((answerCorrect ? "Bonne réponse, mais" : "Mauvaise réponse et") + " les " + total + " pièces nécessaires sont hors de portée. Aucun objet acheté.");
+      logMessage("Négociation ratée : il faut " + total + " pièces. Aucun objet acheté.");
       notify("Pas assez de pièces : " + item.name + " reste chez le marchand.", { icon: "🪙", tone: "warning" });
       return;
     }
+    if (answerCorrect) progressQuests(player, "bargain-success");
+    receivePurchase(item, total, answerCorrect ? "bien négocié" : "supplément du marchand", answerCorrect ? "achat" : "achat-supplement");
+  }
+
+  function receivePurchase(item, total, note, effect) {
+    const player = currentPlayer();
+    const suffix = note ? ", " + note : "";
     player.gold -= total;
     player.inventory[item.id] = inventoryCount(player, item.id) + 1;
     // New equipment is worn at once, in place of the item of the same slot.
     rules.equipItem(player, item);
-    playEffect(answerCorrect ? "achat" : "achat-supplement");
-    if (answerCorrect) progressQuests(player, "bargain-success");
-    logMessage((answerCorrect ? "Bon marchandage" : "Supplément du marchand") + " : " + item.name + " acheté pour " + total + " pièces.");
-    notify("Dans ton sac : " + item.name + " (-" + total + " pièces" + (answerCorrect ? "" : ", supplément du marchand") + ").", { icon: item.icon, tone: "success" });
+    playEffect(effect);
+    logMessage(item.name + " acheté pour " + total + " pièces" + suffix + ".");
+    notify("Dans ton sac : " + item.name + " (-" + total + " pièces" + suffix + ").", { icon: item.icon, tone: "success" });
     startShopCooldown();
   }
 
@@ -1563,6 +1609,8 @@
     return { type: "reward", gold: gold, hero: player.name };
   }
 
+  // A standalone page opens and closes without a render: the music follows it here.
+  miniGames.onOpenChange(playCurrentMusic);
   miniGames.onResult(function (gameId, message) {
     if (gameId === "taverne" && message.type === "day-complete") return rewardTavernDay(message);
     return null;
@@ -1889,10 +1937,14 @@
         }
       } else if (action === "tavern-tab") {
         if (state.area === "village" && state.villageLocation === "tavern") {
-          tavernTab = actionButton.dataset.tab === "talk" ? "talk" : "quests";
+          tavernTab = ["talk", "jukebox"].indexOf(actionButton.dataset.tab) !== -1 ? actionButton.dataset.tab : "quests";
           conversationId = null;
           render();
         }
+      } else if (action === "jukebox-play") {
+        const trackId = actionButton.dataset.trackId;
+        jukeboxTrackId = jukeboxTrackId === trackId ? null : trackId;
+        render();
       } else if (action === "open-conversation") {
         if (state.area === "village" && state.villageLocation === "tavern") openConversation(actionButton.dataset.conversationId);
       } else if (action === "close-conversation") {
@@ -1921,6 +1973,17 @@
         render();
       } else if (action === "select-shop-item") {
         selectedShopItemId = actionButton.dataset.itemId;
+        render();
+      } else if (action === "shop-buy") {
+        buyShopItem(actionButton.dataset.itemId);
+      } else if (action === "shop-bargain") {
+        bargainShopItem(actionButton.dataset.itemId);
+      } else if (action === "shop-tab") {
+        shopTab = actionButton.dataset.tab;
+        shopTopic = null;
+        render();
+      } else if (action === "shop-topic") {
+        shopTopic = shopTopic === actionButton.dataset.topic ? null : actionButton.dataset.topic;
         render();
       } else if (action === "enter-dungeon") {
         enterDungeon();
@@ -2097,14 +2160,11 @@
       state.villageShopId = shopButton.dataset.shopId;
       state.villageLocation = "shop";
       selectedShopItemId = null;
+      shopTab = "sale";
+      shopTopic = null;
       render();
       window.scrollTo(0, 0);
       return;
-    }
-    const itemButton = event.target.closest("[data-shop-item]");
-    if (itemButton && (state.challenge && state.challenge.kind === "shop" ||
-        state.area === "village" && state.villageLocation === "shop" && !state.challenge)) {
-      chooseShopItem(itemButton.dataset.shopItem);
     }
   }
 

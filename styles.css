@@ -643,6 +643,9 @@ p { margin: 0; }
 .shop-row:hover:not(:disabled) { border-color: var(--orange); }
 .shop-row:disabled { cursor: not-allowed; opacity: .5; }
 .shop-row.active { border-color: var(--green); background: #f1fae9; box-shadow: 0 0 0 2px rgba(92,188,57,.25); }
+.shop-buy { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shop-buy .btn { display: grid; align-content: center; gap: 2px; min-height: 60px; padding-inline: 6px; }
+.shop-buy small { font-size: .78rem; font-weight: 700; }
 .shop-row-icon { font-size: 1.9rem; text-align: center; }
 .shop-row-copy { display: grid; gap: 2px; }
 .shop-row-copy strong { font: 800 1.05rem/1.1 var(--font-title); }
@@ -674,9 +677,12 @@ p { margin: 0; }
 .quest-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(180deg, #8ee26a, var(--green)); }
 .quest-log .quest-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
 .quest-log .quest-row-icon { grid-row: auto; }
-.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border: 3px solid var(--card-line); border-radius: 18px; background: var(--paper); padding: 5px; box-shadow: 0 3px 0 var(--card-shadow); }
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; border: 3px solid var(--card-line); border-radius: 18px; background: var(--paper); padding: 5px; box-shadow: 0 3px 0 var(--card-shadow); }
 .segmented-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: 13px; background: transparent; color: var(--ink-soft); font: 800 1rem/1 var(--font-title); cursor: pointer; }
 .segmented-tab.active { background: linear-gradient(180deg, #ffd27a, #f6a43c); color: #3e2614; box-shadow: 0 2px 0 #c97a1e; }
+.jukebox-track.is-playing { border-color: var(--orange-dark); background: #fff0cf; }
+.jukebox-state { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--wood-light); }
+.jukebox-track.is-playing .jukebox-state { background: var(--orange); }
 .conversation-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px 12px; color: inherit; text-align: left; cursor: pointer; }
 .conversation-row .quest-row-icon { grid-row: auto; }
 .conversation-row.is-heard { background: #fbf7ef; }

@@ -196,6 +196,11 @@
     return mastered[rollDie(mastered.length, random) - 1];
   }
 
+  // Price after a negotiation: 20 % off for a right answer, 10 % more for a wrong one, both rounded down.
+  function bargainPrice(price, answerCorrect) {
+    return answerCorrect ? price - Math.floor(price / 5) : price + Math.floor(price / 10);
+  }
+
   // A quiz room draws its table from room.quizTables (a review of several tables), or from 1 to 10 by default.
   function quizTable(room, random) {
     const tables = room && room.quizTables;
@@ -724,6 +729,7 @@
     createProfile: createProfile,
     nextTable: nextTable,
     bargainTable: bargainTable,
+    bargainPrice: bargainPrice,
     quizTable: quizTable,
     dungeonGold: dungeonGold,
     villageUnlocked: villageUnlocked,

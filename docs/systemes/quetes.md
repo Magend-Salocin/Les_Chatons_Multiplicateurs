@@ -73,7 +73,7 @@ Les questions sont dans `errand.questions` de chaque quête (`left`, `right` et 
 | La pie du jardin | Battre la Pie chapardeuse | 15 pièces |
 | Calcul du jour | Réussir le défi de la Salle des Griffoirs | 15 pièces |
 | Pelote du jour | Trouver la pelote du Couloir des Pelotes | 15 pièces |
-| Bonne affaire | Acheter un objet en réussissant le calcul du marchand | 15 pièces |
+| Bonne affaire | Négocier un objet en réussissant le calcul du marchand | 15 pièces |
 | Leçon du jour | Réussir une épreuve de table, même en révision | 15 pièces |
 | Exploration du jour | Terminer un donjon | 20 pièces |
 | Petit chasseur | Gagner trois combats | 20 pièces |
@@ -92,7 +92,7 @@ Les quêtes marquées « port » ne sont tirées qu'une fois le Port des Moustac
 | 2 | Apprenti Chat (Apprentie Chatte) | +5 PV maximum |
 | 3 | Griffe Affûtée | +1 au dé de critique |
 | 4 | Esprit Vif | Relancer un dé d'attaque une fois par exploration du donjon |
-| 10 | Maître des Tables (Maîtresse des Tables) | -10 % sur le prix affiché en boutique, arrondi à l'entier inférieur (pas sur le supplément de marchandage) |
+| 10 | Maître des Tables (Maîtresse des Tables) | -10 % sur le prix affiché en boutique, arrondi à l'entier inférieur (avant la remise ou le supplément de négociation) |
 
 Les autres tables donnent le badge « Table de n maîtrisée », sans effet.
 

@@ -131,30 +131,52 @@
       ${views.shop.renderVillageShop(ctx, shop)}`;
   }
 
+  // The jukebox needs the music setting: when it is off, the tracks are disabled and a button turns it back on.
+  function renderJukebox(ctx) {
+    const rows = ctx.jukebox.map(function (track) {
+      const playing = ctx.musicEnabled && ctx.jukeboxTrackId === track.id;
+      return `<button class="mosaic-level jukebox-track ${playing ? "is-playing" : ""}" type="button" data-action="jukebox-play" data-track-id="${track.id}" aria-pressed="${playing}" ${ctx.musicEnabled ? "" : "disabled"}>
+        <span class="mosaic-level-icon" aria-hidden="true">${track.icon}</span>
+        <span class="mosaic-level-copy"><strong>${escapeHtml(track.title)}</strong><small>${escapeHtml(track.text)}</small></span>
+        <span class="jukebox-state" aria-hidden="true">${playing ? "⏹" : "▶"}</span>
+      </button>`;
+    }).join("");
+    const musicOff = ctx.musicEnabled ? "" : `<p>La musique est coupée.</p>
+      <button class="btn btn-cream" type="button" data-action="toggle-music">🎵 Activer la musique</button>`;
+    return `<section class="panel-card mosaic-card jukebox" aria-labelledby="jukebox-title">
+      <h2 class="panel-tab" id="jukebox-title"><span aria-hidden="true">🎶</span> Le jukebox</h2>
+      <p>Choisis un morceau : il joue tant que tu restes à la taverne.</p>
+      ${musicOff}
+      <div class="mosaic-level-list">${rows}</div>
+    </section>`;
+  }
+
+  function renderTavernContent(ctx, activeTab) {
+    if (activeTab === "jukebox") return renderJukebox(ctx);
+    if (activeTab !== "talk") return views.quests.renderTavernBoard(ctx);
+    const conversation = ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
+    return conversation ? views.quests.renderConversation(ctx, conversation) : views.quests.renderConversationList(ctx);
+  }
+
   function renderTavern(ctx) {
     const ribbon = common.renderRibbon(ctx.tavern.name, { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
     const speech = common.renderSpeech(ctx.tavern.portrait, ctx.tavern.keeper, ctx.tavern.greeting, "speech--merchant");
     const player = ctx.currentPlayer();
     const unheard = views.quests.unheardCount(ctx, player);
-    const conversation = ctx.tavernTab === "talk" && ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
-    const content = ctx.tavernTab !== "talk"
-      ? views.quests.renderTavernBoard(ctx)
-      : conversation ? views.quests.renderConversation(ctx, conversation) : views.quests.renderConversationList(ctx);
-    const tab = function (id, label) {
-      const active = (ctx.tavernTab === "talk") === (id === "talk");
-      return `<button class="segmented-tab ${active ? "active" : ""}" type="button" data-action="tavern-tab" data-tab="${id}" aria-pressed="${active}">${label}</button>`;
-    };
+    const hasJukebox = Boolean(ctx.jukebox && ctx.jukebox.length);
+    const activeTab = ctx.tavernTab === "talk" || (ctx.tavernTab === "jukebox" && hasJukebox) ? ctx.tavernTab : "quests";
+    const tabs = [
+      { id: "quests", label: "📜 Quêtes" },
+      { id: "talk", label: "👂 Écouter" + (unheard ? ` <i class="count-badge" aria-label="${unheard} nouvelle${unheard > 1 ? "s" : ""}">${unheard}</i>` : "") }
+    ].concat(hasJukebox ? [{ id: "jukebox", label: "🎶 Jukebox" }] : []);
     const games = ctx.miniGames ? ctx.miniGames.gamesForTavern(ctx.village, player) : [];
     const gameButtons = games.length ? `<div class="shop-minigames"><h3>Mini-jeux</h3>${games.map(function (game) {
       return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-village-id="${ctx.village.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, ctx.miniGames.tavernPlace(ctx.village)))}</button>`;
     }).join("")}</div>` : "";
     return `${renderScene("tavern", ribbon, speech, sceneSlot(ctx, "tavern"))}
       ${gameButtons}
-      <div class="segmented" role="group" aria-label="Activités de la taverne">
-        ${tab("quests", "📜 Quêtes")}
-        ${tab("talk", "👂 Écouter" + (unheard ? ` <i class="count-badge" aria-label="${unheard} nouvelle${unheard > 1 ? "s" : ""}">${unheard}</i>` : ""))}
-      </div>
-      ${content}`;
+      ${common.renderTabs("tavern-tab", "Activités de la taverne", tabs, activeTab)}
+      ${renderTavernContent(ctx, activeTab)}`;
   }
 
   function renderClassroom(ctx) {

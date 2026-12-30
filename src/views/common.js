@@ -87,6 +87,14 @@
     </nav>`;
   }
 
+  // Tabs inside a place (tavern, shop). tabs: [{ id, label }], label being ready-made HTML.
+  function renderTabs(action, ariaLabel, tabs, activeId) {
+    return `<div class="segmented" role="group" aria-label="${escapeHtml(ariaLabel)}">${tabs.map(function (tab) {
+      const active = tab.id === activeId;
+      return `<button class="segmented-tab ${active ? "active" : ""}" type="button" data-action="${action}" data-tab="${tab.id}" aria-pressed="${active}">${tab.label}</button>`;
+    }).join("")}</div>`;
+  }
+
   function renderSettingToggle(icon, label, action, enabled) {
     return `<div class="settings-row">
       <span class="settings-icon" aria-hidden="true">${icon}</span>
@@ -290,6 +298,7 @@
     renderRibbon: renderRibbon,
     renderSpeech: renderSpeech,
     renderBottomNav: renderBottomNav,
+    renderTabs: renderTabs,
     modalFrame: modalFrame,
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,

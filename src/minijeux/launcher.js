@@ -8,13 +8,14 @@
   // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse,
   // avec le nom de l'hôte (hote=) quand elle s'ouvre depuis une taverne.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
+  // music: morceau de src/sound/soundtracks/ joué par le jeu tant que la page est ouverte.
   const GAMES = [
     {
-      id: "forge", name: "La Forge de Brindille", icon: "🔥", page: "src/minijeux/forge/index.html",
+      id: "forge", name: "La Forge de Brindille", icon: "🔥", page: "src/minijeux/forge/index.html", music: "forge",
       unlockQuest: "mouse-king", shopIds: ["clawsmith", "builders-yard"], label: "Forger avec {merchant}"
     },
     {
-      id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html",
+      id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html", music: "taverne",
       shopIds: [], label: "Aider {merchant} en cuisine", perProfile: true,
       // Une seule partie par profil : la même taverne progresse dans chaque village, seul l'hôte change.
       villages: { chatons: "find-yarn", port: "port-crab", collines: "collines-mulots", bibliotheque: "bibliotheque-secret" }
@@ -68,10 +69,18 @@
   let resultHandler = null;
   function onResult(handler) { resultHandler = handler; }
 
+  // Prévient le jeu quand une page s'ouvre ou se ferme.
+  let openChangeHandler = null;
+  function onOpenChange(handler) { openChangeHandler = handler; }
+  function notifyOpenChange() { if (openChangeHandler) openChangeHandler(); }
+
   let overlay = null;
   let frame = null;
   let openGame = null;
   let returnFocus = null;
+
+  // Morceau de la page ouverte, null si aucune ne l'est.
+  function openMusic() { return openGame ? openGame.music : null; }
 
   function receive(event) {
     if (!frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
@@ -91,6 +100,7 @@
     document.removeEventListener("keydown", closeOnEscape);
     if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
     returnFocus = null;
+    notifyOpenChange();
   }
 
   function closeOnEscape(event) {
@@ -122,9 +132,10 @@
     document.body.appendChild(overlay);
     document.addEventListener("keydown", closeOnEscape);
     back.focus();
+    notifyOpenChange();
   }
 
-  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, gamesForTavern: gamesForTavern, tavernPlace: tavernPlace, buttonLabel: buttonLabel, pageUrl: pageUrl, tavernReward: tavernReward, onResult: onResult, open: open, close: close };
+  const api = { GAMES: GAMES, isUnlocked: isUnlocked, gamesForShop: gamesForShop, gamesForTavern: gamesForTavern, tavernPlace: tavernPlace, buttonLabel: buttonLabel, pageUrl: pageUrl, tavernReward: tavernReward, onResult: onResult, onOpenChange: onOpenChange, openMusic: openMusic, open: open, close: close };
   root.GameMiniGames = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

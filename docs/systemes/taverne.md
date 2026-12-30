@@ -75,7 +75,7 @@ Quatre familles : 🐟 poisson, 🌾 farine, 🥕 légumes et herbes, 🥛 lait.
 
 ## Sons
 
-La page charge le moteur du jeu ([src/sound/](../../src/sound/)) pour les effets seulement, sans musique : le jeu garde la sienne derrière la fenêtre. Les effets propres à la cuisine sont dans [effects/taverne.js](../../src/sound/effects/taverne.js) (clochette, commande, cuisson, plat prêt, service, caisse, client fâché, souris). Le bouton 🔊 coupe les effets ; le réglage est partagé avec le jeu.
+La page charge le moteur du jeu ([src/sound/](../../src/sound/)) pour les effets seulement. La musique, « Violon de la taverne » ([soundtracks/taverne.js](../../src/sound/soundtracks/taverne.js)), est jouée par le jeu derrière la fenêtre tant que la page est ouverte. Les effets propres à la cuisine sont dans [effects/taverne.js](../../src/sound/effects/taverne.js) (clochette, commande, cuisson, plat prêt, service, caisse, client fâché, souris). Le bouton 🔊 coupe les effets ; le réglage est partagé avec le jeu.
 
 ## Événements
 

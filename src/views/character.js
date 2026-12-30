@@ -12,7 +12,7 @@
     [/Bonne réponse|réussie|Révision/, "✅"],
     [/riposte|attaque|Calcul exact/, "⚔️"],
     [/[Qq]uête/, "📜"],
-    [/acheté|Aucun objet|marchandage/, "🛍️"],
+    [/acheté|Aucun objet|marchandage|négociation/i, "🛍️"],
     [/pelote/, "🧶"],
     [/utilise/, "💚"],
     [/niveau/, "⭐"],

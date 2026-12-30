@@ -291,25 +291,101 @@
 
   // Two shops per village from the Port on (care and equipment); each care shop also sells the two best heals of earlier arcs.
   // Merchants are villagers of the place when one fits; new merchants and their portraits are provisional.
+  // talk: what the merchant answers in the Dialogue tab (provisional texts), see TALK_TOPICS in src/views/shop.js.
   const shops = [
-    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.webp", itemIds: ["potion", "fish"] },
-    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.webp", itemIds: ["yarn", "collar"] },
-    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.webp", itemIds: ["claw", "shield"] },
-    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.webp", itemIds: ["soup", "potion", "yarn"] },
+    { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.webp", itemIds: ["potion", "fish"],
+      talk: {
+        craft: "Je me lève avant le soleil pour choisir les meilleurs poissons. Six paniers de quatre poissons, et l'étal est plein !",
+        village: "J'aime ce marché ! Sauf quand la Pie chapardeuse tourne au-dessus de mes croquettes. Mes poissons ne sont pas un buffet gratuit !",
+        tip: "Garde toujours un soin dans ton sac. Tu peux t'en servir en plein combat !"
+      } },
+    { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.webp", itemIds: ["yarn", "collar"],
+      talk: {
+        craft: "Deux mailles ici, deux mailles là… et encore deux ! Tricoter, c'est multiplier avec les pattes. Attention, il y a de la laine partout !",
+        village: "Mon grand-père disait que les Pelotes Étoilées éclairaient tout le village. J'aimerais tant voir ça !",
+        tip: "Un porte-bonheur ne prend pas la place de ton arme ni de ta protection. Tu peux porter les trois !"
+      } },
+    { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.webp", itemIds: ["claw", "shield"],
+      talk: {
+        craft: "Attention aux étincelles ! Pour une bonne griffe, il faut le bon métal, la bonne chaleur et les bonnes quantités.",
+        village: "Ma forge chauffe moins bien que celle de mon grand-père. Les anciens avaient un secret, j'en suis sûre !",
+        tip: "En combat, réfléchis avant de frapper : un calcul juste fait deux fois plus de dégâts qu'un calcul faux."
+      } },
+    { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.webp", itemIds: ["soup", "potion", "yarn"],
+      talk: {
+        craft: "Ma soupe, c'est cinq coquillages par bol. Pour huit marins affamés, à toi de compter ! Mais surtout, pas touche à mes cuillères !",
+        village: "Ici, tout le monde connaît la mer. Le soir, les marins se retrouvent à la taverne pour raconter leurs voyages.",
+        tip: "Avant de descendre dans la crique, prends de quoi te soigner. Il n'y a pas de boutique dans les donjons !"
+      } },
     // Provisoire : Cordage le voilier et son portrait.
-    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.webp", itemIds: ["hook", "shell"] },
+    { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.webp", itemIds: ["hook", "shell"],
+      talk: {
+        craft: "Une voile, c'est des rangées de points bien droites. Neuf points par rangée, et le vent ne passe plus !",
+        village: "Quand le vent se lève, toutes les voiles du port claquent en même temps. C'est la plus belle des musiques !",
+        tip: "Un nouvel équipement se porte dès que tu l'achètes. L'ancien reste dans ton sac, au cas où."
+      } },
     // Provisoire : Coquillette, Boulon et leurs portraits.
-    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.webp", itemIds: ["tea", "soup", "potion"] },
-    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.webp", itemIds: ["harpoon", "diving-helmet", "compass"] },
+    { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.webp", itemIds: ["tea", "soup", "potion"],
+      talk: {
+        craft: "Cuisiner dans un bateau penché, quelle aventure ! Je remplis les tasses à moitié, sinon le thé finit dans mes bottes.",
+        village: "Ce navire transportait des machines entre les villages. Maintenant, il transporte surtout l'odeur de ma soupe !",
+        tip: "Regarde bien tes points de vie avant d'ouvrir une porte. Une tasse de thé vaut mieux qu'un grand plouf !"
+      } },
+    { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.webp", itemIds: ["harpoon", "diving-helmet", "compass"],
+      talk: {
+        craft: "Mon casque pèse plus lourd que moi ! Avant chaque plongée, je compte mes boulons : quatre rangées de six, jamais un de moins.",
+        village: "Au fond des cales, on trouve de tout : des outils, des coffres et même une chaussette. Une seule, bien sûr.",
+        tip: "Pour un objet qui coûte cher, essaie de négocier. Un calcul juste te fait gagner beaucoup de pièces !"
+      } },
     // Provisoire : Farinette et son portrait.
-    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"] },
-    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/pnj/pnj-mecano-miaou.webp", itemIds: ["mill-hammer", "miller-apron"] },
-    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/pnj/pnj-pere-sureau.webp", itemIds: ["honey", "galette", "tea"] },
-    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/pnj/pnj-filou.webp", itemIds: ["bramble-claws", "bark-cape", "clover"] },
-    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/pnj/pnj-flocon.webp", itemIds: ["peak-soup", "honey", "galette"] },
-    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp", itemIds: ["builder-pick", "stone-armor"] },
-    { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"] },
-    { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"] }
+    { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"],
+      talk: {
+        craft: "Une fournée, c'est sept galettes sur chaque plaque. Avec trois plaques, tout le monde a son goûter !",
+        village: "Dans les Collines, on fabrique de la farine et des inventions. Parfois, je retrouve un ressort dans la pâte !",
+        tip: "Une galette au bon moment peut sauver un combat. N'attends pas d'être à plat pour la manger !"
+      } },
+    { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/pnj/pnj-mecano-miaou.webp", itemIds: ["mill-hammer", "miller-apron"],
+      talk: {
+        craft: "Je répare, je démonte, je remonte… Tout est une question de rouages, et parfois d'un petit coup de patte !",
+        village: "Les inventeurs venaient de tout le royaume travailler dans les Collines. Leurs vieilles machines ont encore plein de choses à nous apprendre !",
+        tip: "Une arme, une protection, un porte-bonheur : c'est comme une machine, chaque pièce a son rôle !"
+      } },
+    { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/pnj/pnj-pere-sureau.webp", itemIds: ["honey", "galette", "tea"],
+      talk: {
+        craft: "Je plante en rangées bien droites. Cinq rangées de huit graines, et la forêt me dit merci !",
+        village: "Ici, les arbres sont plus vieux que toutes nos histoires. Marche doucement, ils aiment les visiteurs polis.",
+        tip: "Avant un grand combat, prends le temps de te soigner. Même les plus grands chênes ont besoin d'eau !"
+      } },
+    { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/pnj/pnj-filou.webp", itemIds: ["bramble-claws", "bark-cape", "clover"],
+      talk: {
+        craft: "Je cherche, je trouve, je range. Enfin… je range surtout dans mes poches ! Neuf graines par poche, c'est ma limite.",
+        village: "Certains chemins changent quand on ne les regarde pas. Moi, je suis mon flair : il se trompe rarement !",
+        tip: "Psst ! Je baisse mes prix pour {celui|celle} qui calcule bien. Mais si tu te trompes, je les monte un petit peu !"
+      } },
+    { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/pnj/pnj-flocon.webp", itemIds: ["peak-soup", "honey", "galette"],
+      talk: {
+        craft: "Dans ma marmite, je mets trois carottes par grimpeur. Quand ils sont dix, ça fait une montagne de carottes !",
+        village: "Ici, les maisons s'accrochent à la montagne. Moi, je saute d'un étage à l'autre : c'est pratique d'avoir des sabots !",
+        tip: "Il te manque des pièces ? Regarde les quêtes du jour à la taverne. De nouvelles arrivent chaque matin !"
+      } },
+    { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp", itemIds: ["builder-pick", "stone-armor"],
+      talk: {
+        craft: "Mesurer deux fois, couper une fois. Une bonne maison, ça commence par de bonnes mesures !",
+        village: "Les anciens ont bâti ces ponts pierre par pierre. Quand je les traverse, je marche plus lentement, pour les admirer.",
+        tip: "Pas de précipitation, {petit|petite}. Si tu hésites sur une table, révise-la en classe avant l'aventure."
+      } },
+    { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"],
+      talk: {
+        craft: "Deux feuilles par tasse, quatre tasses par théière… Ou l'inverse ? Attends, j'avais noté ça où ?",
+        village: "Ici, il y a tellement de livres que je me perds entre deux étagères. Heureusement, l'odeur de mes infusions me ramène !",
+        tip: "Mes infusions soignent les bosses, pas les oublis ! Pour les tables, le meilleur remède, c'est d'y revenir souvent."
+      } },
+    { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"],
+      talk: {
+        craft: "Je garde les livres et les objets anciens. Chaque livre contient un secret. Encore faut-il savoir le lire !",
+        village: "Cette bibliothèque conserve les idées de toutes les générations. Quand on les partage, elles ne s'usent jamais.",
+        tip: "Prends ton temps pour négocier. Une réponse juste vaut mieux qu'une réponse rapide."
+      } }
   ];
 
   // Each village has its tavern, its shops, its dungeon and its mini-game places (places, see GameRules.villagePlace).
@@ -647,7 +723,7 @@
     { id: "daily-magpie", type: "daily", name: "La pie du jardin", description: "Chasse la Pie chapardeuse.", icon: "🐦", trigger: "defeat-magpie", target: 1, reward: 15 },
     { id: "daily-quiz", type: "daily", name: "Calcul du jour", description: "Réussis le défi de la Salle des Griffoirs.", icon: "🪵", trigger: "quiz-correct", target: 1, reward: 15 },
     { id: "daily-yarn", type: "daily", name: "Pelote du jour", description: "Trouve la pelote du Couloir des Pelotes.", icon: "🧶", trigger: "find-yarn", target: 1, reward: 15 },
-    { id: "daily-bargain", type: "daily", name: "Bonne affaire", description: "Achète un objet en réussissant le calcul du marchand.", icon: "🛍️", trigger: "bargain-success", target: 1, reward: 15 },
+    { id: "daily-bargain", type: "daily", name: "Bonne affaire", description: "Négocie un objet en réussissant le calcul du marchand.", icon: "🛍️", trigger: "bargain-success", target: 1, reward: 15 },
     { id: "daily-lesson", type: "daily", name: "Leçon du jour", description: "Réussis une épreuve de table, même en révision.", icon: "🏫", trigger: "table-success", target: 1, reward: 15 },
     { id: "daily-dungeon", type: "daily", name: "Exploration du jour", description: "Termine un donjon aujourd'hui.", icon: "🏆", trigger: "complete-dungeon", target: 1, reward: 20 },
     { id: "daily-fights", type: "daily", name: "Petit chasseur", description: "Gagne trois combats dans les donjons.", icon: "⚔️", trigger: "defeat-any", target: 3, reward: 20 },
@@ -1564,6 +1640,20 @@
     ] }
   ];
 
-  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  // Morceaux du jukebox des tavernes : trackId est un morceau de src/sound/soundtracks/, qui fournit le titre.
+  const jukebox = [
+    { trackId: "taverne", icon: "🎻", text: "La Taverne des Moustaches" },
+    { trackId: "cargaison", icon: "⛵", text: "La Cargaison de Pelotes" },
+    { trackId: "livraison", icon: "📦", text: "La Livraison de croquettes" },
+    { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },
+    { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
+    { trackId: "village", icon: "⛲", text: "Les villages" },
+    { trackId: "boutique", icon: "🏪", text: "Le marché et les boutiques" },
+    { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" },
+    { trackId: "donjon", icon: "🏰", text: "Les donjons" },
+    { trackId: "combat", icon: "⚔️", text: "Les combats" }
+  ];
+
+  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);
