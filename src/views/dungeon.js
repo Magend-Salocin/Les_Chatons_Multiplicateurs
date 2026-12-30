@@ -339,8 +339,8 @@
       : state.winner ? "Bravo ! Le donjon est terminé."
         : state.bossDefeated && boss ? enemyName(ctx, boss) + " est vaincu ! Trouve la sortie."
           : "Touche une salle verte voisine pour t'y rendre.";
-    return `<section class="panel-card plan-panel" aria-labelledby="plan-title">
-      <h2 id="plan-title">Plan : ${escapeHtml(ctx.dungeon.name)}</h2>
+    return `${common.renderRibbon("Plan : " + ctx.dungeon.name, { id: "plan-title" })}
+    <section class="panel-card plan-panel" aria-labelledby="plan-title">
       <p class="plan-hint">${hint}</p>
       <div class="plan-grid" aria-label="Carte du donjon">${tiles.join("")}</div>
       <ul class="plan-legend" aria-label="Légende">${legend.map(function (entry) {

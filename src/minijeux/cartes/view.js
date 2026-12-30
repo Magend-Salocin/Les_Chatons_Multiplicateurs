@@ -293,10 +293,10 @@
   // Bouton dans la boutique, avec une ligne d'explication.
   function renderInvite(ctx, shop) {
     if (!ctx.cardsRules || !ctx.cardsRules.unlocked(ctx.currentPlayer())) return "";
-    return `<div class="cards-invite">
-      <p><strong>Le royaume des territoires</strong> Pose tes chats sur la carte du royaume pour prendre plus de lieux que ${escapeHtml(shop.merchant)}.</p>
-      <button class="btn btn-cream" type="button" data-action="cards-open" data-shop-id="${shop.id}"${ctx.state.challenge ? " disabled" : ""}><span aria-hidden="true">🗺️</span> Jouer aux cartes</button>
-    </div>`;
+    return common.renderChoiceRow({
+      attributes: `data-action="cards-open" data-shop-id="${shop.id}"`, icon: "🗺️", title: "Jouer aux cartes",
+      text: "Prends plus de lieux du royaume que " + shop.merchant + ".", disabled: Boolean(ctx.state.challenge)
+    });
   }
 
   views.cards = {

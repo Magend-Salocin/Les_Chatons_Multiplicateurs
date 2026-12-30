@@ -274,9 +274,8 @@
 
   function renderJournal(ctx) {
     return `<section class="journal-view" aria-labelledby="journal-title">
-      ${common.renderRibbon("Journal", { id: "journal-title" })}
+      ${common.renderRibbon("Journal d'aventure", { id: "journal-title" })}
       <div class="journal-book">
-        <h2 class="journal-heading">Journal d'aventure</h2>
         <ul class="journal-list">${ctx.state.log.slice(-15).reverse().map(function (line) {
           return `<li><span aria-hidden="true">${logIcon(line)}</span>${escapeHtml(line)}</li>`;
         }).join("")}</ul>

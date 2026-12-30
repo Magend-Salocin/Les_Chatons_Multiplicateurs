@@ -32,8 +32,8 @@
     const villageShops = ctx.shops.filter(function (shop) { return ctx.village.shopIds.indexOf(shop.id) !== -1; });
     return `<nav class="merchant-list" aria-label="Boutiques du village">${villageShops.map(function (shop) {
       return `<button class="place-card merchant-card merchant-${shop.id}" type="button" data-shop-id="${shop.id}">
-        <span class="place-art" data-art-slot="merchant-${shop.id}" aria-hidden="true"><span>${shop.icon}</span></span>
-        <span class="place-copy"><strong>${escapeHtml(shop.name)}${storyBadge(ctx, shop, ctx.currentPlayer())}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
+        <span class="place-art" data-art-slot="merchant-${shop.id}"><span aria-hidden="true">${shop.icon}</span>${storyBadge(ctx, shop, ctx.currentPlayer())}</span>
+        <span class="place-copy"><strong>${escapeHtml(shop.name)}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
         <span class="chevron-button" aria-hidden="true">›</span>
       </button>`;
     }).join("")}</nav>`;
@@ -97,11 +97,10 @@
   }
 
   function renderQuestion(topic, open, detail, mark) {
-    return `<button class="mosaic-level ${open ? "is-asked" : ""}" type="button" data-action="shop-topic" data-topic="${topic.id}" aria-pressed="${open}">
-          <span class="mosaic-level-icon" aria-hidden="true">${topic.icon}</span>
-          <span class="mosaic-level-copy"><strong>${escapeHtml(topic.question.replace(" ?", "\u00a0?"))}</strong>${detail ? `<small>${detail}</small>` : ""}</span>
-          <span aria-hidden="true">${mark || (open ? "💬" : "›")}</span>
-        </button>`;
+    return common.renderChoiceRow({
+      attributes: `data-action="shop-topic" data-topic="${topic.id}" aria-pressed="${open}"`,
+      icon: topic.icon, title: topic.question, text: detail, className: open ? "is-asked" : "", mark: mark || (open ? "💬" : "")
+    });
   }
 
   // Memories opened by the story quests, then the next one to win. A memory is told bubble after bubble.
@@ -134,7 +133,7 @@
     const games = ctx.miniGames ? ctx.miniGames.gamesForShop(shop, player) : [];
     const content = cards || games.length
       ? `<div class="shop-minigames">${cards}${games.map(function (game) {
-        return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-shop-id="${shop.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, shop))}</button>`;
+        return common.renderChoiceRow({ attributes: `data-action="minigame-open" data-game-id="${game.id}" data-shop-id="${shop.id}"`, icon: game.icon, title: ctx.miniGames.buttonLabel(game, shop), text: game.name });
       }).join("")}</div>`
       : `<p>🔒 Bats le Roi des Souris et réclame ta récompense à la taverne. Tu pourras ensuite jouer ici avec ${escapeHtml(shop.merchant)} !</p>`;
     return `<section class="panel-card shop-panel" aria-labelledby="shop-games-title">

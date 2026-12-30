@@ -225,7 +225,7 @@
     const available = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations).filter(function (quest) {
       return questStatus(ctx, player, quest).id === "new" && (quest.type === "daily" || questVillageId(ctx, quest) === ctx.village.id);
     }).length;
-    const rows = followed.map(function (quest) {
+    const renderRow = function (quest) {
       const status = questStatus(ctx, player, quest);
       const subtitle = status.id === "ready"
         ? "Objectif atteint ! Réclame ta récompense."
@@ -240,9 +240,17 @@
           ? claimButton(quest)
           : `<button class="chevron-button" type="button" data-action="quest-detail" data-quest-id="${quest.id}" aria-label="Voir la quête ${escapeHtml(quest.name)}">›</button>`}</div>
       </article>`;
-    }).join("");
+    };
+    // Finished quests are kept folded, so the current ones stay at the top of a short page.
+    const isDone = function (quest) { return questStatus(ctx, player, quest).id === "done"; };
+    const rows = followed.filter(function (quest) { return !isDone(quest); }).map(renderRow).join("");
+    const done = followed.filter(isDone);
+    const doneRows = done.length ? `<details class="notebook-section quest-log-done">
+          <summary>Quêtes terminées <small>${done.length}</small></summary>
+          <div class="quest-list">${done.map(renderRow).join("")}</div>
+        </details>` : "";
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
-    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${DUNGEON_BUTTON_LABEL}</button>`;
+    const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${dungeonButtonLabel(ctx)}</button>`;
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
       ${dungeonButton}
@@ -253,11 +261,15 @@
           <p>${available === 1 ? "1 nouvelle quête t'attend" : available + " nouvelles quêtes t'attendent"} à la taverne.</p>
           <button class="btn btn-orange btn-small" type="button" data-action="village-tavern">Aller à la taverne</button>
         </div>` : ""}
+        ${doneRows}
       </div>
     </section>`;
   }
 
-  const DUNGEON_BUTTON_LABEL = "🌳 Partir au donjon";
+  // Each village has its own dungeon: the button shows its picture.
+  function dungeonButtonLabel(ctx) {
+    return `<span aria-hidden="true">${ctx.dungeon.icon}</span> Partir au donjon`;
+  }
 
   function renderQuestDetail(ctx, quest) {
     const player = ctx.currentPlayer();
@@ -269,8 +281,8 @@
         : status.id === "active" && quest.errand
           ? `<button class="btn btn-orange btn-large" type="button" data-action="start-errand" data-quest-id="${quest.id}" ${ctx.state.area === "village" && !ctx.state.challenge ? "" : "disabled"}>🤝 Aider ${escapeHtml(quest.errand.speaker)}</button>`
         : status.id === "active"
-          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge ? "disabled" : ""}>${DUNGEON_BUTTON_LABEL}</button>`
-          : '<button class="btn btn-cream btn-large" type="button" disabled>✓ Quête terminée</button>';
+          ? `<button class="btn btn-orange btn-large" type="button" data-action="enter-dungeon" ${ctx.state.challenge ? "disabled" : ""}>${dungeonButtonLabel(ctx)}</button>`
+          : "";
     const statusLabel = { new: "Nouvelle quête", active: "Quête en cours", ready: "Objectif atteint !", done: "Quête terminée" }[status.id];
     return `<section class="quest-detail" aria-labelledby="quest-detail-title">
       ${common.renderRibbon("Quête", { back: { action: "quest-detail-close", label: "Retour" } })}
@@ -284,7 +296,7 @@
         <p class="quest-kind">${escapeHtml(questKind(ctx, quest))}</p>
         <p class="quest-detail-text">${escapeHtml(quest.description)}</p>
         ${status.id === "active" ? questProgress(quest, status.active) : ""}
-        <p class="quest-reward-label">Récompense :</p>
+        <p class="quest-reward-label">${status.id === "done" ? "Récompense reçue :" : "Récompense :"}</p>
         <p class="quest-reward">${common.coin()}<b>${quest.reward}</b></p>
         ${button}
       </div>

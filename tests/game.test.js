@@ -598,7 +598,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(tavernPage, /Le tableau des quêtes/);
   assert.doesNotMatch(tavernPage, /data-game-id="taverne"/, "the tavern game waits for the first quest");
   player.completedQuests.push("find-yarn");
-  assert.match(renderVillage([], "village", "tavern"), /data-action="minigame-open" data-game-id="taverne" data-village-id="chatons">.*Aider Tavernier Moustache en cuisine/);
+  assert.match(renderVillage([], "village", "tavern"), /data-action="minigame-open" data-game-id="taverne" data-village-id="chatons">[\s\S]*Aider Tavernier Moustache en cuisine/);
   player.completedQuests.pop();
   assert.doesNotMatch(tavernPage, /data-quest-id="find-yarn"/, "story quests wait for their conversation");
   assert.match(tavernPage, /Écoute les conversations/);
@@ -892,6 +892,33 @@ test("equipment, items and badges share the same tiles and card on the kitten pa
   assert.match(detail(page("badges", "guardian")), /Badge mystère/);
   assert.doesNotMatch(page("badges", "guardian"), /Arbre à Chat/, "a story badge keeps its name secret until it is won");
   Object.keys(data.badges).forEach(function (id) { assert.ok(badgePage.includes('data-item="' + id + '"'), id + " has a tile"); });
+});
+
+test("French punctuation never starts a line, and tags keep their spaces", function () {
+  assert.equal(rules.keepPunctuation('<b class="a : b">Tu viens ? « Oui » ! 15 s</b>'), '<b class="a : b">Tu viens\u00a0? «\u00a0Oui\u00a0»\u00a0! 15\u00a0s</b>');
+});
+
+test("the quest log folds the finished quests under the current ones", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["common.js", "quests.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", "views", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  player.completedQuests = ["find-yarn"];
+  player.activeQuests = [{ id: "first-hideouts", progress: 0, readyToClaim: false }];
+  const ctx = {
+    quests: data.quests, conversations: data.conversations, villages: data.villages, village: data.villages[4], dungeon: data.dungeons.foret || data.dungeons.arbre,
+    rules: rules, state: { area: "village", challenge: null }, currentPlayer: function () { return player; }
+  };
+  const page = gameViews.quests.renderQuestLog(ctx, player);
+  const folded = page.indexOf("<details");
+  assert.ok(folded !== -1 && page.indexOf('data-quest-id="first-hideouts"') < folded && page.indexOf('data-quest-id="find-yarn"') > folded);
+  assert.match(page, /Quêtes terminées <small>1</);
+  assert.ok(page.includes(ctx.dungeon.icon + "</span> Partir au donjon"), "the button shows the dungeon of the village");
+  const finished = gameViews.quests.renderQuestDetail(ctx, data.quests.find(function (quest) { return quest.id === "find-yarn"; }));
+  assert.match(finished, /Récompense reçue/);
+  assert.doesNotMatch(finished, /<button[^>]*disabled/, "a finished quest has no dead button");
 });
 
 test("merchants keep memories that the story quests open one after the other", function () {

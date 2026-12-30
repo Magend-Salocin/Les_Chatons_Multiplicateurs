@@ -194,7 +194,7 @@
   // Texts mark agreement as {masculine|feminine}; they follow the kitten chosen for the profile.
   function agreeWithPlayer(text) {
     const gender = state && setup.view !== "setup" ? state.player.gender : setup.gender;
-    return rules.agree(text, gender);
+    return rules.keepPunctuation(rules.agree(text, gender));
   }
 
   function announce(message) {

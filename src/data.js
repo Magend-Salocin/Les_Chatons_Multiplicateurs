@@ -1816,7 +1816,7 @@
     { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },
     { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
     { trackId: "village", icon: "⛲", text: "Les villages" },
-    { trackId: "boutique", icon: "🏪", text: "Le marché et les boutiques" },
+    { trackId: "boutique", icon: "🧺", text: "Le marché et les boutiques" },
     { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" },
     { trackId: "donjon", icon: "🏰", text: "Les donjons" },
     { trackId: "combat", icon: "⚔️", text: "Les combats" }

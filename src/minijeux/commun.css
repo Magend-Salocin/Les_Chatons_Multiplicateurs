@@ -29,7 +29,7 @@
 .mosaic-total { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.4rem; }
 
 /* Mini-jeux autonomes (src/minijeux/launcher.js) : boutons chez le commerçant, page ouverte en plein écran par-dessus le jeu. */
-.shop-minigames { display: grid; gap: 8px; margin-top: 12px; }
+.shop-minigames { display: grid; gap: 8px; }
 .minigame-overlay {
   position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; gap: 8px;
   padding: calc(8px + env(safe-area-inset-top)) 8px 8px; background: rgba(48, 30, 18, .88);

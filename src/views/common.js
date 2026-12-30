@@ -95,6 +95,16 @@
     }).join("")}</div>`;
   }
 
+  // A choice in a list: question to a merchant, mini-game. options: { attributes, icon, title, text, className, mark, disabled }.
+  // mark replaces the arrow on the right.
+  function renderChoiceRow(options) {
+    return `<button class="mosaic-level ${options.className || ""}" type="button" ${options.attributes}${options.disabled ? " disabled" : ""}>
+      <span class="mosaic-level-icon" aria-hidden="true">${options.icon}</span>
+      <span class="mosaic-level-copy"><strong>${escapeHtml(options.title)}</strong>${options.text ? `<small>${escapeHtml(options.text)}</small>` : ""}</span>
+      <span class="chevron-button" aria-hidden="true">${options.mark || "›"}</span>
+    </button>`;
+  }
+
   function renderSettingToggle(icon, label, action, enabled) {
     return `<div class="settings-row">
       <span class="settings-icon" aria-hidden="true">${icon}</span>
@@ -117,7 +127,7 @@
           </div>
           <div class="settings-actions">
             <button class="btn btn-blue" type="button" data-action="save">💾 Exporter</button>
-            <button class="btn btn-red" type="button" data-action="close-settings" autofocus>↩ Fermer</button>
+            <button class="btn btn-green" type="button" data-action="close-settings" autofocus>Fermer</button>
           </div>
         </section>
       </div>`;
@@ -299,6 +309,7 @@
     renderSpeech: renderSpeech,
     renderBottomNav: renderBottomNav,
     renderTabs: renderTabs,
+    renderChoiceRow: renderChoiceRow,
     modalFrame: modalFrame,
     renderSettings: renderSettings,
     renderAnswerForm: renderAnswerForm,

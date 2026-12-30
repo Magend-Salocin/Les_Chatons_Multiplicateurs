@@ -62,7 +62,7 @@
         ${art}${options.badge ? `<span class="village-place-badge">${options.badge}</span>` : ""}
       </span>
       <span class="place-copy"><strong>${options.title}</strong><small>${options.text}</small></span>
-      <span class="chevron-button" aria-hidden="true">›</span>
+      ${options.disabled ? "" : '<span class="chevron-button" aria-hidden="true">›</span>'}
     </button>`;
   }
 
@@ -94,7 +94,7 @@
     const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
     return `${renderScene("village", ribbon, speech, sceneSlot(ctx, "square"))}
       <nav class="place-list" aria-label="Lieux du village">
-        ${village.shopIds.length ? renderPlaceCard({ kind: "market", villageArt: village.id, action: "village-market", icon: "🏪", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
+        ${village.shopIds.length ? renderPlaceCard({ kind: "market", villageArt: village.id, action: "village-market", icon: "🧺", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
         ${renderPlaceCard({
           kind: "tavern",
           villageArt: village.id,
@@ -114,7 +114,7 @@
   }
 
   function renderMarket(ctx, player) {
-    const ribbon = common.renderRibbon("Le Marché", { icon: "🏪", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
+    const ribbon = common.renderRibbon("Le Marché", { icon: "🧺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
     const speech = common.renderSpeech(player.jobImage || player.image, "Les étals sont ouverts !", "Quelle boutique veux-tu visiter ?");
     return `${renderScene("market", ribbon, speech, sceneSlot(ctx, "market"))}
       ${views.shop.renderVillageShopPicker(ctx)}`;
@@ -171,7 +171,10 @@
     ].concat(hasJukebox ? [{ id: "jukebox", label: "🎶 Jukebox" }] : []);
     const games = ctx.miniGames ? ctx.miniGames.gamesForTavern(ctx.village, player) : [];
     const gameButtons = games.length ? `<div class="shop-minigames"><h3>Mini-jeux</h3>${games.map(function (game) {
-      return `<button class="btn btn-cream" type="button" data-action="minigame-open" data-game-id="${game.id}" data-village-id="${ctx.village.id}"><span aria-hidden="true">${game.icon}</span> ${escapeHtml(ctx.miniGames.buttonLabel(game, ctx.miniGames.tavernPlace(ctx.village)))}</button>`;
+      return common.renderChoiceRow({
+        attributes: `data-action="minigame-open" data-game-id="${game.id}" data-village-id="${ctx.village.id}"`,
+        icon: game.icon, title: ctx.miniGames.buttonLabel(game, ctx.miniGames.tavernPlace(ctx.village)), text: game.name
+      });
     }).join("")}</div>` : "";
     return `${renderScene("tavern", ribbon, speech, sceneSlot(ctx, "tavern"))}
       ${gameButtons}
@@ -219,7 +222,7 @@
     const destinations = travelDestinations(ctx, ctx.currentPlayer());
     const places = [
       { id: "square", action: "village-home", icon: "⛲", label: "La place", x: 22, y: 76 },
-      village.shopIds.length ? { id: "market", action: "village-market", icon: "🏪", label: "Le Marché", x: 28, y: 30 } : null,
+      village.shopIds.length ? { id: "market", action: "village-market", icon: "🧺", label: "Le Marché", x: 28, y: 30 } : null,
       { id: "tavern", action: "village-tavern", icon: "🏡", label: "La Taverne", x: 74, y: 22, badge: claimableCount },
       village.classroom ? { id: "classroom", action: "village-classroom", icon: "🏫", label: "La Classe", x: 72, y: 56 } : null,
       ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: 12, y: 52 } : null,

@@ -138,6 +138,13 @@
     });
   }
 
+  // French typography: the space before ! ? : ; » and after «, or between a number and its unit, must not end a line. Only the text between tags changes.
+  function keepPunctuation(html) {
+    return String(html).replace(/>[^<]+/g, function (text) {
+      return text.replace(/ ([!?:;»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (s|PV)\b/g, "$1\u00a0$2");
+    });
+  }
+
   function createPlayer(character, label, gender) {
     return {
       id: character.id,
@@ -757,6 +764,7 @@
     placeLevels: placeLevels,
     conversationUnlocked: conversationUnlocked,
     storyKey: storyKey,
+    keepPunctuation: keepPunctuation,
     merchantStories: merchantStories,
     drawDailyQuests: drawDailyQuests,
     refreshDailyQuests: refreshDailyQuests,

@@ -65,7 +65,7 @@ p { margin: 0; }
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .screen { display: grid; flex: 1; align-content: start; gap: 14px; padding: 10px 12px 18px; }
 .site-footer { padding: 12px 12px calc(14px + env(safe-area-inset-bottom)); color: var(--ink-soft); text-align: center; font-size: .78rem; font-weight: 800; }
-.site-footer a { color: var(--ink-soft); }
+.site-footer a { display: inline-block; padding: 12px; color: var(--ink-soft); }
 
 /* ---------- Boutons ---------- */
 
@@ -100,10 +100,8 @@ p { margin: 0; }
 .btn-orange:active:not(:disabled), .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--orange-dark); }
 .btn-blue { background: linear-gradient(180deg, #6cbaf7, var(--blue)); color: #fff; text-shadow: 0 1px 0 rgba(10,50,100,.4); box-shadow: 0 4px 0 var(--blue-dark), inset 0 2px 0 rgba(255,255,255,.4); }
 .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--blue-dark); }
-.btn-red { background: linear-gradient(180deg, #ff7a6b, var(--red)); color: #fff; text-shadow: 0 1px 0 rgba(100,20,10,.4); box-shadow: 0 4px 0 var(--red-dark), inset 0 2px 0 rgba(255,255,255,.4); }
-.btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--red-dark); }
 .btn-cream { border: 2px solid var(--card-line); background: linear-gradient(180deg, #fffaf0, #fbe9c6); color: var(--ink); }
-.btn-small { min-height: 38px; border-radius: 13px; padding: 6px 12px; font-size: .9rem; }
+.btn-small { min-height: 44px; border-radius: 13px; padding: 6px 12px; font-size: .9rem; }
 .btn-large { width: 100%; min-height: 56px; font-size: 1.3rem; }
 .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -120,6 +118,7 @@ p { margin: 0; }
   font: 900 1.6rem/1 var(--font-title);
   cursor: pointer;
 }
+button.chevron-button { width: 44px; height: 44px; }
 
 /* ---------- Pièces, pastilles, badges ---------- */
 
@@ -140,7 +139,7 @@ p { margin: 0; }
   place-items: center;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: var(--red);
+  background: #cf3428;
   padding: 0 5px;
   color: #fff;
   font: 900 .78rem/1 "Nunito", sans-serif;
@@ -204,6 +203,9 @@ p { margin: 0; }
   box-shadow: 0 2px 0 #87bcd9;
   cursor: pointer;
 }
+/* The touch area is larger than the drawing. */
+.menu-toggle, .switch { position: relative; }
+.menu-toggle::after, .switch::after { position: absolute; inset: -6px; content: ""; }
 .menu-toggle span { display: block; width: 17px; height: 2.5px; border-radius: 3px; background: #23435f; }
 .menu-panel {
   position: absolute;
@@ -608,6 +610,7 @@ p { margin: 0; }
   display: grid;
   width: 96px;
   height: 76px;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   border-radius: 16px;
   background: linear-gradient(180deg, #b9e6fa 0 55%, #a6d886 55%);
@@ -619,6 +622,8 @@ p { margin: 0; }
 .place-art--classroom { background: linear-gradient(180deg, #e8dcfa 0 55%, #c7a97c 55%); }
 .place-art > .village-place-badge { position: absolute; top: -6px; right: -6px; }
 .merchant-card .place-art { background: #fff; border: 2px solid var(--card-line); }
+/* Unread memories: on the corner of the picture, as the rewards of the tavern. */
+.merchant-card .place-art .count-badge { position: absolute; top: -8px; right: -8px; bottom: auto; font-size: .78rem; }
 .merchant-yarnshop .place-art { background: #fff7ef; }
 .merchant-clawsmith .place-art { background: #f2f4f8; }
 .place-copy { display: grid; min-width: 0; gap: 3px; }
@@ -681,7 +686,8 @@ p { margin: 0; }
 .quest-log .quest-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
 .quest-log .quest-row-icon { grid-row: auto; }
 .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; border: 3px solid var(--card-line); border-radius: 18px; background: var(--paper); padding: 5px; box-shadow: 0 3px 0 var(--card-shadow); }
-.segmented-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: 13px; background: transparent; color: var(--ink-soft); font: 800 1rem/1 var(--font-title); cursor: pointer; }
+.segmented-tab { position: relative; display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: 13px; background: transparent; color: var(--ink-soft); font: 800 1rem/1 var(--font-title); cursor: pointer; }
+.segmented-tab .count-badge { position: absolute; z-index: 1; top: -8px; right: -5px; }
 .segmented-tab.active { background: linear-gradient(180deg, #ffd27a, #f6a43c); color: #3e2614; box-shadow: 0 2px 0 #c97a1e; }
 .jukebox-track.is-playing { border-color: var(--orange-dark); background: #fff0cf; }
 .jukebox-state { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--wood-light); }
@@ -907,7 +913,7 @@ p { margin: 0; }
 .lesson-part { margin: 0 0 12px; border: 3px solid #e2bd82; border-radius: 18px; background: #fffaf0; padding: 10px 12px; text-align: left; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #d8ac6b; }
 .lesson-part h3 { margin: 0 0 6px; color: #b0571a; font: 800 1.08rem/1.2 var(--font-title); }
 .lesson-text { margin: 2px 0 0; font-weight: 700; line-height: 1.4; }
-.lesson-note { margin: 10px 0 0; border: 2px dashed #e6c48f; border-radius: 12px; background: #fff6e4; padding: 7px 10px; font-size: .9rem; font-weight: 700; line-height: 1.35; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.lesson-note { margin: 10px 0 0; border: 2px dashed #e6c48f; border-radius: 12px; background: #fff6e4; padding: 7px 10px; font-size: .9rem; font-weight: 700; line-height: 1.35; }
 .lesson-note b { display: block; margin-bottom: 2px; color: #7a4a14; text-align: left; }
 .lesson-note--joke { border-style: solid; border-color: #f2b7a8; background: #fff0ec; }
 .lesson-note--trap { border-style: solid; border-color: #f0b36b; background: #fff1dd; }
@@ -934,7 +940,7 @@ p { margin: 0; }
 .lesson-tricks { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lesson-tricks li { overflow: hidden; border: 2px solid #ecd2a2; border-radius: 12px; background: #fff; }
 .lesson-tricks strong { display: flex; align-items: center; gap: 5px; background: #fbe6c2; padding: 5px 8px; color: #7a4a14; font-size: .88rem; font-weight: 800; line-height: 1.15; }
-.lesson-tricks p { margin: 0; padding: 6px 10px 8px; font-size: .9rem; font-weight: 700; line-height: 1.35; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.lesson-tricks p { margin: 0; padding: 6px 10px 8px; font-size: .9rem; font-weight: 700; line-height: 1.35; }
 
 /* To learn by heart: the results stand out on soft green labels. */
 .lesson-part--remember { border-color: #f0c766; background: #fff8dc; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #dcae4a; }
@@ -1167,8 +1173,8 @@ p { margin: 0; }
 }
 .nav-icon { position: relative; font-size: 1.3rem; line-height: 1; }
 .nav-icon .nav-badge { position: absolute; top: -7px; right: -13px; min-width: 18px; height: 18px; font-size: .66rem; }
-.nav-label { max-width: 100%; overflow: hidden; font: 800 .72rem/1.1 var(--font-title); text-overflow: ellipsis; white-space: nowrap; }
-.nav-tab.active { border-color: #bfe3a6; background: #f2fbe9; color: var(--green-dark); }
+.nav-label { max-width: 100%; overflow: hidden; font: 800 .76rem/1.1 var(--font-title); text-overflow: ellipsis; white-space: nowrap; }
+.nav-tab.active { border-color: #bfe3a6; background: #f2fbe9; color: #2e7218; }
 .nav-tab.active:after { position: absolute; right: 22%; bottom: 2px; left: 22%; height: 3px; border-radius: 4px; background: var(--green); content: ""; }
 .nav-tab:disabled { opacity: .5; cursor: default; }
 .nav-tab--quit { border-color: #f3c9b6; background: #fff3ec; color: #9a3d1c; }
@@ -1202,6 +1208,7 @@ p { margin: 0; }
 @keyframes modal-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 .modal-eyebrow { color: var(--ink-soft); font-size: .78rem; font-weight: 900; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
 .modal-title { margin: 4px 0 6px; font-size: 1.65rem; text-align: center; }
+.modal-card:not(.lesson-card) > .close-button ~ .modal-title { padding: 0 34px; }
 .modal-description { margin-bottom: 12px; color: #5a3f29; font-size: .95rem; font-weight: 700; line-height: 1.4; text-align: center; }
 .close-button {
   position: absolute;
@@ -1456,8 +1463,8 @@ p { margin: 0; }
 .selected-character-copy { display: grid; gap: 2px; }
 .selected-character-copy strong { font: 800 1.15rem/1.1 var(--font-title); }
 .selected-character-copy span { color: var(--ink-soft); font-size: .85rem; font-weight: 700; }
-.selected-character-copy small { color: #a07a4f; font-size: .72rem; font-weight: 800; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.selected-character-copy small { color: var(--ink-soft); font-size: .78rem; font-weight: 800; }
+.form-row { display: grid; gap: 10px; }
 .timer-option { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; font-size: .88rem; font-weight: 800; line-height: 1.4; }
 .timer-option input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--green); }
 
@@ -1507,7 +1514,13 @@ p { margin: 0; }
   .place-copy strong { font-size: 1.15rem; }
   .ribbon { font-size: 1.3rem; }
   .plan-grid { gap: 9px; }
-  .form-row { grid-template-columns: 1fr; }
+  .segmented { gap: 2px; padding: 4px; }
+  .segmented-tab { gap: 4px; padding: 1px 4px; font-size: .9rem; }
+  /* Narrow phones: the five keys of the keypad fit in the window, the check key included. */
+  .modal-backdrop { padding: 10px; }
+  .modal-card { padding-inline: 12px; }
+  .modal-eyebrow { padding: 0 30px; }
+  .paw-keypad .paw-key { width: 47px; }
 }
 
 @media (min-width: 520px) {
@@ -1562,7 +1575,8 @@ p { margin: 0; }
 
 .notebook { margin-top: 14px; }
 .notebook-section { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
-.notebook-section summary { cursor: pointer; font-weight: 800; list-style-position: inside; }
+.quest-log-done .quest-list { margin-top: 10px; }
+.notebook-section summary { padding: 8px 0; cursor: pointer; font-weight: 800; list-style-position: inside; }
 .notebook-section summary small { float: right; font-weight: 600; opacity: .7; }
 .notebook-entries { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .notebook-entries p { margin: 2px 0 0; line-height: 1.4; }

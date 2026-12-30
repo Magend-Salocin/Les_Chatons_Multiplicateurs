@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.91.0 — 30 décembre 2026
+
+- Chaton : le sac est rangé en trois onglets, « Équipement », « Objets » et « Badges ». On touche une tuile, sa fiche explique et propose l'action. Les 17 badges du jeu sont visibles, avec leur effet et la façon de les gagner.
+- Petits téléphones : le pavé de calcul tient dans la fenêtre. Les touches 5, 0 et « valider » étaient coupées à 320 px de large.
+- Quêtes : les quêtes terminées sont repliées sous les quêtes en cours. « Partir au donjon » montre le donjon du village.
+- Interface : mêmes listes pour les questions aux marchands et les mini-jeux, pastilles dans le coin des onglets et des images, boutons plus faciles à toucher, ponctuation qui ne commence plus une ligne. Une destination verrouillée n'a plus de flèche.
+
 ## 0.90.0 — 30 décembre 2026
 
 - Marchands : 34 « Souvenirs du royaume » dans l'onglet « Dialogue ». Ces textes sur l'histoire du royaume s'ouvrent quand une quête d'histoire est rendue. Une pastille compte ceux qui n'ont pas été lus (textes provisoires).
