@@ -8,6 +8,7 @@
   const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
   const cardsFx = window.GameCardsFx;
+  const miniFx = window.GameFx;
   const miniGames = window.GameMiniGames;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -1305,20 +1306,26 @@
     const ctx = createViewContext();
     views.mosaic.patchBoard(board, ctx);
     progress.innerHTML = views.mosaic.renderRunProgress(ctx);
-    reserve.innerHTML = views.mosaic.renderReserve(ctx);
+    // Redrawn only when a mouse leaves: replacing a button under a finger would lose the tap.
+    const reserveHtml = views.mosaic.renderReserve(ctx);
+    if (reserve.dataset.drawn !== reserveHtml) {
+      reserve.innerHTML = reserveHtml;
+      reserve.dataset.drawn = reserveHtml;
+    }
     return true;
   }
 
   // Mice can be sent at any time, even while the others work. Sending one after the mice
   // stopped for lack of a free path restarts them.
   function sendMosaicMouse(id) {
-    if (!mosaic || mosaic.phase !== "play" || !mosaicRules.sendMouse(mosaic.run, id)) return;
+    if (!mosaic || mosaic.phase !== "play") return;
+    const button = app.querySelector('[data-action="mosaic-add"][data-mouse-id="' + id + '"]');
+    const from = button && button.getBoundingClientRect();
+    if (!mosaicRules.sendMouse(mosaic.run, id)) return;
     playEffect("souris-envoyee");
-    if (mosaic.notice === "waiting") {
-      resumeMosaic();
-      return;
-    }
-    if (!mosaic.running || !refreshMosaic()) render();
+    if (mosaic.notice === "waiting") resumeMosaic();
+    else if (!mosaic.running || !refreshMosaic()) render();
+    views.mosaic.flyMouse(app.querySelector("[data-mosaic-board]"), mosaic.run.mice[id], from);
   }
 
   function resumeMosaic() {
@@ -1366,7 +1373,7 @@
     mosaic.phase = "lost";
     playEffect("defaite");
     render();
-    announce("Perdu ! Les deux souris sont coincées.");
+    announce("Perdu ! Les souris sont coincées.");
   }
 
   function finishMosaic() {
@@ -1383,6 +1390,7 @@
     playEffect("victoire");
     render();
     notify("Mosaïque terminée ! Portrait de " + level.picture.name + " et +" + mosaic.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
+    miniFx.confetti();
   }
 
   function pauseCargo() {
@@ -1443,7 +1451,7 @@
       return;
     }
     const moved = action === "rotate" ? cargoRules.rotateRun(cargo.run) : cargoRules.moveRun(cargo.run, dx);
-    if (moved) refreshCargo();
+    if (moved) refreshCargo("");
   }
 
   function applyCargoResult(result) {
@@ -1466,17 +1474,17 @@
       loseCargo();
       return;
     }
-    refreshCargo();
+    refreshCargo(result.locked ? "land" : "fall");
     if (cargo.running) scheduleCargo();
   }
 
-  function refreshCargo() {
+  function refreshCargo(motion) {
     const board = app.querySelector("[data-cargo-board]");
     if (!board) {
       pauseCargo();
       return;
     }
-    views.cargo.patchBoard(board, app.querySelector("[data-cargo-status]"), createViewContext());
+    views.cargo.patchBoard(board, app.querySelector("[data-cargo-status]"), createViewContext(), motion);
   }
 
   function finishCargo() {
@@ -1509,6 +1517,7 @@
     progressQuests(player, "cargo-complete");
     notify(level.name + " lève l'ancre ! +" + cargo.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
     render();
+    miniFx.confetti();
   }
 
   // Delivery round: the road moves on each animation frame; the counters are patched in place.
@@ -1567,7 +1576,7 @@
   function drawDelivery() {
     const canvas = app.querySelector("[data-delivery-canvas]");
     if (!delivery || delivery.phase !== "play" || !canvas) return;
-    views.delivery.drawRoad(canvas, delivery.run, deliveryRules);
+    window.GameDeliveryRoad.drawRoad(canvas, delivery.run, deliveryRules);
     const hud = app.querySelector("[data-delivery-hud]");
     if (hud) views.delivery.patchHud(hud, app.querySelector("[data-delivery-turbo]"), createViewContext());
   }
@@ -1587,6 +1596,7 @@
     const toast = app.querySelector("[data-delivery-toast]");
     events.forEach(function (event) {
       if (toast) views.delivery.showToast(toast, event);
+      window.GameDeliveryRoad.addEvent(delivery.run, event, deliveryRules);
       if (DELIVERY_SOUNDS[event.type]) playEffect(DELIVERY_SOUNDS[event.type]);
       if (event.type === "wrong") announce("Pas ce colis : " + event.order.left + " × " + event.order.right + " = " + event.order.answer + ".");
     });
@@ -1631,6 +1641,7 @@
     playEffect("victoire");
     notify("Tournée terminée ! +" + delivery.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
     render();
+    miniFx.confetti();
   }
 
   function loseDelivery() {
@@ -1666,7 +1677,7 @@
   function closeCards() {
     if (cardsTimer) window.clearTimeout(cardsTimer);
     cardsTimer = null;
-    if (cards) cardsFx.clear();
+    if (cards) miniFx.clear();
     cards = null;
   }
 

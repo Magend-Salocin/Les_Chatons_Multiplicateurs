@@ -5,10 +5,13 @@
 .delivery-hud p { display: grid; gap: 2px; margin: 0; border: 2px solid #f1e0c0; border-radius: 14px; background: #fff; padding: 6px 10px; }
 .delivery-hud small { color: var(--ink-soft); font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
 .delivery-hud b { font: 800 clamp(1rem, 4.6vw, 1.3rem)/1.1 var(--font-title); white-space: nowrap; }
-.delivery-order b { color: var(--green-dark); }
+.delivery-hud .delivery-order { border-color: #f0b27a; background: #fff3d8; }
+.delivery-hud .delivery-order b { color: var(--green-dark); font-size: clamp(1.15rem, 5.6vw, 1.6rem); }
 .delivery-meter { display: block; flex: none; height: 8px; margin-top: 2px; }
-.delivery-time.is-short b { color: var(--red); }
-.delivery-road { position: relative; border: 4px solid #f7e9c9; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 #6d4424; touch-action: none; }
+.delivery-meter .meter-fill { display: block; }
+.delivery-time.is-short b { color: var(--red); animation: delivery-hurry .5s ease-in-out infinite alternate; }
+@keyframes delivery-hurry { to { transform: scale(1.12); } }
+.delivery-road { position: relative; border: 4px solid #8a5a33; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 #6d4424; touch-action: none; }
 .delivery-road canvas { display: block; width: 100%; height: min(58vh, 460px); }
 .delivery-toast {
   position: absolute; top: 10px; left: 50%; margin: 0; max-width: 92%; padding: 6px 12px; border-radius: 99px;
@@ -19,6 +22,10 @@
 .delivery-toast.is-wrong { background: #fdebd6; color: #8a4a12; }
 .delivery-controls { display: flex; justify-content: center; gap: 10px; margin: 14px 0 8px; }
 .paw-key--turbo .paw-pad { background: #ffce69; }
+/* The turbo fills up again from the bottom. */
+.paw-key--turbo:disabled { opacity: 1; }
+.paw-key--turbo:disabled .paw-pad { background: linear-gradient(0deg, #ffce69 var(--ready, 0%), #e9dcc4 var(--ready, 0%)); }
+.paw-key--turbo:disabled svg { opacity: .5; }
 .delivery-toggle { width: 100%; min-height: 48px; }
 
 /* Le Relais des Coursiers, dans les Collines : scène et carte du lieu. */

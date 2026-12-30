@@ -115,29 +115,10 @@
 @keyframes cards-crown { from { opacity: 0; transform: translateY(-34px) rotate(-25deg); } 70% { transform: translateY(4px); } }
 @keyframes cards-cheer { 50% { transform: translateY(-9px) rotate(3deg); } }
 
-/* Effets (fx.js) : calque au-dessus de la page, qui ne capte aucun appui. */
-.cards-fx { position: fixed; z-index: 55; inset: 0; overflow: hidden; pointer-events: none; }
-.cards-fx > * { position: absolute; will-change: transform, opacity; }
+/* La carte qui vole ; les autres effets sont dans src/minijeux/fx.css. */
 .cards-fx-card { width: 64px; height: 76px; border: 3px solid #e46a8f; border-radius: 12px; background: #fffaf0; overflow: hidden; box-shadow: 0 8px 14px rgba(74,46,27,.35); }
 .cards-fx-card--1 { border-color: #3d9be9; }
 .cards-fx-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cards-fx-spark { min-width: 9px; height: 9px; border-radius: 50%; font-size: 1rem; line-height: 9px; }
-.cards-fx-star { font-size: 1.7rem; }
-.cards-fx-float { font: 800 1.35rem/1 var(--font-title); white-space: nowrap; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; }
-.cards-fx-float--side-0 { color: #c93c69; }
-.cards-fx-float--side-1 { color: #1d6fb8; }
-.cards-fx-float--gain { color: #2e6b16; font-size: 1.1rem; }
-.cards-fx-float--loss { color: #b83a3a; font-size: 1.1rem; }
-.cards-fx-confetti { width: 9px; height: 14px; border-radius: 2px; }
-.cards-fx-banner { border: 4px solid #fff; border-radius: 18px; padding: 10px 24px; color: #fff; font: 800 1.35rem/1.1 var(--font-title); white-space: nowrap; box-shadow: 0 6px 16px rgba(74,46,27,.35); }
-.cards-fx-banner--0 { background: #d14d78; }
-.cards-fx-banner--1 { background: #2a7fc7; }
-
-/* Invitation dans la boutique. */
-.shop-minigames h3 { margin: 4px 0 0; font-size: 1rem; }
-.cards-invite { display: grid; gap: 6px; }
-.cards-invite p { margin: 0; font-size: .85rem; }
-.cards-invite strong { display: block; }
 
 @media (max-width: 400px) {
   .cards-side { grid-template-columns: 32px minmax(0, 1fr); column-gap: 4px; padding: 5px 4px; }

@@ -107,6 +107,43 @@
     setTimeout(function () { node.remove(); }, time);
   }
 
+  // Le client entre par la gauche et rejoint sa chaise.
+  function walkIn(element) {
+    if (!element || window.GameFx.reducedMotion()) return;
+    element.animate([
+      { transform: "translateX(-90px)", opacity: 0 },
+      { transform: "translate(-45px, -8px)", opacity: 1, offset: .4 },
+      { transform: "translate(-18px, 0)", offset: .7 },
+      { transform: "none" }
+    ], { duration: 520, easing: "ease-out" });
+  }
+
+  // Les pièces d'un client rejoignent la caisse, cinq au plus.
+  function coins(fromElement, toElement, count) {
+    if (!fromElement || !toElement) return;
+    const from = window.GameFx.centerOfElement(fromElement);
+    const to = window.GameFx.centerOfElement(toElement);
+    for (let i = 0; i < Math.min(5, count); i += 1) {
+      window.GameFx.fly("🪙", from, to, { duration: 600, delay: i * 80, lift: 50 });
+    }
+    setTimeout(function () { window.GameFx.pop(toElement.parentElement); }, 600);
+  }
+
+  // Les nombres du bilan montent de zéro à leur valeur, en gardant le texte autour.
+  function countUp(elements) {
+    if (window.GameFx.reducedMotion()) return;
+    const start = performance.now();
+    const targets = Array.from(elements, function (element) { return { element: element, text: element.textContent }; });
+    const step = function (now) {
+      const ratio = Math.min(1, (now - start) / 900);
+      targets.forEach(function (target) {
+        target.element.textContent = ratio === 1 ? target.text : target.text.replace(/\d+/, function (value) { return Math.round(value * ratio); });
+      });
+      if (ratio < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   function replayClass(element, className) {
     if (!element) return;
     element.classList.remove(className);
@@ -137,6 +174,6 @@
 
   root.TaverneFx = {
     escapeHtml: escapeHtml, cat: cat, moustache: moustache, tavernScene: tavernScene,
-    floatText: floatText, fly: fly, pop: pop, shake: shake, toast: toast
+    floatText: floatText, fly: fly, walkIn: walkIn, coins: coins, countUp: countUp, pop: pop, shake: shake, toast: toast
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,16 @@
+/* Effets communs aux mini-jeux (fx.js) : calque au-dessus de la page, qui ne capte aucun appui. */
+.mini-fx { position: fixed; z-index: 55; inset: 0; overflow: hidden; pointer-events: none; }
+.mini-fx > * { position: absolute; will-change: transform, opacity; }
+.mini-fx-spark { min-width: 9px; height: 9px; border-radius: 50%; font-size: 1rem; line-height: 9px; }
+.mini-fx-star { font-size: 1.7rem; }
+.mini-fx-float { font-weight: 900; font-size: 1.35rem; line-height: 1; white-space: nowrap; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; }
+.mini-fx-float--side-0 { color: #c93c69; }
+.mini-fx-float--side-1 { color: #1d6fb8; }
+.mini-fx-float--gain { color: #2e6b16; font-size: 1.1rem; }
+.mini-fx-float--loss { color: #b83a3a; font-size: 1.1rem; }
+.mini-fx-float--gold { color: #a86a00; }
+.mini-fx-confetti { width: 9px; height: 14px; border-radius: 2px; }
+.mini-fx-banner { border: 4px solid #fff; border-radius: 18px; padding: 10px 24px; color: #fff; font-weight: 900; font-size: 1.35rem; line-height: 1.1; white-space: nowrap; box-shadow: 0 6px 16px rgba(74,46,27,.35); }
+.mini-fx-banner--0 { background: #d14d78; }
+.mini-fx-banner--1 { background: #2a7fc7; }
+.mini-fx-banner--gold { background: #c77a12; }

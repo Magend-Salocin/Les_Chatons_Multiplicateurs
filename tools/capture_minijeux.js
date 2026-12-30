@@ -218,18 +218,66 @@ async function main() {
   await shot("cartes-4-tour-du-commercant", true);
 
   console.log("Forge");
+  // The bellows are held until the steel is hot enough, as a finger would do.
+  const blowUntil = function (temp) {
+    return evaluate(`new Promise(function (resolve) {
+      document.querySelector("[data-hold]").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
+      const timer = setInterval(function () {
+        if (parseInt(document.getElementById("tempLabel").textContent, 10) < ${temp}) return;
+        clearInterval(timer);
+        resolve();
+      }, 10);
+    })`);
+  };
+  const releaseBellows = function () { return evaluate(`window.dispatchEvent(new PointerEvent("pointerup"))`); };
+  // One blow with the needle in the middle; false once the hammering is over.
+  const strike = function () {
+    return evaluate(`new Promise(function (resolve) {
+      (function look() {
+        const needle = document.getElementById("needle");
+        if (!needle) return resolve(false);
+        if (Math.abs(parseFloat(needle.style.left) - 50) > 4) return requestAnimationFrame(look);
+        document.querySelector('[data-action="strike"]').click();
+        resolve(true);
+      })();
+    })`);
+  };
   for (const [suffix, device] of [["telephone", PHONE], ["ordinateur", DESKTOP]]) {
     await open("src/minijeux/forge/index.html", device);
     await shot("forge-1-accueil-" + suffix, true);
-    await evaluate(`setStage(2); temp = 560; update()`);
+    await click('[data-action="start"]');
+    await blowUntil(840);
     await shot("forge-2-chauffe-" + suffix, true);
-    await evaluate(`temp = 820; setStage(3); shape = 45; hits = 4; goodHits = 2; update(); render()`);
+    await releaseBellows();
+    await click('[data-action="heat-done"]');
+    for (let blows = 0; blows < 3; blows += 1) await strike();
+    await wait(80);
     await shot("forge-3-martelage-" + suffix, true);
-    await evaluate(`setStage(7); finish = 60; render()`);
+    while (await strike()) await wait(60);
+    await evaluate(`(function () {
+      const factors = document.querySelector(".sum").textContent.match(/\\d+/g).map(Number);
+      document.querySelector('[data-action="quench"][data-value="' + factors[0] * factors[1] + '"]').click();
+    })()`);
+    await wait(2600);
+    await blowUntil(240);
+    await releaseBellows();
+    for (let rubs = 0; rubs < 5; rubs += 1) await click('[data-action="polish"]');
     await shot("forge-4-finition-" + suffix, true);
-    await evaluate(`quality = 78; finalCheck()`);
+    for (let rubs = 0; rubs < 4; rubs += 1) await click('[data-action="polish"]');
+    await wait(1500);
     await shot("forge-5-resultat-" + suffix, true);
   }
+
+  console.log("Taverne");
+  await open("src/minijeux/taverne/index.html", PHONE);
+  await shot("taverne-1-accueil", true);
+  await click('[data-action="new-game"]');
+  await shot("taverne-2-preparation", true);
+  await click('[data-action="open"]');
+  await wait(5000);
+  await evaluate(`document.querySelectorAll('[data-action="table"]').forEach(function (table) { table.click(); })`);
+  await wait(300);
+  await shot("taverne-3-service", true);
 
   cdp.close();
   browser.child.kill();

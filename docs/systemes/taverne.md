@@ -25,7 +25,7 @@ La partie est la même partout ; seul l'accueil change (`hote=` dans l'adresse, 
 | `data.js` | Recettes, clients, employés, niveaux de taverne, matériel, événements, objectifs. L'équilibrage se fait ici. |
 | `rules.js` | Règles de gestion sans DOM : achats, bonus, commandes, paiement, bilan, objectifs, sauvegarde. |
 | `service.js` | Service en temps réel sans DOM : arrivées, patience, feux, comptoir, souris, caisse. |
-| `fx.js` | Chats et taverne dessinés en CSS, effets (plats qui volent, pièces, messages). |
+| `fx.js` | Chats et taverne dessinés en CSS, effets (plats qui volent, arrivée des clients, pièces qui rejoignent la caisse, nombres du bilan). Confettis pour une journée parfaite ou un événement réussi, avec [fx.js](../../src/minijeux/fx.js) des mini-jeux. |
 | `ui.js` | Écrans, navigation et boucle d'animation. |
 
 Tests : `node --test tests/taverne.test.js` (dont une journée complète jouée par un robot).

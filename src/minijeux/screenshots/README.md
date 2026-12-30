@@ -1,6 +1,6 @@
 # Captures des mini-jeux
 
-État au 26 décembre 2026 (version 0.74.0), au format WebP ; jeu de cartes refait le 30 décembre 2026. Format téléphone (430 × 932, plein écran de la page) ; la forge a aussi une version ordinateur (1440 × 900). Le jeu de cartes vit dans la colonne du jeu, identique sur ordinateur.
+État au 30 décembre 2026, au format WebP. Format téléphone (430 × 932, plein écran de la page) ; la forge a aussi une version ordinateur (1440 × 900). Le jeu de cartes vit dans la colonne du jeu, identique sur ordinateur.
 
 Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chrome ou Edge requis, aucune installation). Les fichiers sont remplacés.
 
@@ -12,6 +12,7 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | Accès depuis la boutique | `boutique-boutons-minijeux` |
 | Jeu de cartes | `cartes-1-debut`, `cartes-2-carte-choisie`, `cartes-3-calcul`, `cartes-4-tour-du-commercant` |
 | Forge | `forge-1-accueil-*` à `forge-5-resultat-*` |
+| Taverne | `taverne-1-accueil`, `taverne-2-preparation`, `taverne-3-service` |
 
 ## Ce qui ressort des captures
 
@@ -24,11 +25,12 @@ Jeu de cartes :
 - Étoile, Grisette, Ombre, Comtesse, Partageur, Divina, le Jardin, l'Arbre à Chat et le Trésor ont un dessin SVG provisoire, plus simple que les portraits des autres personnages.
 - Les prises du commerçant sont annoncées en une seule notification à la fin de son tour (capture 4).
 
-Forge (prototype brut) :
+Cargaison : le bateau et la nacelle qui partent (`src/minijeux/cargaison/images/`) sont des dessins provisoires.
 
-- Style à part, mais déjà proche de l'univers (bois, couleurs chaudes).
-- La barre d'étapes est décalée d'un cran : à l'étape « 3. Marteler », c'est « Réchauffer » qui est en surbrillance.
-- Sur téléphone, l'étiquette de température passe sous le four et devient illisible ; le chaton est un emoji.
-- L'objectif reste « Préparer une barre d'acier » jusqu'au résultat ; la progression affiche toujours « La préparation est essentielle ».
-- Pas de calcul ni de multiplication : la forge ne fait pas encore travailler les tables.
-- Ni récompense, ni sauvegarde.
+Forge :
+
+- Pas de récompense ni de sauvegarde.
+- La trempe tire une table de 2 à 5 au hasard : la page ne connaît pas les tables apprises par l'enfant.
+- Chez Papi Rabot, c'est aussi Brindille qui guide l'enfant.
+
+Taverne : l'écran d'accueil et la préparation utilisent encore des emojis pour les plats et le mobilier.

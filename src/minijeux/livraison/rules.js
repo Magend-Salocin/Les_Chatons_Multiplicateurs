@@ -83,6 +83,8 @@
     return {
       level: level, random: rng, order: createOrder(level, rng, null),
       lane: 1, x: 1, objects: [], spawnTimer: 0.6, elapsed: 0,
+      // Road covered (in screen heights) and time played without the penalties: the picture follows them.
+      distance: 0, distanceTime: 0,
       delivered: 0, mistakes: 0, bumps: 0, croquettes: 0, combo: 0,
       turbo: 0, turboCooldown: 0, finished: false, lost: false
     };
@@ -174,12 +176,14 @@
     const events = [];
     if (run.finished || run.lost) return events;
     run.elapsed += dt;
+    run.distanceTime += dt;
     run.turbo = Math.max(0, run.turbo - dt);
     run.turboCooldown = Math.max(0, run.turboCooldown - dt);
     run.x += (run.lane - run.x) * Math.min(1, dt * STEER_RATE);
     run.spawnTimer -= dt;
     if (run.spawnTimer <= 0) spawnNext(run);
     const distance = run.level.speed * (run.turbo > 0 ? TURBO_SPEED : 1) * dt;
+    run.distance += distance;
     run.objects.forEach(function (object) { object.y += distance; });
     for (const object of run.objects) {
       if (object.taken || Math.abs(object.y - PLAYER_Y) > HIT_RANGE || Math.abs(object.lane - run.x) >= 0.48) continue;

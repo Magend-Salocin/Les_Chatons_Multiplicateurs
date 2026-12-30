@@ -33,7 +33,7 @@ SITE_FILES = [
     "build/icon.png",
     "assets/visuel/game/atlas-metiers/*.webp",
     "src/minijeux/mosaique/images/*.webp",
-    "src/minijeux/cartes/images/*.svg",
+    "src/minijeux/*/images/*.svg",
     "assets/visuel/game/donjon/Salle_ (1).webp",
     "assets/visuel/game/donjon/salle-epave.webp",
     "assets/visuel/game/donjon/donjon-items-atlas.webp",

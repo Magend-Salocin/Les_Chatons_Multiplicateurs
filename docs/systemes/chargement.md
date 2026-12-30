@@ -26,6 +26,13 @@ La partie n'est pas sauvegardée : quitter le quai l'abandonne. Le plateau est r
 
 Commandes au clavier : flèches gauche et droite, flèche du haut pour tourner, flèche du bas pour lâcher, Espace pour la pause.
 
+### Aides et effets à l'écran
+
+- Deux cercles en pointillés montrent où la paire va se poser (`landingCells`).
+- La cale clignote en rouge dès qu'une pelote atteint les quatre rangées du haut (`inDanger`).
+- Chaque lot affiche « +1 lot », et une réaction en chaîne « Chaîne × 2 ».
+- À la question finale, les lots sont dessinés un par un. Le bateau (ou la nacelle du Monte-charge, champ `lift` du niveau) part après la réponse.
+
 ## Les 6 bateaux
 
 Le port s'ouvre avec la table de 5 : le premier bateau est prêt dès l'arrivée, les suivants s'ouvrent avec leur table.

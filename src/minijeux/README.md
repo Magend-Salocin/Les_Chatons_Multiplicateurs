@@ -8,7 +8,7 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches), Monte-charge des bâtisseurs (Montagnes) | par table, voir [règles](../../docs/systemes/chargement.md) |
 | [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins), Relais des Sentiers (Forêt) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
-| [forge/](forge/) | La Forge de Brindille (prototype) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
+| [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
 | [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
 Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
@@ -37,6 +37,10 @@ Chaque mini-jeu a son morceau dans [src/sound/soundtracks/](../sound/soundtracks
 - Pages autonomes : champ `music` de `GAMES` dans [launcher.js](launcher.js). À la fermeture, le morceau du lieu reprend.
 
 Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste de [src/sound/index.js](../sound/index.js) et dans `jukebox` de [src/data.js](../data.js), qui remplit le jukebox des tavernes.
+
+## Effets visuels
+
+[fx.js](fx.js) et [fx.css](fx.css) (`window.GameFx`) servent à tous les mini-jeux : étincelles (`burst`), texte flottant (`floatText`), objet qui vole (`fly`), bannière (`banner`), confettis (`confetti`), secousse et rebond (`shake`, `pop`). Ils ne jouent aucun son et ne font rien si l'appareil réduit les animations. Le calque est hors de `#app` : un nouveau rendu ne coupe pas les effets en cours.
 
 ## Mini-jeu intégré
 

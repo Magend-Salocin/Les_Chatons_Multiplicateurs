@@ -23,6 +23,7 @@
   const FALL_STEP_MS = 50;
   const FALL_MIN_MS = 450;
 
+  // lift: the hold is a mountain lift, not a boat (picture only).
   // One level per table of the port (5 to 10), then the levels of the Montagnes (9 and 10). lot: balls per group; lots: groups ordered; colors: colors in play.
   const LEVELS = [
     { id: "barque", name: "La barque de Bigorneau", icon: "🛶", table: 5, lot: 3, lots: 5, colors: 3 },
@@ -32,8 +33,8 @@
     { id: "marchand", name: "Le navire marchand", icon: "🚢", table: 9, lot: 4, lots: 9, colors: 4 },
     { id: "voilier", name: "Le Grand Voilier", icon: "🏴‍☠️", table: 10, lot: 5, lots: 10, colors: 4 },
     // Montagnes des Bâtisseurs : le Monte-charge (noms provisoires).
-    { id: "monte-charge", name: "Le monte-charge des marmottes", icon: "🛗", table: 9, lot: 4, lots: 9, colors: 4 },
-    { id: "grand-chantier", name: "Le grand chantier", icon: "🏗️", table: 10, lot: 5, lots: 10, colors: 4 }
+    { id: "monte-charge", name: "Le monte-charge des marmottes", icon: "🛗", lift: true, table: 9, lot: 4, lots: 9, colors: 4 },
+    { id: "grand-chantier", name: "Le grand chantier", icon: "🏗️", lift: true, table: 10, lot: 5, lots: 10, colors: 4 }
   ];
 
   function createGrid() {
@@ -58,6 +59,23 @@
       { r: piece.r, c: piece.c, color: piece.colors[0] },
       { r: piece.r + offset[0], c: piece.c + offset[1], color: piece.colors[1] }
     ];
+  }
+
+  // Where the balls of the falling pair would settle if it were dropped now.
+  function landingCells(run) {
+    if (!run.piece) return [];
+    const taken = {};
+    return pieceCells(run.piece).sort(function (a, b) { return b.r - a.r; }).map(function (cell) {
+      const row = run.grid.reduce(function (count, line) { return count + (line[cell.c] ? 0 : 1); }, 0) - 1 - (taken[cell.c] || 0);
+      taken[cell.c] = (taken[cell.c] || 0) + 1;
+      return { r: row, c: cell.c, color: cell.color };
+    });
+  }
+
+  // The hold is about to overflow: balls in the rows where new pairs arrive, or just below.
+  const DANGER_ROWS = 4;
+  function inDanger(run) {
+    return run.grid.slice(0, DANGER_ROWS).some(function (line) { return line.some(Boolean); });
   }
 
   function fits(grid, piece) {
@@ -226,6 +244,8 @@
     createGrid: createGrid,
     levelColors: levelColors,
     pieceCells: pieceCells,
+    landingCells: landingCells,
+    inDanger: inDanger,
     createRun: createRun,
     moveRun: moveRun,
     rotateRun: rotateRun,

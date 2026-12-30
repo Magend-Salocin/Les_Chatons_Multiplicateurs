@@ -41,6 +41,8 @@ Chaque couleur a assez de croquettes dans sa réserve, et seules les croquettes 
 | Victoire | La grille se referme, un reflet passe sur le portrait, le texte apparaît, l'or rebondit | Fanfare |
 | Défaite | Le plateau tremble | Thème triste |
 
+Chaque souris porte le nombre de croquettes qui lui restent. Une jauge par couleur montre la part de pixels effacés. La souris saute de la réserve à son terrier, chaque pixel mangé fait des miettes, et des confettis tombent quand la mosaïque est finie.
+
 Le réglage « réduire les animations » du système les coupe toutes. Les sons sont dans [src/sound/effects/mosaique.js](../../src/sound/effects/mosaique.js) et suivent l'interrupteur des effets. L'atelier a sa propre musique, « L'atelier des souris » ([src/sound/soundtracks/atelier.js](../../src/sound/soundtracks/atelier.js)) : air malicieux en la mineur à 118 battements par minute, tic-tac de charleston et accords de boîte à musique sur les contretemps.
 
 ## Portrait caché

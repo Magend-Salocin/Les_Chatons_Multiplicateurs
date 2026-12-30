@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.89.0 — 30 décembre 2026
+
+- Mosaïques : le portrait caché s'affiche enfin (l'adresse de son image était fausse). Souris dessinées avec leurs croquettes restantes, jauge par couleur, miettes et confettis.
+- Cargaison : cercles à l'endroit où la paire va se poser, alerte quand la cale est presque pleine, lots et réactions en chaîne affichés, départ du bateau. Le bateau et la nacelle sont des dessins provisoires.
+- Livraison : route redessinée avec quatre décors, coursier animé, poussière, étincelles et recharge visible du turbo. La jauge « Livrés » se remplit.
+- Forge : mini-jeu réécrit en cinq étapes, avec trois objets à forger, une multiplication pour la trempe et des étoiles.
+- Taverne : arrivée des clients, pièces qui rejoignent la caisse, nombres du bilan animés, salle visible dès l'accueil.
+- Mini-jeux : effets visuels communs, sans son, désactivés si l'appareil réduit les animations.
+
 ## 0.88.0 — 30 décembre 2026
 
 - Partie de cartes : plateau illustré, lieux et cartes dessinés, portraits des chats posés. Les six nouveaux dessins de chats et ceux du Jardin, de l'Arbre à Chat et du Trésor sont provisoires.

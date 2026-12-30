@@ -114,6 +114,7 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .title-small { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--pink); }
 .title-cat { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .title-cat .cat { animation: bob 2.4s ease-in-out infinite; }
+.title-screen .scene { width: 100%; }
 .title-actions { width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .title-foot { font-size: 13px; color: #fff; text-shadow: 0 1px 0 var(--choc); }
 
@@ -445,6 +446,9 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .service {
   display: grid;
   grid-template-areas: "hud" "hint" "hall" "pass" "kitchen";
+  /* La salle prend la hauteur restante de l'écran. */
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  min-height: calc(100dvh - 34px);
   gap: 10px;
 }
 .service-hud { grid-area: hud; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -469,13 +473,13 @@ body[data-screen="service"] .app { max-width: 1040px; }
   border-radius: var(--radius);
   padding: 8px;
 }
-.hall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 100%; }
 .table-card {
   position: relative;
   min-height: 168px;
   border: 3px solid #7a4a2c;
   border-radius: 16px;
-  background: #fdf1de;
+  background: linear-gradient(0deg, #e3b283 0 50px, #b98455 50px 54px, transparent 54px), repeating-linear-gradient(90deg, #fdf1de 0 14px, #f9e6cb 14px 28px);
   padding: 6px 4px;
   cursor: pointer;
   display: flex;
@@ -496,9 +500,12 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .order-name { font-size: 11px; }
 .bubble-happy { background: #dff5e2; }
 .bubble-angry { background: #ffd9d4; }
-.table-name { font-size: 12px; font-weight: 800; line-height: 1.1; }
+.table-cat { margin-top: auto; }
+.table-cat .cat { --size: clamp(44px, 9dvh, 72px) !important; }
+/* Le nom est gravé sur le bord de la table, posée devant le chat. */
+.table-name { position: relative; z-index: 4; width: 92%; margin-top: -10px; border: 2px solid #6b4226; border-radius: 10px; background: linear-gradient(#a8693f, #8b5330); padding: 4px 3px; color: #fff3d6; font-size: 12px; font-weight: 800; line-height: 1.1; }
 .table-line { font-size: 11px; color: var(--muted); line-height: 1.15; display: none; }
-.table-inner .patience { width: 90%; margin-top: auto; }
+.table-inner .patience { width: 90%; flex: none; margin-top: 2px; }
 .patience-ok > span { background: var(--green); }
 .patience-warn > span { background: var(--gold); }
 .patience-danger > span { background: var(--red); }
@@ -711,6 +718,8 @@ body[data-screen="service"] .app { max-width: 1040px; }
   .service {
     grid-template-columns: 1.2fr 1fr;
     grid-template-areas: "hud hud" "hint hint" "hall pass" "hall kitchen";
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    min-height: 0;
     align-items: start;
   }
   .table-card { min-height: 190px; }
@@ -718,6 +727,7 @@ body[data-screen="service"] .app { max-width: 1040px; }
 }
 @media (max-width: 380px) {
   .hall-grid { gap: 5px; }
+  .table-inner .bubble-alert { font-size: 11px; padding: 4px 3px; }
   .table-card { min-height: 156px; }
   .recipe-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   .scene-tables { left: 120px; }

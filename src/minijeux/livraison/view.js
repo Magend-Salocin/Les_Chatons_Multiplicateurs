@@ -1,4 +1,4 @@
-// Livraison de croquettes: list of the eight rounds, then the road drawn on a canvas, the counters and the reward.
+// Livraison de croquettes: list of the rounds, then the counters, the controls and the reward. The road is drawn by road.js.
 (function (root) {
   "use strict";
 
@@ -10,7 +10,6 @@
     right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
     turbo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>'
   };
-  const HOUSE_COLORS = ["#f5b77d", "#8fc4dc", "#dba1a0"];
 
   function plural(count, singular, pluralForm) {
     return count + " " + (count > 1 ? pluralForm : singular);
@@ -111,173 +110,6 @@
     return `<h2 class="mosaic-heading">${level.icon} ${escapeHtml(level.name)} · table de ${level.table}</h2>${body}`;
   }
 
-  // Canvas drawing. The road scrolls with run.elapsed; everything is sized from the canvas.
-  function fitCanvas(canvas) {
-    const ratio = Math.min(root.devicePixelRatio || 1, 2);
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-    }
-    const g = canvas.getContext("2d");
-    g.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return { g: g, W: width, H: height };
-  }
-
-  function laneX(W, lane) {
-    return W * (0.29 + lane * 0.21);
-  }
-
-  function drawGround(g, W, H, scroll) {
-    const sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#a8dfcf");
-    sky.addColorStop(1, "#e5e6b7");
-    g.fillStyle = sky;
-    g.fillRect(0, 0, W, H);
-    [0, 1].forEach(function (side) {
-      g.fillStyle = "#78b99e";
-      g.fillRect(side ? W * 0.79 : 0, 0, W * 0.21, H);
-      for (let i = 0; i < 5; i += 1) {
-        const y = ((i * 130 + scroll * 0.5) % (H + 100)) - 60;
-        const x = side ? W * 0.83 : W * 0.03;
-        g.fillStyle = HOUSE_COLORS[i % 3];
-        g.fillRect(x, y, W * 0.13, 48);
-        g.fillStyle = "#8c6756";
-        g.beginPath();
-        g.moveTo(x - 5, y);
-        g.lineTo(x + W * 0.065, y - 23);
-        g.lineTo(x + W * 0.14, y);
-        g.fill();
-        g.fillStyle = "#fff0d1";
-        g.fillRect(x + W * 0.045, y + 17, 10, 13);
-      }
-    });
-    g.fillStyle = "#687c83";
-    g.fillRect(W * 0.2, 0, W * 0.6, H);
-    g.fillStyle = "#7d9090";
-    g.fillRect(W * 0.215, 0, W * 0.57, H);
-    g.strokeStyle = "#f9e9bd";
-    g.lineWidth = 3;
-    g.setLineDash([19, 19]);
-    g.lineDashOffset = -scroll;
-    g.beginPath();
-    g.moveTo(W * 0.395, 0);
-    g.lineTo(W * 0.395, H);
-    g.moveTo(W * 0.605, 0);
-    g.lineTo(W * 0.605, H);
-    g.stroke();
-    g.setLineDash([]);
-  }
-
-  function drawParcel(g, value) {
-    g.fillStyle = "#e9a65f";
-    g.fillRect(-20, -17, 40, 34);
-    g.fillStyle = "#fff0c8";
-    g.fillRect(-14, -9, 28, 18);
-    g.fillStyle = "#4a2e1b";
-    g.font = "900 15px system-ui, sans-serif";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText(String(value), 0, 1);
-  }
-
-  function drawCroquette(g) {
-    g.fillStyle = "#ffcf58";
-    g.beginPath();
-    g.arc(0, 0, 11, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = "#e39c37";
-    g.lineWidth = 3;
-    g.stroke();
-  }
-
-  function drawMouse(g) {
-    g.fillStyle = "#777b91";
-    g.beginPath();
-    g.arc(0, 0, 12, 0, Math.PI * 2);
-    g.arc(-9, -9, 5, 0, Math.PI * 2);
-    g.arc(9, -9, 5, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#fff";
-    g.fillRect(-5, -2, 3, 3);
-    g.fillRect(3, -2, 3, 3);
-  }
-
-  function drawPuddle(g) {
-    g.fillStyle = "#6eb5d0";
-    g.beginPath();
-    g.ellipse(0, 0, 17, 8, 0, 0, Math.PI * 2);
-    g.fill();
-  }
-
-  const DRAW = { parcel: drawParcel, croquette: drawCroquette, mouse: drawMouse, puddle: drawPuddle };
-
-  function drawCat(g, x, y) {
-    g.save();
-    g.translate(x, y);
-    g.fillStyle = "#31464a33";
-    g.beginPath();
-    g.ellipse(0, 21, 22, 7, 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#d87553";
-    g.beginPath();
-    g.ellipse(0, 4, 16, 19, 0, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.moveTo(-13, -8);
-    g.lineTo(-12, -27);
-    g.lineTo(0, -14);
-    g.moveTo(13, -8);
-    g.lineTo(12, -27);
-    g.lineTo(0, -14);
-    g.fill();
-    g.fillStyle = "#ffe4c5";
-    g.beginPath();
-    g.ellipse(0, -2, 10, 11, 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#283b48";
-    g.beginPath();
-    g.arc(-5, -5, 1.8, 0, Math.PI * 2);
-    g.arc(5, -5, 1.8, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#ff9b8a";
-    g.beginPath();
-    g.arc(0, 0, 2, 0, Math.PI * 2);
-    g.fill();
-    // The delivery bag.
-    g.fillStyle = "#578c91";
-    g.fillRect(-14, 12, 28, 8);
-    g.fillStyle = "#ffce69";
-    g.fillRect(-7, 12, 14, 9);
-    g.restore();
-  }
-
-  function drawRoad(canvas, run, rules) {
-    const size = fitCanvas(canvas);
-    const g = size.g;
-    const W = size.W;
-    const H = size.H;
-    const scroll = run.elapsed * run.level.speed * H;
-    drawGround(g, W, H, scroll);
-    run.objects.forEach(function (object) {
-      g.save();
-      g.translate(laneX(W, object.lane), object.y * H);
-      DRAW[object.type](g, object.value);
-      g.restore();
-    });
-    const x = laneX(W, run.x);
-    const y = rules.PLAYER_Y * H;
-    drawCat(g, x, y);
-    if (run.turbo > 0) {
-      g.strokeStyle = "#ffdc70";
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(x, y, 27 + Math.sin(run.elapsed * 18) * 3, 0, Math.PI * 2);
-      g.stroke();
-    }
-  }
-
   // A short message over the road; a new one replaces the previous.
   const TOAST_MS = 1300;
 
@@ -297,7 +129,6 @@
   }
 
   views.delivery = {
-    drawRoad: drawRoad,
     showToast: showToast,
     eventText: eventText,
     renderPlace: function (ctx, player) {
@@ -306,8 +137,16 @@
     },
     // Updates the counters and the turbo button in place, without redrawing the page.
     patchHud: function (hud, turbo, ctx) {
-      hud.innerHTML = renderHud(ctx, ctx.delivery);
-      if (turbo) turbo.disabled = !ctx.delivery.running || ctx.delivery.run.turboCooldown > 0;
+      const html = renderHud(ctx, ctx.delivery);
+      const order = ctx.delivery.run.order;
+      const newOrder = hud.dataset.order && hud.dataset.order !== order.left + "x" + order.right;
+      if (hud.dataset.drawn !== html) hud.innerHTML = hud.dataset.drawn = html;
+      hud.dataset.order = order.left + "x" + order.right;
+      if (newOrder && root.GameFx) root.GameFx.pop(hud.firstElementChild);
+      if (!turbo) return;
+      const rules = ctx.deliveryRules;
+      turbo.disabled = !ctx.delivery.running || ctx.delivery.run.turboCooldown > 0;
+      turbo.style.setProperty("--ready", Math.round((1 - ctx.delivery.run.turboCooldown / (rules.TURBO_TIME + rules.TURBO_COOLDOWN)) * 100) + "%");
     }
   };
 })(window);

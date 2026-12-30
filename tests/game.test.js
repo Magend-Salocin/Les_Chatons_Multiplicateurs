@@ -12,6 +12,7 @@ const cargo = require("../src/minijeux/cargaison/rules.js");
 const cards = require("../src/minijeux/cartes/rules.js");
 const cardsFx = require("../src/minijeux/cartes/fx.js");
 const delivery = require("../src/minijeux/livraison/rules.js");
+const forge = require("../src/minijeux/forge/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
   "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "views/village.js"];
@@ -628,7 +629,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(livePage, /data-action="mosaic-add" data-mouse-id="\d+" +aria-label="Envoyer la souris rouge 2 × 8">2 × 8</);
   assert.match(livePage, /data-action="mosaic-toggle" disabled>Lancer les souris/);
   mosaic.sendMouse(liveMosaic.run, 0);
-  assert.match(renderVillage([], "village", "workshop"), /2 × 6 · reste 12 · Prête/);
+  assert.match(renderVillage([], "village", "workshop"), /<b>2 × 6<\/b><small>reste 12<\/small><small>Prête/);
   assert.match(renderVillage([], "village", "workshop"), /class="mosaic-mouse is-entering" data-mouse-id="0" style="--r:0;--c:0"><span class="mosaic-mouse-body mouse-R">/);
   liveMosaic = null;
   player.completedMosaics = { coussin: 1 };
@@ -2098,7 +2099,7 @@ test("the card screen shows the whole hand, explains a card and keeps expensive 
   cards.CARDS.concat(cards.TERRITORIES).forEach(function (entry) {
     assert.ok(fs.existsSync(path.join(__dirname, "..", entry.image)), entry.id + " has its picture");
   });
-  assert.match(fs.readFileSync(path.join(__dirname, "..", "tools", "build_site.py"), "utf8"), /"src\/minijeux\/cartes\/images\/\*\.svg"/, "the drawings are published");
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "tools", "build_site.py"), "utf8"), /"src\/minijeux\/\*\/images\/\*\.svg"/, "the drawings are published");
 });
 
 test("a card bonus and the harvest wait for the answer on the paw keypad", function () {
@@ -2633,4 +2634,65 @@ test("every mini-game level renders in every phase, in every village place", fun
     });
   });
   assert.ok(rendered > 60);
+});
+
+test("the cargo shows where the falling pair would land and warns before the hold is full", function () {
+  const run = cargo.createRun(cargo.LEVELS[0], function () { return 0; });
+  assert.equal(cargo.inDanger(run), false);
+  const upright = cargo.pieceCells(run.piece);
+  const landing = cargo.landingCells(run);
+  assert.deepEqual(landing.map(function (cell) { return cell.r; }).sort(function (a, b) { return a - b; }), [cargo.ROWS - 2, cargo.ROWS - 1]);
+  assert.ok(landing.every(function (cell) { return cell.c === upright[0].c; }));
+  run.grid[cargo.ROWS - 1][upright[0].c] = "R";
+  assert.equal(Math.max.apply(null, cargo.landingCells(run).map(function (cell) { return cell.r; })), cargo.ROWS - 2, "one row higher over a ball");
+  run.grid[3][0] = "R";
+  assert.equal(cargo.inDanger(run), true);
+  run.piece = null;
+  assert.deepEqual(cargo.landingCells(run), []);
+});
+
+test("the forge goes through its five steps, from the bar to the stars", function () {
+  const run = forge.createRun(function () { return 0.5; });
+  assert.equal(forge.finishHeat(run), false, "cold steel stays in the fire");
+  while (run.temp < 820) forge.heat(run, 0.02, true);
+  assert.equal(forge.finishHeat(run), true);
+  assert.equal(run.scores.heat, 100);
+  assert.equal(forge.blowQuality(50), "perfect");
+  assert.equal(forge.blowQuality(65), "good");
+  assert.equal(forge.blowQuality(90), "weak");
+  let blow = null;
+  while (run.step === "hammer") {
+    run.temp = 820;
+    blow = forge.strike(run, 50);
+  }
+  assert.equal(run.blows.length, 6, "two perfect blows for each part");
+  assert.deepEqual([blow.finished, run.scores.hammer], [true, 100]);
+  assert.deepEqual(forge.outline(run).top, run.object.top, "the bar has taken the shape of the object");
+  assert.equal(run.quench.answer, run.quench.left * run.quench.right);
+  assert.equal(new Set(run.quench.choices).size, 3);
+  assert.ok(run.quench.choices.includes(run.quench.answer));
+  assert.equal(forge.answerQuench(run, run.quench.answer), true);
+  assert.equal(forge.releaseTemper(run), "low");
+  run.temp = 400;
+  assert.equal(forge.releaseTemper(run), "high");
+  run.temp = 250;
+  assert.equal(forge.releaseTemper(run), "done");
+  assert.equal(run.scores.temper, 75);
+  assert.equal(forge.polish(run, 60), false);
+  assert.equal(forge.polish(run, 60), true);
+  assert.deepEqual([run.step, forge.result(run)], ["result", { quality: 95, stars: 3 }]);
+});
+
+test("the forge lowers the marks of cold blows, burnt steel and wrong sums, without blocking the child", function () {
+  const run = forge.createRun(function () { return 0; }, "poisson");
+  assert.notEqual(run.object.id, "poisson", "another object after the last one");
+  while (run.temp <= forge.BURN) forge.heat(run, 0.02, true);
+  assert.equal(run.burns, 1);
+  forge.finishHeat(run);
+  assert.equal(run.scores.heat, 55);
+  run.temp = 300;
+  assert.equal(forge.strike(run, 50).kind, "cold");
+  run.step = "quench";
+  assert.equal(forge.answerQuench(run, run.quench.answer + 1), false);
+  assert.deepEqual([run.step, run.scores.quench], ["temper", 40]);
 });

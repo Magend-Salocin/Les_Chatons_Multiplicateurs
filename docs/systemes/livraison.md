@@ -27,6 +27,10 @@ Une rangée de colis n'apparaît que lorsqu'il n'y en a plus sur la route. Entre
 
 Commandes : flèches gauche et droite, flèche du haut pour le turbo, Espace pour la pause. Sur l'écran, glisser le doigt vers la gauche ou la droite, ou les touches pattes.
 
+### Dessin de la route
+
+[road.js](../../src/minijeux/livraison/road.js) dessine la route, le coursier et les effets (poussière, étincelles, textes, secousse). Le décor dépend de la tournée (`LEVEL_THEMES`) : village, verger, collines ou forêt. Avec le réglage « réduire les animations », la route défile mais les effets disparaissent.
+
 ## Les 8 tournées
 
 Chaque tournée s'ouvre quand l'épreuve de sa table est réussie. Les Collines s'ouvrant après l'Épave, les tables 2 à 5 sont en général déjà acquises à l'arrivée.

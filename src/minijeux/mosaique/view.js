@@ -59,10 +59,11 @@
     const size = rules.BOARD_SIZE;
     const color = run.grid[r][c];
     const burrow = r === 0 || c === 0 || r === size - 1 || c === size - 1;
+    const hole = rules.ENTRANCES.some(function (entrance) { return entrance.r === r && entrance.c === c; });
     const revealed = !burrow && !color && (finished || Boolean(original[r][c]));
     const last = rules.MOSAIC_SIZE - 1;
     return {
-      className: ["mosaic-cell", burrow ? "is-burrow" : "", color ? "px-" + color : "", revealed ? "is-revealed" : ""].filter(Boolean).join(" "),
+      className: ["mosaic-cell", burrow ? "is-burrow" : "", hole ? "is-hole" : "", color ? "px-" + color : "", revealed ? "is-revealed" : ""].filter(Boolean).join(" "),
       position: revealed ? (c - 1) * 100 / last + "% " + (r - 1) * 100 / last + "%" : ""
     };
   }
@@ -77,9 +78,12 @@
     return ("mosaic-mouse-body mouse-" + mouse.color + " " + status).trim();
   }
 
+  // Souris dessinée, teintée de sa couleur ; le chiffre est le nombre de croquettes qu'elle porte encore.
+  const MOUSE_SVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33 31c6-1 6-9 2-11" fill="none" stroke="#5b3a29" stroke-width="2" stroke-linecap="round"/><g fill="var(--tint)" stroke="#4a2e1b" stroke-width="2"><circle cx="10" cy="11" r="7.500"/><circle cx="30" cy="11" r="7.500"/><ellipse cx="20" cy="23" rx="15" ry="13.500"/></g><g fill="#ffd9d2"><circle cx="10" cy="11" r="4"/><circle cx="30" cy="11" r="4"/></g><ellipse cx="20" cy="28" rx="8" ry="6" fill="#fff" opacity=".85"/><g fill="#2b1d12"><circle cx="14" cy="21" r="2.400"/><circle cx="26" cy="21" r="2.400"/></g><circle cx="20" cy="26" r="2" fill="#e2736e"/></svg>';
+
   function renderMouse(mouse, turns) {
     const entering = mouse.status === "ready" ? " is-entering" : "";
-    return `<b class="mosaic-mouse${entering}" data-mouse-id="${mouse.id}" style="--r:${mouse.r};--c:${mouse.c}"><span class="${bodyClass(mouse, turns)}">🐭</span></b>`;
+    return `<b class="mosaic-mouse${entering}" data-mouse-id="${mouse.id}" style="--r:${mouse.r};--c:${mouse.c}"><span class="${bodyClass(mouse, turns)}">${MOUSE_SVG}</span><small data-mouse-left>${mouse.left}</small></b>`;
   }
 
   // A mouse going home shrinks away with a short tally: ✓ when it ate everything, −N for wasted croquettes.
@@ -104,8 +108,15 @@
     }
     const mice = rules.boardMice(run).map(function (mouse) { return renderMouse(mouse, run.turns); }).join("");
     const state = finished ? "is-finished" : mosaic.phase === "lost" ? "is-lost" : "";
-    return `<div class="mosaic-board ${state}" data-mosaic-board style="--board-size:${rules.BOARD_SIZE};--picture:url('${level.picture.src}')" role="img" aria-label="${escapeHtml(boardLabel(ctx, run.grid))}">${cells}<div class="mosaic-mice">${mice}</div></div>`;
+    return `<div class="mosaic-board ${state}" data-mosaic-board style="--board-size:${rules.BOARD_SIZE};--picture:url('${pageUrl(level.picture.src)}')" role="img" aria-label="${escapeHtml(boardLabel(ctx, run.grid))}">${cells}<div class="mosaic-mice">${mice}</div></div>`;
   }
+
+  // A relative address inside a CSS variable is read from the stylesheet's folder: it is made absolute from the page.
+  function pageUrl(src) {
+    return root.document && root.document.baseURI ? new URL(src, root.document.baseURI).href : src;
+  }
+
+  const PIXEL_COLORS = { R: "#e76a61", B: "#5798df", G: "#63b77b", Y: "#f1c84f", P: "#a77ad6" };
 
   // Updates the board in place after a turn, so that mice glide and erased pixels pop.
   function patchBoard(board, ctx) {
@@ -120,6 +131,9 @@
         const erased = element.className.match(/px-([A-Z])/);
         element.className = cell.className + (erased && !run.grid[r][c] ? " is-popping pop-" + erased[1] : "");
         element.style.backgroundPosition = cell.position;
+        if (erased && !run.grid[r][c] && root.GameFx) {
+          root.GameFx.burst(root.GameFx.centerOfElement(element), PIXEL_COLORS[erased[1]], { count: 5, spread: 16 });
+        }
       }
     }
     const layer = board.querySelector(".mosaic-mice");
@@ -137,8 +151,20 @@
       element.firstElementChild.className = bodyClass(mouse, run.turns);
       element.style.setProperty("--r", mouse.r);
       element.style.setProperty("--c", mouse.c);
+      element.querySelector("[data-mouse-left]").textContent = mouse.left;
     });
     board.setAttribute("aria-label", boardLabel(ctx, run.grid));
+  }
+
+  // The mouse jumps from its button in the reserve to its burrow. from: the button's place on the screen.
+  function flyMouse(board, mouse, from) {
+    const fx = root.GameFx;
+    const element = board && board.querySelector('[data-mouse-id="' + mouse.id + '"]');
+    if (!fx || !element || !from) return;
+    const flying = document.createElement("span");
+    flying.className = "mosaic-flying mouse-" + mouse.color;
+    flying.innerHTML = MOUSE_SVG;
+    fx.fly(flying, fx.centerOf(from), fx.centerOfElement(element), { className: "", duration: 380, endScale: .7 });
   }
 
   function factors(mouse) {
@@ -149,11 +175,13 @@
   function renderColorTable(ctx, mosaic) {
     const rules = ctx.mosaicRules;
     const counts = rules.pixelCounts(mosaic.run.grid);
-    const rows = rules.levelColors(levelById(ctx, mosaic.levelId)).map(function (color) {
+    const level = levelById(ctx, mosaic.levelId);
+    const totals = rules.pixelCounts(rules.createGrid(level));
+    const rows = rules.levelColors(level).map(function (color) {
       const left = counts[color] || 0;
       const out = rules.croquettesOut(mosaic.run, color);
       const detail = !left ? "terminé" : out ? plural(out, "croquette", "croquettes") + " en route" : "aucune souris";
-      return `<li class="${left ? "" : "is-done"}"><i class="dot mouse-${color}" aria-hidden="true"></i><b>${plural(left, "pixel " + rules.COLORS[color].pixels.slice(0, -1), "pixels " + rules.COLORS[color].pixels)}</b><small>${escapeHtml(detail)}</small></li>`;
+      return `<li class="${left ? "" : "is-done"}"><i class="dot mouse-${color}" aria-hidden="true"></i><b>${plural(left, "pixel " + rules.COLORS[color].pixels.slice(0, -1), "pixels " + rules.COLORS[color].pixels)}</b><small>${escapeHtml(detail)}</small><span class="mosaic-gauge" aria-hidden="true"><span class="mouse-${color}" style="width:${(1 - left / totals[color]) * 100}%"></span></span></li>`;
     }).join("");
     return `<ul class="mosaic-colors">${rows}</ul>`;
   }
@@ -162,10 +190,9 @@
     const rules = ctx.mosaicRules;
     const run = mosaic.run;
     const slots = run.slots.map(function (id, slot) {
-      if (id === null) return `<span class="mosaic-slot is-empty">Terrier libre</span>`;
+      if (id === null) return `<span class="mosaic-slot is-empty">Libre</span>`;
       const mouse = run.mice[id];
-      const label = factors(mouse) + " · reste " + mouse.left + " · " + MOUSE_STATUS[mouse.status];
-      return `<span class="mosaic-slot ${mouse.status === "wait" ? "is-waiting" : ""}"><i class="dot mouse-${mouse.color}" aria-hidden="true"></i>${escapeHtml(label)}</span>`;
+      return `<span class="mosaic-slot ${mouse.status === "wait" ? "is-waiting" : ""}"><i class="dot mouse-${mouse.color}" aria-hidden="true"></i><b>${escapeHtml(factors(mouse))}</b><small>reste ${mouse.left}</small><small>${MOUSE_STATUS[mouse.status]}</small></span>`;
     }).join("");
     return `<p class="mosaic-subtitle">Terriers (${rules.boardMice(run).length}/${rules.TEAM_SIZE})</p>
       <div class="mosaic-team">${slots}</div>`;
@@ -252,6 +279,7 @@
       return `<section class="panel-card mosaic-card" data-mosaic-live aria-label="Mosaïque en cours">${renderLive(ctx)}</section>`;
     },
     patchBoard: patchBoard,
+    flyMouse: flyMouse,
     renderRunProgress: function (ctx) { return renderRunProgress(ctx, ctx.mosaic); },
     renderReserve: function (ctx) { return renderReserve(ctx, ctx.mosaic); }
   };

@@ -125,6 +125,7 @@
     return '<div class="title-screen">' +
       '<div class="title-sign"><span class="title-small">Les Chatons Multiplicateurs</span><h1>La Taverne<br>des Moustaches</h1></div>' +
       '<div class="title-cat">' + FX.moustache("happy", 110) + '<div class="bubble">' + titleGreeting() + '</div></div>' +
+      FX.tavernScene(state || R.newGame(), D, R) +
       '<div class="title-actions">' +
       (state ? '<button class="btn btn-big btn-primary" data-action="continue">▶ Continuer · Jour ' + state.day + "</button>" : "") +
       '<button class="btn btn-big ' + (state ? "btn-ghost" : "btn-primary") + '" data-action="new-game">✨ Nouvelle partie</button>' +
@@ -316,6 +317,10 @@
 
   // ---------- Bilan ----------
 
+  function heroGoldLine(heroGold) {
+    return heroGold ? '<p class="hero-gold">🎒 ' + esc(heroGold.hero) + " gagne <b>" + heroGold.gold + " pièces d'or</b> pour son aventure.</p>" : "";
+  }
+
   function renderReport() {
     const r = report;
     const row = function (label, value, kind) { return '<li><span>' + label + '</span><b class="' + (kind || "") + '">' + value + "</b></li>"; };
@@ -333,7 +338,7 @@
     const comment = r.perfect ? "Journée parfaite ! Aucun client n'est reparti fâché." : r.left > r.served ? "Journée difficile... Prépare plus d'ingrédients et cuisine en avance !" : "Belle journée, chef !";
     return topBar("Bilan du jour " + r.day) +
       '<div class="advice">' + FX.moustache(mood, 54) + '<p class="bubble">' + comment + "</p></div>" +
-      '<div class="card"><ul class="report">' +
+      '<div class="card"><ul class="report" id="report-numbers">' +
       row("😺 Clients servis", r.served) +
       row("😾 Clients partis", r.left, r.left ? "bad" : "") +
       row("💰 Chiffre d'affaires", r.revenue + " 🪙") +
@@ -345,7 +350,7 @@
       row("⭐ Réputation", signed(r.reputationDelta), r.reputationDelta >= 0 ? "good" : "bad") +
       "</ul>" +
       (r.unpaidWages ? '<p class="muted small">Pas assez de pièces pour tous les salaires : ' + r.unpaidWages + " 🪙 non versées. L'équipe compte sur toi demain !</p>" : "") +
-      (r.heroGold ? '<p class="hero-gold">🎒 ' + esc(r.heroGold.hero) + " gagne <b>" + r.heroGold.gold + " pièces d'or</b> pour son aventure.</p>" : "") +
+      heroGoldLine(r.heroGold) +
       (r.freeIngredients ? '<p class="muted small">🧺 Bernique a livré ' + r.freeIngredients + " ingrédients offerts pour demain.</p>" : "") +
       "</div>" +
       eventBlock +
@@ -506,9 +511,11 @@
   function onServiceEvent(type, detail) {
     if (SERVICE_SOUNDS[type]) sound(SERVICE_SOUNDS[type]);
     const table = detail.table !== undefined ? byId("sv-table-" + detail.table) : null;
-    if (type === "arrive" || type === "order") requestAnimationFrame(function () { FX.pop(table && table.querySelector(".table-inner")); });
+    if (type === "arrive") requestAnimationFrame(function () { FX.walkIn(table && table.querySelector(".table-cat")); });
+    if (type === "order") requestAnimationFrame(function () { FX.pop(table && table.querySelector(".table-inner")); });
     if (type === "served") FX.fly(byId("sv-counter"), table, R.recipe(detail.recipeId).icon.repeat(detail.quantity));
     if (type === "paid") {
+      FX.coins(table, byId("sv-coins"), detail.price + (detail.tip || 0) + (detail.bonus || 0));
       FX.floatText(table, "+" + detail.price + " 🪙", "coin");
       if (detail.tip) FX.floatText(table, "+" + detail.tip + " pourboire", "tip", 250);
       if (detail.bonus) FX.floatText(table, "+" + detail.bonus + " 🧮", "tip", 500);
@@ -553,7 +560,12 @@
     saveGame();
     screen = "report";
     render();
-    if (report.eventWon || report.perfect) sound("victoire");
+    window.scrollTo(0, 0);
+    FX.countUp(document.querySelectorAll("#report-numbers b"));
+    if (report.eventWon || report.perfect) {
+      sound("victoire");
+      window.GameFx.confetti();
+    }
     if (embedded) {
       window.parent.postMessage({ game: "taverne", type: "day-complete", day: report.day, served: report.served, eventWon: report.eventWon }, window.location.origin);
     }
@@ -566,7 +578,9 @@
     if (!message || message.game !== "taverne" || message.type !== "reward" || !report) return;
     report.heroGold = { gold: message.gold, hero: message.hero };
     FX.toast("🎒 " + message.hero + " gagne " + message.gold + " pièces d'or pour son aventure !", "gold");
-    if (screen === "report") render();
+    // Le bilan s'affiche déjà : seule la ligne d'or s'ajoute, sans couper les nombres qui montent.
+    const numbers = byId("report-numbers");
+    if (screen === "report" && numbers) numbers.insertAdjacentHTML("afterend", heroGoldLine(report.heroGold));
   });
 
   function abandonDay() {
