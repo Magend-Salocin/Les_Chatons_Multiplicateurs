@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
 
-  const GOAL = 10;
+  const GOAL = 12;
   const ROUNDS = 6;
   const ACTIONS_PER_TURN = 2;
   // La main se remplit seule jusqu'à HAND_SIZE au début de chaque tour : pas d'action « piocher ».
@@ -18,7 +18,7 @@
   const REWARD_FIRST_WIN = 15;
   const REWARD_REPLAY_WIN = 6;
   // Le commerçant n'est pas parfait : il rate parfois ses calculs et joue parfois un coup au hasard.
-  const MERCHANT_RIGHT = 0.6;
+  const MERCHANT_RIGHT = 0.5;
   const MERCHANT_WHIM = 0.3;
 
   // Un seul effet par famille : la famille dit ce que fait la carte. ask : l'effet demande une bonne réponse.
@@ -29,29 +29,34 @@
     "÷": { name: "Division", effect: "far", amount: 0, ask: false, text: "Peut aller jusqu'à deux chemins de tes chats." }
   };
 
+  const PORTRAITS = "assets/visuel/game/pnj/";
+  const DRAWINGS = "src/minijeux/cartes/images/";
+
   // Les cartes ne diffèrent que par leur famille, leur coût et leur influence.
+  // short : nom affiché dans la main. image : portrait du personnage s'il existe dans le jeu, sinon dessin propre au jeu de cartes.
   const CARDS = [
-    { id: "milo", name: "Milo tricoteur", icon: "🧶", family: "+", cost: 2, inf: 2 },
-    { id: "mina", name: "Mina poissonnière", icon: "🐟", family: "+", cost: 2, inf: 2 },
-    { id: "brindille", name: "Brindille forgeronne", icon: "🔨", family: "+", cost: 3, inf: 3 },
-    { id: "pistache", name: "Pistache bondissant", icon: "🐈", family: "×", cost: 2, inf: 2 },
-    { id: "miaouline", name: "Professeure Miaouline", icon: "📚", family: "×", cost: 3, inf: 3 },
-    { id: "etoile", name: "Étoile des Pelotes", icon: "🌟", family: "×", cost: 4, inf: 4 },
-    { id: "grisette", name: "Grisette rusée", icon: "🐈‍⬛", family: "−", cost: 2, inf: 2 },
-    { id: "ombre", name: "Ombre moustachue", icon: "🌙", family: "−", cost: 3, inf: 3 },
-    { id: "comtesse", name: "Comtesse Griffe-Douce", icon: "🎀", family: "−", cost: 4, inf: 4 },
-    { id: "partageur", name: "Partageur moustachu", icon: "🍰", family: "÷", cost: 2, inf: 2 },
-    { id: "divina", name: "Divina la sage", icon: "🧠", family: "÷", cost: 3, inf: 3 },
-    { id: "capitaine", name: "Capitaine Barbe-Grise", icon: "⚓", family: "÷", cost: 4, inf: 4 }
+    { id: "milo", name: "Milo tricoteur", short: "Milo", icon: "🧶", family: "+", cost: 2, inf: 2, image: PORTRAITS + "merchant-yarnshop.webp" },
+    { id: "mina", name: "Mina poissonnière", short: "Mina", icon: "🐟", family: "+", cost: 2, inf: 2, image: PORTRAITS + "merchant-fishmonger.webp" },
+    { id: "brindille", name: "Brindille forgeronne", short: "Brindille", icon: "🔨", family: "+", cost: 3, inf: 3, image: PORTRAITS + "merchant-clawsmith.webp" },
+    { id: "pistache", name: "Pistache la coursière", short: "Pistache", icon: "🐈", family: "×", cost: 2, inf: 2, image: PORTRAITS + "pnj-pistache.webp" },
+    { id: "miaouline", name: "Professeure Miaouline", short: "Miaouline", icon: "📚", family: "×", cost: 3, inf: 3, image: PORTRAITS + "pnj-professeure.webp" },
+    { id: "etoile", name: "Étoile des Pelotes", short: "Étoile", icon: "🌟", family: "×", cost: 4, inf: 4, image: DRAWINGS + "etoile.svg" },
+    { id: "grisette", name: "Grisette rusée", short: "Grisette", icon: "🐈‍⬛", family: "−", cost: 2, inf: 2, image: DRAWINGS + "grisette.svg" },
+    { id: "ombre", name: "Ombre moustachue", short: "Ombre", icon: "🌙", family: "−", cost: 3, inf: 3, image: DRAWINGS + "ombre.svg" },
+    { id: "comtesse", name: "Comtesse Griffe-Douce", short: "Comtesse", icon: "🎀", family: "−", cost: 4, inf: 4, image: DRAWINGS + "comtesse.svg" },
+    { id: "partageur", name: "Partageur moustachu", short: "Partageur", icon: "🍰", family: "÷", cost: 2, inf: 2, image: DRAWINGS + "partageur.svg" },
+    { id: "divina", name: "Divina la sage", short: "Divina", icon: "🧠", family: "÷", cost: 3, inf: 3, image: DRAWINGS + "divina.svg" },
+    { id: "capitaine", name: "Capitaine Barbe-Grise", short: "Capitaine", icon: "⚓", family: "÷", cost: 4, inf: 4, image: PORTRAITS + "pnj-capitaine.webp" }
   ].map(function (entry) { return Object.assign({}, FAMILIES[entry.family], entry); });
 
+  // the, at, from : le nom du lieu dans une phrase (« tu prends le Port », « arrive au Port », « part du Port »).
   // Positions en % du plateau (portrait). Le Trésor est à deux chemins du Village, quel que soit le passage.
   const TERRITORIES = [
-    { id: "village", name: "Village des Chatons", short: "Village", icon: "🏡", x: 20, y: 17, def: 2, pts: 2, food: 1 },
-    { id: "port", name: "Port des Moustaches", short: "Port", icon: "⚓", x: 80, y: 17, def: 4, pts: 3, food: 1 },
-    { id: "jardin", name: "Jardin des Croquettes", short: "Jardin", icon: "🥕", x: 50, y: 48, def: 5, pts: 3, food: 2 },
-    { id: "arbre", name: "Arbre à Chat", short: "Arbre à Chat", icon: "🌳", x: 20, y: 83, def: 6, pts: 4, food: 1 },
-    { id: "tresor", name: "Trésor Royal", short: "Trésor", icon: "🏰", x: 80, y: 83, def: 8, pts: 6, food: 0 }
+    { id: "village", name: "Village des Chatons", short: "Village", the: "le Village", at: "au Village", from: "du Village", icon: "🏡", image: "assets/visuel/game/village/place-tavern.webp", x: 20, y: 17, def: 2, pts: 2, food: 1 },
+    { id: "port", name: "Port des Moustaches", short: "Port", the: "le Port", at: "au Port", from: "du Port", icon: "⚓", image: "assets/visuel/game/village/place-quay.webp", x: 80, y: 17, def: 4, pts: 3, food: 1 },
+    { id: "jardin", name: "Jardin des Croquettes", short: "Jardin", the: "le Jardin", at: "au Jardin", from: "du Jardin", icon: "🥕", image: DRAWINGS + "lieu-jardin.svg", x: 50, y: 48, def: 5, pts: 3, food: 2 },
+    { id: "arbre", name: "Arbre à Chat", short: "Arbre à Chat", the: "l'Arbre à Chat", at: "à l'Arbre à Chat", from: "de l'Arbre à Chat", icon: "🌳", image: DRAWINGS + "lieu-arbre.svg", x: 20, y: 83, def: 6, pts: 4, food: 1 },
+    { id: "tresor", name: "Trésor Royal", short: "Trésor", the: "le Trésor", at: "au Trésor", from: "du Trésor", icon: "🏰", image: DRAWINGS + "lieu-tresor.svg", x: 80, y: 83, def: 8, pts: 6, food: 0 }
   ];
   const PATHS = [["village", "jardin"], ["village", "arbre"], ["jardin", "port"], ["jardin", "arbre"], ["port", "tresor"], ["arbre", "tresor"]];
 
@@ -184,23 +189,40 @@
     return units.reduce(function (best, unit) { return !best || unitValue(unit) > unitValue(best) ? unit : best; }, null);
   }
 
-  // Ce que donnerait la carte sur ce lieu, affiché avant de jouer : « 4 → 7 / 6 ».
+  // Résultat d'une arrivée sur un lieu, affiché avant de jouer.
   // bonus : influence en plus si le calcul est juste (famille ×) ; takes / takesWithBonus : le lieu serait pris.
+  // missing : influence qui manquerait encore pour le prendre, sans le bonus (0 si le lieu est déjà tenu).
+  function arrival(match, who, placeId, added, bonus, enemyAfter) {
+    const owner = territory(match, placeId).owner;
+    const def = territoryInfo(placeId).def;
+    const before = influence(match, placeId, who);
+    const after = before + added;
+    return {
+      before: before, after: after, bonus: bonus, def: def, enemyBefore: influence(match, placeId, 1 - who), enemyAfter: enemyAfter,
+      takes: takes(owner, who, after, def, enemyAfter),
+      takesWithBonus: takes(owner, who, after + bonus, def, enemyAfter),
+      missing: owner === who ? 0 : Math.max(0, Math.max(def, enemyAfter + 1) - after)
+    };
+  }
+
   function preview(match, who, cardId, placeId) {
     const def = card(cardId);
-    const place = territory(match, placeId);
-    const info = territoryInfo(placeId);
-    const before = influence(match, placeId, who);
-    const after = before + def.inf;
-    const enemyBefore = influence(match, placeId, 1 - who);
-    const target = def.effect === "weaken" ? strongest(place.units.filter(function (unit) { return unit.owner !== who; })) : null;
-    const enemyAfter = target ? enemyBefore - Math.min(def.amount, unitValue(target)) : enemyBefore;
-    const bonus = def.effect === "boost" ? def.amount : 0;
-    return {
-      before: before, after: after, bonus: bonus, def: info.def, enemyBefore: enemyBefore, enemyAfter: enemyAfter,
-      takes: takes(place.owner, who, after, info.def, enemyAfter),
-      takesWithBonus: takes(place.owner, who, after + bonus, info.def, enemyAfter)
-    };
+    const enemies = territory(match, placeId).units.filter(function (unit) { return unit.owner !== who; });
+    const target = def.effect === "weaken" ? strongest(enemies) : null;
+    const removed = target ? Math.min(def.amount, unitValue(target)) : 0;
+    return arrival(match, who, placeId, def.inf, def.effect === "boost" ? def.amount : 0, influence(match, placeId, 1 - who) - removed);
+  }
+
+  function unitsOf(match, who, placeId) {
+    return territory(match, placeId).units.filter(function (unit) { return unit.owner === who; });
+  }
+
+  // loses : le départ du chat donnerait le lieu quitté à l'adversaire.
+  function movePreview(match, who, fromId, unitIndex, toId) {
+    const value = unitValue(unitsOf(match, who, fromId)[unitIndex]);
+    const enemy = 1 - who;
+    const loses = takes(territory(match, fromId).owner, enemy, influence(match, fromId, enemy), territoryInfo(fromId).def, influence(match, fromId, who) - value);
+    return Object.assign(arrival(match, who, toId, value, 0, influence(match, toId, enemy)), { loses: loses });
   }
 
   // Effet de famille de la carte qui vient d'arriver. Renvoie une phrase pour le journal.
@@ -244,12 +266,12 @@
     const event = { kind: "play", who: who, card: id, place: placeId, captured: false, effect: "" };
     if (def.ask && who === 0) {
       match.pending = { kind: "card", card: id, place: placeId, question: makeQuestion(tables, match.random) };
-      addLog(match, who, def.name + " arrive sur " + territoryInfo(placeId).name + ".");
+      addLog(match, who, def.name + " arrive " + territoryInfo(placeId).at + ".");
       return event;
     }
     event.effect = applyEffect(match, who, unit, placeId, !def.ask || match.random() < MERCHANT_RIGHT);
     event.captured = afterChange(match, placeId, who);
-    addLog(match, who, def.name + " arrive sur " + territoryInfo(placeId).name + (event.effect ? " (" + event.effect + ")" : "") + "." + (event.captured ? " Territoire pris !" : ""));
+    addLog(match, who, def.name + " arrive " + territoryInfo(placeId).at + (event.effect ? " (" + event.effect + ")" : "") + "." + (event.captured ? " Territoire pris !" : ""));
     finishIfOver(match);
     return event;
   }
@@ -257,20 +279,24 @@
   function moveUnit(match, who, fromId, unitIndex, toId) {
     if (!canAct(match, who) || neighbours(fromId).indexOf(toId) === -1) return null;
     const from = territory(match, fromId);
-    const mine = from.units.filter(function (unit) { return unit.owner === who; });
-    const unit = mine[unitIndex];
+    const unit = unitsOf(match, who, fromId)[unitIndex];
     if (!unit) return null;
+    const lost = movePreview(match, who, fromId, unitIndex, toId).loses;
     from.units.splice(from.units.indexOf(unit), 1);
     territory(match, toId).units.push(unit);
     match.players[who].actions -= 1;
     const captured = afterChange(match, toId, who);
-    addLog(match, who, card(unit.card).name + " va de " + territoryInfo(fromId).name + " à " + territoryInfo(toId).name + "." + (captured ? " Territoire pris !" : ""));
-    return { kind: "move", who: who, card: unit.card, from: fromId, place: toId, captured: captured };
+    addLog(match, who, card(unit.card).name + " part " + territoryInfo(fromId).from + " et arrive " + territoryInfo(toId).at + "." + (captured ? " Territoire pris !" : "") + (lost ? " Le lieu quitté passe à l'adversaire !" : ""));
+    return { kind: "move", who: who, card: unit.card, from: fromId, place: toId, captured: captured, lost: lost };
+  }
+
+  function canHarvest(match, who) {
+    return canAct(match, who) && match.players[who].food < FOOD_MAX;
   }
 
   // Récolte : une action, puis un calcul (le commerçant répond tout seul).
   function harvest(match, who, tables) {
-    if (!canAct(match, who)) return null;
+    if (!canHarvest(match, who)) return null;
     match.players[who].actions -= 1;
     if (who === 0) {
       match.pending = { kind: "harvest", question: makeQuestion(tables, match.random) };
@@ -308,6 +334,11 @@
     }, 0);
   }
 
+  // Points que rapportent les lieux tenus à la fin de la manche.
+  function roundPoints(match, who) {
+    return match.territories.reduce(function (sum, place) { return sum + (place.owner === who ? territoryInfo(place.id).pts : 0); }, 0);
+  }
+
   function finishIfOver(match) {
     const scores = match.players.map(function (side) { return side.score; });
     if (Math.max(scores[0], scores[1]) < GOAL && match.round <= ROUNDS) return false;
@@ -322,9 +353,7 @@
     const result = { scored: null };
     match.players[match.current].actions = 0;
     if (match.current === 1) {
-      result.scored = [0, 1].map(function (who) {
-        return match.territories.reduce(function (sum, place) { return sum + (place.owner === who ? territoryInfo(place.id).pts : 0); }, 0);
-      });
+      result.scored = [0, 1].map(function (who) { return roundPoints(match, who); });
       match.players.forEach(function (side, who) { side.score += result.scored[who]; });
       match.round += 1;
       if (finishIfOver(match)) return result;
@@ -365,7 +394,7 @@
     const best = moves.length && match.random() < MERCHANT_WHIM ? moves[Math.floor(match.random() * moves.length)]
       : moves.reduce(function (top, move) { return !top || move.value > top.value ? move : top; }, null);
     if (best && best.value > 0) return playCard(match, 1, best.index, best.place);
-    return harvest(match, 1);
+    return harvest(match, 1) || { kind: "end", result: endTurn(match) };
   }
 
   // Or gagné : victoire seulement, moins après la première contre ce commerçant.
@@ -379,7 +408,8 @@
     HARVEST_RIGHT: HARVEST_RIGHT, HARVEST_WRONG: HARVEST_WRONG,
     FAMILIES: FAMILIES, CARDS: CARDS, TERRITORIES: TERRITORIES, PATHS: PATHS,
     card: card, territoryInfo: territoryInfo, territory: territory, neighbours: neighbours, unlocked: unlocked,
-    createMatch: createMatch, influence: influence, reachable: reachable, canAct: canAct, canPlay: canPlay, preview: preview,
+    createMatch: createMatch, influence: influence, reachable: reachable, canAct: canAct, canPlay: canPlay, canHarvest: canHarvest,
+    unitsOf: unitsOf, preview: preview, movePreview: movePreview, roundPoints: roundPoints,
     playCard: playCard, moveUnit: moveUnit, harvest: harvest, answerPending: answerPending,
     income: income, endTurn: endTurn, merchantStep: merchantStep, reward: reward
   };

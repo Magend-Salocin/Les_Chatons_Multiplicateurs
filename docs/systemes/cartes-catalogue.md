@@ -28,7 +28,7 @@ Le calcul reprend les tables gagnées par le chaton (2 à 5 s'il n'en a aucune).
 | 🧶 Milo tricoteur | + | 2 | 2 | Bonne réponse : +1 croquette |
 | 🐟 Mina poissonnière | + | 2 | 2 | Bonne réponse : +1 croquette |
 | 🔨 Brindille forgeronne | + | 3 | 3 | Bonne réponse : +1 croquette |
-| 🐈 Pistache bondissant | × | 2 | 2 | Bonne réponse : +2 influence (4 au total) |
+| 🐈 Pistache la coursière | × | 2 | 2 | Bonne réponse : +2 influence (4 au total) |
 | 📚 Professeure Miaouline | × | 3 | 3 | Bonne réponse : +2 influence (5 au total) |
 | 🌟 Étoile des Pelotes | × | 4 | 4 | Bonne réponse : +2 influence (6 au total) |
 | 🐈‍⬛ Grisette rusée | − | 2 | 2 | −1 au chat adverse le plus fort du lieu |
@@ -64,6 +64,6 @@ Influence d'une seule carte, sans autre chat sur le lieu :
 
 ## Ajouter une carte
 
-1. Ajouter une ligne à `CARDS` dans `rules.js` : `id`, `name`, `icon`, `family` (une clé de `FAMILIES`), `cost` et `inf`.
+1. Ajouter une ligne à `CARDS` dans `rules.js` : `id`, `name`, `short` (nom affiché dans la main), `icon`, `family` (une clé de `FAMILIES`), `cost`, `inf` et `image` (portrait du personnage, ou dessin dans `src/minijeux/cartes/images/`).
 2. Elle entre d'office dans le paquet des deux joueurs, en deux exemplaires (`DECK`).
 3. Mettre à jour ce catalogue et lancer `node --test tests/game.test.js` : un test vérifie que chaque carte reprend le texte de sa famille.

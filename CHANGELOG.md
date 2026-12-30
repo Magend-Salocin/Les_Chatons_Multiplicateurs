@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.88.0 — 30 décembre 2026
+
+- Partie de cartes : plateau illustré, lieux et cartes dessinés, portraits des chats posés. Les six nouveaux dessins de chats et ceux du Jardin, de l'Arbre à Chat et du Trésor sont provisoires.
+- Partie de cartes : les cinq cartes tiennent dans l'écran. L'aperçu d'un coup dit si le lieu est pris ou combien il manque, y compris pour un déplacement, et prévient quand un départ donne le lieu au commerçant. Aide « Comment jouer ? ».
+- Partie de cartes : animations muettes (cartes qui volent, gains, prises de lieux, étoiles de fin de manche, confettis), désactivées si l'appareil réduit les animations.
+- Partie de cartes : objectif de 12 points au lieu de 10, commerçant un peu moins fort en calcul, récolte impossible quand la réserve est pleine.
+
 ## 0.87.0 — 30 décembre 2026
 
 - Musique : cinq mini-jeux ont leur propre morceau, aux instruments à cordes. « Berceuse du port » pour la Cargaison de Pelotes, « Chemin de campagne » pour la Livraison de croquettes, « Harpe de bibliothèque » pour la partie de cartes, « Violon de la taverne » pour la Taverne des Moustaches et « Le violoncelle de Brindille » pour la Forge.

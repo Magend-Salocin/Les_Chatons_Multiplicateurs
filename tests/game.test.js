@@ -10,6 +10,7 @@ const rules = require("../src/game.js");
 const mosaic = require("../src/minijeux/mosaique/rules.js");
 const cargo = require("../src/minijeux/cargaison/rules.js");
 const cards = require("../src/minijeux/cartes/rules.js");
+const cardsFx = require("../src/minijeux/cartes/fx.js");
 const delivery = require("../src/minijeux/livraison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
@@ -1907,7 +1908,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     });
   });
   const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
-  ["src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {
+  ["src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/fx.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {
     assert.ok(homePage.includes('"' + file + '"'), file + " is loaded by the game");
   });
   const gameViews = {};
@@ -1977,7 +1978,7 @@ test("a card placed past the defence takes the place, and held places score at t
   const side = match.players[0];
   side.hand = ["divina", "grisette"];
   side.food = 10;
-  assert.deepEqual(cards.preview(match, 0, "divina", "jardin"), { before: 0, after: 3, bonus: 0, def: 5, enemyBefore: 0, enemyAfter: 0, takes: false, takesWithBonus: false });
+  assert.deepEqual(cards.preview(match, 0, "divina", "jardin"), { before: 0, after: 3, bonus: 0, def: 5, enemyBefore: 0, enemyAfter: 0, takes: false, takesWithBonus: false, missing: 2 });
   const played = cards.playCard(match, 0, 0, "jardin");
   assert.equal(played.kind, "play");
   assert.equal(side.food, 7, "Divina costs 3");
@@ -2008,6 +2009,96 @@ test("the preview counts the × bonus and the − weakening", function () {
   assert.deepEqual([boost.before, boost.after, boost.bonus, boost.takes, boost.takesWithBonus], [2, 5, 2, true, true]);
   const weaken = cards.preview(match, 0, "grisette", "village");
   assert.deepEqual([weaken.enemyBefore, weaken.enemyAfter, weaken.takes], [2, 1, true]);
+});
+
+test("the card preview counts the influence of the other side, and says how much is missing", function () {
+  const match = cards.createMatch(seeded(9));
+  cards.territory(match, "village").units = [{ owner: 1, card: "capitaine", bonus: 0 }];
+  assert.equal(cards.preview(match, 0, "divina", "village").missing, 2, "3 must go past 4, although the defence is only 2");
+  assert.equal(cards.preview(match, 0, "ombre", "village").missing, 1, "the − family lowers the other side first");
+  cards.territory(match, "village").owner = 0;
+  assert.equal(cards.preview(match, 0, "divina", "village").missing, 0, "a held place needs nothing more");
+});
+
+test("moving a cat away can give its place to the merchant, and the preview warns about it", function () {
+  const match = cards.createMatch(seeded(9));
+  const village = cards.territory(match, "village");
+  village.units = [{ owner: 0, card: "divina", bonus: 0 }, { owner: 1, card: "grisette", bonus: 0 }];
+  village.owner = 0;
+  const look = cards.movePreview(match, 0, "village", 0, "jardin");
+  assert.equal(look.after, 3);
+  assert.equal(look.missing, 2);
+  assert.equal(look.loses, true);
+  const move = cards.moveUnit(match, 0, "village", 0, "jardin");
+  assert.equal(move.lost, true);
+  assert.equal(village.owner, 1);
+  const alone = cards.createMatch(seeded(9));
+  cards.territory(alone, "village").units = [{ owner: 0, card: "divina", bonus: 0 }];
+  cards.territory(alone, "village").owner = 0;
+  assert.equal(cards.moveUnit(alone, 0, "village", 0, "jardin").lost, false);
+  assert.equal(cards.territory(alone, "village").owner, 0, "a place left empty stays held");
+});
+
+test("the card effects animate only what changed on the board", function () {
+  const match = cards.createMatch(seeded(3));
+  match.players[0].hand = ["divina"];
+  const start = cardsFx.snapshot(match, cards);
+  const still = cardsFx.changes(start, cardsFx.snapshot(match, cards));
+  assert.deepEqual([still.influence, still.owners, still.food, still.scores, still.turn, still.won], [[], [], [], [], null, false]);
+  cards.playCard(match, 0, 0, "village");
+  const played = cardsFx.snapshot(match, cards);
+  const play = cardsFx.changes(start, played);
+  assert.deepEqual(play.influence, [{ place: "village", who: 0, delta: 3 }]);
+  assert.deepEqual(play.owners, [{ place: "village", who: 0 }]);
+  assert.deepEqual(play.food, [{ who: 0, delta: -3 }]);
+  cards.endTurn(match);
+  assert.equal(cardsFx.changes(played, cardsFx.snapshot(match, cards)).turn, 1);
+  match.players[0].score = cards.GOAL - 2;
+  const before = cardsFx.snapshot(match, cards);
+  cards.endTurn(match);
+  const end = cardsFx.changes(before, cardsFx.snapshot(match, cards));
+  assert.deepEqual(end.scores, [{ who: 0, from: cards.GOAL - 2, to: cards.GOAL, places: ["village"] }]);
+  assert.equal(end.won, true);
+  assert.equal(end.turn, null, "no turn banner after the last round");
+});
+
+test("nobody harvests with a full pantry, and the merchant ends its turn instead", function () {
+  const match = cards.createMatch(seeded(4));
+  match.players[0].food = cards.FOOD_MAX;
+  assert.equal(cards.canHarvest(match, 0), false);
+  assert.equal(cards.harvest(match, 0), null);
+  assert.equal(match.players[0].actions, cards.ACTIONS_PER_TURN, "no action is spent");
+  cards.endTurn(match);
+  match.players[1].hand = [];
+  match.players[1].food = cards.FOOD_MAX;
+  assert.equal(cards.merchantStep(match).kind, "end");
+  assert.equal(match.current, 0, "the kitten plays again");
+});
+
+test("the card screen shows the whole hand, explains a card and keeps expensive ones readable", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  ["views/common.js", "minijeux/cartes/view.js"].forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const match = cards.createMatch(seeded(7));
+  match.players[0].hand = ["milo", "etoile", "ombre", "divina", "mina"];
+  match.players[0].food = 3;
+  const player = rules.createPlayer(data.characters[0]);
+  const screen = { shop: data.shops[0], match: match, phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, flash: null, notice: null, merchantMove: null, reward: 0 };
+  const show = function () { return gameViews.cards.renderMatch({ cards: screen, cardsRules: cards, currentPlayer: function () { return player; } }); };
+  assert.equal((show().match(/data-action="cards-card"/g) || []).length, 5);
+  assert.doesNotMatch(show(), /data-action="cards-card"[^>]*disabled/);
+  screen.selectedCard = 1;
+  assert.match(show(), /Il te manque 1 🍗 pour Étoile/);
+  assert.doesNotMatch(show(), /is-target/, "an expensive card has nowhere to go");
+  screen.selectedCard = 3;
+  assert.match(show(), /is-target/);
+  assert.match(show(), /encore 2/, "divina on the garden: 3 out of 5");
+  cards.CARDS.concat(cards.TERRITORIES).forEach(function (entry) {
+    assert.ok(fs.existsSync(path.join(__dirname, "..", entry.image)), entry.id + " has its picture");
+  });
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "tools", "build_site.py"), "utf8"), /"src\/minijeux\/cartes\/images\/\*\.svg"/, "the drawings are published");
 });
 
 test("a card bonus and the harvest wait for the answer on the paw keypad", function () {

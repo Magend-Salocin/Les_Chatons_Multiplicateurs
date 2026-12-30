@@ -7,6 +7,7 @@
   const cargoRules = window.GameCargo;
   const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
+  const cardsFx = window.GameCardsFx;
   const miniGames = window.GameMiniGames;
   const views = window.GameViews;
   const app = document.getElementById("app");
@@ -1656,8 +1657,7 @@
   }
 
   // Card match: the merchant plays one action per tick, so the kitten sees each move on the board.
-  const CARDS_MERCHANT_MS = 900;
-  const CARDS_FLASH_MS = 1200;
+  const CARDS_MERCHANT_MS = 1300;
 
   function inShop() {
     return state && state.area === "village" && state.villageLocation === "shop" && !state.challenge && !state.winner;
@@ -1666,6 +1666,7 @@
   function closeCards() {
     if (cardsTimer) window.clearTimeout(cardsTimer);
     cardsTimer = null;
+    if (cards) cardsFx.clear();
     cards = null;
   }
 
@@ -1673,9 +1674,20 @@
     const shop = shops.find(function (entry) { return entry.id === shopId; });
     if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer())) return;
     closeCards();
-    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, flash: null, notice: null, merchantTakes: [], reward: 0 };
+    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, notice: null, merchantMove: null, merchantTakes: [], reward: 0 };
+    cards.seen = cardsFx.snapshot(cards.match, cardsRules);
     render();
     window.scrollTo(0, 0);
+    cardsFx.deal(app);
+  }
+
+  // Render, then animate what changed since the last time the match was shown. event: the move that was just played.
+  function renderCards(event) {
+    const before = cards.seen;
+    const captured = cardsFx.capture(app, event);
+    cards.seen = cardsFx.snapshot(cards.match, cardsRules);
+    render();
+    cardsFx.animate({ app: app, captured: captured, before: before, after: cards.seen, event: event, rules: cardsRules, names: [currentPlayer().name, cards.shop.merchant.split(" ")[0]] });
   }
 
   function clearCardsChoice() {
@@ -1684,24 +1696,18 @@
     cards.notice = null;
   }
 
-  // After each move: flash the place, then the end of the match or the merchant's turn.
+  // After each move: tell what was taken, then the end of the match or the merchant's turn.
   function afterCardsMove(event) {
-    if (event && event.place) {
-      cards.flash = event.place;
-      const flashed = cards;
-      window.setTimeout(function () {
-        if (cards !== flashed || cards.flash !== event.place) return;
-        cards.flash = null;
-        const tile = app.querySelector('[data-place-id="' + event.place + '"]');
-        if (tile) tile.classList.remove("is-flash");
-      }, CARDS_FLASH_MS);
-    }
     if (event && event.captured) {
-      if (event.who === 0) notify("Tu prends " + cardsRules.territoryInfo(event.place).name + " !", { icon: cardsRules.territoryInfo(event.place).icon, tone: "success" });
+      if (event.who === 0) notify("Tu prends " + cardsRules.territoryInfo(event.place).the + " !", { icon: cardsRules.territoryInfo(event.place).icon, tone: "success" });
       else cards.merchantTakes.push(event.place);
     }
+    if (event && event.lost) {
+      const left = cardsRules.territoryInfo(event.from);
+      notify(cards.shop.merchant.split(" ")[0] + " prend " + left.the + " !", { icon: left.icon, tone: "warning" });
+    }
     if (cards.match.over) finishCards();
-    render();
+    renderCards(event);
   }
 
   function cardsPlace(placeId) {
@@ -1715,7 +1721,8 @@
         afterCardsMove(event);
         return;
       }
-      cards.notice = "Ce lieu est trop loin : pose la carte sur un lieu qui brille.";
+      const affordable = match.players[0].food >= cardsRules.card(match.players[0].hand[cards.selectedCard]).cost;
+      cards.notice = affordable ? "Ce lieu est trop loin : pose la carte sur un lieu qui brille." : null;
       render();
       return;
     }
@@ -1760,10 +1767,11 @@
         finishCards();
       } else {
         cards.phase = "merchant";
+        cards.merchantMove = null;
         scheduleMerchant();
       }
     }
-    render();
+    renderCards();
   }
 
   // The merchant's captures are told in a single message at the end of its turn.
@@ -1771,7 +1779,7 @@
     const places = cards.merchantTakes.filter(function (id, index, all) { return all.indexOf(id) === index; }).map(cardsRules.territoryInfo);
     cards.merchantTakes = [];
     if (!places.length) return;
-    const names = places.map(function (place) { return place.name; });
+    const names = places.map(function (place) { return place.the; });
     const list = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " et " + names[names.length - 1];
     notify(cards.shop.merchant.split(" ")[0] + " prend " + list + " !", { icon: places.length === 1 ? places[0].icon : "🗺️", tone: "warning" });
   }
@@ -1789,13 +1797,16 @@
       tellMerchantTakes();
       if (event && event.result && event.result.scored) {
         const scored = event.result.scored;
-        announce("Fin de manche : +" + scored[0] + " points pour toi, +" + scored[1] + " pour " + cards.shop.merchant + ".");
+        cards.notice = "Fin de manche : +" + scored[0] + " pour toi, +" + scored[1] + " pour " + cards.shop.merchant.split(" ")[0] + ". À toi de jouer !";
+        announce(cards.notice);
       }
       if (cards.match.over) finishCards();
       else cards.phase = "play";
-      render();
+      renderCards();
       return;
     }
+    const line = cards.match.log[cards.match.log.length - 1].text;
+    cards.merchantMove = cards.shop.merchant.split(" ")[0] + (event.kind === "harvest" ? " " + line : " joue. " + line);
     afterCardsMove(event);
     if (cards && cards.phase === "merchant") scheduleMerchant();
   }

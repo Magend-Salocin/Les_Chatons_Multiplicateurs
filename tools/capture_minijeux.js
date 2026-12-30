@@ -41,7 +41,7 @@ async function launchBrowser() {
   const executable = BROWSERS.find(function (file) { return fs.existsSync(file); });
   if (!executable) throw new Error("Chrome ou Edge introuvable.");
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "capture-minijeux-"));
-  const child = spawn(executable, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profileDir, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  const child = spawn(executable, ["--headless=new", "--mute-audio", "--remote-debugging-port=0", "--user-data-dir=" + profileDir, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
   const portFile = path.join(profileDir, "DevToolsActivePort");
   for (let i = 0; i < 100 && !fs.existsSync(portFile); i += 1) await wait(100);
   const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
@@ -197,8 +197,8 @@ async function main() {
   await shot("cartes-1-debut", true);
   // A card whose bonus asks a calculation, placed on the first place that lights up.
   await evaluate(`(function () {
-    const hand = Array.from(document.querySelectorAll('[data-action="cards-card"]:not([disabled])'));
-    (hand.find(function (button) { return /Bonne réponse/.test(button.textContent); }) || hand[0]).click();
+    const hand = Array.from(document.querySelectorAll('[data-action="cards-card"]:not(.is-too-dear)'));
+    (hand.find(function (button) { return /Bonne réponse/.test(button.getAttribute("aria-label")); }) || hand[0]).click();
   })()`);
   await wait(300);
   await shot("cartes-2-carte-choisie", true);
@@ -214,7 +214,7 @@ async function main() {
   await wait(300);
   await click('[data-action="cards-end"]');
   // End of the merchant's turn: its captures are told in one message.
-  await wait(3200);
+  await wait(4500);
   await shot("cartes-4-tour-du-commercant", true);
 
   console.log("Forge");
