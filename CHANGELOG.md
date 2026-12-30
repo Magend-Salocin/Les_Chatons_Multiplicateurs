@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.92.0 — 30 décembre 2026
+
+- Sauvegardes : un fichier exporté peut être importé depuis la page d'accueil, sur le même appareil ou sur un autre. Le chaton reprend sur la place de son village. S'il existe déjà sur l'appareil, le jeu demande avant de le remplacer.
+- Sauvegardes : la partie de la Taverne des Moustaches est exportée avec le chaton. Un fichier abîmé ou étranger au jeu est refusé, et seules les données connues sont reprises.
+- Petits téléphones : la carte d'un chaton est lisible sur la page d'accueil à 320 px de large.
+
 ## 0.91.0 — 30 décembre 2026
 
 - Chaton : le sac est rangé en trois onglets, « Équipement », « Objets » et « Badges ». On touche une tuile, sa fiche explique et propose l'action. Les 17 badges du jeu sont visibles, avec leur effet et la façon de les gagner.

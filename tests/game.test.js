@@ -921,6 +921,73 @@ test("the quest log folds the finished quests under the current ones", function 
   assert.doesNotMatch(finished, /<button[^>]*disabled/, "a finished quest has no dead button");
 });
 
+const saveFile = require("../src/save-file.js");
+
+// A kitten with something in every saved field.
+function fullProfile() {
+  const profile = rules.createProfile("profile-abc", data.characters[1], "Zoé <3", true, "chatonne");
+  profile.villageId = "port";
+  Object.assign(profile.player, {
+    hp: 70, maxHp: 105, gold: 321, xp: 260, level: 6, inventory: { claw: 1, potion: 3 }, equipped: { weapon: "claw", armor: null, charm: null },
+    badges: ["table-2", "savior"], activeQuests: [{ id: "port-crab", progress: 0, readyToClaim: false }], completedQuests: ["find-yarn", "port-pearl"],
+    unlockedTables: [2, 3, 4, 5], heardConversations: ["welcome"], heardStories: ["clawsmith:machine"], dungeonsCompleted: 2, completedDungeons: { arbre: 2 },
+    completedMosaics: { coussin: 1 }, completedCargo: { barque: 2 }, completedDeliveries: { ferme: 1 }, tavernRewards: { date: "2026-12-30", count: 1 },
+    cardWins: { clawsmith: 3 }, dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
+  });
+  return profile;
+}
+
+test("an exported save comes back whole, with its tavern", function () {
+  const profile = fullProfile();
+  const empty = rules.createPlayer(data.characters[1]);
+  const notSaved = ["id", "image", "jobId", "jobName", "jobImage", "jobDescription", "skillUsed", "allyUsed", "roomId", "previousRoomId", "visitedRooms", "defeatedRooms", "rerollUsed"];
+  Object.keys(empty).filter(function (key) { return notSaved.indexOf(key) === -1; }).forEach(function (key) {
+    assert.notDeepEqual(profile.player[key], empty[key], key + " must be filled here and copied by src/save-file.js");
+  });
+  const imported = saveFile.readSaveFile(saveFile.buildSaveFile(profile, '{"version":1,"day":4}'), rules, data);
+  assert.deepEqual(imported.profile.player, profile.player);
+  assert.equal(imported.profile.villageId, "port");
+  assert.equal(imported.profile.timedMode, true);
+  assert.equal(imported.tavernSave, '{"version":1,"day":4}');
+  assert.equal(saveFile.tavernKey("profile-abc"), require("../src/minijeux/taverne/rules.js").saveKey("profile-abc"));
+});
+
+test("a save exported in a dungeon or during a fight comes back at the village", function () {
+  const profile = Object.assign(fullProfile(), { area: "dungeon", dungeonInProgress: true, combat: { hp: 1 }, challenge: { kind: "combat" } });
+  const imported = saveFile.readSaveFile(saveFile.buildSaveFile(profile), rules, data).profile;
+  assert.equal(imported.area, "village");
+  assert.equal(imported.combat, null);
+  assert.equal(imported.challenge, null);
+  assert.equal(imported.player.roomId, 0);
+});
+
+test("a file that is not a save is refused, and a doctored save is cleaned", function () {
+  ["", "null", "[]", "12", "{}", "pas du json", '{"version":2}'].forEach(function (text) {
+    assert.equal(saveFile.readSaveFile(text, rules, data), null, text);
+  });
+  const unknownCat = fullProfile();
+  unknownCat.player.id = "dragon";
+  assert.equal(saveFile.readSaveFile(saveFile.buildSaveFile(unknownCat), rules, data), null);
+
+  const html = "<img src=x onerror=alert(1)>";
+  const doctored = fullProfile();
+  doctored.villageId = html;
+  Object.assign(doctored.player, {
+    gold: html, level: html, maxHp: -5, inventory: { [html]: 1, potion: html, claw: 1.5 }, badges: [html, null, "savior"],
+    activeQuests: [null, { id: html }, { id: "port-crab", progress: html }], completedQuests: [{}, "find-yarn"], image: html, jobImage: html,
+    equipped: { weapon: html }, dailyQuests: { date: html, ids: [], claimed: [] }, extra: html
+  });
+  const imported = saveFile.readSaveFile(saveFile.buildSaveFile(doctored, JSON.stringify({ host: html })), rules, data);
+  const player = imported.profile.player;
+  assert.ok(!JSON.stringify(imported).includes("<img"));
+  assert.equal(player.gold, 50);
+  assert.deepEqual(player.inventory, {});
+  assert.deepEqual(player.badges, ["savior"]);
+  assert.deepEqual(player.activeQuests, [{ id: "port-crab", progress: 0, readyToClaim: false }]);
+  assert.equal(imported.profile.villageId, "chatons");
+  assert.ok(player.hp >= 1 && player.hp <= player.maxHp);
+});
+
 test("merchants keep memories that the story quests open one after the other", function () {
   const topics = ["craft", "village", "tip"];
   const order = data.quests.map(function (quest) { return quest.id; });

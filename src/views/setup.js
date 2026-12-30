@@ -71,6 +71,16 @@
     </section>`;
   }
 
+  function renderImport() {
+    return `<section class="panel-card setup-panel" aria-labelledby="import-title">
+      <h2 class="panel-tab" id="import-title">Retrouver un chaton</h2>
+      <p class="hint" id="import-help">Tu as exporté une partie depuis les paramètres du jeu, ici ou sur un autre appareil ? Choisis son fichier : le chaton reprend au village.</p>
+      <label class="btn btn-cream file-button"><span aria-hidden="true">📂</span> Importer une sauvegarde
+        <input class="sr-only" id="save-file" type="file" accept=".json,application/json" aria-describedby="import-help">
+      </label>
+    </section>`;
+  }
+
   views.setup = function (ctx) {
     return `
       <section class="setup-screen" aria-labelledby="welcome-title">
@@ -84,6 +94,7 @@
         <p class="setup-pitch">Les souris ont dérobé les pelotes du royaume ! Explore le village, pars dans le donjon, réponds aux défis et affronte le Roi des Souris.</p>
         ${renderProfiles(ctx.profiles)}
         ${renderNewProfileForm(ctx)}
+        ${renderImport()}
         <footer class="site-footer"><a href="a-propos.html">À propos et mentions légales</a></footer>
       </section>`;
   };

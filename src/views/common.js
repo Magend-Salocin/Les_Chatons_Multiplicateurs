@@ -129,6 +129,7 @@
             <button class="btn btn-blue" type="button" data-action="save">💾 Exporter</button>
             <button class="btn btn-green" type="button" data-action="close-settings" autofocus>Fermer</button>
           </div>
+          <p class="hint settings-hint">Le fichier exporté s'importe depuis la page d'accueil (menu, puis « Changer de chaton »).</p>
         </section>
       </div>`;
   }

@@ -61,6 +61,7 @@ python -m http.server 8000 --directory _site
 - [index.html](index.html) contient la page de base et charge les scripts dans leur ordre de dépendance.
 - [src/app.js](src/app.js) orchestre l'état de la partie, les sauvegardes, les déplacements et les actions.
 - [src/game.js](src/game.js) regroupe les règles réutilisables ; [src/data.js](src/data.js) contient les données des chatons, salles, objets et ennemis.
+- [src/save-file.js](src/save-file.js) écrit et relit les fichiers de sauvegarde. Un nouveau champ du chaton doit y être ajouté (`restorePlayer`), sinon il est perdu à l'import : un test le vérifie.
 - [src/views/](src/views/) contient les vues et leurs gabarits HTML : village, donjon, fiche du chaton, installation, quêtes, boutique et combat. `src/views/game.js` assemble les vues et `src/views/common.js` fournit les éléments partagés.
 - [src/minijeux/](src/minijeux/) regroupe les mini-jeux, un dossier chacun avec son code, ses styles et ses images : mosaïque et cargaison (intégrés à l'écran du jeu), jeu de cartes et forge (pages autonomes ouvertes depuis les boutiques). Voir [son README](src/minijeux/README.md).
 - [src/sound/](src/sound/) contient le moteur audio : [core.js](src/sound/core.js) (synthèse), [sequencer.js](src/sound/sequencer.js) (lecture des partitions), un fichier par morceau dans [soundtracks/](src/sound/soundtracks/), les effets sonores dans [effects/](src/sound/effects/) et l'API `GameSound` dans [index.js](src/sound/index.js).

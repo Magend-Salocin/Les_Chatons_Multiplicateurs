@@ -1342,6 +1342,8 @@ button.chevron-button { width: 44px; height: 44px; }
 .switch[aria-checked="true"] { background: var(--green); }
 .switch-thumb { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 3px rgba(0,0,0,.25); transition: transform .15s; }
 .switch[aria-checked="true"] .switch-thumb { transform: translateX(26px); }
+.settings-hint { margin-top: 12px; text-align: center; }
+.file-button:focus-within { outline: 3px solid #1b6fb0; outline-offset: 2px; }
 .settings-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 
 /* Célébrations : fin de quête et victoire finale. */
@@ -1506,6 +1508,8 @@ button.chevron-button { width: 44px; height: 44px; }
 /* ---------- Adaptations ---------- */
 
 @media (max-width: 380px) {
+  .profile-list .profile-card { grid-template-columns: auto minmax(0, 1fr); }
+  .profile-list .profile-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   .bag-slot.is-badge > span { width: 36px; height: 36px; font-size: .95rem; transform: translate(-3px, -4px); }
   .bag-slot.is-badge b { right: 3px; bottom: 2px; }
   .worn-equipment small { font-size: .74rem; }

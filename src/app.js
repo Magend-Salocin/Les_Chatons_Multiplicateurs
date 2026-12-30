@@ -3,6 +3,7 @@
 
   const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
+  const saveFile = window.GameSaveFile;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
   const deliveryRules = window.GameDelivery;
@@ -388,6 +389,31 @@
     setup.view = "setup";
     render();
     window.scrollTo(0, 0);
+  }
+
+  // Adds the kitten of a save file to the home page. A kitten already on this device is replaced only if the player agrees.
+  function importSave(file) {
+    if (!file) return;
+    const refuse = function (message) {
+      render();
+      notify(message, { icon: "⚠️", tone: "warning" });
+    };
+    if (file.size > saveFile.MAX_FILE_SIZE) return refuse("Ce fichier est trop gros pour être une sauvegarde du jeu.");
+    file.text().then(function (text) {
+      const imported = saveFile.readSaveFile(text, rules, window.GameData);
+      if (!imported) return refuse("Ce fichier n'est pas une sauvegarde du jeu, ou il est abîmé.");
+      const profile = imported.profile;
+      const current = loadProfiles().find(function (entry) { return entry.profileId === profile.profileId; });
+      if (current && !window.confirm("« " + current.player.name + " » est déjà sur cet appareil (niveau " + current.player.level + "). Remplacer sa progression par celle du fichier (niveau " + profile.player.level + ") ?")) return render();
+      writeProfiles(readProfiles().filter(function (entry) { return entry && entry.profileId !== profile.profileId; }).concat(profile));
+      if (imported.tavernSave) window.localStorage.setItem(saveFile.tavernKey(profile.profileId), imported.tavernSave);
+      render();
+      window.scrollTo(0, 0);
+      notify(profile.player.name + " est de retour ! Touche « Jouer » pour continuer.", { icon: "🐾", tone: "success" });
+    }).catch(function (error) {
+      console.error("Impossible d'importer la sauvegarde.", error);
+      refuse("La sauvegarde n'a pas pu être importée.");
+    });
   }
 
   function deleteProfile(profileId) {
@@ -1968,11 +1994,12 @@
 
   function exportSave() {
     if (!state) return;
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const tavernSave = window.localStorage.getItem(saveFile.tavernKey(state.profileId));
+    const blob = new Blob([saveFile.buildSaveFile(state, tavernSave)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "chatons-multiplicateurs-save.json";
+    link.download = saveFile.FILE_NAME;
     link.click();
     URL.revokeObjectURL(url);
     announce("Sauvegarde téléchargée.");
@@ -2309,6 +2336,10 @@
   }
 
   function handleChange(event) {
+    if (event.target.id === "save-file") {
+      importSave(event.target.files[0]);
+      return;
+    }
     if (event.target.name === "hero-gender") {
       setup.gender = event.target.value;
     } else if (event.target.id === "character-choice") {
