@@ -1,5 +1,15 @@
 # Les Chatons Multiplicateurs
 
+Un jeu d'aventure en français pour apprendre et réviser les tables de multiplication. L'enfant crée son chaton, explore sept villages et leurs donjons, et avance grâce à ses calculs.
+
+**[Jouer en ligne](https://magend-salocin.github.io/Les_Chatons_Multiplicateurs/)** : gratuit, sans compte, sur téléphone ou ordinateur. Le jeu s'installe et fonctionne hors ligne.
+
+<p>
+  <img src="docs/captures/village.webp" width="240" alt="La place du Village des Chatons">
+  <img src="docs/captures/carte.webp" width="240" alt="La carte du village et les destinations">
+  <img src="docs/captures/mosaique.webp" width="240" alt="Le mini-jeu des mosaïques">
+</p>
+
 ## Documentation
 
 - [Index de la documentation](docs/README.md)
@@ -16,7 +26,7 @@ Chaque document existe en Markdown pour le travail collaboratif et en DOCX pour 
 
 ## Jeu HTML
 
-Une première version jouable du jeu est disponible dans [index.html](index.html). Ouvre ce fichier dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
+Pour jouer depuis le dépôt, ouvre [index.html](index.html) dans un navigateur moderne : aucun outil de compilation ni serveur n'est requis.
 
 ### Installer le jeu et jouer hors ligne
 
@@ -53,7 +63,7 @@ python -m http.server 8000 --directory _site
 - Toutes les réponses se tapent sur un clavier de pattes de chat intégré au jeu (combat, marchandage, défis, missions, épreuves, quai) : le clavier du téléphone ne s'ouvre jamais. Les chiffres et Entrée du clavier restent utilisables sur ordinateur.
 - Le chronomètre est facultatif et désactivé par défaut. S'il est activé, il laisse 30 secondes pour un calcul de combat et 15 secondes pour un marchandage.
 - Les règles appliquées par le prototype sont détaillées dans [le système de marchandage](docs/systemes/marchandage.md) et [le système de combat](docs/systemes/combat.md). Les autres variantes des documents de conception sont des pistes non intégrées.
-- Les tests s'exécutent avec `node --test tests/game.test.js tests/taverne.test.js tests/livraison.test.js tests/economie.test.js` ; ceux de la logique de jeu (`tests/game.test.js`) couvrent notamment les règles, la carte et la compatibilité des sauvegardes.
+- Les tests s'exécutent avec `node --test tests/*.test.js` ; ceux de la logique de jeu (`tests/game.test.js`) couvrent notamment les règles, la carte et la compatibilité des sauvegardes.
 - Avant diffusion, il reste à tester sur un téléphone réel et à valider la difficulté et l'expérience auprès de testeurs humains.
 
 ### Organisation du code
