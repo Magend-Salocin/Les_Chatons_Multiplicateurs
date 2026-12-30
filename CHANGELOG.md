@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.90.0 — 30 décembre 2026
+
+- Marchands : 34 « Souvenirs du royaume » dans l'onglet « Dialogue ». Ces textes sur l'histoire du royaume s'ouvrent quand une quête d'histoire est rendue. Une pastille compte ceux qui n'ont pas été lus (textes provisoires).
+- Marchands : leurs réponses s'affichent dans la bulle en haut de l'écran, à la place du mot d'accueil.
+- Mini-jeux : petits sons pour les gestes des six jeux.
+
 ## 0.89.0 — 30 décembre 2026
 
 - Mosaïques : le portrait caché s'affiche enfin (l'adresse de son image était fausse). Souris dessinées avec leurs croquettes restantes, jauge par couleur, miettes et confettis.

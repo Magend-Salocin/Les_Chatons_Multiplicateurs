@@ -12,6 +12,8 @@
     weak: { word: "Trop tôt ou trop tard", tone: "loss", advice: "Attends que le marteau passe au milieu." },
     cold: { word: "Trop froid !", tone: "loss", advice: "L'acier est trop froid. Tiens le soufflet pour le réchauffer." }
   };
+  const BLOW_SOUNDS = { perfect: "mini-enclume-parfaite", good: "mini-enclume", weak: "mini-enclume-sourde", cold: "mini-enclume-sourde" };
+  const BELLOWS_SECONDS = .45;
   const QUENCH_PAUSE_MS = 2200;
   const NEEDLE_SPEED = 85;
   const POLISH_BY_PIXEL = .09;
@@ -27,6 +29,26 @@
   let needle = 0;
   let needleWay = 1;
   let lastTime = null;
+  let bellowsWait = 0;       // Temps avant la prochaine poussée du soufflet.
+  let wasInZone = false;
+
+  // La page reste muette si les sons du jeu ne sont pas chargés.
+  function sound(name, delay) {
+    if (window.GameSound) window.GameSound.effect(name, delay);
+  }
+
+  function setupSoundButton() {
+    const button = document.getElementById("sound");
+    if (!window.GameSound) return;
+    const show = function () {
+      const on = window.GameSound.areEffectsEnabled();
+      button.textContent = on ? "🔊" : "🔇";
+      button.setAttribute("aria-label", on ? "Couper les sons" : "Remettre les sons");
+    };
+    button.hidden = false;
+    button.addEventListener("click", function () { window.GameSound.toggleEffects(); show(); });
+    show();
+  }
 
   function advise(text) {
     parts.advice.textContent = text;
@@ -197,7 +219,13 @@
     advise(run.step === "result" ? resultAdvice() : ADVICE[run.step]);
     const first = parts.controls.querySelector("button:not([disabled])");
     if (first) first.focus({ preventScroll: true });
-    if (run.step === "result" && rules.result(run).stars > 1) fx.confetti();
+    if (run.step !== "result") return;
+    const stars = rules.result(run).stars;
+    for (let star = 1; star <= stars; star += 1) sound("mini-etoile", star * .22);
+    if (stars > 1) {
+      sound("victoire", 1);
+      fx.confetti();
+    }
   }
 
   function updateGauges() {
@@ -250,18 +278,25 @@
   const ACTIONS = {
     start: function () {
       started = true;
+      sound("mini-depart");
       enterStep();
     },
     "heat-done": function () {
-      if (rules.finishHeat(run)) enterStep();
+      if (!rules.finishHeat(run)) return;
+      sound("mini-depart");
+      enterStep();
     },
     part: function (button) {
-      if (rules.choosePart(run, Number(button.dataset.part))) render();
+      if (!rules.choosePart(run, Number(button.dataset.part))) return;
+      sound("mini-appui");
+      render();
     },
     strike: function () {
       const blow = rules.strike(run, needle);
       if (!blow) return;
       strikeEffects(blow);
+      sound(BLOW_SOUNDS[blow.kind]);
+      if (blow.partDone) sound("mini-lieu-pris", .15);
       if (blow.finished) {
         enterStep();
         return;
@@ -276,6 +311,8 @@
       paused = true;
       render();
       steam();
+      sound("mini-vapeur");
+      sound(quench.picked === quench.answer ? "mini-lieu-pris" : "mini-rate", .5);
       advise(quench.picked === quench.answer ? "Pile le bon temps ! La trempe est réussie." : "Presque ! Regarde : " + quench.left + " × " + quench.right + " = " + quench.answer + ". On s'en souviendra.");
       window.setTimeout(function () {
         paused = false;
@@ -285,6 +322,7 @@
     },
     polish: function () { rub(POLISH_BY_TAP); },
     again: function () {
+      sound("mini-depart");
       fx.clear();
       newRun(run.object.id);
       started = true;
@@ -296,7 +334,10 @@
     if (run.step !== "polish") return;
     const before = run.shine;
     const finished = rules.polish(run, amount);
-    if (finished || Math.floor(before / 8) !== Math.floor(run.shine / 8)) fx.burst(at || metalPoint(), "#fff", { count: 5, spread: 26 });
+    if (finished || Math.floor(before / 8) !== Math.floor(run.shine / 8)) {
+      sound("mini-frotte");
+      fx.burst(at || metalPoint(), "#fff", { count: 5, spread: 26 });
+    }
     if (finished) {
       enterStep();
       return;
@@ -312,10 +353,24 @@
     const outcome = rules.releaseTemper(run);
     if (outcome === "done") {
       fx.floatText(metalPoint(), "Tout doux !", "gain");
+      sound("mini-lieu-pris");
       enterStep();
     } else {
+      if (outcome === "high") sound("mini-rate");
       advise(outcome === "low" ? "Encore un peu de chaleur." : "Oups, trop chaud ! Laisse refroidir et recommence plus doucement.");
     }
+  }
+
+  // Le soufflet souffle tant qu'on le tient ; une clochette dit que la bonne chaleur est atteinte.
+  function heatSounds(seconds) {
+    bellowsWait = held ? bellowsWait - seconds : 0;
+    if (held && bellowsWait <= 0) {
+      sound("mini-soufflet");
+      bellowsWait = BELLOWS_SECONDS;
+    }
+    const inZone = run.temp >= (run.step === "temper" ? rules.GENTLE : rules.HOT).min;
+    if (held && inZone && !wasInZone) sound("mini-chaud");
+    wasInZone = inZone;
   }
 
   // Le curseur et la chaleur avancent à chaque image ; la page cachée se met en pause.
@@ -324,7 +379,11 @@
     lastTime = now;
     window.requestAnimationFrame(frame);
     if (!started || paused || ["heat", "hammer", "temper"].indexOf(run.step) === -1) return;
-    if (rules.heat(run, seconds, held)) advise("Attention, l'acier brûle ! Lâche le soufflet.");
+    if (rules.heat(run, seconds, held)) {
+      sound("mini-alerte");
+      advise("Attention, l'acier brûle ! Lâche le soufflet.");
+    }
+    heatSounds(seconds);
     if (run.step === "hammer") {
       if (!held) needle += needleWay * NEEDLE_SPEED * seconds;
       if (needle >= 100 || needle <= 0) {
@@ -366,6 +425,7 @@
   });
 
   parts.scene.innerHTML = sceneSvg();
+  setupSoundButton();
   newRun();
   render();
   advise("Bienvenue à la forge ! On m'a commandé un bel objet. Tu m'aides ?");

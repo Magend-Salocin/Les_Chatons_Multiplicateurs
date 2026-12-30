@@ -562,6 +562,7 @@
     render();
     window.scrollTo(0, 0);
     FX.countUp(document.querySelectorAll("#report-numbers b"));
+    sound("mini-recolte");
     if (report.eventWon || report.perfect) {
       sound("victoire");
       window.GameFx.confetti();
@@ -701,7 +702,7 @@
     "table": function (id, element) {
       const index = Number(id);
       const table = service.tables[index];
-      if (table.status === "dirty") { service.cleanTable(index); return; }
+      if (table.status === "dirty") { service.cleanTable(index); sound("mini-frotte"); return; }
       const result = service.serve(index);
       if (!result.ok && result.message) { FX.toast(result.message, "bad"); FX.shake(element); if (result.message.indexOf("Mauvais") !== 0) sound("achat-refuse"); }
     },
@@ -731,10 +732,15 @@
     }
   };
 
+  // Boutons sans son propre : un petit son de bois. Les achats et la cuisine ont les leurs.
+  const TAP_ACTIONS = ["continue", "new-game", "confirm-new-game", "close-modal", "title", "help-from-title", "hub", "panel", "report-upgrades", "after-report", "open", "dish", "pause", "resume", "abandon"];
+
   function handleClick(event) {
     const target = event.target.closest("[data-action]");
     if (!target || target.disabled) return;
-    const action = ACTIONS[target.getAttribute("data-action")];
+    const name = target.getAttribute("data-action");
+    const action = ACTIONS[name];
+    if (TAP_ACTIONS.indexOf(name) !== -1) sound("mini-appui");
     if (action) action(target.getAttribute("data-id"), target);
   }
 

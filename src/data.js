@@ -292,100 +292,268 @@
   // Two shops per village from the Port on (care and equipment); each care shop also sells the two best heals of earlier arcs.
   // Merchants are villagers of the place when one fits; new merchants and their portraits are provisional.
   // talk: what the merchant answers in the Dialogue tab (provisional texts), see TALK_TOPICS in src/views/shop.js.
+  // talk: the three answers every merchant gives. stories: memories of the kingdom, each opened by a claimed story quest,
+  // told in several bubbles. They follow docs/lore; what they add to it is listed in docs/systemes/marchandage.md.
   const shops = [
     { id: "fishmonger", name: "Boutique à Poissons", merchant: "Mina la poissonnière", icon: "🐟", description: "De quoi reprendre des forces.", greeting: "Bienvenue ! J'ai préparé de bons poissons et des potions pour ton aventure.", portrait: "assets/visuel/game/pnj/merchant-fishmonger.webp", itemIds: ["potion", "fish"],
       talk: {
         craft: "Je me lève avant le soleil pour choisir les meilleurs poissons. Six paniers de quatre poissons, et l'étal est plein !",
         village: "J'aime ce marché ! Sauf quand la Pie chapardeuse tourne au-dessus de mes croquettes. Mes poissons ne sont pas un buffet gratuit !",
         tip: "Garde toujours un soin dans ton sac. Tu peux t'en servir en plein combat !"
-      } },
+      },
+      stories: [
+        { id: "magpie", quest: "garden-croquettes", icon: "🪶", question: "Et la Pie, des nouvelles ?", lines: [
+          "Depuis ton passage au jardin, j'ai trouvé un bouton doré sur mon étal. Je crois que c'est sa façon de s'excuser !",
+          "Elle ramasse tout ce qui brille, sans savoir pourquoi. Mais mes croquettes, maintenant, je les compte deux fois !"
+        ] },
+        { id: "festival", quest: "mouse-king", icon: "🎆", question: "C'était comment, la Fête des étoiles ?", lines: [
+          "On accrochait une lumière à chaque fenêtre, et toute la place sentait le poisson grillé. J'étais petite, je m'endormais sous l'étal !",
+          "Une nuit, pendant les préparatifs, les Pelotes ont disparu. La vieille décoration est restée sur la place. Personne n'a eu le cœur de la jeter."
+        ] },
+        { id: "reserves", quest: "port-captain", icon: "🧂", question: "Comment gardait-on le poisson, autrefois ?", lines: [
+          "Les anciens le rangeaient par couches : du sel, des poissons, encore du sel. Toujours le même nombre de poissons par couche !",
+          "Le phare brille, et les pêcheurs repartent au large. Il est temps que je retrouve la méthode complète !"
+        ] }
+      ] },
     { id: "yarnshop", name: "Atelier de Pelotes", merchant: "Milo le tricoteur", icon: "🧶", description: "Pelotes douillettes et bijoux brillants.", greeting: "Entre donc ! Mes pelotes et mes bijoux sont parfaits pour les chatons aventuriers.", portrait: "assets/visuel/game/pnj/merchant-yarnshop.webp", itemIds: ["yarn", "collar"],
       talk: {
         craft: "Deux mailles ici, deux mailles là… et encore deux ! Tricoter, c'est multiplier avec les pattes. Attention, il y a de la laine partout !",
         village: "Mon grand-père disait que les Pelotes Étoilées éclairaient tout le village. J'aimerais tant voir ça !",
         tip: "Un porte-bonheur ne prend pas la place de ton arme ni de ta protection. Tu peux porter les trois !"
-      } },
+      },
+      stories: [
+        { id: "stars", quest: "find-yarn", icon: "🌠", question: "D'où viennent les Pelotes Étoilées ?", lines: [
+          "Mon grand-père racontait qu'un soir, il a plu des étoiles. Une grande tricoteuse a ramassé leurs fils, et elle en a fait des pelotes.",
+          "Est-ce que c'est vrai ? Je ne sais pas. Mais les vieux carnets de ma famille sont remplis de motifs qui se répètent."
+        ] },
+        { id: "ariane", quest: "port-captain", icon: "🧵", question: "C'est qui, la Grande Tricoteuse ?", lines: [
+          "Elle s'appelait Ariane. On dit qu'elle allait de village en village pour apprendre le métier de chacun.",
+          "Ici, tout le monde croit à une légende. Mais une légende qui laisse des pages derrière elle, c'est une drôle de légende !"
+        ] },
+        { id: "patterns", quest: "foret-boss", icon: "🧶", question: "Tu as percé le secret des motifs ?", lines: [
+          "Regarde mon tricot : quatre mailles, un trou, quatre mailles, un trou. Les arbres plantés en rangées dans la forêt, c'est la même idée !",
+          "Les Pelotes aiment ce qui se répète sans erreur. Je crois qu'Ariane l'avait compris en tricotant, tout simplement."
+        ] }
+      ] },
     { id: "clawsmith", name: "Armurerie des Griffes", merchant: "Brindille la forgeronne", icon: "🛡️", description: "Un équipement solide pour l'aventure.", greeting: "Salut, {petit héros|petite héroïne} ! Choisis un équipement solide avant de repartir.", portrait: "assets/visuel/game/pnj/merchant-clawsmith.webp", itemIds: ["claw", "shield"],
       talk: {
         craft: "Attention aux étincelles ! Pour une bonne griffe, il faut le bon métal, la bonne chaleur et les bonnes quantités.",
         village: "Ma forge chauffe moins bien que celle de mon grand-père. Les anciens avaient un secret, j'en suis sûre !",
         tip: "En combat, réfléchis avant de frapper : un calcul juste fait deux fois plus de dégâts qu'un calcul faux."
-      } },
+      },
+      stories: [
+        { id: "machine", quest: "forgotten-gears", icon: "⚙️", question: "Qui a construit la machine de l'Arbre ?", lines: [
+          "Aucune idée ! Elle est plus vieille que ma forge, et même que celle de mon grand-père. J'ai cherché un nom gravé dessus : rien.",
+          "Toutes ses dents sont pareilles, au poil près. Une chose est sûre : dans cet atelier, on savait compter !"
+        ] },
+        { id: "grandfather", quest: "mouse-king", icon: "🔥", question: "Ton grand-père, il était comment ?", lines: [
+          "Il comptait ses coups de marteau tout bas. Quand il arrivait au bon nombre, il souriait sous ses moustaches.",
+          "Il parlait d'une Pelote rouge qui gardait le feu bien régulier. Depuis le grand vol, c'est moi qui surveille les braises !"
+        ] },
+        { id: "hills", quest: "collines-boss", icon: "🔩", question: "Tu connais les machines des Collines ?", lines: [
+          "Autrefois, les pièces de cette forge venaient de là-bas. Toutes les roues allaient ensemble, sans un coup de lime !",
+          "Puis les plans se sont perdus, et chacun a bricolé dans son coin. Avec celui que tu as retrouvé, on va enfin retravailler ensemble."
+        ] }
+      ] },
     { id: "harbor", name: "Comptoir du Port", merchant: "Bernique la marchande", icon: "🐚", description: "Provisions de marin.", greeting: "Approche, matelot ! Rien de tel qu'une bonne soupe avant d'affronter les crabes.", portrait: "assets/visuel/game/pnj/merchant-harbor.webp", itemIds: ["soup", "potion", "yarn"],
       talk: {
         craft: "Ma soupe, c'est cinq coquillages par bol. Pour huit marins affamés, à toi de compter ! Mais surtout, pas touche à mes cuillères !",
         village: "Ici, tout le monde connaît la mer. Le soir, les marins se retrouvent à la taverne pour raconter leurs voyages.",
         tip: "Avant de descendre dans la crique, prends de quoi te soigner. Il n'y a pas de boutique dans les donjons !"
-      } },
+      },
+      stories: [
+        { id: "pearl", quest: "port-pearl", icon: "🦪", question: "Alors, cette soupe à la perle ?", lines: [
+          "La perle ne se mange pas, voyons ! Elle reste au fond de la marmite, et la soupe brille comme la mer un soir de lune.",
+          "Avant un grand départ, chaque marin avait son bol. S'il en manquait un seul, le bateau restait à quai !"
+        ] },
+        { id: "dark", quest: "port-captain", icon: "🌫️", question: "C'était comment, sans le phare ?", lines: [
+          "On accrochait des lanternes aux barques, et on criait pour se retrouver dans le brouillard. Quelle pagaille !",
+          "Maintenant, sa lumière porte jusqu'aux arbres, de l'autre côté de la baie. Je ne connais personne qui soit allé voir là-bas."
+        ] }
+      ] },
     // Provisoire : Cordage le voilier et son portrait.
     { id: "sailmaker", name: "La Voilerie du Port", merchant: "Cordage le voilier", icon: "⛵", description: "Crochets et coquilles pour les marins.", greeting: "Ohé ! Mes crochets tiennent les voiles par gros temps. Ils tiendront aussi face aux crabes !", portrait: "assets/visuel/game/pnj/merchant-sailmaker.webp", itemIds: ["hook", "shell"],
       talk: {
         craft: "Une voile, c'est des rangées de points bien droites. Neuf points par rangée, et le vent ne passe plus !",
         village: "Quand le vent se lève, toutes les voiles du port claquent en même temps. C'est la plus belle des musiques !",
         tip: "Un nouvel équipement se porte dès que tu l'achètes. L'ancien reste dans ton sac, au cas où."
-      } },
+      },
+      stories: [
+        { id: "logbooks", quest: "port-crab", icon: "📔", question: "Que racontent les vieux carnets de bord ?", lines: [
+          "Des listes, surtout ! Tant de jours en mer, tant de biscuits par marin, tant de marins à bord.",
+          "Les anciens calculaient tout avant de partir. Celui qui se trompait de table finissait par manger ses bottes !"
+        ] },
+        { id: "great-sail", quest: "port-captain", icon: "🚢", question: "Quelle est la plus grande voile du port ?", lines: [
+          "Celle du Grand Thon ! C'est mon grand-père qui l'a cousue. Il fallait douze chatons pour la porter, et ils soufflaient fort.",
+          "Il transportait des plans et des machines d'un village à l'autre. Un jour, il n'est pas rentré. Au ponton, on lui garde toujours sa place."
+        ] }
+      ] },
     // Provisoire : Coquillette, Boulon et leurs portraits.
     { id: "galley", name: "La Cambuse de l'Épave", merchant: "Coquillette la cuisinière", icon: "🫖", description: "Thé chaud et provisions du bord.", greeting: "Le vieux navire a encore une bonne cuisine ! Un thé des hublots pour te réchauffer ?", portrait: "assets/visuel/game/pnj/merchant-galley.webp", itemIds: ["tea", "soup", "potion"],
       talk: {
         craft: "Cuisiner dans un bateau penché, quelle aventure ! Je remplis les tasses à moitié, sinon le thé finit dans mes bottes.",
         village: "Ce navire transportait des machines entre les villages. Maintenant, il transporte surtout l'odeur de ma soupe !",
         tip: "Regarde bien tes points de vie avant d'ouvrir une porte. Une tasse de thé vaut mieux qu'un grand plouf !"
-      } },
+      },
+      stories: [
+        { id: "travellers", quest: "epave-crates", icon: "🧳", question: "Qui voyageait sur ce navire ?", lines: [
+          "Des inventeurs, des forgerons, des jardiniers… Ils mangeaient à la même table et s'échangeaient leurs trucs de métier.",
+          "J'ai trouvé leurs noms gravés sous un banc. Il y a aussi un petit dessin de pelote, sans aucun nom à côté. Mystère !"
+        ] },
+        { id: "octave", quest: "epave-octave", icon: "🐙", question: "Octave vient goûter ta soupe ?", lines: [
+          "Un bras pour la tasse, un pour la cuillère, et six pour se tenir ! Depuis ta visite, il passe tous les soirs.",
+          "Il protégeait le navire tout seul, dans le noir. Je crois qu'il lui manquait surtout quelqu'un à qui le raconter."
+        ] }
+      ] },
     { id: "diving-shop", name: "L'Atelier du Scaphandrier", merchant: "Boulon le scaphandrier", icon: "🤿", description: "Équipement des fonds marins.", greeting: "J'ai repêché tout ça au fond des cales. Un harpon, un casque, une boussole : de quoi explorer sans crainte !", portrait: "assets/visuel/game/pnj/merchant-diving-shop.webp", itemIds: ["harpoon", "diving-helmet", "compass"],
       talk: {
         craft: "Mon casque pèse plus lourd que moi ! Avant chaque plongée, je compte mes boulons : quatre rangées de six, jamais un de moins.",
         village: "Au fond des cales, on trouve de tout : des outils, des coffres et même une chaussette. Une seule, bien sûr.",
         tip: "Pour un objet qui coûte cher, essaie de négocier. Un calcul juste te fait gagner beaucoup de pièces !"
-      } },
+      },
+      stories: [
+        { id: "mechanism", quest: "epave-mechanism", icon: "🛠️", question: "Cette grande machine, elle servait à quoi ?", lines: [
+          "À ouvrir les cales et à porter les caisses ! Une roue entraînait la suivante, et tout le navire se mettait à cliqueter.",
+          "Il fallait autant de tête que de muscles. Une dent de travers, et c'était la salade de caisses !"
+        ] },
+        { id: "depths", quest: "epave-octave", icon: "🌊", question: "Qu'est-ce qu'il reste au fond des cales ?", lines: [
+          "Des outils par dizaines ! Octave me laisse plonger, à condition de remettre chaque chose à sa place.",
+          "J'ai remonté une règle en cuivre avec un petit symbole gravé : une pelote. Père Hublot dit que c'est la marque de la Grande Tricoteuse !"
+        ] }
+      ] },
     // Provisoire : Farinette et son portrait.
     { id: "bakery", name: "La Boulangerie des Moulins", merchant: "Farinette la boulangère", icon: "🥞", description: "Galettes chaudes et provisions de route.", greeting: "Mes galettes sont faites avec la farine du Grand Moulin. Elles donnent du courage pour toute la journée !", portrait: "assets/visuel/game/pnj/merchant-bakery.webp", itemIds: ["galette", "tea", "soup"],
       talk: {
         craft: "Une fournée, c'est sept galettes sur chaque plaque. Avec trois plaques, tout le monde a son goûter !",
         village: "Dans les Collines, on fabrique de la farine et des inventions. Parfois, je retrouve un ressort dans la pâte !",
         tip: "Une galette au bon moment peut sauver un combat. N'attends pas d'être à plat pour la manger !"
-      } },
+      },
+      stories: [
+        { id: "song", quest: "collines-wings", icon: "🌬️", question: "C'était comment, quand le moulin tournait ?", lines: [
+          "Ma grand-mère disait qu'on l'entendait chanter jusque sous les couvertures. Un souffle de vent, et tous les ateliers se réveillaient !",
+          "La nuit où il s'est arrêté, tout le monde s'est levé d'un coup. C'est drôle, non, d'être réveillé par le silence ?"
+        ] },
+        { id: "grumpy", quest: "collines-boss", icon: "🥞", question: "Et le Grand Grincheux, il va mieux ?", lines: [
+          "Il m'achète une galette chaque matin. Il dit qu'elle est trop cuite, puis il en reprend une deuxième !",
+          "Il a gardé ce moulin pendant des années, de peur qu'on l'abîme. Maintenant, il montre aux petits comment écouter les roues."
+        ] }
+      ] },
     { id: "mill-forge", name: "La Forge des Engrenages", merchant: "Mécano Miaou", icon: "⚙️", description: "Outils solides des inventeurs.", greeting: "Ce marteau a remonté toutes les roues des moulins ! Et mon tablier ne craint ni les coups ni la farine.", portrait: "assets/visuel/game/pnj/pnj-mecano-miaou.webp", itemIds: ["mill-hammer", "miller-apron"],
       talk: {
         craft: "Je répare, je démonte, je remonte… Tout est une question de rouages, et parfois d'un petit coup de patte !",
         village: "Les inventeurs venaient de tout le royaume travailler dans les Collines. Leurs vieilles machines ont encore plein de choses à nous apprendre !",
         tip: "Une arme, une protection, un porte-bonheur : c'est comme une machine, chaque pièce a son rôle !"
-      } },
+      },
+      stories: [
+        { id: "voles", quest: "collines-plans", icon: "🐭", question: "Les Mulots, ils sont vraiment doués ?", lines: [
+          "Drôlement ! Personne ne leur a montré comment faire. Ils démontent, ils comptent, ils recommencent, jusqu'à ce que ça tourne.",
+          "J'ai laissé une caisse de ressorts devant ma porte. Le lendemain, elle était vide… et ma porte ne grinçait plus !"
+        ] },
+        { id: "first-machines", quest: "collines-boss", icon: "❓", question: "Qui a inventé les premières machines ?", lines: [
+          "Ça, c'est le grand mystère ! Certaines roues du moulin ont l'air plus vieilles que l'époque d'Ariane.",
+          "Elle les a peut-être étudiées, comme nous. Mais alors, qui les a fabriquées ? J'y pense chaque soir en rangeant mes ressorts."
+        ] }
+      ] },
     { id: "herbalist", name: "L'Herboristerie des Racines", merchant: "Père Sureau le jardinier", icon: "🍯", description: "Miel, herbes et remèdes de la forêt.", greeting: "Les abeilles des vieilles racines font le meilleur miel du royaume. Une cuillère, et te voilà sur pattes !", portrait: "assets/visuel/game/pnj/pnj-pere-sureau.webp", itemIds: ["honey", "galette", "tea"],
       talk: {
         craft: "Je plante en rangées bien droites. Cinq rangées de huit graines, et la forêt me dit merci !",
         village: "Ici, les arbres sont plus vieux que toutes nos histoires. Marche doucement, ils aiment les visiteurs polis.",
         tip: "Avant un grand combat, prends le temps de te soigner. Même les plus grands chênes ont besoin d'eau !"
-      } },
+      },
+      stories: [
+        { id: "sleeping-seeds", quest: "foret-seeds", icon: "🌱", question: "Que vont devenir les graines ?", lines: [
+          "Elles dorment sous la mousse. Une racine de pont met bien plus de temps à pousser qu'un chaton à grandir !",
+          "Les anciens plantaient des ponts qu'ils ne traverseraient jamais. Ils les plantaient pour ceux d'après. Pour toi, peut-être."
+        ] },
+        { id: "forbidden", quest: "foret-boss", icon: "🌲", question: "Pourquoi la forêt est-elle interdite ?", lines: [
+          "Je me le demande encore ! Les gens de dehors ne comprenaient pas nos chemins. Je crois qu'ils en ont eu peur.",
+          "Sous les racines, de vieux ouvrages font encore du bruit, certains soirs. Même Sylve ne sait pas tout, alors moi, tu penses !"
+        ] }
+      ] },
     { id: "bark-workshop", name: "L'Établi de Filou", merchant: "Filou le renard", icon: "🦊", description: "Trouvailles de la forêt, un peu magiques.", greeting: "Psst ! Des griffes de ronce, une cape d'écorce et un trèfle porte-bonheur. Tout est trouvé dans la forêt, promis !", portrait: "assets/visuel/game/pnj/pnj-filou.webp", itemIds: ["bramble-claws", "bark-cape", "clover"],
       talk: {
         craft: "Je cherche, je trouve, je range. Enfin… je range surtout dans mes poches ! Neuf graines par poche, c'est ma limite.",
         village: "Certains chemins changent quand on ne les regarde pas. Moi, je suis mon flair : il se trompe rarement !",
         tip: "Psst ! Je baisse mes prix pour {celui|celle} qui calcule bien. Mais si tu te trompes, je les monte un petit peu !"
-      } },
+      },
+      stories: [
+        { id: "collection", quest: "foret-seeds", icon: "🌰", question: "Pourquoi collectionnes-tu les graines ?", lines: [
+          "Quand j'étais renardeau, un hiver, il n'y avait plus rien à manger. Depuis, je garde toujours une graine pour demain.",
+          "Père Sureau dit qu'une graine dans une poche ne pousse pas. Alors je lui en donne une sur deux. Chut, c'est un secret !"
+        ] },
+        { id: "golden-thread", quest: "foret-boss", icon: "✨", question: "Quelle est ta plus belle trouvaille ?", lines: [
+          "Psst ! Un fil doré, pris dans l'écorce d'un très vieux chêne. J'ai tiré, tiré… impossible de le casser !",
+          "Je ne l'ai pas vendu, promis. Je l'ai laissé là-bas. Certains trésors sont mieux à leur place, même pour un renard."
+        ] }
+      ] },
     { id: "peak-kitchen", name: "La Marmite des Cimes", merchant: "Flocon", icon: "🥣", description: "Soupes chaudes pour les grimpeurs.", greeting: "Là-haut, il fait froid ! Ma soupe des cimes réchauffe jusqu'au bout des moustaches.", portrait: "assets/visuel/game/pnj/pnj-flocon.webp", itemIds: ["peak-soup", "honey", "galette"],
       talk: {
         craft: "Dans ma marmite, je mets trois carottes par grimpeur. Quand ils sont dix, ça fait une montagne de carottes !",
         village: "Ici, les maisons s'accrochent à la montagne. Moi, je saute d'un étage à l'autre : c'est pratique d'avoir des sabots !",
         tip: "Il te manque des pièces ? Regarde les quêtes du jour à la taverne. De nouvelles arrivent chaque matin !"
-      } },
+      },
+      stories: [
+        { id: "messages", quest: "montagnes-bridge", icon: "🌉", question: "Et avant le nouveau pont ?", lines: [
+          "Bêêê ! J'étais la seule à passer d'un quartier à l'autre. Je portais les messages accrochés à mes cornes !",
+          "Le premier jour du pont, deux vieux amis se sont retrouvés au milieu. Ils ont tant parlé que leur soupe a gelé !"
+        ] },
+        { id: "promise", quest: "montagnes-boss", icon: "🐐", question: "Rocambole, c'est ton ami ?", lines: [
+          "On fait des concours : qui saute le plus haut, et qui boude le plus longtemps. Il gagne toujours au deuxième jeu !",
+          "Il avait promis de garder les plans. Personne ne lui avait dit qu'on peut tenir une promesse en ouvrant la porte. Bêêê !"
+        ] }
+      ] },
     { id: "builders-yard", name: "Le Chantier des Bâtisseurs", merchant: "Papi Rabot", icon: "⛏️", description: "Outils et armures taillés dans la pierre.", greeting: "Un bon pic et une armure de pierre : les bâtisseurs ne partaient jamais sans eux.", portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp", itemIds: ["builder-pick", "stone-armor"],
       talk: {
         craft: "Mesurer deux fois, couper une fois. Une bonne maison, ça commence par de bonnes mesures !",
         village: "Les anciens ont bâti ces ponts pierre par pierre. Quand je les traverse, je marche plus lentement, pour les admirer.",
         tip: "Pas de précipitation, {petit|petite}. Si tu hésites sur une table, révise-la en classe avant l'aventure."
-      } },
+      },
+      stories: [
+        { id: "first-carpenter", quest: "montagnes-plans", icon: "🪵", question: "Qui étaient les premiers bâtisseurs ?", lines: [
+          "On parle surtout de Maîtresse Pattes-de-Bois. Avant elle, chacun montait sa cabane au hasard, et le vent choisissait laquelle resterait debout.",
+          "Elle a appris aux chatons à refaire le même plan, poutre après poutre. Ses premiers dessins dormiraient encore sous notre village !"
+        ] },
+        { id: "crossed-out", quest: "montagnes-boss", icon: "📐", question: "Que disent les notes d'Ariane ?", lines: [
+          "Regarde bien : ici, un calcul barré. Et juste en dessous, le même calcul, réussi cette fois.",
+          "Ça m'a fait chaud au cœur, {petit|petite}. Même la Grande Tricoteuse devait parfois recommencer !"
+        ] }
+      ] },
     { id: "archive-remedies", name: "L'Infirmerie des Archives", merchant: "Docteur Ronron", icon: "🍵", description: "Infusions qui remettent sur pattes.", greeting: "Même les grands lecteurs ont besoin de forces ! Mon infusion des archives soigne les plus grosses égratignures.", portrait: "assets/visuel/game/pnj/pnj-docteur-ronron.webp", itemIds: ["infusion", "peak-soup", "honey"],
       talk: {
         craft: "Deux feuilles par tasse, quatre tasses par théière… Ou l'inverse ? Attends, j'avais noté ça où ?",
         village: "Ici, il y a tellement de livres que je me perds entre deux étagères. Heureusement, l'odeur de mes infusions me ramène !",
         tip: "Mes infusions soignent les bosses, pas les oublis ! Pour les tables, le meilleur remède, c'est d'y revenir souvent."
-      } },
+      },
+      stories: [
+        { id: "papyrus", quest: "bibliotheque-pages", icon: "⚗️", question: "C'était qui, Papyrus ?", lines: [
+          "Le plus grand apothicaire d'autrefois ! Sa Potion de Ronronnement remettait debout les chatons les plus raplaplas.",
+          "Son secret n'était pas une plante rare. Il multipliait chaque dose, sans jamais en oublier une. Moi, j'en oublie… mais maintenant, je note !"
+        ] },
+        { id: "royal-remedy", quest: "bibliotheque-boss", icon: "👑", question: "Le Roi des Souris est venu te voir ?", lines: [
+          "Oui, pour un mal de tête ! Il avait voulu apprendre toutes ses tables dans la même journée.",
+          "Je lui ai prescrit une infusion, une sieste et une seule table à la fois. Il a dit que c'était un remède de roi !"
+        ] }
+      ] },
     { id: "archive-treasures", name: "Le Cabinet d'Ariane", merchant: "Madame Page", icon: "🪶", description: "Les trésors gardés par Ariane.", greeting: "Ariane avait laissé ces objets pour {celui|celle} qui viendrait finir son Livre. Je crois que c'est toi.", portrait: "assets/visuel/game/pnj/pnj-madame-page.webp", itemIds: ["ariane-quill", "enchanted-binding", "ariane-star"],
       talk: {
         craft: "Je garde les livres et les objets anciens. Chaque livre contient un secret. Encore faut-il savoir le lire !",
         village: "Cette bibliothèque conserve les idées de toutes les générations. Quand on les partage, elles ne s'usent jamais.",
         tip: "Prends ton temps pour négocier. Une réponse juste vaut mieux qu'une réponse rapide."
-      } }
+      },
+      stories: [
+        { id: "craftspeople", quest: "bibliotheque-pages", icon: "🖋️", question: "Où Ariane a-t-elle appris tout ça ?", lines: [
+          "Auprès des artisans ! Elle s'asseyait à côté d'eux, les regardait travailler, puis posait mille questions. Un peu comme toi.",
+          "Pêcheurs, boulangers, tailleurs de pierre : tous ont nourri son Livre. Il porte son symbole, mais il a été écrit à plusieurs pattes."
+        ] },
+        { id: "sharing", quest: "bibliotheque-secret", icon: "🎁", question: "Pourquoi Ariane a-t-elle laissé ces objets ?", lines: [
+          "Regarde la plume : elle est tout usée. Ariane ne gardait pas ses affaires pour les admirer, elle s'en servait !",
+          "Dans sa lettre, elle dit que les Pelotes n'étaient pas des trésors. Je crois qu'elle pensait la même chose de tout ce qu'elle possédait."
+        ] },
+        { id: "blank-pages", quest: "bibliotheque-boss", icon: "📖", question: "Et maintenant que le Livre est complet ?", lines: [
+          "J'ai ajouté des pages blanches à la fin. Un livre qui ne grandit plus, c'est un peu triste, non ?",
+          "Un jour, on y écrira ce que tu as découvert pendant ton voyage. Garde bien tes souvenirs, {petit lecteur|petite lectrice} !"
+        ] }
+      ] }
   ];
 
   // Each village has its tavern, its shops, its dungeon and its mini-game places (places, see GameRules.villagePlace).

@@ -130,6 +130,8 @@
   }
 
   const api = { snapshot: snapshot, changes: changes, capture: capture, animate: animate, deal: deal };
+  api.FLY_MS = FLY_MS;
+  api.STAR_MS = STAR_MS;
   root.GameCardsFx = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

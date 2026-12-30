@@ -38,9 +38,13 @@ Chaque mini-jeu a son morceau dans [src/sound/soundtracks/](../sound/soundtracks
 
 Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste de [src/sound/index.js](../sound/index.js) et dans `jukebox` de [src/data.js](../data.js), qui remplit le jukebox des tavernes.
 
+## Petits sons
+
+[effects/minijeux.js](../sound/effects/minijeux.js) regroupe les sons courts des gestes (`mini-…`) : boutons, déplacements, cartes, pelotes posées, turbo, enclume, soufflet. Ils suivent l'interrupteur des effets du jeu et restent plus doux que les effets de victoire ou de défaite. Les boutons simples des mini-jeux intégrés sont dans `MINI_GAME_TAPS` de [src/app.js](../app.js). Les pages autonomes (forge, taverne) chargent elles-mêmes les fichiers de sons et ont leur bouton 🔊.
+
 ## Effets visuels
 
-[fx.js](fx.js) et [fx.css](fx.css) (`window.GameFx`) servent à tous les mini-jeux : étincelles (`burst`), texte flottant (`floatText`), objet qui vole (`fly`), bannière (`banner`), confettis (`confetti`), secousse et rebond (`shake`, `pop`). Ils ne jouent aucun son et ne font rien si l'appareil réduit les animations. Le calque est hors de `#app` : un nouveau rendu ne coupe pas les effets en cours.
+[fx.js](fx.js) et [fx.css](fx.css) (`window.GameFx`) servent à tous les mini-jeux : étincelles (`burst`), texte flottant (`floatText`), objet qui vole (`fly`), bannière (`banner`), confettis (`confetti`), secousse et rebond (`shake`, `pop`). Ils ne jouent aucun son eux-mêmes et ne font rien si l'appareil réduit les animations. Le calque est hors de `#app` : un nouveau rendu ne coupe pas les effets en cours.
 
 ## Mini-jeu intégré
 

@@ -7,7 +7,11 @@ Un système où les chatons négocient avec malice, où les multiplications réu
 >
 > Le Village des Chatons a trois boutiques ; chaque autre village en a deux, une boutique de soins et une boutique d'équipement (liste en section 8, prix et effets calés dans [economie.md](economie.md)). Les donjons n'ont pas de boutique : on s'équipe au village avant de partir. Tous les objets de soin sont utilisables en combat. Un équipement acheté est porté tout de suite dans son emplacement (arme, protection, porte-bonheur). Les compétences de marchandage et événements décrits ci-dessous sont des idées non intégrées. Le seul bonus de boutique actuellement actif est le badge « Maître des Tables », qui réduit de 10 % le prix affiché.
 
-> Une boutique a trois onglets : « Vente », « Dialogue » (trois questions, réponses dans `talk` pour chaque boutique de `src/data.js`, textes provisoires) et « Mini-jeux » (ouvert une fois le Roi des Souris battu et la quête rendue).
+> Une boutique a trois onglets : « Vente », « Dialogue » (trois questions, la réponse remplace le mot d'accueil dans la bulle du marchand, textes dans `talk` pour chaque boutique de `src/data.js`, textes provisoires) et « Mini-jeux » (ouvert une fois le Roi des Souris battu et la quête rendue).
+
+> **Souvenirs du royaume.** Sous les trois questions, chaque marchand raconte deux ou trois souvenirs (`stories` dans `src/data.js`). Un souvenir s'ouvre quand sa quête d'histoire est rendue ; le suivant est annoncé par le nom de sa quête, sans dévoiler son sujet. Il se lit en plusieurs bulles : on retouche la question pour la suite, puis le mot d'accueil revient. Une pastille compte les souvenirs non lus sur la boutique et sur l'onglet « Dialogue ». Un souvenir est lu quand sa dernière bulle est affichée (`player.heardStories`). Avec une ancienne sauvegarde, les souvenirs des quêtes déjà rendues sont ouverts et non lus.
+>
+> Ces textes sont provisoires. Ils suivent le lore, mais ajoutent des détails à valider : le grand-père de Cordage a cousu la voile du Grand Thon, une règle en cuivre marquée du symbole d'Ariane dort dans l'épave, un fil doré est pris dans un chêne de la forêt, Filou a connu un hiver de famine, le Roi des Souris consulte le Docteur Ronron. Les mystères restent ouverts : qui a construit la machine de l'Arbre à Chat, qui a inventé les premières machines, ce qui bruisse sous la forêt.
 
 ________________________________________
 1. Préparation et Matériel

@@ -18,6 +18,10 @@ Un coup refroidit l'acier de 40 °C. Sous 560 °C, le marteau ne fait presque ri
 
 Étoiles selon la moyenne : 3 dès 88, 2 dès 70, 1 sinon.
 
+## Sons
+
+Soufflet tant qu'on le tient, clochette à la bonne chaleur, enclume plus claire quand le coup est parfait, vapeur de la trempe, chiffon. Le bouton 🔊 coupe les effets ; le réglage est partagé avec le jeu.
+
 ## Limites
 
 Pas de récompense ni de sauvegarde. Au clavier, Espace ou Entrée maintenue actionne le soufflet.

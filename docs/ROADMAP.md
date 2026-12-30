@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 30 décembre 2026, version 0.89.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 30 décembre 2026, version 0.90.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -18,7 +18,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 | Habillage | Musique et effets synthétisés, un morceau par mini-jeu, jukebox dans les tavernes, voix du chaton. Onze décors de village illustrés, portraits de tous les PNJ, vignettes du marché et de la taverne. Tous les ennemis et tous les taverniers sont illustrés. L'Épave du Grand Thon a son décor de salle ; les autres donjons partagent celui de l'Arbre à Chat |
 | Installation | Application web installable (PWA), jouable hors ligne après une première visite, mise à jour en arrière-plan. Seuls les fichiers du jeu sont publiés |
 | Équilibrage | Simulateur d'économie (`node tools/simuler_economie.js`) : avec l'équipement de son arc, 70 à 80 % de missions réussies sans soin, au moins 95 % avec deux soins ([economie.md](systemes/economie.md)) |
-| Qualité | 169 tests automatisés (commande dans le README) |
+| Qualité | 171 tests automatisés (commande dans le README) |
 
 ## Livré le 25 décembre 2026 : rééquilibrage des villages
 

@@ -10,7 +10,7 @@
 </head>
 <body>
 <main class="forge">
-  <h1>La Forge de Brindille</h1>
+  <header><h1>La Forge de Brindille</h1><button type="button" class="sound" id="sound" hidden></button></header>
   <ol class="steps" id="steps" aria-label="Étapes"></ol>
   <div class="advice"><img src="../../../assets/visuel/game/pnj/merchant-clawsmith.webp" alt="Brindille la forgeronne" width="72" height="72"><p id="advice" role="status"></p></div>
   <div class="scene" id="scene"></div>
@@ -18,6 +18,12 @@
   <p class="foot">Les gestes sont simplifiés pour le jeu : une vraie forge demande un adulte et des protections.</p>
 </main>
 <noscript>La Forge de Brindille a besoin de JavaScript pour fonctionner.</noscript>
+<!-- Sons partagés avec le jeu : effets seulement, la musique est jouée par le jeu. -->
+<script src="../../sound/core.js"></script>
+<script src="../../sound/sequencer.js"></script>
+<script src="../../sound/effects/combat.js"></script>
+<script src="../../sound/effects/minijeux.js"></script>
+<script src="../../sound/index.js"></script>
 <script src="../fx.js"></script>
 <script src="rules.js"></script>
 <script src="game.js"></script>

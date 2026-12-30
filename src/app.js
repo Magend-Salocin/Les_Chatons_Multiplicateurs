@@ -39,6 +39,7 @@
   // Open tab of the shop ("sale", "talk" or "games") and question asked to the merchant.
   let shopTab = "sale";
   let shopTopic = null;
+  let shopStoryLine = 0;
   let tavernTab = "quests";
   // Track picked on the tavern jukebox: it plays until the kitten leaves the tavern.
   let jukeboxTrackId = null;
@@ -198,6 +199,40 @@
   function announce(message) {
     announcer.textContent = "";
     window.setTimeout(function () { announcer.textContent = agreeWithPlayer(message); }, 20);
+  }
+
+  // A question opens its answer; touched again, a memory goes to its next bubble, then the greeting comes back.
+  function askMerchant(topicId) {
+    const shop = shops.find(function (entry) { return entry.id === state.villageShopId; });
+    if (!shop) return;
+    const player = currentPlayer();
+    const story = rules.merchantStories(shop, player).open.find(function (entry) { return entry.id === topicId; });
+    if (!story && !shop.talk[topicId]) return;
+    if (shopTopic !== topicId) {
+      shopTopic = topicId;
+      shopStoryLine = 0;
+    } else if (story && shopStoryLine < story.lines.length - 1) {
+      shopStoryLine += 1;
+    } else {
+      shopTopic = null;
+    }
+    // Read once its last bubble has been shown.
+    const key = story && rules.storyKey(shop, story);
+    if (story && shopTopic && shopStoryLine === story.lines.length - 1 && player.heardStories.indexOf(key) === -1) {
+      player.heardStories.push(key);
+      persist();
+    }
+    render();
+    showMerchantAnswer();
+  }
+
+  // The answer appears in the merchant's bubble, above the questions: it is brought into view and read aloud.
+  function showMerchantAnswer() {
+    const bubble = app.querySelector(".speech--merchant .speech-bubble");
+    if (!bubble) return;
+    miniFx.pop(bubble);
+    if (bubble.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: miniFx.reducedMotion() ? "auto" : "smooth" });
+    announce(bubble.textContent);
   }
 
   // A short message at the top of the screen, outside #app so that it survives renders. It is read aloud too.
@@ -537,6 +572,7 @@
       conversations: conversations,
       shopTab: shopTab,
       shopTopic: shopTopic,
+      shopStoryLine: shopStoryLine,
       tavernTab: tavernTab,
       jukebox: jukeboxTracks(),
       jukeboxTrackId: jukeboxTrackId,
@@ -1350,12 +1386,22 @@
     } else if (result.waiting) {
       pauseMosaic();
       mosaic.notice = "waiting";
+      playEffect("mini-attente");
       render();
       announce("Aucune souris ne peut avancer. Envoie une souris dans le terrier libre.");
     } else if (!refreshMosaic()) {
       pauseMosaic();
     }
   }
+
+  // Buttons of the mini-games that only answer with a small sound; the moves have their own.
+  const MINI_GAME_TAPS = {
+    "mosaic-open": "mini-appui", "mosaic-close": "mini-appui", "mosaic-toggle": "mini-depart",
+    "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
+    "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-toggle": "mini-depart",
+    "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
+    "minigame-open": "mini-appui"
+  };
 
   // One sound per turn, not per mouse, so that four mice eating together stay pleasant.
   function playMosaicTurn(result) {
@@ -1365,6 +1411,8 @@
       if (!result.finished) notify("Pixels " + names.join(" et ") + " terminés !", { icon: "🎨" });
     } else if (result.removed) {
       playEffect("pixel");
+    } else if (result.returned) {
+      playEffect("mini-terrier");
     }
   }
 
@@ -1451,11 +1499,20 @@
       return;
     }
     const moved = action === "rotate" ? cargoRules.rotateRun(cargo.run) : cargoRules.moveRun(cargo.run, dx);
-    if (moved) refreshCargo("");
+    if (!moved) return;
+    playEffect(action === "rotate" ? "mini-tourne" : "mini-glisse");
+    refreshCargo("");
   }
 
   function applyCargoResult(result) {
-    if (result.locked) playEffect(result.packed.length ? "couleur-finie" : "pixel");
+    if (result.locked) {
+      playEffect(result.packed.length ? "couleur-finie" : "mini-pose");
+      if (result.packed.some(function (group) { return group.chain > 1; })) playEffect("mini-chaine", 0.35);
+      // Told once, when the hold starts to overflow.
+      const danger = !result.lost && cargoRules.inDanger(cargo.run);
+      if (danger && !cargo.warned) playEffect("mini-alerte", 0.1);
+      cargo.warned = danger;
+    }
     if (result.packed.length) {
       refreshCargo();
       const layer = app.querySelector("[data-cargo-pops]");
@@ -1511,6 +1568,8 @@
     showAnswerFeedback(cargo.run.lots, level.lot, value);
     cargo.reward = cargoRules.cargoReward(level, value === cargo.run.lots * level.lot, timesCompleted);
     cargo.phase = "result";
+    playEffect(value === cargo.run.lots * level.lot ? "couleur-finie" : "mini-rate");
+    playEffect("mini-corne", 0.6);
     player.gold += cargo.reward.gold;
     player.completedCargo[level.id] = timesCompleted + 1;
     logMessage(level.name + " part du port avec " + cargo.run.lots * level.lot + " pelotes : +" + cargo.reward.gold + " pièces.");
@@ -1584,24 +1643,36 @@
   function deliveryAction(action, dx) {
     if (!delivery || delivery.phase !== "play" || !delivery.running) return;
     if (action === "turbo") {
-      if (deliveryRules.turboRun(delivery.run)) playEffect("pixel");
+      if (deliveryRules.turboRun(delivery.run)) playEffect("mini-turbo");
       return;
     }
-    deliveryRules.moveRun(delivery.run, dx);
+    if (deliveryRules.moveRun(delivery.run, dx)) playEffect("mini-glisse");
   }
 
-  const DELIVERY_SOUNDS = { delivered: "couleur-finie", wrong: "achat-refuse", croquette: "pixel", dodge: "pixel", bump: "coup-faible" };
+  const DELIVERY_SOUNDS = { delivered: "couleur-finie", wrong: "achat-refuse", croquette: "pixel", dodge: "pixel" };
+  const BUMP_SOUNDS = { puddle: "mini-flaque", mouse: "mini-couic" };
+  const LAST_SECONDS = 5;
+
+  // A tick for each of the last seconds.
+  function tickDelivery() {
+    const seconds = Math.ceil(deliveryRules.timeLeft(delivery.run));
+    if (seconds === delivery.seconds) return;
+    delivery.seconds = seconds;
+    if (seconds > 0 && seconds <= LAST_SECONDS) playEffect("mini-tic");
+  }
 
   function applyDeliveryEvents(events) {
     const toast = app.querySelector("[data-delivery-toast]");
     events.forEach(function (event) {
       if (toast) views.delivery.showToast(toast, event);
       window.GameDeliveryRoad.addEvent(delivery.run, event, deliveryRules);
-      if (DELIVERY_SOUNDS[event.type]) playEffect(DELIVERY_SOUNDS[event.type]);
+      const sound = event.type === "bump" ? BUMP_SOUNDS[event.obstacle] : DELIVERY_SOUNDS[event.type];
+      if (sound) playEffect(sound);
       if (event.type === "wrong") announce("Pas ce colis : " + event.order.left + " × " + event.order.right + " = " + event.order.answer + ".");
     });
     if (delivery.run.finished) finishDelivery();
     else if (delivery.run.lost) loseDelivery();
+    else tickDelivery();
   }
 
   // Journée finie dans la Taverne des Moustaches : de l'or pour le héros, renvoyé à la page pour l'afficher.
@@ -1698,7 +1769,20 @@
     const captured = cardsFx.capture(app, event);
     cards.seen = cardsFx.snapshot(cards.match, cardsRules);
     render();
+    playCardsSounds(cardsFx.changes(before, cards.seen), event);
     cardsFx.animate({ app: app, captured: captured, before: before, after: cards.seen, event: event, rules: cardsRules, names: [currentPlayer().name, cards.shop.merchant.split(" ")[0]] });
+  }
+
+  // The sounds follow the animations: the card lands, then the places and the stars answer.
+  function playCardsSounds(diff, event) {
+    const landing = event && event.kind ? cardsFx.FLY_MS / 1000 : 0;
+    if (landing) playEffect("mini-carte-posee", landing);
+    diff.owners.slice(0, 1).forEach(function (change) { playEffect(change.who === 0 ? "mini-lieu-pris" : "mini-lieu-perdu", landing + 0.08); });
+    if (!event && diff.food.some(function (change) { return change.who === 0 && change.delta > 0; })) playEffect("mini-recolte");
+    diff.scores.filter(function (change) { return change.who === 0; }).forEach(function (change) {
+      change.places.forEach(function (place, index) { playEffect("mini-etoile", cardsFx.STAR_MS / 1000 + index * 0.08); });
+    });
+    if (diff.turn === 0) playEffect("mini-tour", 0.25);
   }
 
   function clearCardsChoice() {
@@ -1825,6 +1909,7 @@
   function answerCards(value) {
     const pending = cards.match.pending;
     showAnswerFeedback(pending.question.left, pending.question.right, value);
+    playEffect(value === pending.question.left * pending.question.right ? "couleur-finie" : "mini-rate");
     const result = cardsRules.answerPending(cards.match, value);
     afterCardsMove(result && result.captured ? { who: 0, place: pending.place, captured: true } : null);
   }
@@ -1834,6 +1919,7 @@
     cardsTimer = null;
     tellMerchantTakes();
     cards.phase = "result";
+    playEffect(cards.match.winner === 0 ? "victoire" : "defaite", 0.4);
     const player = currentPlayer();
     const shopId = cards.shop.id;
     const wins = player.cardWins[shopId] || 0;
@@ -1919,6 +2005,7 @@
     const actionButton = event.target.closest("[data-action]");
     if (actionButton) {
       const action = actionButton.dataset.action;
+      if (MINI_GAME_TAPS[action]) playEffect(MINI_GAME_TAPS[action]);
       if (action === "play-profile") {
         const profile = loadProfiles().find(function (entry) { return entry.profileId === actionButton.dataset.profileId; });
         if (profile) openProfile(profile);
@@ -2005,8 +2092,7 @@
         shopTopic = null;
         render();
       } else if (action === "shop-topic") {
-        shopTopic = shopTopic === actionButton.dataset.topic ? null : actionButton.dataset.topic;
-        render();
+        askMerchant(actionButton.dataset.topic);
       } else if (action === "enter-dungeon") {
         enterDungeon();
       } else if (action === "return-village") {

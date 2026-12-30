@@ -7,7 +7,11 @@ h2 { font-size: 1.2rem; text-align: center; }
 button { font: inherit; color: inherit; touch-action: manipulation; }
 
 .forge { display: grid; gap: 10px; max-width: 520px; margin: 0 auto; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); }
-.forge h1 { color: #ffe3b0; font-size: clamp(1.3rem, 6vw, 1.8rem); text-align: center; text-shadow: 0 3px 0 #331d12; }
+.forge header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; }
+.forge h1 { grid-column: 2; color: #ffe3b0; font-size: clamp(1.3rem, 6vw, 1.8rem); text-align: center; text-shadow: 0 3px 0 #331d12; }
+
+.sound { grid-column: 3; width: 44px; height: 44px; border: 0; border-radius: 14px; background: rgba(255, 246, 230, .85); font-size: 1.2rem; cursor: pointer; }
+.sound:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
 
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .steps li { border-radius: 10px; background: rgba(255, 246, 230, .22); padding: 5px 1px; color: #ffe9cc; font-size: clamp(.66rem, 3vw, .85rem); font-weight: 800; text-align: center; }

@@ -549,6 +549,9 @@ p { margin: 0; }
 .speech-bubble span { color: #5a3f29; }
 .speech--merchant .speech-character { width: 38%; animation-duration: 7s; animation-delay: -3s; }
 .speech--merchant .speech-bubble { font-size: .92rem; }
+.shop-stories-title { margin: 14px 0 2px; font: 800 1.05rem/1.2 var(--font-title); }
+.shop-story-locked { margin: 4px 0 0; color: var(--ink-soft); font-size: .88rem; font-weight: 700; }
+.mosaic-level.is-asked { border-color: #e0a64a; background: #fff3d8; }
 .speech-character.is-poked, .cat-hero-img.is-poked { animation: character-poke .75s ease-out; }
 /* Attente : respiration, léger balancement, puis un petit saut avec élan et réception. */
 @keyframes character-idle {

@@ -35,7 +35,7 @@ Chaque couleur a assez de croquettes dans sa réserve, et seules les croquettes 
 | Souris envoyée | Entre en rebondissant par son coin | Petit cri |
 | Déplacement | Glisse d'une case à l'autre en se dandinant | |
 | Pixel effacé | La souris grignote, le pixel rétrécit en tournant et dévoile son morceau de portrait | « Croc », une note de gamme pentatonique au hasard, une fois par tour |
-| Souris qui attend | Bulle « ? » qui flotte, couleurs ternies, terrier orange | |
+| Souris qui attend | Bulle « ? » qui flotte, couleurs ternies, terrier orange | Deux notes qui montent quand la partie s'arrête |
 | Retour au terrier | Tourbillonne et disparaît avec son bilan : ✓, ou −N croquettes gaspillées en rouge | |
 | Couleur terminée | Message « Pixels rouges terminés ! » sur le plateau | Clochette |
 | Victoire | La grille se referme, un reflet passe sur le portrait, le texte apparaît, l'or rebondit | Fanfare |

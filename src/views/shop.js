@@ -22,12 +22,18 @@
     return ctx.items.filter(function (item) { return shop.itemIds.indexOf(item.id) !== -1; });
   }
 
+  // Number of memories the kitten has not read yet.
+  function storyBadge(ctx, shop, player) {
+    const unread = ctx.rules.merchantStories(shop, player).unread;
+    return unread ? ` <i class="count-badge" aria-label="${unread} ${unread > 1 ? "nouveaux souvenirs" : "nouveau souvenir"}">${unread}</i>` : "";
+  }
+
   function renderVillageShopPicker(ctx) {
     const villageShops = ctx.shops.filter(function (shop) { return ctx.village.shopIds.indexOf(shop.id) !== -1; });
     return `<nav class="merchant-list" aria-label="Boutiques du village">${villageShops.map(function (shop) {
       return `<button class="place-card merchant-card merchant-${shop.id}" type="button" data-shop-id="${shop.id}">
         <span class="place-art" data-art-slot="merchant-${shop.id}" aria-hidden="true"><span>${shop.icon}</span></span>
-        <span class="place-copy"><strong>${escapeHtml(shop.name)}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
+        <span class="place-copy"><strong>${escapeHtml(shop.name)}${storyBadge(ctx, shop, ctx.currentPlayer())}</strong><small>${escapeHtml(shop.merchant)} · ${escapeHtml(shop.description)}</small></span>
         <span class="chevron-button" aria-hidden="true">›</span>
       </button>`;
     }).join("")}</nav>`;
@@ -83,18 +89,42 @@
     </section>`;
   }
 
-  function renderTalk(ctx, shop) {
+  // Ce que dit le marchand dans sa bulle : la réponse à la question choisie, sinon son mot d'accueil.
+  function merchantLine(ctx, shop) {
+    if (ctx.shopTab !== "talk" || !ctx.shopTopic) return shop.greeting;
+    const story = (shop.stories || []).find(function (entry) { return entry.id === ctx.shopTopic; });
+    return story ? story.lines[ctx.shopStoryLine] : shop.talk[ctx.shopTopic];
+  }
+
+  function renderQuestion(topic, open, detail, mark) {
+    return `<button class="mosaic-level ${open ? "is-asked" : ""}" type="button" data-action="shop-topic" data-topic="${topic.id}" aria-pressed="${open}">
+          <span class="mosaic-level-icon" aria-hidden="true">${topic.icon}</span>
+          <span class="mosaic-level-copy"><strong>${escapeHtml(topic.question.replace(" ?", "\u00a0?"))}</strong>${detail ? `<small>${detail}</small>` : ""}</span>
+          <span aria-hidden="true">${mark || (open ? "💬" : "›")}</span>
+        </button>`;
+  }
+
+  // Memories opened by the story quests, then the next one to win. A memory is told bubble after bubble.
+  function renderStories(ctx, shop, player) {
+    const stories = ctx.rules.merchantStories(shop, player);
+    const rows = stories.open.map(function (story) {
+      const open = ctx.shopTopic === story.id;
+      const more = open && ctx.shopStoryLine < story.lines.length - 1;
+      const unread = player.heardStories.indexOf(ctx.rules.storyKey(shop, story)) === -1;
+      return renderQuestion(story, open, more ? "Touche encore pour la suite" : unread ? "Nouveau souvenir" : "", more ? "▶" : "");
+    }).join("");
+    const quest = stories.next && ctx.quests.find(function (entry) { return entry.id === stories.next.quest; });
+    const locked = quest ? `<p class="shop-story-locked"><span aria-hidden="true">🔒</span> Un autre souvenir s'ouvre avec la quête « ${escapeHtml(quest.name)} ».</p>` : "";
+    return rows || locked ? `<h3 class="shop-stories-title">Souvenirs du royaume</h3>${rows}${locked}` : "";
+  }
+
+  function renderTalk(ctx, shop, player) {
     return `<section class="panel-card shop-panel" aria-labelledby="shop-talk-title">
       <h2 class="sr-only" id="shop-talk-title">Discuter avec ${escapeHtml(shop.merchant)}</h2>
       ${TALK_TOPICS.map(function (topic) {
-        const open = ctx.shopTopic === topic.id;
-        return `<button class="mosaic-level" type="button" data-action="shop-topic" data-topic="${topic.id}" aria-expanded="${open}">
-          <span class="mosaic-level-icon" aria-hidden="true">${topic.icon}</span>
-          <span class="mosaic-level-copy"><strong>${topic.question}</strong></span>
-          <span aria-hidden="true">${open ? "▾" : "›"}</span>
-        </button>
-        ${open ? `<div class="conversation-line conversation-line--keeper"><img src="${escapeHtml(shop.portrait)}" alt=""><p><strong>${escapeHtml(shop.merchant)}</strong>${escapeHtml(shop.talk[topic.id])}</p></div>` : ""}`;
+        return renderQuestion(topic, ctx.shopTopic === topic.id);
       }).join("")}
+      ${renderStories(ctx, shop, player)}
     </section>`;
   }
 
@@ -116,10 +146,13 @@
   function renderVillageShop(ctx, shop) {
     const player = ctx.currentPlayer();
     const activeTab = ctx.shopTab || "sale";
-    const content = activeTab === "talk" ? renderTalk(ctx, shop)
+    const content = activeTab === "talk" ? renderTalk(ctx, shop, player)
       : activeTab === "games" ? renderShopMiniGames(ctx, shop, player)
       : renderSale(ctx, shop, player);
-    return common.renderTabs("shop-tab", "Activités de la boutique", SHOP_TABS, activeTab) + content;
+    const tabs = SHOP_TABS.map(function (tab) {
+      return tab.id === "talk" ? Object.assign({}, tab, { label: tab.label + storyBadge(ctx, shop, player) }) : tab;
+    });
+    return common.renderTabs("shop-tab", "Activités de la boutique", tabs, activeTab) + content;
   }
 
   // Le calcul d'une négociation.
@@ -132,4 +165,5 @@
   views.shop.renderVillageShopPicker = renderVillageShopPicker;
   views.shop.renderShopPicker = renderShopPicker;
   views.shop.renderVillageShop = renderVillageShop;
+  views.shop.merchantLine = merchantLine;
 })(window);

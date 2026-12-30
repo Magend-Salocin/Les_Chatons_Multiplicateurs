@@ -856,6 +856,29 @@ test("every merchant answers the three questions of the Dialogue tab", function 
   });
 });
 
+test("merchants keep memories that the story quests open one after the other", function () {
+  const topics = ["craft", "village", "tip"];
+  const order = data.quests.map(function (quest) { return quest.id; });
+  data.shops.forEach(function (shop) {
+    assert.ok(shop.stories.length >= 2, shop.id + " has memories");
+    const ids = shop.stories.map(function (story) { return story.id; });
+    assert.equal(new Set(ids.concat(topics)).size, ids.length + topics.length, shop.id + " has distinct topics");
+    shop.stories.forEach(function (story, index) {
+      const name = shop.id + ":" + story.id;
+      assert.ok(order.indexOf(story.quest) !== -1, name + " waits for a real quest");
+      assert.ok(index === 0 || order.indexOf(shop.stories[index - 1].quest) < order.indexOf(story.quest), name + " follows the story");
+      assert.ok(story.icon && story.question.length <= 50, name + " has a short question");
+      assert.ok(story.lines.length >= 2, name + " is told in several bubbles");
+      story.lines.forEach(function (line) { assert.ok(line.length <= 170, name + " fits in the bubble: " + line.length); });
+    });
+  });
+  const shop = data.shops.find(function (entry) { return entry.id === "clawsmith"; });
+  const player = { completedQuests: ["forgotten-gears"], heardStories: [] };
+  assert.equal(rules.merchantStories(shop, player).open.length, 1);
+  assert.equal(rules.merchantStories(shop, player).unread, 1);
+  assert.equal(rules.merchantStories(shop, player).next.quest, "mouse-king");
+});
+
 test("bargaining uses a mastered table, or the table of 2 at first", function () {
   assert.equal(rules.bargainTable([]), 2);
   assert.equal(rules.bargainTable([1]), 2);
@@ -1010,15 +1033,31 @@ test("every sound effect used by the game exists", function () {
   used.forEach(function (name) { assert.ok(sound.effects.indexOf(name) !== -1, name + " is a known effect"); });
 });
 
+test("the small sounds of the mini-games exist and are all used", function () {
+  const sound = require("../src/sound/index.js");
+  const read = function (file) { return fs.readFileSync(path.join(__dirname, "..", file), "utf8"); };
+  const sources = ["src/app.js", "src/minijeux/forge/game.js", "src/minijeux/taverne/ui.js"].map(read).join("");
+  const used = Array.from(new Set(sources.match(/"mini-[a-z-]+"/g))).map(function (name) { return name.slice(1, -1); });
+  used.forEach(function (name) { assert.ok(sound.effects.includes(name), name + " is a known effect"); });
+  sound.effects.filter(function (name) { return name.startsWith("mini-"); }).forEach(function (name) { assert.ok(used.includes(name), name + " is used"); });
+  ["index.html", "src/minijeux/forge/index.html", "src/minijeux/taverne/index.html"].forEach(function (page) { assert.match(read(page), /sound\/effects\/minijeux\.js/, page); });
+  // The forge page loads only two effect files: every sound it plays must come from them.
+  const forgeSounds = Array.from(read("src/minijeux/forge/game.js").matchAll(/sound\("([^"]+)"/g), function (match) { return match[1]; });
+  const forgeFiles = read("src/sound/effects/combat.js") + read("src/sound/effects/minijeux.js");
+  forgeSounds.forEach(function (name) { assert.ok(forgeFiles.includes('effects["' + name + '"]') || forgeFiles.includes("effects." + name + " ="), name + " is loaded by the forge"); });
+});
+
 test("profiles saved before the tavern update receive the new fields", function () {
   const saved = rules.createProfile("profile-a", data.characters[0]);
   delete saved.player.heardConversations;
+  delete saved.player.heardStories;
   delete saved.player.dungeonsCompleted;
   delete saved.player.dailyQuests;
   delete saved.player.completedMosaics;
   saved.lastDungeonCompletedOn = "2026-12-14";
   const normalized = rules.normalizeSavedGame(JSON.parse(JSON.stringify(saved)), data.characters);
   assert.deepEqual(normalized.player.heardConversations, []);
+  assert.deepEqual(normalized.player.heardStories, []);
   assert.equal(normalized.player.dungeonsCompleted, 1);
   assert.deepEqual(normalized.player.completedDungeons, { arbre: 1 });
   assert.equal(normalized.player.dailyQuests, null);
@@ -1918,7 +1957,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
   });
   const shopContext = {
-    items: data.items, rules: rules, shopTab: "games", miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
+    items: data.items, quests: data.quests, rules: rules, shopTab: "games", miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
     inventoryCount: function () { return 0; }, isEquipment: function (entry) { return Boolean(rules.slotOf(entry)); }
   };
@@ -1932,8 +1971,28 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
   shopContext.shopTab = "talk";
   shopContext.shopTopic = "tip";
   const talkPage = gameViews.shop.renderVillageShop(shopContext, shop("clawsmith"));
-  assert.match(talkPage, /data-topic="tip" aria-expanded="true"/);
-  assert.match(talkPage, /réfléchis avant de frapper/);
+  assert.match(talkPage, /data-topic="tip" aria-pressed="true"/);
+  assert.doesNotMatch(talkPage, /réfléchis avant de frapper/, "the answer is not under the question");
+  assert.match(gameViews.shop.merchantLine(shopContext, shop("clawsmith")), /réfléchis avant de frapper/, "the answer replaces the greeting in the bubble");
+  shopContext.shopTopic = null;
+  assert.equal(gameViews.shop.merchantLine(shopContext, shop("clawsmith")), shop("clawsmith").greeting);
+
+  assert.doesNotMatch(talkPage, /data-topic="machine"/, "a memory stays closed until its quest is claimed");
+  assert.match(talkPage, /s'ouvre avec la quête « Les rouages oubliés »/);
+  assert.doesNotMatch(talkPage, /count-badge/);
+  player.completedQuests = ["forgotten-gears"];
+  shopContext.shopTopic = "machine";
+  shopContext.shopStoryLine = 0;
+  const storyPage = gameViews.shop.renderVillageShop(shopContext, shop("clawsmith"));
+  const machine = shop("clawsmith").stories[0];
+  assert.match(storyPage, /data-topic="machine" aria-pressed="true"/);
+  assert.match(storyPage, /Touche encore pour la suite/);
+  assert.match(storyPage, /aria-label="1 nouveau souvenir"/);
+  assert.equal(gameViews.shop.merchantLine(shopContext, shop("clawsmith")), machine.lines[0]);
+  shopContext.shopStoryLine = 1;
+  assert.equal(gameViews.shop.merchantLine(shopContext, shop("clawsmith")), machine.lines[1]);
+  player.heardStories = [rules.storyKey(shop("clawsmith"), machine)];
+  assert.doesNotMatch(gameViews.shop.renderVillageShop(shopContext, shop("clawsmith")), /count-badge/, "a memory already read is no longer new");
 });
 
 // Same sequence on every run: a seeded generator.

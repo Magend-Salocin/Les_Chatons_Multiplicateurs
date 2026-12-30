@@ -167,6 +167,8 @@
       level: 1,
       rerollUsed: false,
       heardConversations: [],
+      // Memories of the merchants already read, as "shop:story".
+      heardStories: [],
       dungeonsCompleted: 0,
       completedDungeons: {},
       completedMosaics: {},
@@ -274,6 +276,22 @@
 
   function dungeonRooms(rooms, dungeonId) {
     return rooms.filter(function (room) { return room.dungeon === dungeonId; });
+  }
+
+  // Memories of a merchant (stories in src/data.js): those already open, the next one to win, and how many are still unread.
+  function storyKey(shop, story) {
+    return shop.id + ":" + story.id;
+  }
+
+  function merchantStories(shop, player) {
+    const stories = shop.stories || [];
+    const done = function (story) { return player.completedQuests.indexOf(story.quest) !== -1; };
+    const open = stories.filter(done);
+    return {
+      open: open,
+      next: stories.find(function (story) { return !done(story); }) || null,
+      unread: open.filter(function (story) { return player.heardStories.indexOf(storyKey(shop, story)) === -1; }).length
+    };
   }
 
   function conversationUnlocked(conversation, player) {
@@ -622,7 +640,7 @@
   function normalizePlayer(player, characters, items) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
@@ -738,6 +756,8 @@
     villagePlace: villagePlace,
     placeLevels: placeLevels,
     conversationUnlocked: conversationUnlocked,
+    storyKey: storyKey,
+    merchantStories: merchantStories,
     drawDailyQuests: drawDailyQuests,
     refreshDailyQuests: refreshDailyQuests,
     questStatus: questStatus,

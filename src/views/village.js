@@ -126,7 +126,7 @@
       return `<div class="mosaic-ribbon">${gameRibbon}</div>${views.cards.renderMatch(ctx)}`;
     }
     const ribbon = common.renderRibbon(shop.name, { icon: shop.icon, back: { action: "village-market", label: "Retour au marché" }, id: "village-title" });
-    const speech = common.renderSpeech(shop.portrait, shop.merchant, shop.greeting, "speech--merchant");
+    const speech = common.renderSpeech(shop.portrait, shop.merchant, views.shop.merchantLine(ctx, shop), "speech--merchant");
     return `${renderScene("market", ribbon, speech, "village-shop-" + shop.id)}
       ${views.shop.renderVillageShop(ctx, shop)}`;
   }
