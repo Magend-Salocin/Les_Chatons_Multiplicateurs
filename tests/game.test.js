@@ -894,6 +894,21 @@ test("equipment, items and badges share the same tiles and card on the kitten pa
   Object.keys(data.badges).forEach(function (id) { assert.ok(badgePage.includes('data-item="' + id + '"'), id + " has a tile"); });
 });
 
+test("white text on a green or blue button stays readable", function () {
+  const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
+  ["action-green", "action-green-low", "action-blue", "action-blue-low"].forEach(function (name) {
+    const hex = new RegExp("--" + name + ": #([0-9a-f]{6})").exec(css)[1];
+    const light = [0, 2, 4].map(function (start) {
+      const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    const contrast = 1.05 / (0.2126 * light[0] + 0.7152 * light[1] + 0.0722 * light[2] + 0.05);
+    assert.ok(contrast >= 4.5, name + ": " + contrast.toFixed(2));
+  });
+  assert.match(css, /\.btn-green \{ background: linear-gradient\(180deg, var\(--action-green\), var\(--action-green-low\)\)/);
+  assert.match(css, /\.btn-blue \{ background: linear-gradient\(180deg, var\(--action-blue\), var\(--action-blue-low\)\)/);
+});
+
 test("French punctuation never starts a line, and tags keep their spaces", function () {
   assert.equal(rules.keepPunctuation('<b class="a : b">Tu viens ? « Oui » ! 15 s</b>'), '<b class="a : b">Tu viens\u00a0? «\u00a0Oui\u00a0»\u00a0! 15\u00a0s</b>');
 });

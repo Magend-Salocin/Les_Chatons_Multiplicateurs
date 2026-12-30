@@ -47,7 +47,7 @@
 .cards-preview b { font-size: .85rem; }
 .cards-preview small { color: var(--green-dark); }
 .cards-preview em { flex-basis: 100%; text-align: center; color: var(--ink-soft); font-size: .62rem; font-style: normal; font-weight: 900; text-transform: uppercase; }
-.cards-preview.is-take { background: var(--green); color: #fff; }
+.cards-preview.is-take { background: var(--action-green); color: #fff; }
 .cards-preview.is-take small, .cards-preview.is-take em { color: #fff; }
 .cards-preview.is-maybe { background: #fff1b8; }
 /* Les chats posés débordent sous le lieu : le chaton à gauche, le commerçant à droite. */

@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.93.0 — 30 décembre 2026
+
+- Lisibilité : les boutons verts et bleus sont plus foncés, leur texte blanc se lit mieux. Les flèches des portes du donjon et les pattes « valider » et « M'entraîner » suivent le même vert.
+- Combat : les points de vie ont un contour foncé, lisible sur la barre verte comme sur la rouge.
+
 ## 0.92.0 — 30 décembre 2026
 
 - Sauvegardes : un fichier exporté peut être importé depuis la page d'accueil, sur le même appareil ou sur un autre. Le chaton reprend sur la place de son village. S'il existe déjà sur l'appareil, le jeu demande avant de le remplacer.
