@@ -82,3 +82,69 @@
 .riddle-clock-hand { stroke-width: 4; }
 .riddle-clock-hand.is-hour { stroke: var(--red-dark); stroke-width: 6; }
 .riddle-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+
+/* Énigmes dessinées (drawings.js) : le dessin de la question, puis un dessin par réponse. */
+.riddle-scene { display: grid; justify-items: center; }
+.riddle-drawing { display: block; width: 100%; max-width: 300px; }
+.riddle-options.is-drawn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.riddle-options.is-drawn .btn { display: grid; justify-items: center; gap: 4px; padding: 10px 8px; }
+.riddle-options .riddle-drawing { width: 84px; }
+.riddle-drawing text { fill: var(--ink); font: 800 18px var(--font-title); text-anchor: middle; }
+.thread { fill: none; stroke: #b8453a; stroke-width: 6; stroke-linecap: round; }
+.thread-border { fill: none; stroke: #fffdf6; stroke-width: 14; }
+.riddle-streets rect { fill: #b9dd9a; }
+.riddle-streets circle { fill: #fffdf6; stroke: var(--wood-dark); stroke-width: 3; }
+.street { fill: none; stroke: #f3e3c3; stroke-width: 12; }
+.street-arrow { fill: none; stroke: var(--red-dark); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.riddle-cat-drawing { fill: #e8923a; }
+.riddle-scene .riddle-cat-drawing { max-width: 150px; }
+.cat-tail { fill: none; stroke: #e8923a; stroke-width: 9; stroke-linecap: round; }
+.cat-hat { fill: #4a6fb8; }
+.cat-face { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.riddle-cat-drawing.is-shadow, .is-shadow .cat-hat { fill: #3a3040; }
+.is-shadow .cat-tail { stroke: #3a3040; }
+.riddle-glass { border: 3px solid var(--ink); background: var(--ink); }
+.riddle-scene .riddle-glass { max-width: 210px; }
+.riddle-options .riddle-glass { width: 70px; }
+.riddle-glass rect { stroke: var(--ink); stroke-width: .6; }
+.riddle-glass path { fill: rgba(255,255,255,.55); }
+.riddle-glass .glass-hole { fill: #fffdf6; }
+.riddle-stamp { border-radius: 10px; background: #d9a066; fill: #6b3d1c; }
+.riddle-stamp.is-print { max-width: 150px; border: 2px dashed var(--card-line); background: #fffdf6; fill: #38559c; }
+
+/* L'étagère à remplir. */
+.riddle-shelf { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 64px)); justify-content: center; gap: 5px; }
+.riddle-cell {
+  display: grid; aspect-ratio: 1; place-items: center; border: 2px dashed var(--wood-dark); border-radius: 10px; background: #fffdf6;
+  padding: 0; font-size: 1.9rem; line-height: 1; cursor: pointer;
+}
+.riddle-cell.is-given { border-style: solid; background: #ecd2a4; cursor: default; }
+
+/* Chemins : le plan, les pattes de direction, puis la feuille du dessin d'un seul trait. */
+.riddle-map {
+  display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); width: 100%; max-width: 360px; margin: 0 auto; overflow: hidden;
+  border: 4px solid var(--wood-dark); border-radius: 12px; background: #f6e7c8;
+}
+.riddle-room { display: grid; aspect-ratio: 1; min-width: 0; place-items: center; overflow: hidden; font-size: clamp(1.1rem, 5.4vw, 1.5rem); line-height: 1; }
+.riddle-room.is-wall { background: #8a5a33; }
+.riddle-room.is-passed { background: #ecd2a4; font-size: .8rem; }
+.riddle-room.is-here { background: #cdeab8; }
+.riddle-map.is-once .riddle-room, .riddle-map.is-slide .riddle-room { border: 1px solid #d9bd8c; }
+.riddle-map.is-once { max-width: 300px; background: #ffe9a8; }
+.riddle-map.is-once .is-passed { background: #7d86a8; }
+.riddle-map.is-slide { background: #dff1f7; }
+.riddle-map.is-slide .is-passed { background: #c3e2ee; }
+.riddle-pad { display: grid; grid-template-areas: ". up ." "left down right"; justify-content: center; gap: 18px 10px; padding-top: 10px; }
+.riddle-pad .is-up { grid-area: up; }
+.riddle-pad .is-left { grid-area: left; }
+.riddle-pad .is-down { grid-area: down; }
+.riddle-pad .is-right { grid-area: right; }
+.riddle-pad [aria-disabled="true"] { opacity: .4; cursor: default; }
+.riddle-sheet { position: relative; width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 1; border: 2px solid var(--card-line); border-radius: 14px; background: #fffdf6; }
+.riddle-sheet svg { width: 100%; height: 100%; fill: none; stroke: #d8c4a0; stroke-width: 1.6; stroke-dasharray: 2 2.4; }
+.riddle-sheet .is-drawn { stroke: var(--red-dark); stroke-width: 2.6; stroke-dasharray: none; stroke-linecap: round; }
+.riddle-point { position: absolute; display: grid; width: 48px; height: 48px; place-items: center; transform: translate(-50%, -50%); border: 0; background: none; padding: 0; cursor: pointer; }
+.riddle-point::before { width: 20px; height: 20px; border: 3px solid var(--wood-dark); border-radius: 50%; background: #fffdf6; content: ""; }
+.riddle-point.is-open::before { background: #ffd97a; }
+.riddle-point.is-here::before { background: var(--action-green); }
+.riddle-point[aria-disabled="true"] { cursor: default; }

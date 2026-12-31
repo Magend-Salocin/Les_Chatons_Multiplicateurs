@@ -188,15 +188,26 @@
     }).join("")}</ul>`;
   }
 
+  function renderDrawing(drawing, alt) {
+    return `<div class="riddle-scene" role="img" aria-label="${escapeHtml(alt)}">${views.riddleDrawing(drawing)}</div>`;
+  }
+
+  function renderOptionPicture(option) {
+    if (option.drawing) return views.riddleDrawing(option.drawing) + `<span class="sr-only">${escapeHtml(option.alt)}, </span>`;
+    return option.icon ? `<span aria-hidden="true">${option.icon}</span> ` : "";
+  }
+
   function renderChoice(level, run) {
     const options = level.options.map(function (option) {
-      return `<button class="btn btn-cream" type="button" data-action="riddle-answer" data-option-id="${option.id}" ${run.tried.indexOf(option.id) === -1 ? "" : "disabled"}>${option.icon ? `<span aria-hidden="true">${option.icon}</span> ` : ""}${escapeHtml(option.label)}</button>`;
+      return `<button class="btn btn-cream" type="button" data-action="riddle-answer" data-option-id="${option.id}" ${run.tried.indexOf(option.id) === -1 ? "" : "disabled"}>${renderOptionPicture(option)}${escapeHtml(option.label)}</button>`;
     }).join("");
     return `<p>${escapeHtml(level.question)}</p>
+      ${level.rules ? renderRules(level.rules) : ""}
+      ${level.drawing ? renderDrawing(level.drawing, level.drawingAlt) : ""}
       ${level.clues ? renderClues(level.clues) : ""}
       ${level.sequence ? renderSequence(level.sequence) : ""}
       ${level.clock ? renderClock(level.clock) : ""}
-      <div class="riddle-options" role="group" aria-label="Ta réponse">${options}</div>`;
+      <div class="riddle-options ${level.options[0].drawing ? "is-drawn" : ""}" role="group" aria-label="Ta réponse">${options}</div>`;
   }
 
   // --- Order ---
@@ -224,7 +235,88 @@
         <p class="hint">Touche une place pour la vider.</p>`}`;
   }
 
+  // --- Grid of pictures ---
+
+  function renderGrid(ctx, level, run) {
+    const size = level.given.length;
+    const cells = run.placed.map(function (sign, cell) {
+      const place = "Ligne " + (Math.floor(cell / size) + 1) + ", colonne " + (cell % size + 1) + " : " + (sign ? level.signs[sign].name : "vide");
+      const icon = sign ? level.signs[sign].icon : "";
+      return ctx.riddleRules.isGiven(level, cell) ? `<span class="riddle-cell is-given" role="img" aria-label="${place}">${icon}</span>`
+        : `<button class="riddle-cell" type="button" data-action="riddle-fill" data-cell="${cell}" aria-label="${place}">${icon}</button>`;
+    }).join("");
+    return `<p>${escapeHtml(level.question)}</p>
+      ${renderRules(level.rules)}
+      <div class="riddle-shelf" style="--columns: ${size}">${cells}</div>
+      <p class="hint">Touche une case vide plusieurs fois pour changer d'objet.</p>
+      <button class="btn btn-green" type="button" data-action="riddle-check" ${ctx.riddleRules.canCheckOrder(run) ? "" : "disabled"}>Vérifier</button>`;
+  }
+
+  // --- Walk and trace ---
+
+  const ARROWS = [["up", "En haut", "m5 15 7-7 7 7"], ["left", "À gauche", "M15 5 8 12l7 7"], ["down", "En bas", "m5 9 7 7 7-7"], ["right", "À droite", "m9 5 7 7-7 7"]];
+
+  function renderBackButtons(ctx, level, run) {
+    const off = ctx.riddleRules.canStepBack(level, run) ? "" : 'aria-disabled="true"';
+    return `<div class="button-row">
+      <button class="btn btn-cream" type="button" data-action="riddle-back" ${off}>Reculer</button>
+      <button class="btn btn-cream" type="button" data-action="riddle-again" ${off}>Tout recommencer</button>
+    </div>`;
+  }
+
+  function renderWalkCell(ctx, level, run, sign, cell) {
+    const here = ctx.riddleRules.position(run).join() === cell.join();
+    if (sign === "#") return '<span class="riddle-room is-wall"></span>';
+    const passed = !here && ctx.riddleRules.visited(run, cell);
+    return `<span class="riddle-room ${passed ? "is-passed" : ""} ${here ? "is-here" : ""}">${here ? "🐱" : sign === "E" ? level.goal : passed ? "🐾" : ""}</span>`;
+  }
+
+  function renderWalk(ctx, level, run) {
+    const rules = ctx.riddleRules;
+    const cat = rules.position(run);
+    const rooms = level.map.map(function (line, row) {
+      return line.split("").map(function (sign, column) { return renderWalkCell(ctx, level, run, sign, [column, row]); }).join("");
+    }).join("");
+    const status = level.walk === "once" ? `Salles à visiter : <b>${rules.roomsLeft(level, run)}</b>` : `Déplacements : <b>${run.moves}</b>`;
+    const pad = ARROWS.map(function (arrow) {
+      return common.renderPawButton(`data-action="riddle-walk" data-direction="${arrow[0]}" aria-label="${arrow[1]}" ${rules.nextCell(level, run, cat, arrow[0]) ? "" : 'aria-disabled="true"'}`,
+        `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${arrow[2]}"/></svg>`, "paw-key--game is-" + arrow[0]);
+    }).join("");
+    return `<p>${escapeHtml(level.question)}</p>
+      ${renderRules(level.rules)}
+      <div class="riddle-map is-${level.walk}" style="--columns: ${level.map[0].length}" role="img" aria-label="Plan de ${level.map.length} lignes et ${level.map[0].length} colonnes. Le chaton est ligne ${cat[1] + 1}, colonne ${cat[0] + 1}">${rooms}</div>
+      <p class="riddle-moves" aria-live="polite">${rules.isStuck(level, run) ? "Plus aucune salle ouverte à côté : recule !" : status}</p>
+      <div class="riddle-pad" role="group" aria-label="Déplacer le chaton">${pad}</div>
+      ${renderBackButtons(ctx, level, run)}`;
+  }
+
+  function renderTrace(ctx, level, run) {
+    const rules = ctx.riddleRules;
+    const current = run.trail[run.trail.length - 1];
+    const lines = level.lines.map(function (line) {
+      const from = level.points[line[0]];
+      const to = level.points[line[1]];
+      return `<path class="${rules.lineDrawn(run, line) ? "is-drawn" : ""}" d="M${from[0]} ${from[1]}L${to[0]} ${to[1]}"/>`;
+    }).join("");
+    const points = level.points.map(function (point, index) {
+      const open = rules.canTrace(level, run, index);
+      return `<button class="riddle-point ${index === current ? "is-here" : ""} ${open ? "is-open" : ""}" type="button" data-action="riddle-trace" data-point="${index}" style="left:${point[0]}%;top:${point[1]}%"
+        aria-label="Point ${escapeHtml(level.pointNames[index])}${index === current ? ", la patte est ici" : ""}" ${open ? "" : 'aria-disabled="true"'}></button>`;
+    }).join("");
+    const left = level.lines.length - Math.max(0, run.trail.length - 1);
+    return `<p>${escapeHtml(level.question)}</p>
+      ${renderRules(level.rules)}
+      <div class="riddle-sheet"><svg viewBox="0 0 100 100" aria-hidden="true">${lines}</svg>${points}</div>
+      <p class="riddle-moves" aria-live="polite">${rules.isStuck(level, run) ? "Plus aucune ligne libre depuis ce point : recule !" : `Lignes à tracer : <b>${left}</b>`}</p>
+      ${renderBackButtons(ctx, level, run)}`;
+  }
+
   // --- Open riddle ---
+
+  const ZONES = {
+    crossing: renderCrossing, sliding: renderSliding, order: renderOrder, grid: renderGrid, walk: renderWalk, trace: renderTrace,
+    choice: function (ctx, level, run) { return renderChoice(level, run); }
+  };
 
   function renderHints(ctx, player, level) {
     const rules = ctx.riddleRules;
@@ -244,13 +336,9 @@
 
   function renderPlay(ctx, player, level) {
     const riddle = ctx.riddle;
-    const zone = level.kind === "crossing" ? renderCrossing(ctx, level, riddle.run)
-      : level.kind === "sliding" ? renderSliding(ctx, level, riddle.run)
-        : level.kind === "order" ? renderOrder(ctx, level, riddle.run)
-          : renderChoice(level, riddle.run);
     return `<p class="riddle-value">En jeu : <b>🧶 ${yarnText(ctx.riddleRules.currentYarn(level, riddle.run))}</b></p>
       ${riddle.notice ? `<p class="mosaic-feedback is-wrong">${escapeHtml(riddle.notice)}</p>` : ""}
-      ${zone}
+      ${ZONES[level.kind](ctx, level, riddle.run)}
       ${renderHints(ctx, player, level)}`;
   }
 

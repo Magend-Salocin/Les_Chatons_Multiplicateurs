@@ -129,23 +129,23 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
-| 26 | Le labyrinthe des rayonnages | Rejoindre la sortie | Grille à créer | ★ | Chemin |
-| 27 | La maison d'un seul trait | Tracer une maison avec ses diagonales sans lever la patte | Partir d'un coin du bas | ★★ | Chemin |
-| 28 | La ronde de nuit | Passer une seule fois dans chaque salle | Grille à créer et à vérifier par programme | ★★ | Chemin |
-| 29 | Les fils emmêlés | Trouver quel fil mène à la pelote | Dessin à créer | ★ | Choix |
-| 30 | Le sol ciré | Le chaton glisse jusqu'au premier obstacle | Grille à créer et à vérifier par programme | ★★★ | Chemin |
-| 31 | La carte du facteur | Suivre « tout droit, à gauche, à droite » et trouver la bonne maison | Plan à créer | ★ | Choix |
+| 26 | Le labyrinthe des rayonnages (fait) | Rejoindre la sortie | 13 déplacements | ★ | Chemin |
+| 27 | La maison d'un seul trait (fait) | Tracer une maison avec ses diagonales sans lever la patte | Partir d'un coin du bas | ★★ | Chemin |
+| 28 | La ronde de nuit (fait) | Passer une seule fois dans chaque salle | Finir par la salle qui n'a qu'une voisine | ★★ | Chemin |
+| 29 | Les fils emmêlés (fait) | Trouver quel fil mène à la pelote | Le fil B | ★ | Choix |
+| 30 | Le sol ciré (fait) | Le chaton glisse jusqu'au premier obstacle | 7 glissades | ★★★ | Chemin |
+| 31 | La carte du facteur (fait) | Suivre « tout droit, à gauche, à droite » et trouver la bonne maison | La maison C | ★ | Choix |
 
 ### Observation
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
 | 32 | Les sept différences | Comparer deux vues du salon | Dessins à créer | ★ | Différences |
-| 33 | L'ombre du chat | Relier une ombre à la bonne silhouette | Dessins à créer | ★ | Choix |
+| 33 | L'ombre du chat (fait) | Relier une ombre à la bonne silhouette | L'ombre D | ★ | Choix |
 | 34 | L'intrus (fait) | Chat, lion, chien, tigre | Le chien : les autres sont des félins | ★ | Choix |
-| 35 | Le morceau manquant | Choisir la pièce qui complète un vitrail | Dessin à créer | ★ | Choix |
+| 35 | Le morceau manquant (fait) | Choisir la pièce qui complète un vitrail | Le morceau B | ★ | Choix |
 | 36 | L'horloge dans le miroir (fait) | Le reflet d'une horloge montre 9 heures. Quelle heure est-il ? | 3 heures | ★★ | Choix |
-| 37 | Le tampon de Madame Page | Trouver le tampon qui a fait l'empreinte | Celui qui est inversé, dessins à créer | ★★ | Choix |
+| 37 | Le tampon de Madame Page (fait) | Trouver le tampon qui a fait l'empreinte | Celui qui est inversé, le D | ★★ | Choix |
 
 ### Suites
 
@@ -154,7 +154,7 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 | 38 | La ronde des animaux (fait) | Chat, souris, souris, chat, souris, souris, … | Chat | ★ | Choix |
 | 39 | Les lettres de la semaine (fait) | L, M, M, J, V, S, … | D, comme dimanche | ★★ | Choix |
 | 40 | La girouette (fait) | Haut, droite, bas, … | Gauche | ★ | Choix |
-| 41 | Les étagères bien rangées | Grille 4 × 4 de quatre images, chacune une fois par ligne et par colonne | Grille à créer, solution unique à vérifier | ★★ | Grille d'images |
+| 41 | Les étagères bien rangées (fait) | Grille 4 × 4 de quatre images, chacune une fois par ligne et par colonne | Solution unique, vérifiée par le test | ★★ | Grille d'images |
 | 42 | Le code du grimoire (fait) | U, D, T, Q, C, S, S, … | H, comme huit | ★★★ | Choix |
 
 ### Malice (sans pénalité)
@@ -186,7 +186,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 | Fait | Traversée, Taquin, « Qui ment ? » | 1, 6, 10 | 3 |
 | 1 (fait) | Moteur Choix, en généralisant « Qui ment ? », sans dessin à créer | 11, 12, 15, 16, 17, 34, 36, 38, 39, 40, 42 à 47 | 19 |
 | 2 (fait) | Moteur Ordre ; Traversée et Taquin étendus à d'autres données | 2, 3, 4, 7, 13, 14, 18, 21 | 27 |
-| 3 | Moteurs Chemin et Grille d'images ; dessins pour le moteur Choix | 26 à 31, 33, 35, 37, 41 | 37 |
+| 3 (fait) | Moteurs Chemin et Grille d'images ; dessins pour le moteur Choix | 26 à 31, 33, 35, 37, 41 | 37 |
 | 4 | Moteurs Pions, Balance, Cruches | 5, 8, 9, 19, 20, 48, 49, 50 | 45 |
 | 5 | Moteurs Bâtonnets et Différences | 22 à 25, 32 | 50 |
 
@@ -196,9 +196,9 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 - **Pièces-indices** (fait) : une pièce par énigme résolue la première fois, et des objets à fouiller renouvelés à chaque palier.
 - **Liste** : filtre « à résoudre » fait ; regroupement par famille fait dans « Résolues ».
 - **Solution expliquée** : une ou deux phrases après la réussite, comme « Qui ment ? » le fait déjà.
-- **Mémo** : calque de dessin, à partir du lot 3.
+- **Mémo** : calque de dessin. Pas nécessaire au lot 3, où reculer est gratuit. À revoir si les enfants le demandent.
 - **Tests** : pour chaque énigme, une solution unique ou un solveur qui prouve qu'elle est faisable.
-- **Images** : scène du salon, vignette du lieu, dessins des énigmes 29, 31, 32, 33, 35 et 37. À ajouter à [file-images.md](../../docs/style/file-images.md).
+- **Images** : scène du salon, vignette du lieu, dessin de l'énigme 32. Ceux des énigmes 29, 31, 33, 35 et 37 sont tracés par le code ([enigmes/drawings.js](enigmes/drawings.js)). À ajouter à [file-images.md](../../docs/style/file-images.md).
 
 ## 4. À quoi servent les pelotes d'or
 
@@ -206,7 +206,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots suivants demanderont de nouveaux meubles ou de nouvelles livraisons.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 (dont 160 déjà jouables) demanderont de nouveaux meubles ou de nouvelles livraisons.
 
 ### Le Perroquet messager (fait)
 

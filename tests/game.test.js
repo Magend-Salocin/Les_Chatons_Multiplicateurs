@@ -2808,7 +2808,7 @@ test("a story chapter accepted late counts the rooms already searched, not the w
 test("every mini-game level renders in every phase, in every village place", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews, setTimeout: setTimeout, clearTimeout: clearTimeout, devicePixelRatio: 1 } };
-  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js"].forEach(function (file) {
+  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/enigmes/drawings.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
   });
   const player = rules.createPlayer(data.characters[0]);

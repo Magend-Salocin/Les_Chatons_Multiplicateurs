@@ -191,16 +191,22 @@ async function main() {
 
   console.log("Énigmes");
   await openGameAt({ villageId: "bibliotheque", villageLocation: "salon" });
-  // Ten riddles solved, so that the later ones are open.
+  // Twenty riddles solved, so that the later ones are open.
   await evaluate(`(function () {
     const profiles = JSON.parse(localStorage.getItem("chatons-multiplicateurs-profiles-v1"));
-    ["intrus", "ronde", "famille", "boites", "girouette", "mystere", "banc", "poisson", "grenier", "semaine"].forEach(function (id) { profiles[0].player.riddleBest[id] = 10; });
+    const salon = GameData.villages.find(function (village) { return village.id === "bibliotheque"; }).places.find(function (place) { return place.kind === "salon"; });
+    salon.levelIds.slice(0, 20).forEach(function (id) { profiles[0].player.riddleBest[id] = 10; });
     localStorage.setItem("chatons-multiplicateurs-profiles-v1", JSON.stringify(profiles));
   })()`);
   await open("index.html", PHONE);
   await shot("enigmes-1-salon", true);
-  for (const [name, levelId] of [["enigmes-2-traversee", "traversee"], ["enigmes-3-portrait", "taquin"], ["enigmes-4-menteur", "menteur"], ["enigmes-5-miroir", "miroir"], ["enigmes-6-jouets", "jouets"], ["enigmes-7-pont", "pont"]]) {
-    await click('[data-action="riddle-open"][data-level-id="' + levelId + '"]');
+  for (const [name, levelId] of [["enigmes-2-traversee", "traversee"], ["enigmes-3-portrait", "taquin"], ["enigmes-4-menteur", "menteur"], ["enigmes-5-miroir", "miroir"], ["enigmes-6-jouets", "jouets"], ["enigmes-7-pont", "pont"], ["enigmes-8-rayonnages", "rayonnages"], ["enigmes-9-ombre", "ombre"], ["enigmes-10-fils", "fils"], ["enigmes-11-etageres", "etageres"]]) {
+    // A riddle is in one of the two tabs, solved or not.
+    const row = '[data-action="riddle-open"][data-level-id="' + levelId + '"]';
+    for (const tab of ["solved", "todo"]) {
+      if (!await evaluate(`Boolean(document.querySelector(${JSON.stringify(row)}))`)) await click('[data-action="riddle-tab"][data-tab="' + tab + '"]');
+    }
+    await click(row);
     await wait(300);
     await shot(name, true);
     await click('[data-action="riddle-close"]');

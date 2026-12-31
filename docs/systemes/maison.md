@@ -26,7 +26,7 @@ Grille de 4 × 3 cases. Les éléments fixes occupent une case.
 | Cuisine | Fourneau, fenêtre, porte | Table, chaise, théière, gâteau, seau, aquarium | 80 | Mina, Tavernier Moustache, Gustave |
 | Grenier | Fenêtre, trappe, perchoir | Longue-vue, globe, échelle, boîte à outils, boule de cristal, piano | 100 | Capitaine Barbe-Grise, Maître Rocaille, Dame Sépia |
 
-Total : 300 pelotes d'or, pour 500 possibles sans les énigmes bonus. Un meuble acheté peut aller dans n'importe quelle pièce ouverte. Il ne se revend pas.
+Total : 300 pelotes d'or, pour 660 possibles sans les énigmes bonus. Un meuble acheté peut aller dans n'importe quelle pièce ouverte. Il ne se revend pas.
 
 ## Envies
 

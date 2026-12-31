@@ -29,17 +29,22 @@
     { id: "chair", icon: "🪑", name: "la chaise", coin: true, after: 10 }
   ];
 
-  // kind: "crossing", "sliding", "order" or "choice", the four ways to play (see createRun). reward: golden yarn balls without a mistake.
+  // kind: "crossing", "sliding", "order", "grid", "walk", "trace" or "choice", the ways to play (see createRun). reward: golden yarn balls without a mistake.
   // family: shown in the list. bonusGuest: guest of the Maison du Chaton who gives the riddle.
   // Crossing: rules shown to the player, seats of the boat and passengers (size: seats taken, 1 by default). driver: the kitten
   // rows and takes no seat; without it, somebody must be aboard. twoNames: text for two passengers with the same name.
   // What stops the crossing: dangers (pairs that cannot be left without the boat), crowd (never more "many" than "few" on a
   // bank where there are "few") or maxTime (minutes of the slowest passenger of each trip, added up).
-  // Sliding: columns and rows of tiles. maxMoves is the last number of moves that gives this yarn; fallback after that.
+  // scores: the reward follows the number of moves. maxMoves is the last number of moves that gives this yarn; fallback after that.
+  // Sliding: columns and rows of tiles.
   // picture: 2 × 2 pixels per tile.
   // Order: items to put in the slots; answer lists the items slot by slot. isTrue receives the slot number of an item, for the tests.
+  // Grid: signs that can fill the cells; given: the cells already filled ("." is empty); answer: the whole grid, cell by cell.
+  // Walk: map of the place, "S" start, "E" exit, "#" obstacle. walk: how the kitten moves, see walk().
+  // Trace: points on a sheet of 100 × 100 and the lines to draw between them.
   // Choice: a question, its options and the id of the answer. Around it: clues (sentences), sequence (signs in a row) or
-  // clock (hour drawn in the mirror). wrong: text after a mistake. noPenalty: a trick question, mistakes cost nothing.
+  // clock (hour drawn in the mirror).
+  // drawing: picture drawn by drawings.js, around the question or in an option; drawingAlt and alt describe it in words. wrong: text after a mistake. noPenalty: a trick question, mistakes cost nothing.
   // truths: number of true clues; isTrue says whether the clue holds for a given option, so that the tests prove the answer.
   const LEVELS = [
     {
@@ -357,6 +362,119 @@
       ],
       success: "Onze voyages, et pas une souris n'a eu peur !"
     },
+    {
+      id: "ombre", kind: "choice", family: "Observation", name: "L'ombre du chat", icon: "🐈‍⬛", reward: 10,
+      question: "Quelle ombre est exactement celle de ce chat ?",
+      drawing: { kind: "cat", ears: "pointy", tail: "right", hat: true },
+      options: [
+        { id: "a", label: "A", alt: "chapeau, oreilles pointues, queue à gauche", drawing: { kind: "cat", shadow: true, ears: "pointy", tail: "left", hat: true } },
+        { id: "b", label: "B", alt: "chapeau, oreilles rondes, queue à droite", drawing: { kind: "cat", shadow: true, ears: "round", tail: "right", hat: true } },
+        { id: "c", label: "C", alt: "sans chapeau, oreilles pointues, queue à droite", drawing: { kind: "cat", shadow: true, ears: "pointy", tail: "right", hat: false } },
+        { id: "d", label: "D", alt: "chapeau, oreilles pointues, queue à droite", drawing: { kind: "cat", shadow: true, ears: "pointy", tail: "right", hat: true } }
+      ],
+      answer: "d", drawingAlt: "Un chat assis, avec un chapeau, des oreilles pointues et la queue à droite",
+      hints: ["Compare une seule chose à la fois : la queue, les oreilles, puis la tête.", "La queue du chat est à droite.", "Ses oreilles sont pointues, et il porte un chapeau."],
+      success: "Même chapeau, mêmes oreilles pointues, et la queue du même côté."
+    },
+    {
+      id: "rayonnages", kind: "walk", walk: "corridor", family: "Chemins", name: "Le labyrinthe des rayonnages", icon: "📚", reward: 10,
+      question: "Le chaton est perdu entre les rayonnages. Conduis-le jusqu'à la porte.",
+      rules: ["Il court tout droit jusqu'au prochain croisement."],
+      map: ["S..#.....", "##.#.####", "...#.....", ".#######.", "...#.....", "##.#.###.", ".#.#.#...", ".#.#.#.##", ".....#..E"],
+      goal: "🚪", goalName: "la porte", scores: [{ maxMoves: 30, yarn: 10 }], fallback: 5,
+      hints: ["Pars de la porte et remonte le chemin avec les yeux : il y a moins de pièges dans ce sens.", "Le chaton doit d'abord descendre le long du bord gauche, puis aller tout en bas.", "Depuis le bas, remonte par le couloir du milieu, puis longe le bord droit jusqu'à la porte."],
+      success: "Le chaton a retrouvé la sortie. Partir de l'arrivée est souvent une bonne idée !"
+    },
+    {
+      id: "vitrail", kind: "choice", family: "Observation", name: "Le morceau manquant", icon: "🪟", reward: 10,
+      question: "Ce vitrail est pareil à gauche et à droite, comme dans un miroir. Quel morceau lui manque-t-il ?",
+      drawing: { kind: "glass", rows: ["rbyybr", "byggyb", "yrbb..", "gbrr..", "rgyygr", "brggrb"] },
+      drawingAlt: "Un vitrail de six cases sur six. À gauche, en face du trou : jaune et rouge, puis vert et bleu",
+      options: [
+        { id: "a", label: "A", alt: "jaune et rouge, puis vert et bleu", drawing: { kind: "glass", rows: ["yr", "gb"] } },
+        { id: "b", label: "B", alt: "rouge et jaune, puis bleu et vert", drawing: { kind: "glass", rows: ["ry", "bg"] } },
+        { id: "c", label: "C", alt: "bleu et vert, puis rouge et jaune", drawing: { kind: "glass", rows: ["bg", "ry"] } },
+        { id: "d", label: "D", alt: "rouge et jaune, puis vert et bleu", drawing: { kind: "glass", rows: ["ry", "gb"] } }
+      ],
+      answer: "b",
+      hints: ["Regarde les cases à la même hauteur, de l'autre côté.", "Tout au bord gauche, en face du trou, il y a du jaune puis du vert. Ils doivent aussi être tout au bord à droite.", "La ligne du haut du morceau est rouge, puis jaune."],
+      success: "Dans un miroir, ce qui est au bord reste au bord : rouge et jaune en haut, bleu et vert en bas."
+    },
+    {
+      id: "fils", kind: "choice", family: "Observation", name: "Les fils emmêlés", icon: "🧶", reward: 10,
+      question: "Quatre fils sont emmêlés. Lequel mène à la pelote ?",
+      drawing: { kind: "threads", starts: ["A", "B", "C", "D"], twists: [0, 2, 1, 0, 2, 1, 0], ends: ["🔔", "🐟", "🧶", "🌸"] },
+      drawingAlt: "Quatre fils qui se croisent. En partant de la pelote et en remontant, le fil passe de la 3e place à la 2e, à la 1re, puis à la 2e",
+      options: [{ id: "a", label: "Le fil A" }, { id: "b", label: "Le fil B" }, { id: "c", label: "Le fil C" }, { id: "d", label: "Le fil D" }],
+      answer: "b",
+      hints: ["Suis un fil avec le bout de la patte, sans la lever.", "Pars de la pelote et remonte : un seul fil à suivre au lieu de quatre !", "Le fil A mène à la fleur, et le fil C à la clochette."],
+      success: "En partant de la pelote, on remonte tout droit au fil B."
+    },
+    {
+      id: "facteur", kind: "choice", family: "Observation", name: "La carte du facteur", icon: "📮", reward: 10,
+      question: "Le facteur part de la patte 🐾, dans le sens de la flèche. À quelle maison s'arrête-t-il ? La droite et la gauche sont les siennes, dans le sens où il marche.",
+      rules: ["1er croisement : à droite.", "2e croisement : à gauche.", "3e croisement : tout droit.", "4e croisement : à droite.", "5e croisement : à droite, puis il s'arrête au croisement suivant."],
+      drawing: { kind: "streets", columns: 5, rows: 4, start: 1, turns: ["right", "left", "straight", "right", "right"],
+        houses: [{ name: "A", at: [4, 1] }, { name: "B", at: [3, 0] }, { name: "C", at: [3, 2] }, { name: "D", at: [0, 1] }] },
+      drawingAlt: "Plan de cinq rues sur quatre. Départ en bas de la 2e rue. Maison A : 5e rue, 2e ligne. B : 4e rue, 1re ligne. C : 4e rue, 3e ligne. D : 1re rue, 2e ligne",
+      options: [{ id: "a", label: "Maison A" }, { id: "b", label: "Maison B" }, { id: "c", label: "Maison C" }, { id: "d", label: "Maison D" }],
+      answer: "c",
+      hints: ["Tourne ton écran, ou ta tête, dans le sens où marche le facteur.", "Après le 4e croisement, il marche vers la droite du plan.", "Au 5e croisement, quand on marche vers la droite du plan, tourner à droite fait descendre."],
+      success: "Au dernier croisement, le facteur tourne à sa droite et redescend : c'est la maison C."
+    },
+    {
+      id: "etageres", kind: "grid", family: "Déduction", name: "Les étagères bien rangées", icon: "🗄️", reward: 20,
+      question: "Remplis l'étagère.", rules: ["Chaque objet est une seule fois dans chaque ligne.", "Chaque objet est une seule fois dans chaque colonne."],
+      signs: { a: { icon: "🧶", name: "pelote" }, b: { icon: "📕", name: "livre" }, c: { icon: "🔔", name: "clochette" }, d: { icon: "🐟", name: "poisson" } },
+      given: ["...a", ".ac.", "....", ".cd."], answer: "cdbabacddbacacdb".split(""),
+      wrong: "Un objet est en double dans une ligne ou une colonne. Vérifie-les une par une !",
+      hints: ["Commence par la ligne ou la colonne où il manque le moins d'objets.", "Tout en bas, il manque la pelote et le livre. La dernière colonne a déjà une pelote en haut.", "En bas à droite, c'est donc le livre, et en bas à gauche la pelote. Passe ensuite à la deuxième ligne."],
+      success: "Chaque objet est à sa place, une seule fois par ligne et par colonne."
+    },
+    {
+      id: "trait", kind: "trace", family: "Chemins", name: "La maison d'un seul trait", icon: "🏠", reward: 20,
+      question: "Dessine toute la maison d'un seul trait, sans lever la patte.",
+      rules: ["Choisis un point de départ, puis touche les points un par un.", "On ne repasse jamais sur une ligne déjà tracée."],
+      points: [[20, 90], [80, 90], [80, 42], [20, 42], [50, 10]],
+      pointNames: ["en bas à gauche", "en bas à droite", "au milieu à droite", "au milieu à gauche", "le toit"],
+      lines: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [2, 4], [3, 4]],
+      scores: [{ maxMoves: 16, yarn: 20 }, { maxMoves: 32, yarn: 15 }], fallback: 10,
+      hints: ["Le point de départ est important : compte les lignes qui partent de chaque point.", "Deux points ont trois lignes : on doit partir de l'un et arriver à l'autre.", "Pars d'un coin du bas."],
+      success: "Un coin du bas a trois lignes : on en part, ou on y arrive. Les autres points en ont deux ou quatre."
+    },
+    {
+      id: "tampon", kind: "choice", family: "Observation", name: "Le tampon de Madame Page", icon: "📬", reward: 20,
+      question: "Madame Page a fait cette empreinte sur un livre. Avec quel tampon ?",
+      drawing: { kind: "stamp", print: true, rows: ["...#...", "...##..", "...###.", "...#...", "#######", ".#####."] },
+      drawingAlt: "L'empreinte d'un bateau, avec sa voile à droite du mât",
+      options: [
+        { id: "a", label: "A", alt: "bateau à l'endroit, voile à droite", drawing: { kind: "stamp", rows: ["...#...", "...##..", "...###.", "...#...", "#######", ".#####."] } },
+        { id: "b", label: "B", alt: "bateau tête en bas, voile à gauche", drawing: { kind: "stamp", rows: [".#####.", "#######", "...#...", ".###...", "..##...", "...#..."] } },
+        { id: "c", label: "C", alt: "bateau tête en bas, voile à droite", drawing: { kind: "stamp", rows: [".#####.", "#######", "...#...", "...###.", "...##..", "...#..."] } },
+        { id: "d", label: "D", alt: "bateau à l'endroit, voile à gauche", drawing: { kind: "stamp", rows: ["...#...", "..##...", ".###...", "...#...", "#######", ".#####."] } }
+      ],
+      answer: "d", wrong: "Avec ce tampon, l'empreinte serait différente. Imagine qu'on le retourne sur le papier !",
+      hints: ["Pense à une patte trempée dans la peinture : que se passe-t-il quand on la pose ?", "Pour tamponner, on retourne le tampon contre le papier.", "Sur le papier, la gauche et la droite sont échangées. Le haut reste en haut."],
+      success: "L'empreinte est le reflet du tampon : la voile à gauche s'imprime à droite."
+    },
+    {
+      id: "nuit", kind: "walk", walk: "once", family: "Chemins", name: "La ronde de nuit", icon: "🔦", reward: 20,
+      question: "Le gardien doit visiter toutes les salles, une seule fois chacune.",
+      rules: ["Il passe d'une salle à la salle voisine.", "Il ferme chaque salle derrière lui : impossible d'y revenir."],
+      map: ["..#.#", "..S..", ".....", "....#"],
+      scores: [{ maxMoves: 32, yarn: 20 }, { maxMoves: 64, yarn: 15 }], fallback: 10,
+      hints: ["Une salle n'a qu'une seule voisine. Quand on y entre, on ne peut plus en sortir.", "Cette salle, tout en haut à droite, est forcément la dernière.", "Descends d'abord, puis fais le tour par la gauche. Garde la droite pour la fin."],
+      success: "Toutes les salles sont fermées. Bonne nuit !"
+    },
+    {
+      id: "cire", kind: "walk", walk: "slide", family: "Chemins", name: "Le sol ciré", icon: "🧼", reward: 30,
+      question: "Le sol du salon vient d'être ciré. Fais glisser le chaton jusqu'au panier.",
+      rules: ["Il glisse tout droit et ne s'arrête que devant un meuble ou un mur.", "Il doit s'arrêter dans le panier : passer dessus ne suffit pas."],
+      map: ["....#..", ".......", "..##..E", "#S...#.", ".......", "......#", ".##..#."],
+      goal: "🧺", goalName: "le panier", scores: [{ maxMoves: 15, yarn: 30 }, { maxMoves: 30, yarn: 20 }], fallback: 10,
+      hints: ["Cherche d'abord d'où il faut arriver pour s'arrêter dans le panier.", "Par le haut ou par le bas, le chaton passe sans s'arrêter. Il doit arriver par la gauche.", "Il faut donc s'arrêter juste à gauche du panier, en descendant depuis tout en haut."],
+      success: "Quelle glissade ! Sept suffisent pour rejoindre le panier."
+    },
     // Bonus riddles, given by the guests of the Maison du Chaton (src/minijeux/maison/rules.js).
     {
       id: "retard", kind: "choice", family: "Bonus", bonusGuest: "page", name: "Les invités de Madame Page", icon: "🫖", reward: 10,
@@ -490,12 +608,15 @@
     if (level.kind === "crossing") return Object.assign(run, { danger: null }, crossingStart(level));
     if (level.kind === "sliding") return Object.assign(run, slidingStart(level, random || Math.random));
     if (level.kind === "order") return Object.assign(run, { placed: level.slots.map(function () { return null; }), tried: [] });
+    if (level.kind === "grid") return Object.assign(run, { placed: level.given.join("").split("").map(function (sign) { return sign === "." ? null : sign; }), tried: [] });
+    if (level.kind === "walk") return Object.assign(run, { trail: [[findCell(level, "S")]] });
+    if (level.kind === "trace") return Object.assign(run, { trail: [] });
     return Object.assign(run, { tried: [] });
   }
 
   // Golden yarn balls the riddle would give if it were solved now.
   function currentYarn(level, run) {
-    if (level.kind === "sliding") {
+    if (level.scores) {
       const score = level.scores.find(function (entry) { return run.moves <= entry.maxMoves; });
       return score ? score.yarn : level.fallback;
     }
@@ -673,6 +794,130 @@
     return true;
   }
 
+  // --- Grid of pictures: run.placed[cell] is a sign or null, and the full grid is checked like an order ---
+
+  function isGiven(level, cell) {
+    return level.given.join("")[cell] !== ".";
+  }
+
+  // Each touch shows the next picture, then an empty cell again.
+  function changeCell(level, run, cell) {
+    if (run.solved || cell < 0 || cell >= run.placed.length || isGiven(level, cell)) return false;
+    const signs = Object.keys(level.signs);
+    run.placed[cell] = signs[signs.indexOf(run.placed[cell]) + 1] || null;
+    return true;
+  }
+
+  // --- Walk: run.trail lists the moves, each one with the cells it entered; a cell is [column, row] ---
+
+  const DIRECTIONS = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
+
+  function findCell(level, sign) {
+    const row = level.map.findIndex(function (line) { return line.indexOf(sign) !== -1; });
+    return [level.map[row].indexOf(sign), row];
+  }
+
+  function sameCell(first, second) {
+    return first[0] === second[0] && first[1] === second[1];
+  }
+
+  function position(run) {
+    return run.trail[run.trail.length - 1].slice(-1)[0];
+  }
+
+  function visited(run, cell) {
+    return run.trail.some(function (move) { return move.some(function (entry) { return sameCell(entry, cell); }); });
+  }
+
+  // Next cell in this direction, or null when a wall, the edge or (for a round) a visited room stops the kitten.
+  function nextCell(level, run, cell, direction) {
+    const next = [cell[0] + DIRECTIONS[direction][0], cell[1] + DIRECTIONS[direction][1]];
+    const sign = (level.map[next[1]] || "")[next[0]];
+    if (!sign || sign === "#" || level.walk === "once" && visited(run, next)) return null;
+    return next;
+  }
+
+  function exits(level, run, cell) {
+    return Object.keys(DIRECTIONS).filter(function (direction) { return nextCell(level, run, cell, direction); });
+  }
+
+  // walk "corridor": the kitten runs to the next crossroads, bend or dead end. "slide": it only stops against an obstacle. "once": one room at a time.
+  function walk(level, run, direction) {
+    if (run.solved || !DIRECTIONS[direction]) return false;
+    const cells = [];
+    let next = nextCell(level, run, position(run), direction);
+    while (next) {
+      cells.push(next);
+      if (level.walk === "once") break;
+      if (level.walk === "corridor" && (exits(level, run, next).length !== 2 || !nextCell(level, run, next, direction))) break;
+      next = nextCell(level, run, next, direction);
+    }
+    if (!cells.length) return false;
+    run.trail.push(cells);
+    run.moves += 1;
+    run.solved = level.walk === "once" ? roomsLeft(level, run) === 0 : sameCell(position(run), findCell(level, "E"));
+    return true;
+  }
+
+  function roomsLeft(level, run) {
+    const rooms = level.map.join("").split("").filter(function (sign) { return sign !== "#"; }).length;
+    return rooms - run.trail.length;
+  }
+
+  // --- Trace: run.trail lists the points, in the order of the drawing; every line is drawn exactly once ---
+
+  function sameLine(line, from, to) {
+    return line[0] === from && line[1] === to || line[0] === to && line[1] === from;
+  }
+
+  function lineDrawn(run, line) {
+    return run.trail.some(function (point, index) { return index > 0 && sameLine(line, run.trail[index - 1], point); });
+  }
+
+  // The first point is free; then a line that is not drawn yet must lead to the next one.
+  function canTrace(level, run, point) {
+    if (run.solved || !level.points[point]) return false;
+    const from = run.trail[run.trail.length - 1];
+    return from === undefined || level.lines.some(function (line) { return sameLine(line, from, point) && !lineDrawn(run, line); });
+  }
+
+  function trace(level, run, point) {
+    if (!canTrace(level, run, point)) return false;
+    run.trail.push(point);
+    if (run.trail.length > 1) run.moves += 1;
+    run.solved = run.trail.length === level.lines.length + 1;
+    return true;
+  }
+
+  // --- Walk and trace: going back is free, but every move played counts in the score ---
+
+  function trailStart(level) {
+    return level.kind === "walk" ? 1 : 0;
+  }
+
+  function canStepBack(level, run) {
+    return !run.solved && run.trail.length > trailStart(level);
+  }
+
+  function stepBack(level, run) {
+    if (!canStepBack(level, run)) return false;
+    run.trail.pop();
+    return true;
+  }
+
+  function startAgain(level, run) {
+    if (!canStepBack(level, run)) return false;
+    run.trail = run.trail.slice(0, trailStart(level));
+    return true;
+  }
+
+  // No way forward: the kitten has to step back.
+  function isStuck(level, run) {
+    if (run.solved) return false;
+    if (level.kind === "walk") return level.walk === "once" && !exits(level, run, position(run)).length;
+    return run.trail.length > 0 && !level.points.some(function (unused, point) { return canTrace(level, run, point); });
+  }
+
   // --- Choice ---
 
   function chooseOption(level, run, optionId) {
@@ -695,6 +940,8 @@
     createRun: createRun, currentYarn: currentYarn,
     passengersOn: passengersOn, boardPassenger: boardPassenger, canCross: canCross, crossRiver: crossRiver, undoCrossing: undoCrossing, restartCrossing: restartCrossing,
     putItem: putItem, takeItem: takeItem, canCheckOrder: canCheckOrder, checkOrder: checkOrder,
+    isGiven: isGiven, changeCell: changeCell, position: position, visited: visited, nextCell: nextCell, walk: walk, roomsLeft: roomsLeft,
+    lineDrawn: lineDrawn, canTrace: canTrace, trace: trace, canStepBack: canStepBack, stepBack: stepBack, startAgain: startAgain, isStuck: isStuck,
     canSlide: canSlide, slideTile: slideTile, chooseOption: chooseOption
   };
   root.GameRiddles = api;

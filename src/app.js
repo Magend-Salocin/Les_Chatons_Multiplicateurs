@@ -1460,6 +1460,7 @@
     "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
     "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
+    "riddle-fill": "mini-pose", "riddle-trace": "mini-appui", "riddle-back": "mini-appui", "riddle-again": "mini-appui",
     "house-room": "mini-appui", "house-select": "mini-appui",
     "parrot-open": "mini-appui", "parrot-close": "mini-appui", "parrot-launch": "mini-depart",
     "minigame-open": "mini-appui"
@@ -2084,6 +2085,14 @@
     if (target) target.focus({ preventScroll: true });
   }
 
+  function walkRiddle(direction) {
+    playRiddle(function (level, run) {
+      const moved = riddleRules.walk(level, run, direction);
+      if (moved) playEffect("mini-glisse");
+      return moved;
+    }, '[data-direction="' + direction + '"]');
+  }
+
   // The best result of each riddle counts: solving it again only adds the difference.
   function finishRiddle(level) {
     const player = currentPlayer();
@@ -2305,6 +2314,15 @@
     if (event.target.closest && event.target.closest("button") && event.key === " ") return;
     event.preventDefault();
     DELIVERY_KEYS[event.key]();
+  }
+
+  const WALK_KEYS = { ArrowUp: "up", ArrowRight: "right", ArrowDown: "down", ArrowLeft: "left" };
+
+  function handleRiddleKeys(event) {
+    const level = riddle && riddle.phase === "play" && riddleRules.levelById(riddle.levelId);
+    if (!level || level.kind !== "walk" || !WALK_KEYS[event.key] || event.ctrlKey || event.metaKey || event.altKey || settingsOpen) return;
+    event.preventDefault();
+    walkRiddle(WALK_KEYS[event.key]);
   }
 
   function handleCargoKeys(event) {
@@ -2576,6 +2594,18 @@
         playRiddle(function (level, run) { return riddleRules.takeItem(run, slot); }, '[data-action="riddle-put"]');
       } else if (action === "riddle-check") {
         playRiddle(riddleRules.checkOrder, '[data-action="riddle-take"]');
+      } else if (action === "riddle-fill") {
+        const cell = Number(actionButton.dataset.cell);
+        playRiddle(function (level, run) { return riddleRules.changeCell(level, run, cell); }, '[data-action="riddle-fill"][data-cell="' + cell + '"]');
+      } else if (action === "riddle-walk") {
+        walkRiddle(actionButton.dataset.direction);
+      } else if (action === "riddle-trace") {
+        const point = Number(actionButton.dataset.point);
+        playRiddle(function (level, run) { return riddleRules.trace(level, run, point); }, '[data-point="' + point + '"]');
+      } else if (action === "riddle-back") {
+        playRiddle(riddleRules.stepBack, '[data-action="riddle-back"]');
+      } else if (action === "riddle-again") {
+        playRiddle(riddleRules.startAgain, '[data-action="riddle-again"]');
       } else if (action === "riddle-tab") {
         riddleTab = actionButton.dataset.tab;
         render();
@@ -2792,6 +2822,7 @@
   document.addEventListener("keydown", handleKeypadKeys);
   document.addEventListener("keydown", handleCargoKeys);
   document.addEventListener("keydown", handleDeliveryKeys);
+  document.addEventListener("keydown", handleRiddleKeys);
   document.addEventListener("fullscreenchange", handleDeliveryFullscreenChange);
   window.addEventListener("resize", drawDelivery);
   app.addEventListener("pointerdown", handleDeliveryPointerDown);
