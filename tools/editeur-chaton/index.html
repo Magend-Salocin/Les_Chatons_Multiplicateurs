@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Éditeur de chaton (essai) — Les Chatons Multiplicateurs</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="editor">
+  <header>
+    <h1>Éditeur de chaton</h1>
+    <p>Page d'essai, séparée du jeu.</p>
+  </header>
+  <section class="stage" aria-label="Aperçu">
+    <div class="pictures">
+      <figure><div id="preview"></div><figcaption>Dessin SVG</figcaption></figure>
+      <figure id="reference" hidden><img id="reference-image" alt=""><figcaption>Image actuelle du jeu</figcaption></figure>
+    </div>
+    <div class="actions">
+      <button type="button" id="random">Au hasard</button>
+      <button type="button" id="undo">Annuler</button>
+      <button type="button" id="export-svg">Exporter en SVG</button>
+      <button type="button" id="export-png">Exporter en PNG</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="options" aria-label="Options">
+    <h2>Partir d'un modèle</h2>
+    <div class="presets" id="presets"></div>
+    <nav class="tabs" id="tabs" aria-label="Parties du chaton"></nav>
+    <div id="fields"></div>
+  </section>
+</main>
+<noscript>L'éditeur a besoin de JavaScript pour fonctionner.</noscript>
+<script src="catalog.js"></script>
+<script src="drawings.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

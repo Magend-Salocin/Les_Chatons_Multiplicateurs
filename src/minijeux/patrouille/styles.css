@@ -20,7 +20,27 @@
 
 .scene { position: relative; overflow: hidden; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--wood-dark); touch-action: manipulation; }
 .scene svg { display: block; width: 100%; }
-.is-playing .scene { cursor: pointer; }
+.is-playing .stage { cursor: pointer; }
+
+/* Sens de la course : toute la moitié gauche ou droite de la route réagit, les flèches le montrent. */
+.stage { position: relative; }
+.way { position: absolute; top: 50%; display: none; width: 44px; height: 64px; border: 3px solid var(--ink); border-radius: 14px; background: rgba(255, 253, 246, .72); padding: 4px; transform: translateY(-50%); cursor: pointer; }
+.is-playing .way { display: block; }
+.way svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.way-back { left: 8px; }
+.way-forward { right: 8px; }
+.way[aria-pressed="true"] { background: #ffd34d; }
+.way:focus-visible { outline: 3px solid var(--action-blue); outline-offset: 2px; }
+
+/* Petits mouvements des personnages. */
+.cape, .tail, .blink { transform-box: fill-box; }
+.cape { transform-origin: 100% 0; animation: flutter .5s ease-in-out infinite alternate; }
+.tail { transform-origin: 100% 100%; animation: flutter .7s ease-in-out infinite alternate; }
+.blink { transform-origin: center; animation: blink 3.6s infinite; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame .4s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes flame { from { transform: scale(1, .92); } to { transform: scale(.94, 1.1); } }
 .is-beaten { opacity: 0; transform-box: fill-box; transform-origin: center; animation: beaten .6s ease-out; }
 @keyframes beaten { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(110px, -90px) rotate(300deg) scale(.6); } }
 

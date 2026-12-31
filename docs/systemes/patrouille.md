@@ -1,6 +1,6 @@
 # La Patrouille du Chaton
 
-Mini-jeu autonome : le chaton lancier avance seul, fonce dans les chapardeurs et finit devant un chef. Le code fait foi : règles dans [rules.js](../../src/minijeux/patrouille/rules.js), dessins SVG dans [drawings.js](../../src/minijeux/patrouille/drawings.js), écrans et boucle dans [game.js](../../src/minijeux/patrouille/game.js).
+Mini-jeu autonome : le chaton lancier court seul, dans le sens choisi, fonce dans les chapardeurs et finit devant un chef. Le code fait foi : règles dans [rules.js](../../src/minijeux/patrouille/rules.js), dessins SVG dans [drawings.js](../../src/minijeux/patrouille/drawings.js), écrans et boucle dans [game.js](../../src/minijeux/patrouille/game.js).
 
 ## Où y jouer
 
@@ -17,11 +17,12 @@ Les tables sont celles que le chaton connaît déjà en arrivant, sauf au Villag
 
 ## Une patrouille
 
-1. **Avancer** : le chaton marche seul. À chaque choc, il frappe d'abord, puis le chapardeur rend le coup et chacun recule. Un chapardeur battu ne rend pas le coup.
-2. **Charger** : le bouton, ou un appui sur la route, lance le chaton pendant 0,9 s. Le choc suivant fait deux fois plus de dégâts et en coûte 60 % de moins. Il faut ensuite attendre 3,4 s, moins avec de meilleures bottes.
-3. **Monter de niveau** : +6 de vie maximale, +2 de force et un quart de la vie rendue. Les niveaux repartent de 1 à chaque patrouille.
-4. **Boire du lait** : deux fois par patrouille. La route s'arrête pour une multiplication.
-5. **Halte** : juste avant le chef, une multiplication est toujours posée.
+1. **Courir** : le chaton court seul. Toucher la gauche ou la droite de la route (ou les flèches du clavier) choisit son sens. Reculer le met hors de portée et laisse la charge se recharger ; le chapardeur le suit et retrouve 3 % de sa vie par seconde. Bien reculer compense environ un niveau d'équipement, pas plus. Au départ de la route, il refait face.
+2. **Se battre** : à chaque choc, il frappe d'abord, puis le chapardeur rend le coup et chacun recule. Un chapardeur battu ne rend pas le coup.
+3. **Charger** : le bouton lance le chaton vers l'avant pendant 0,9 s, même s'il reculait. Le choc suivant fait deux fois plus de dégâts et en coûte 60 % de moins. Il faut ensuite attendre 3,4 s, moins avec de meilleures bottes.
+4. **Monter de niveau** : +6 de vie maximale, +2 de force et un quart de la vie rendue. Les niveaux repartent de 1 à chaque patrouille.
+5. **Boire du lait** : deux fois par patrouille. La route s'arrête pour une multiplication.
+6. **Halte** : juste avant le chef, une multiplication est toujours posée.
 
 | Calcul | Bonne réponse | Erreur |
 |---|---|---|

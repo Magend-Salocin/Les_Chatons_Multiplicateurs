@@ -15,7 +15,11 @@
   <header><h1 class="shop-sign">La Patrouille du Chaton</h1><button type="button" class="sound" id="sound" hidden></button></header>
   <div class="advice"><img id="host" src="../../../assets/visuel/game/pnj/pnj-pere-hublot.webp" alt="" width="72" height="72"><p id="advice" role="status"></p></div>
   <div class="hud" id="hud"></div>
-  <div class="scene" id="scene"></div>
+  <div class="stage" id="stage">
+    <div class="scene" id="scene"></div>
+    <button type="button" class="way way-back" data-way="-1" aria-label="Courir en arrière"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button type="button" class="way way-forward" data-way="1" aria-label="Courir en avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
   <section class="controls" id="controls" aria-label="Commandes"></section>
   <section class="controls" id="gear" aria-labelledby="gear-title"></section>
 </main>

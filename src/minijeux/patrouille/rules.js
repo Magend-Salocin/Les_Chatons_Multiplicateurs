@@ -1,4 +1,4 @@
-// La Patrouille du Chaton : règles sans DOM. Le chaton avance seul, fonce dans les chapardeurs et finit devant un chef.
+// La Patrouille du Chaton : règles sans DOM. Le chaton court seul, dans le sens choisi, fonce dans les chapardeurs et finit devant un chef.
 // L'équilibrage se fait dans les tableaux du haut ; tests/patrouille.test.js le vérifie avec un robot.
 (function (root) {
   "use strict";
@@ -65,6 +65,8 @@
   const CHARGE_WAIT = 3.4;
   const CHARGE_DAMAGE = 2;
   const CHARGE_GUARD = 0.4;
+  // Part de sa vie qu'un chapardeur retrouve chaque seconde quand le chaton recule : fuir sans cesse ne suffit pas pour gagner.
+  const FOE_REST = 0.03;
   const MILK_BOTTLES = 2;
   // Part de la vie rendue, selon la réponse : une erreur aide moins, mais aide toujours.
   const HEAL = { milk: { right: 0.45, wrong: 0.2 }, halt: { right: 0.7, wrong: 0.35 } };
@@ -162,7 +164,7 @@
     });
     return {
       route: route, difficulty: difficulty, random: random || Math.random, time: 0, status: "run", question: null,
-      hero: { x: 0, hp: stats.maxHp, maxHp: stats.maxHp, atk: stats.atk, guard: stats.guard, chargeWait: stats.chargeWait, level: 1, xp: 0, knock: 0, charge: 0, wait: 0 },
+      hero: { x: 0, way: 1, hp: stats.maxHp, maxHp: stats.maxHp, atk: stats.atk, guard: stats.guard, chargeWait: stats.chargeWait, level: 1, xp: 0, knock: 0, charge: 0, wait: 0 },
       foes: foes, halt: { x: foes[bossIndex].x - AGGRO - 30, done: false }, length: foes[bossIndex].x,
       milk: MILK_BOTTLES, croquettes: 0, bonus: 0
     };
@@ -182,8 +184,18 @@
     return run.status === "run" && !run.question && run.hero.wait <= 0;
   }
 
+  // way : 1 vers le chef, -1 vers le départ. Reculer laisse la charge se recharger, mais le chapardeur suit et reprend des forces.
+  function turn(run, way) {
+    if (run.status !== "run" || run.question || run.hero.way === way) return false;
+    run.hero.way = way;
+    run.hero.charge = 0;
+    return true;
+  }
+
+  // Charger en reculant fait faire demi-tour.
   function charge(run) {
     if (!canCharge(run)) return false;
+    run.hero.way = 1;
     run.hero.charge = CHARGE_TIME;
     run.hero.wait = run.hero.chargeWait;
     return true;
@@ -292,9 +304,15 @@
       hero.x -= KNOCK_SPEED * seconds;
       hero.knock -= seconds;
     } else {
-      hero.x += HERO_SPEED * (hero.charge > 0 ? CHARGE_SPEED : 1) * seconds;
+      hero.x += hero.way * HERO_SPEED * (hero.charge > 0 ? CHARGE_SPEED : 1) * seconds;
       hero.charge = Math.max(0, hero.charge - seconds);
     }
+    // Au départ de la route, le chaton ne peut plus reculer : il refait face.
+    if (hero.x <= 0) {
+      hero.x = 0;
+      hero.way = 1;
+    }
+    if (hero.way === -1) foe.hp = Math.min(foe.maxHp, foe.hp + foe.maxHp * FOE_REST * seconds);
     if (foe.knock > 0) {
       foe.x += KNOCK_SPEED * seconds;
       foe.knock -= seconds;
@@ -328,7 +346,7 @@
   const api = {
     ROUTES: ROUTES, DIFFICULTIES: DIFFICULTIES, FOES: FOES, GEAR: GEAR, PRICES: PRICES, HEAL: HEAL,
     newSave: newSave, saveKey: saveKey, readSave: readSave, routeForHost: routeForHost, isOpen: isOpen, heroStats: heroStats, gearEffect: gearEffect, nextPrice: nextPrice, buy: buy,
-    createRun: createRun, levelXp: levelXp, canCharge: canCharge, charge: charge, canDrink: canDrink, drink: drink, answer: answer, nextFoe: nextFoe, step: step, finish: finish
+    createRun: createRun, levelXp: levelXp, canCharge: canCharge, turn: turn, charge: charge, canDrink: canDrink, drink: drink, answer: answer, nextFoe: nextFoe, step: step, finish: finish
   };
   root.GamePatrol = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

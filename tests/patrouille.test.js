@@ -86,6 +86,52 @@ test("the kitten and the enemy hurt each other, and a charge hits harder", funct
   assert.ok(charged.hero.hp > run.hero.hp);
 });
 
+test("the kitten runs back out of reach, turns round to charge and stops at the start of the road", function () {
+  const run = patrol.createRun("epave", 0, gear(0), seeded(2));
+  runUntil(run, "hurt");
+  const life = run.hero.hp;
+  assert.equal(patrol.turn(run, -1), true);
+  assert.equal(patrol.turn(run, -1), false, "already running that way");
+  const from = run.hero.x;
+  const hurtFoe = run.foes[0].hp;
+  for (let i = 0; i < 25; i += 1) patrol.step(run, SECONDS);
+  assert.ok(run.hero.x < from);
+  assert.ok(run.foes[0].hp > hurtFoe, "the enemy gets its breath back");
+  assert.equal(run.hero.hp, life, "nobody can hit a kitten running away");
+  assert.equal(patrol.charge(run), true);
+  assert.equal(run.hero.way, 1);
+  assert.equal(runUntil(run, "hit").charged, true);
+  patrol.turn(run, -1);
+  for (let i = 0; i < 600 && run.hero.way === -1; i += 1) {
+    patrol.step(run, SECONDS);
+    assert.ok(run.hero.x >= 0);
+  }
+  assert.equal(run.hero.way, 1, "back at the start, the kitten faces the road again");
+});
+
+// Robot qui recule dès que sa charge n'est pas prête.
+function playRunningAway(routeId, difficulty, level, seed) {
+  const random = seeded(seed);
+  const run = patrol.createRun(routeId, difficulty, gear(level), random);
+  while (run.status === "run" && run.time < 200) {
+    if (run.question) patrol.answer(run, run.question.answer);
+    const gap = patrol.nextFoe(run).x - run.hero.x;
+    if (patrol.canCharge(run)) {
+      if (gap < 170) patrol.charge(run);
+      else patrol.turn(run, 1);
+    } else if (run.hero.charge <= 0 && gap < 230) patrol.turn(run, -1);
+    patrol.step(run, SECONDS);
+  }
+  return run.status;
+}
+
+test("running away all the time does not replace the equipment", function () {
+  for (let seed = 1; seed <= 10; seed += 1) {
+    assert.notEqual(playRunningAway("epave", 2, 0, seed * 77), "won");
+    assert.notEqual(playRunningAway("montagnes", 2, 1, seed * 77), "won");
+  }
+});
+
 test("beaten enemies give croquettes and levels", function () {
   const run = patrol.createRun("epave", 0, gear(3), seeded(3));
   runUntil(run, "beaten");

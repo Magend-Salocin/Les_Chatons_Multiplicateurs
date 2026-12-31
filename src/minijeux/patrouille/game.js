@@ -15,7 +15,7 @@
   const LOW_LIFE = 0.35;
 
   const parts = {};
-  ["host", "advice", "hud", "scene", "controls", "gear", "sound"].forEach(function (id) { parts[id] = document.getElementById(id); });
+  ["host", "advice", "hud", "stage", "scene", "controls", "gear", "sound"].forEach(function (id) { parts[id] = document.getElementById(id); });
 
   function hashValue(name) {
     const match = new RegExp(name + "=([^&]+)").exec(window.location.hash);
@@ -90,6 +90,7 @@
     foeNodes = Array.from(byId("foes").children).map(function (node) {
       return { node: node, body: node.querySelector(".foe-body"), life: node.querySelector(".foe-life"), meter: node.querySelector(".foe-meter"), legs: node.querySelectorAll(".leg") };
     });
+    byId("volumes").innerHTML = drawings.volumeDefs();
     camera = 0;
     drawScene();
   }
@@ -103,15 +104,18 @@
   function drawScene() {
     const scroll = function (id, speed) { byId(id).setAttribute("transform", `translate(${-(((camera * speed) % drawings.WIDTH) + drawings.WIDTH) % drawings.WIDTH} 0)`); };
     const screenX = function (x) { return (x - camera + HERO_SCREEN_X).toFixed(1); };
+    scroll("clouds", 0.08);
     scroll("far", 0.2);
     scroll("near", 0.6);
     scroll("stones", 1);
+    scroll("front", 1.3);
     byId("halt").setAttribute("transform", `translate(${screenX(run.halt.x + 40)} ${drawings.GROUND})`);
     const moving = screen === "play";
     const hero = byId("hero");
     const hop = moving ? Math.abs(Math.sin(run.time * 11)) * 3 : 0;
     const lean = run.status === "lost" ? -80 : run.hero.knock > 0 ? -12 : run.hero.charge > 0 ? 10 : 0;
-    hero.setAttribute("transform", `translate(${screenX(run.hero.x)} ${drawings.GROUND + 8 - hop}) rotate(${lean})`);
+    hero.setAttribute("transform", `translate(${screenX(run.hero.x)} ${drawings.GROUND + 8 - hop}) scale(${run.hero.way} 1) rotate(${lean})`);
+    byId("speed").style.display = moving && run.hero.charge > 0 ? "" : "none";
     swingLegs(hero.querySelectorAll(".leg"), moving, 14);
     run.foes.forEach(function (foe, index) {
       const view = foeNodes[index];
@@ -150,6 +154,7 @@
     if (screen !== "play") return;
     byId("road").style.width = Math.max(0, Math.min(100, hero.x / run.length * 100)) + "%";
     byId("chargeMeter").style.transform = `scaleX(${1 - hero.wait / hero.chargeWait})`;
+    parts.stage.querySelectorAll(".way").forEach(function (button) { button.setAttribute("aria-pressed", String(Number(button.dataset.way) === hero.way)); });
     byId("charge").setAttribute("aria-disabled", String(!rules.canCharge(run)));
     byId("milk").setAttribute("aria-disabled", String(!rules.canDrink(run)));
   }
@@ -165,7 +170,7 @@
           return `<button type="button" class="level" data-action="level" data-level="${index}" aria-pressed="${index === difficulty}" ${open || won ? "" : "disabled"}>${entry.name}<small>${won ? "Réussie ✓" : open ? "À tenter" : "🔒 Fermée"}</small></button>`;
         }).join("")}</div>
         <button type="button" class="btn btn-go btn-big" data-action="start">Partir en patrouille</button>
-        <p class="hint">Le chaton avance tout seul. Charge juste avant le choc !</p>`;
+        <p class="hint">Le chaton court tout seul. Touche la gauche ou la droite de la route pour changer de sens, et charge juste avant le choc !</p>`;
     },
     play: function () {
       return `<div class="road" aria-hidden="true"><span id="road"></span></div>
@@ -300,6 +305,12 @@
     if (screen === "play" && rules.charge(run)) sound("mini-turbo");
   }
 
+  function turn(way) {
+    if (screen === "play" && rules.turn(run, way)) sound("mini-glisse");
+  }
+
+  const WAY_KEYS = { ArrowLeft: -1, ArrowRight: 1 };
+
   const ACTIONS = {
     level: function (button) {
       difficulty = Number(button.dataset.level);
@@ -323,7 +334,7 @@
       newRun();
       sound("mini-depart");
       page.guardLeave(GAME_ID, LEAVE_WARNING);
-      advise("En avant ! Charge quand un chapardeur approche.");
+      advise("En avant ! Recule pour reprendre ton élan, puis charge.");
       show("play", true);
       parts.scene.scrollIntoView({ block: "nearest" });
     },
@@ -376,7 +387,20 @@
   parts.controls.addEventListener("click", handleClick);
   parts.gear.addEventListener("click", handleClick);
   parts.controls.addEventListener("pointerdown", function (event) { if (event.target.closest('[data-action="charge"]')) charge(); });
-  parts.scene.addEventListener("pointerdown", charge);
+  parts.stage.addEventListener("pointerdown", function (event) {
+    const box = parts.stage.getBoundingClientRect();
+    turn(event.clientX < box.left + box.width / 2 ? -1 : 1);
+  });
+  // Au doigt, le sens change dès l'appui ; le clic des flèches ne sert qu'au clavier.
+  parts.stage.addEventListener("click", function (event) {
+    const button = event.target.closest(".way");
+    if (button && event.detail === 0) turn(Number(button.dataset.way));
+  });
+  document.addEventListener("keydown", function (event) {
+    if (screen !== "play" || !WAY_KEYS[event.key]) return;
+    event.preventDefault();
+    turn(WAY_KEYS[event.key]);
+  });
   document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
   window.addEventListener("message", function (event) {
     if (event.source === window.parent && event.origin === window.location.origin && event.data && event.data.game === GAME_ID && event.data.type === "pause") pause();
