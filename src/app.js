@@ -43,6 +43,11 @@
   let knockoutNotice = false;
   let timerInterval = null;
   let mobileView = "village";
+  // Village selected on the map of the kingdom; null shows the map of the current village.
+  let worldVillageId = null;
+  // Place where the kitten stands on the map of the village; null means the last place the child entered.
+  let mapPlaceId = null;
+  let kittenWalking = false;
   let mobileMenuOpen = false;
   let settingsOpen = false;
   let questDetailId = null;
@@ -495,6 +500,8 @@
 
   function resetInterface(view) {
     mobileView = view;
+    worldVillageId = null;
+    mapPlaceId = null;
     catPage = null;
     mobileMenuOpen = false;
     questDetailId = null;
@@ -685,6 +692,9 @@
       combatResult: state && state.combatResult,
       roomAnimation: state && state.roomAnimation,
       mobileView: mobileView,
+      worldVillageId: worldVillageId,
+      mapPlaceId: mapPlaceId,
+      dungeons: dungeons,
       mobileMenuOpen: mobileMenuOpen,
       settingsOpen: settingsOpen,
       questDetailId: questDetailId,
@@ -723,7 +733,13 @@
   }
 
   function playEffect(name, delay) {
-    if (window.GameSound) window.GameSound.effect(name, delay);
+    if (!window.GameSound) return;
+    // A sound that fails must never stop the game.
+    try {
+      window.GameSound.effect(name, delay);
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   function catMomentKey() {
@@ -978,6 +994,64 @@
     render();
     window.scrollTo(0, 0);
     announce(resuming ? "Tu reprends ton exploration là où tu l'avais laissée." : "Le donjon t'attend. Bonne exploration !");
+  }
+
+  // The kitten follows a road of the map shown, with its paw sounds. Without animations, it arrives at once.
+  function walkKitten(points, map, onArrival) {
+    const kitten = app.querySelector("[data-map-kitten]");
+    const player = currentPlayer();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const end = points[points.length - 1];
+      kitten.style.left = end[0] / map.width * 100 + "%";
+      kitten.style.top = end[1] / map.height * 100 + "%";
+      onArrival();
+      return;
+    }
+    kittenWalking = true;
+    kitten.classList.add("is-walking");
+    views.mapWalk.walk(kitten, {
+      points: points, width: map.width, height: map.height,
+      onTurn: function (side) { if (player.look) kitten.src = views.common.heroPortrait(player, { view: side, animation: "walk", shadow: false }); },
+      onStep: function () { playEffect("pattes"); },
+      onEnd: function (arrived) {
+        kittenWalking = false;
+        kitten.classList.remove("is-walking");
+        kitten.src = views.common.heroPortrait(player);
+        if (arrived) onArrival();
+      }
+    });
+  }
+
+  // First touch on a place of the village map: the kitten goes there. The next touch enters.
+  function walkToPlace(button) {
+    const mapElement = button.closest("[data-map-place]");
+    const from = mapElement.dataset.mapPlace;
+    mapPlaceId = button.dataset.place;
+    mapElement.dataset.mapPlace = mapPlaceId;
+    mapElement.querySelector(".is-here").classList.remove("is-here");
+    button.classList.add("is-target");
+    walkKitten(views.mapVillages.route(state.villageId, from, mapPlaceId), views.mapVillages.village(state.villageId), function () {
+      button.classList.remove("is-target");
+      button.classList.add("is-here");
+      announce(button.getAttribute("aria-label") + " : ton chaton est arrivé. Appuie encore pour entrer.");
+    });
+  }
+
+  function selectWorldVillage(villageId) {
+    if (kittenWalking) return;
+    worldVillageId = villageId;
+    render();
+    app.querySelector(`[data-action="world-select"][data-village-id="${villageId}"]`).focus({ preventScroll: true });
+    document.getElementById("world-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    announce(document.getElementById("world-panel-title").textContent);
+  }
+
+  // The kitten walks to the village on the map of the kingdom, then the village opens.
+  function startTrip(villageId) {
+    if (kittenWalking || !rules.villageUnlocked(villageById(villageId), currentPlayer())) return;
+    const kingdom = views.mapDrawings.KINGDOM;
+    app.querySelector(".illustrated-map").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    walkKitten(kingdom.route(state.villageId, villageId), kingdom, function () { travelTo(villageId); });
   }
 
   function travelTo(villageId) {
@@ -2691,6 +2765,11 @@
     const actionButton = event.target.closest("[data-action]");
     if (actionButton) {
       const action = actionButton.dataset.action;
+      const mapPlace = actionButton.dataset.place;
+      if (mapPlace && mapPlace !== actionButton.closest("[data-map-place]").dataset.mapPlace) {
+        if (!kittenWalking) walkToPlace(actionButton);
+        return;
+      }
       if (MINI_GAME_TAPS[action]) playEffect(MINI_GAME_TAPS[action]);
       if (action === "play-profile") {
         const profile = loadProfiles().find(function (entry) { return entry.profileId === actionButton.dataset.profileId; });
@@ -2715,11 +2794,13 @@
         render();
       } else if (action === "mobile-view") {
         mobileView = actionButton.dataset.view;
+        worldVillageId = null;
         catPage = null;
         questDetailId = null;
         if (state && state.area === "village" && mobileView === "village") {
           state.villageLocation = "square";
           state.villageShopId = null;
+          mapPlaceId = null;
         }
         mobileMenuOpen = false;
         render();
@@ -2822,11 +2903,18 @@
           render();
           window.scrollTo(0, 0);
         }
-      } else if (action === "show-trips") {
-        const trips = document.getElementById("map-trips");
-        if (trips) trips.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "world-open") {
+        worldVillageId = state.villageId;
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "world-close") {
+        worldVillageId = null;
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "world-select") {
+        selectWorldVillage(actionButton.dataset.villageId);
       } else if (action === "travel") {
-        travelTo(actionButton.dataset.villageId);
+        startTrip(actionButton.dataset.villageId);
       } else if (action === "village-classroom") {
         if (state.area === "village" && currentVillage().classroom && !state.challenge && !state.winner) {
           state.villageLocation = "classroom";

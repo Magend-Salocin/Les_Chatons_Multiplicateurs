@@ -1,6 +1,6 @@
 # Feuille de route
 
-Mise à jour le 31 décembre 2026, version 0.115.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
+Mise à jour le 31 décembre 2026, version 0.116.0. Le détail de ce qui a été livré est dans le [journal des versions](../CHANGELOG.md).
 
 ## État actuel
 
@@ -8,7 +8,7 @@ Prototype jouable sur téléphone, diffusé sur GitHub Pages, en jeu solo avec u
 
 | Domaine | Contenu en jeu |
 |---|---|
-| Villages | Sept villages reliés par la carte : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent. Chaque village après le premier a un marché de deux boutiques (soins et équipement) et un lieu de mini-jeu ouvert par un chapitre ; Restaurant des Moustaches dans les sept villages |
+| Villages | Sept villages au plan illustré, reliés par la carte du royaume : Village des Chatons (place, marché et trois boutiques, taverne, salle de classe, Atelier des Mosaïques), Port des Moustaches (taverne, Quai de chargement, ouvert par la table de 5), Épave du Grand Thon, Collines des Moulins, Forêt Interdite, Montagnes des Bâtisseurs et Grande Bibliothèque, chacun ouvert par le donjon précédent. Chaque village après le premier a un marché de deux boutiques (soins et équipement) et un lieu de mini-jeu ouvert par un chapitre ; Restaurant des Moustaches dans les sept villages |
 | Donjons | Sept donjons de 10 ou 11 salles : Arbre à Chat avec le Jardin des Croquettes, Crique des Moustaches, Épave du Grand Thon, Moulin des Engrenages, Sanctuaire des Racines, Grands Ouvrages et Archives de la Grande Tricoteuse (révision de toutes les tables). Pas de boutique : on s'équipe au village. Déplacement libre, salles ouvertes chapitre par chapitre. Donjons refaisables sans limite, pièces divisées par deux après le premier passage réussi |
 | Histoire | Arcs 1 à 7 jusqu'à la fin de l'aventure (réconciliation avec le Roi des Souris, Fête des étoiles), conversations de taverne, quêtes secondaires, missions de calcul et quêtes du jour par village. Les textes des arcs 4 à 7 sont provisoires |
 | Progression | Tables de 2 à 10 gagnées dans l'ordre, XP, badges, équipement à trois emplacements (arme, protection, porte-bonheur) avec un catalogue par arc, Carnet du héros |

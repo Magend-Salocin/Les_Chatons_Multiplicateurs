@@ -505,7 +505,6 @@ button.chevron-button { width: 44px; height: 44px; }
 /* Donjon : arbres qui ondulent, feuille qui tombe, papillon. */
 
 /* Carte du village : la rivière scintille. */
-.village-map-river { animation: river-shimmer 3s ease-in-out infinite; }
 
 @keyframes sun-glow { 50% { box-shadow: 0 0 0 16px rgba(255,230,138,.22); } }
 @keyframes cloud-drift { from { translate: -18px 0; } to { translate: 26px 0; } }
@@ -523,7 +522,6 @@ button.chevron-button { width: 44px; height: 44px; }
 @keyframes clock-hand { to { transform: rotate(360deg); } }
 @keyframes tree-sway { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
 @keyframes leaf-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 1; } 50% { transform: translate(-40px, 70px) rotate(120deg); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-10px, 150px) rotate(260deg); } }
-@keyframes river-shimmer { 50% { border-left-color: #8fd6f3; } }
 
 /* Personnage et bulle de dialogue. */
 /* Le chaton et la bulle ne se chevauchent jamais : 20 px séparent l'image de la pointe de la bulle,
@@ -634,7 +632,7 @@ button.chevron-button { width: 44px; height: 44px; }
   background: linear-gradient(180deg, #b9e6fa 0 55%, #a6d886 55%);
 }
 .place-art > span:first-child { font-size: 2.7rem; filter: drop-shadow(0 3px 1px rgba(74,46,27,.2)); }
-.place-art > img { width: 100%; height: 100%; padding: 3px; object-fit: contain; filter: drop-shadow(0 3px 1px rgba(74,46,27,.2)); }
+.place-art > img, .place-art > svg { width: 100%; height: 100%; padding: 3px; object-fit: contain; filter: drop-shadow(0 3px 1px rgba(74,46,27,.2)); }
 .place-art i { position: absolute; right: 6px; bottom: 4px; font-size: 1.3rem; font-style: normal; }
 .place-art--tavern { background: linear-gradient(180deg, #ffd9a0 0 55%, #b98a5a 55%); }
 .place-art--classroom { background: linear-gradient(180deg, #e8dcfa 0 55%, #c7a97c 55%); }
@@ -783,70 +781,70 @@ button.chevron-button { width: 44px; height: 44px; }
 /* ---------- Carte du village ---------- */
 
 .village-map-view { display: grid; gap: 12px; }
-.village-map {
-  position: relative;
-  aspect-ratio: 5 / 7;
-  overflow: hidden;
-  border: 4px solid #fff;
-  border-radius: 26px;
-  background:
-    radial-gradient(circle at 12% 18%, #5ea847 0 7%, transparent 7.5%),
-    radial-gradient(circle at 88% 44%, #5ea847 0 6%, transparent 6.5%),
-    radial-gradient(circle at 40% 60%, #6cb655 0 5%, transparent 5.5%),
-    radial-gradient(circle at 90% 88%, #5ea847 0 8%, transparent 8.5%),
-    radial-gradient(circle at 8% 52%, #6cb655 0 6%, transparent 6.5%),
-    linear-gradient(160deg, #b5e08f, #8fcc6a);
-  box-shadow: 0 5px 0 #7aa95c, 0 10px 20px rgba(74,46,27,.15);
-}
-.village-map-path { position: absolute; inset: 0; width: 100%; height: 100%; }
-.village-map-path path { fill: none; stroke: #f5dfae; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.village-map-river { position: absolute; top: -5%; left: 86%; width: 22%; height: 110%; border-left: 14px solid #6cc3ea; border-radius: 50%; transform: rotate(14deg); opacity: .85; }
-.map-node {
-  position: absolute;
-  display: grid;
-  width: max-content;
-  max-width: 140px;
-  justify-items: center;
-  gap: 2px;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.map-node:disabled { cursor: not-allowed; opacity: .6; }
-.map-node-icon {
-  position: relative;
-  display: grid;
-  width: 64px;
-  height: 64px;
-  place-items: center;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fffdf3, #ffeec2);
-  font-size: 2rem;
-  box-shadow: 0 4px 0 rgba(74,46,27,.25);
-}
-.map-node-icon .nav-badge { position: absolute; top: -6px; right: -6px; }
-.map-node-label { border: 2px solid var(--card-line); border-radius: 12px; background: #fffdf6; padding: 3px 9px; font: 800 .92rem/1.1 var(--font-title); text-wrap: balance; box-shadow: 0 2px 0 var(--card-shadow); }
-.map-node--dungeon { max-width: 172px; }
-.map-node.is-here .map-node-icon { border-color: #ffd43b; box-shadow: 0 0 0 4px rgba(255,212,59,.45), 0 4px 0 rgba(74,46,27,.25); }
-.map-node-here { position: absolute; top: -16px; left: -12px; font-size: 1.5rem; animation: character-bob 1.6s ease-in-out infinite; }
 .map-caption { color: var(--ink-soft); font-size: .88rem; font-weight: 800; text-align: center; }
-.map-node--travel .map-node-label { border-color: #6aa8d8; background: #e8f4ff; }
-.map-trips { scroll-margin-top: 90px; }
-.map-trips-title { margin: 0; font: 800 1.15rem/1.2 var(--font-title); }
-/* Trips are a list to scan, up to six of them: smaller cards than the places of the village. */
-.map-trips { gap: 8px; }
-.map-trips .place-card { min-height: 60px; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; border-width: 2px; border-radius: 16px; padding: 5px 10px 5px 6px; box-shadow: 0 3px 0 var(--card-shadow); }
-.map-trips .place-art { width: 52px; height: 46px; border-radius: 11px; }
-.map-trips .place-art > span:first-child { font-size: 1.5rem; }
-.map-trips .place-art i { right: 2px; bottom: 1px; font-size: .85rem; }
-.map-trips .place-copy { gap: 1px; }
-.map-trips .place-copy strong { font-size: 1.02rem; line-height: 1.15; }
-.map-trips .place-copy small { font-size: .8rem; line-height: 1.25; }
-.map-trips .chevron-button { width: 30px; height: 30px; }
+
+/* Illustrated maps: a village (map-villages.js) or the kingdom. Places stand on their feet, with their sign below. */
+.illustrated-map { position: relative; container-type: inline-size; overflow: hidden; border: 4px solid #fff; border-radius: 26px; box-shadow: 0 5px 0 #7aa95c, 0 10px 20px rgba(74,46,27,.18); isolation: isolate; }
+.map-scenery { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-place { position: absolute; border: 0; background: none; padding: 0; transform: translate(-50%, -100%); cursor: pointer; touch-action: manipulation; }
+.map-place-art { position: relative; display: block; transform-origin: 50% 100%; transition: transform .18s ease-out; }
+.map-place-art > svg, .map-place-art > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 2px rgba(74,46,27,.25)); }
+.map-place-label { position: absolute; top: calc(100% - 3px); left: 50%; width: max-content; max-width: 40cqw; border: 2px solid #8a5524; border-radius: 9px; background: linear-gradient(#fffaf0, #ffe9bf); padding: 2px 7px 3px; color: var(--ink); font: 800 clamp(.76rem, 3.7cqw, 1rem)/1.1 var(--font-title); transform: translateX(-50%); box-shadow: 0 2px 0 rgba(74,46,27,.35); }
+.map-place:hover .map-place-art, .map-place:focus-visible .map-place-art { transform: scale(1.06); }
+.map-place:active .map-place-art { transform: scale(.95); }
+.map-place:focus-visible { outline: 0; }
+.map-place:focus-visible .map-place-label { outline: 3px solid #1c6fb8; outline-offset: 2px; }
+.map-place:disabled { cursor: not-allowed; opacity: .6; }
+.map-place.is-here .map-place-label, .map-place[aria-pressed="true"] .map-place-label { background: #ffd43b; }
+.map-place-art .nav-badge { position: absolute; top: -4px; right: -4px; animation: badge-call 1.6s ease-in-out infinite; }
+.map-place--dungeon .map-place-label { max-width: 46cqw; text-wrap: balance; background: linear-gradient(#f0ffe4, #c9ecaa); border-color: #38783a; }
+.map-place--travel .map-place-label { background: linear-gradient(#f2faff, #c4e4fb); border-color: #2f6ea6; }
+.map-kitten { position: absolute; width: 13%; height: 15cqw; object-fit: contain; object-position: 50% 100%; transform: translate(-50%, -100%); pointer-events: none; animation: map-kitten-idle 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 1px rgba(74,46,27,.35)); }
+.map-kitten { z-index: 2; }
+.map-place--square .map-place-enter { bottom: 92%; }
+.map-kitten.is-walking { animation-duration: .3s; }
+.map-place.is-target .map-place-label { background: #fff3a8; }
+.map-place-enter { position: absolute; bottom: 14%; left: 50%; display: none; width: max-content; border: 2px solid #fff; border-radius: 999px; background: #2c7a1e; padding: 4px 10px 5px; color: #fff; font: 800 clamp(.82rem, 3.9cqw, 1.05rem)/1.1 var(--font-title); translate: -50% 0; box-shadow: 0 3px 0 #1c5312, 0 5px 8px rgba(74,46,27,.35); animation: map-enter 1.3s ease-in-out infinite; }
+.map-place.is-here .map-place-enter { display: block; }
+.map-place.is-here { z-index: 1; }
+@keyframes map-kitten-idle { 50% { transform: translate(-50%, -104%); } }
+
+.world-village.is-locked .map-place-art > svg { filter: grayscale(.8) opacity(.6); }
+.world-village.is-locked .map-place-label { border-color: #8f8a83; background: #eeeae3; color: #5b524a; }
+.world-clouds { position: absolute; inset: 12% -8% 0; animation: map-drift 5s ease-in-out infinite alternate; }
+.world-clouds svg { display: block; width: 100%; }
+.world-lock { position: absolute; bottom: 12%; left: 50%; font-size: clamp(1.1rem, 5.5cqw, 1.6rem); transform: translateX(-50%); }
+.world-panel { display: grid; gap: 8px; scroll-margin-bottom: 96px; border: 3px solid var(--card-line); border-radius: 20px; background: #fffdf6; padding: 12px 14px; box-shadow: 0 4px 0 var(--card-shadow); }
+.world-panel h2 { margin: 0; font: 800 1.25rem/1.15 var(--font-title); }
+.world-panel p { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.world-panel.is-locked { background: #f4f0e8; }
+.world-places { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.world-places li { border: 2px solid var(--card-line); border-radius: 999px; background: #fff; padding: 3px 10px; font-size: .86rem; font-weight: 800; }
+.world-places b { color: #2c7a1e; }
+.world-places .is-closed { border-style: dashed; color: var(--ink-soft); }
+
+.map-cloud { animation: map-drift 14s ease-in-out infinite alternate; }
+.map-cloud--slow { animation-duration: 22s; animation-direction: alternate-reverse; }
+.map-smoke { animation: map-smoke 2.6s ease-in-out infinite; }
+.map-water { stroke-dasharray: 7 4; animation: map-water .9s linear infinite; }
+.map-waves { animation: map-waves 3.4s ease-in-out infinite alternate; }
+.map-duck { animation: map-duck 7s ease-in-out infinite alternate; }
+.map-butterfly { animation: map-butterfly 12s ease-in-out infinite alternate; }
+.map-flag { transform-box: fill-box; transform-origin: 0 50%; animation: map-flag 1.6s ease-in-out infinite alternate; }
+.map-sails { transform-box: fill-box; transform-origin: 50% 50%; animation: map-turn 9s linear infinite; }
+@keyframes map-enter { 50% { transform: translateY(-4px); } }
+.map-glow { animation: map-glow 2.4s ease-in-out infinite; }
+.map-lift { animation: map-lift 4s ease-in-out infinite alternate; }
+@keyframes map-glow { 50% { opacity: .35; } }
+@keyframes map-lift { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
+@keyframes map-drift { from { transform: translateX(-6px); } to { transform: translateX(10px); } }
+@keyframes map-smoke { 50% { transform: translate(2px, -4px); opacity: .55; } }
+@keyframes map-water { to { stroke-dashoffset: -11; } }
+@keyframes map-waves { to { transform: translateX(9px); } }
+@keyframes map-duck { to { transform: translateX(20px); } }
+@keyframes map-butterfly { 0% { transform: translate(120px, 280px); } 35% { transform: translate(262px, 262px); } 70% { transform: translate(290px, 440px); } 100% { transform: translate(120px, 510px); } }
+@keyframes map-flag { to { transform: scaleX(.8) skewY(5deg); } }
+@keyframes map-turn { to { transform: rotate(360deg); } }
 
 /* ---------- Équipe ---------- */
 
@@ -1621,8 +1619,6 @@ button.chevron-button { width: 44px; height: 44px; }
   .bag-slot.is-badge > span { width: 36px; height: 36px; font-size: .95rem; transform: translate(-3px, -4px); }
   .bag-slot.is-badge b { right: 3px; bottom: 2px; }
   .worn-equipment small { font-size: .74rem; }
-  .map-node-icon { width: 54px; height: 54px; font-size: 1.7rem; }
-  .map-node-label { padding-inline: 7px; font-size: .86rem; }
   .place-card { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .place-art { width: 76px; height: 64px; }
   .place-copy strong { font-size: 1.15rem; }
@@ -1665,7 +1661,7 @@ button.chevron-button { width: 44px; height: 44px; }
 
 /* A reward waits at the tavern: its badges call the player. */
 .room-return { margin-top: 12px; animation: exit-pulse 1.6s ease-in-out infinite; }
-.village-place-badge, .map-node-icon .nav-badge, .nav-icon .nav-badge { animation: badge-call 1.6s ease-in-out infinite; }
+.village-place-badge, .nav-icon .nav-badge { animation: badge-call 1.6s ease-in-out infinite; }
 @keyframes badge-call { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.25); } 80% { transform: scale(.95); } 90% { transform: scale(1.1); } }
 
 @media (prefers-reduced-motion: reduce) {

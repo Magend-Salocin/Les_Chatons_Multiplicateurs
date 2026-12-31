@@ -20,7 +20,7 @@ const riddleMoves = require("../src/minijeux/enigmes/moves.js");
 const house = require("../src/minijeux/maison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/games-log.js", "views/quests.js", "views/shop.js",
-  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/croquettes/view.js", "minijeux/cartes/view.js", "minijeux/cartes/album.js", "views/village.js"];
+  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/croquettes/view.js", "minijeux/cartes/view.js", "minijeux/cartes/album.js", "views/map-walk.js", "views/map-drawings.js", "views/map-villages.js", "views/world-map.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -723,12 +723,11 @@ test("the village shows its tabs, places and claimable reward badges", function 
   villageShopItemId = null;
 
   assert.doesNotMatch(villagePage, /data-action="travel"/, "trips start from the map, not from the square");
-  const lockedMap = renderVillage([], "carte");
-  assert.match(lockedMap, /data-action="show-trips"/, "one travel sign on the map");
-  assert.match(lockedMap, /data-action="travel" data-village-id="port" disabled/, "the port waits for the table of 5");
-  assert.match(lockedMap, /Réussis l'épreuve de la table de 5 pour embarquer/);
+  const map = renderVillage([], "carte");
+  assert.match(map, /data-action="world-open"/, "one travel sign on the map");
+  assert.match(map, /class="map-scenery"/, "the first village has its own scenery");
+  assert.doesNotMatch(map, /data-action="travel"/, "trips start from the map of the kingdom");
   player.unlockedTables = [2, 3, 4, 5];
-  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="port">[\s\S]*Partir pour Port des Moustaches/);
   village = data.villages[1];
   const portPage = renderVillage([], "village");
   assert.match(portPage, /Port des Moustaches/);
@@ -749,7 +748,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "village", "quay"), /data-keypad-form/, "the count is typed with the paw keypad");
   liveCargo = null;
   assert.doesNotMatch(portPage, /data-action="village-classroom"/, "the port has no classroom");
-  assert.match(renderVillage([], "carte"), /data-action="travel" data-village-id="chatons"/);
+  assert.match(renderVillage([], "carte"), /data-action="world-open"/);
   assert.match(renderVillage([], "village", "market"), /data-shop-id="harbor"/);
   assert.doesNotMatch(renderVillage([], "village", "market"), /data-shop-id="fishmonger"/);
   const portTalk = renderVillage([], "village", "tavern", "talk");
@@ -757,6 +756,105 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.doesNotMatch(portTalk, /data-conversation-id="welcome"/, "each tavern has its own conversations");
   assert.doesNotMatch(renderVillage([], "village", "tavern"), /data-quest-id="find-yarn"/, "village story stays at its own tavern");
   assert.match(renderVillage([], "carte"), /La Crique des Moustaches/);
+});
+
+test("every village has its illustrated map, and a road between all its places", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const games = require("../src/minijeux/launcher.js").GAMES;
+  data.villages.forEach(function (village) {
+    const map = gameViews.mapVillages.village(village.id);
+    assert.match(map.scenery, /class="map-scenery"/, village.id);
+    assert.doesNotMatch(map.scenery, /undefined|NaN/, village.id);
+    const expected = ["square", "market", "tavern", "dungeon", "travel"].concat(
+      village.classroom ? ["classroom"] : [],
+      (village.places || []).map(function (place) { return place.kind; }),
+      games.filter(function (game) { return game.villages && game.villages[village.id]; }).map(function (game) { return game.kind; }));
+    assert.deepEqual(Object.keys(map.spots).sort(), expected.sort(), village.id + " has one spot for each place");
+    expected.forEach(function (from) {
+      expected.filter(function (to) { return to !== from; }).forEach(function (to) {
+        const road = gameViews.mapVillages.route(village.id, from, to);
+        assert.deepEqual(Array.from(road[0]), Array.from(map.spots[from].stop));
+        assert.deepEqual(Array.from(road[road.length - 1]), Array.from(map.spots[to].stop));
+        gameViews.mapWalk.smooth(road).forEach(function (point) {
+          assert.ok(point[0] > 0 && point[0] < map.width && point[1] > 0 && point[1] < map.height, village.id + ": the kitten stays on the map from " + from + " to " + to);
+        });
+      });
+    });
+    if (village.id !== "chatons") {
+      const road = gameViews.mapDrawings.KINGDOM.route("chatons", village.id);
+      const back = gameViews.mapDrawings.KINGDOM.route(village.id, "chatons");
+      assert.ok(road.length >= 3, village.id);
+      assert.deepEqual(Array.from(back).reverse().map(String), Array.from(road).map(String), "the same road back");
+    }
+  });
+});
+
+test("the kitten reaches its goal even when the paw sound fails", function () {
+  const gameViews = {};
+  const frames = [];
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../src/views/map-walk.js"), "utf8"), {
+    window: { GameViews: gameViews, performance: { now: function () { return 0; } }, requestAnimationFrame: function (frame) { frames.push(frame); } }
+  });
+  const kitten = { isConnected: true, style: {} };
+  const sides = [];
+  let failures = 0;
+  let arrived = null;
+  gameViews.mapWalk.walk(kitten, {
+    points: [[200, 400], [100, 300]], width: 400, height: 700,
+    onTurn: function (side) { sides.push(side); },
+    onStep: function () { throw new Error("no sound"); },
+    onEnd: function (value) { arrived = value; }
+  });
+  for (let now = 0; frames.length && now < 5000; now += 16) {
+    try { frames.shift()(now); } catch (error) { failures += 1; }
+  }
+  assert.ok(failures > 1, "the sound was tried at each step");
+  assert.equal(arrived, true);
+  assert.deepEqual(sides, ["gauche"]);
+  assert.equal(parseFloat(kitten.style.left), 25);
+  assert.equal(Math.round(parseFloat(kitten.style.top)), 43);
+});
+
+test("the map of the kingdom shows every village, what it holds and the trips", function () {
+  const gameViews = {};
+  const context = { window: { GameViews: gameViews } };
+  VILLAGE_VIEW_FILES.forEach(function (file) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
+  });
+  const player = rules.createPlayer(data.characters[0]);
+  const show = function (selectedId, currentId) {
+    return gameViews.worldMap({
+      rules: rules, villages: data.villages, dungeons: data.dungeons, miniGames: require("../src/minijeux/launcher.js"),
+      placeDefaults: { workshop: data.workshop, quay: data.quay, post: data.post, silo: data.silo, salon: data.salon, house: data.house },
+      village: data.villages.find(function (village) { return village.id === (currentId || "chatons"); })
+    }, player, selectedId).replace(/&#0?39;/g, "'");
+  };
+  const start = show("chatons");
+  data.villages.forEach(function (village) {
+    assert.ok(gameViews.mapDrawings.landmark(village.id), village.id + " has its drawing");
+    assert.match(start, new RegExp('data-action="world-select" data-village-id="' + village.id + '"'));
+  });
+  assert.match(start, /Tu es ici\./);
+  assert.match(start, /La Taverne des Pelotes/);
+  assert.match(start, /Atelier des Mosaïques/);
+  assert.match(start, /1 lieu à découvrir/, "the restaurant is still to be found");
+  assert.doesNotMatch(start, /data-action="travel"/, "no trip to the village where the child already is");
+  assert.match(show("port"), /Réussis l'épreuve de la table de 5 pour embarquer/);
+  assert.doesNotMatch(show("port"), /data-action="travel"/, "the port waits for the table of 5");
+
+  player.unlockedTables = [2, 3, 4, 5];
+  assert.match(show("port"), /Le bateau t'attend au quai\./);
+  assert.match(show("port"), /data-action="travel" data-village-id="port">Partir pour Port des Moustaches/);
+  Object.keys(data.dungeons).forEach(function (id) { player.completedDungeons[id] = 1; });
+  data.villages.forEach(function (village) {
+    assert.match(show(village.id, village.id === "chatons" ? "port" : "chatons"), new RegExp('data-action="travel" data-village-id="' + village.id + '"'));
+  });
+  assert.match(show("collines"), /La route des Collines t'attend\./, "the hills are reached on foot");
+  assert.match(show("chatons"), /Arbre à Chat <b aria-label="donjon terminé">✓/);
 });
 
 test("tracked quests have unique ids, valid targets, and temporary coin rewards", function () {
@@ -1757,14 +1855,11 @@ test("the Épave village renders its market and its tavern keeper", function () 
   assert.match(square, /data-action="village-tavern"/);
   assert.match(square, /<strong>La Cabane du Hublot<\/strong>/, "the tavern card names this village's tavern");
   assert.doesNotMatch(square, /place-tavern\.webp/, "the Village des Chatons tavern icon stays in its village");
-  assert.match(render("square", null, "carte"), /data-action="travel" data-village-id="port"/, "the way back to the port stays open");
+  assert.match(render("square", null, "carte"), /data-action="world-open"/, "the way back stays open");
   assert.match(render("tavern"), /Père Hublot/);
   assert.match(render("map"), /data-action="village-market"/);
 
   player.completedDungeons["grand-thon"] = 1;
-  const map = render("square", null, "carte");
-  assert.match(map, /Le bateau t'attend au quai\./, "the port is reached by boat");
-  assert.match(map, /La route des Collines t'attend\./, "the hills are reached on foot");
   assert.match(render("square", null, "quests", "epave-crates"), /Histoire · Épave · chapitre 1/);
 });
 
@@ -2495,10 +2590,10 @@ test("the Collines village renders its market and its tavern, with the way back 
   assert.match(square, /Collines des Moulins/);
   assert.match(square, /data-action="village-market"/);
   assert.match(square, /data-action="village-tavern"/);
-  assert.match(render("square", "carte"), /data-action="travel" data-village-id="grand-thon"/);
+  assert.match(render("square", "carte"), /data-action="world-open"/);
   assert.match(render("tavern"), /Gustave le meunier/);
   assert.match(square, /data-action="village-post"/, "the Collines have the courier relay");
-  assert.match(render("square", "carte"), /map-node--post/);
+  assert.match(render("square", "carte"), /map-place--post/);
   const relay = render("post");
   assert.match(relay, /Pistache la coursière/);
   assert.equal((relay.match(/data-action="delivery-open"/g) || []).length, 8);
@@ -2623,7 +2718,7 @@ test("the forest village renders its market and Sylve at the tavern", function (
   const square = render();
   assert.match(square, /Forêt Interdite/);
   assert.match(square, /data-action="village-market"/);
-  assert.match(render("square", "carte"), /data-action="travel" data-village-id="chatons"/);
+  assert.match(render("square", "carte"), /data-action="world-open"/);
   assert.match(render("tavern"), /Sylve la gardienne/);
 });
 

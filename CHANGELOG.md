@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.116.0 — 31 décembre 2026
+
+- Les sept villages ont un plan illustré, avec leur décor et leurs propres bâtiments, à la place des points ronds. Ces bâtiments remplacent aussi les emojis sur les cartes de la place.
+- Sur le plan, un premier toucher envoie le chaton de l'enfant vers le lieu, le long des chemins et avec un bruit de pattes. Un deuxième toucher permet d'entrer.
+- « Voyager » ouvre la carte du royaume : chaque village montre ses lieux, ce qu'il reste à y découvrir et son donjon. Les villages fermés sont sous les nuages, avec l'indice pour les ouvrir.
+- Le restaurant et la Patrouille sont des lieux du village, séparés de la taverne. La Taverne des Moustaches devient le Restaurant des Moustaches et ouvre dans les sept villages, chacun avec son hôte. Les parties en cours sont conservées.
+- Écran de chargement au lancement et écran de mise à jour avec sa progression quand une nouvelle version arrive.
+- Un son qui échoue ne bloque plus le jeu.
+
 ## 0.115.0 — 31 décembre 2026
 
 - Nouvelle page « Ma garde-robe » dans l'onglet Chaton : pelage, visage, costume, chapeau, objet et bouclier se changent, et le chaton se tourne dans quatre sens. Certaines pièces s'essaient puis s'achètent avec l'or du jeu ; celles du métier sont offertes.
