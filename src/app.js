@@ -1452,7 +1452,7 @@
     "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
     "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
-    "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-tab": "mini-appui",
+    "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
     "house-room": "mini-appui", "house-select": "mini-appui",
     "minigame-open": "mini-appui"
   };
@@ -2424,15 +2424,20 @@
         buyRiddleHint();
       } else if (action === "riddle-board") {
         const passengerId = actionButton.dataset.passengerId;
-        playRiddle(function (level, run) { return riddleRules.boardPassenger(run, passengerId); }, '[data-passenger-id="' + passengerId + '"]');
+        playRiddle(function (level, run) { return riddleRules.boardPassenger(level, run, passengerId); }, '[data-passenger-id="' + passengerId + '"]');
       } else if (action === "riddle-cross") {
-        playEffect("mini-glisse");
-        playRiddle(riddleRules.crossRiver, '[data-action="riddle-cross"], [data-action="riddle-restart"]');
+        playRiddle(function (level, run) {
+          const crossed = riddleRules.crossRiver(level, run);
+          if (crossed) playEffect("mini-glisse");
+          return crossed;
+        }, '[data-action="riddle-cross"], [data-action="riddle-undo"], [data-action="riddle-restart"]');
+      } else if (action === "riddle-undo") {
+        playRiddle(function (level, run) { return riddleRules.undoCrossing(run); }, '[data-action="riddle-cross"]');
       } else if (action === "riddle-restart") {
         playRiddle(riddleRules.restartCrossing, '[data-action="riddle-cross"]');
       } else if (action === "riddle-slide") {
         const position = Number(actionButton.dataset.position);
-        const hole = riddle && riddle.run.tiles.indexOf(riddleRules.EMPTY_TILE);
+        const hole = riddle && riddle.run.tiles.indexOf(riddle.run.empty);
         playRiddle(function (level, run) {
           const moved = riddleRules.slideTile(run, position);
           if (moved) playEffect("mini-glisse");
@@ -2441,6 +2446,14 @@
       } else if (action === "riddle-answer") {
         const optionId = actionButton.dataset.optionId;
         playRiddle(function (level, run) { return riddleRules.chooseOption(level, run, optionId); });
+      } else if (action === "riddle-put") {
+        const itemId = actionButton.dataset.itemId;
+        playRiddle(function (level, run) { return riddleRules.putItem(level, run, itemId); }, '[data-action="riddle-put"], [data-action="riddle-check"]');
+      } else if (action === "riddle-take") {
+        const slot = Number(actionButton.dataset.slot);
+        playRiddle(function (level, run) { return riddleRules.takeItem(run, slot); }, '[data-action="riddle-put"]');
+      } else if (action === "riddle-check") {
+        playRiddle(riddleRules.checkOrder, '[data-action="riddle-take"]');
       } else if (action === "riddle-tab") {
         riddleTab = actionButton.dataset.tab;
         render();

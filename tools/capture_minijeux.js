@@ -191,8 +191,15 @@ async function main() {
 
   console.log("Énigmes");
   await openGameAt({ villageId: "bibliotheque", villageLocation: "salon" });
+  // Ten riddles solved, so that the later ones are open.
+  await evaluate(`(function () {
+    const profiles = JSON.parse(localStorage.getItem("chatons-multiplicateurs-profiles-v1"));
+    ["intrus", "ronde", "famille", "boites", "girouette", "mystere", "banc", "poisson", "grenier", "semaine"].forEach(function (id) { profiles[0].player.riddleBest[id] = 10; });
+    localStorage.setItem("chatons-multiplicateurs-profiles-v1", JSON.stringify(profiles));
+  })()`);
+  await open("index.html", PHONE);
   await shot("enigmes-1-salon", true);
-  for (const [name, levelId] of [["enigmes-2-traversee", "traversee"], ["enigmes-3-portrait", "taquin"], ["enigmes-4-menteur", "menteur"], ["enigmes-5-miroir", "miroir"]]) {
+  for (const [name, levelId] of [["enigmes-2-traversee", "traversee"], ["enigmes-3-portrait", "taquin"], ["enigmes-4-menteur", "menteur"], ["enigmes-5-miroir", "miroir"], ["enigmes-6-jouets", "jouets"], ["enigmes-7-pont", "pont"]]) {
     await click('[data-action="riddle-open"][data-level-id="' + levelId + '"]');
     await wait(300);
     await shot(name, true);

@@ -11,7 +11,7 @@ const sliding = riddles.levelById("taquin");
 const liar = riddles.levelById("menteur");
 
 function cross(run, passengerId) {
-  if (passengerId) assert.equal(riddles.boardPassenger(run, passengerId), true);
+  if (passengerId) assert.equal(riddles.boardPassenger(crossing, run, passengerId), true);
   assert.equal(riddles.crossRiver(crossing, run), true);
 }
 
@@ -42,7 +42,133 @@ test("a passenger on the other bank cannot board", function () {
   const run = riddles.createRun(crossing);
   cross(run, "mouse");
   cross(run, null);
-  assert.equal(riddles.boardPassenger(run, "mouse"), false);
+  assert.equal(riddles.boardPassenger(crossing, run, "mouse"), false);
+});
+
+// Every trip from this state: groups that fit in the boat, or the kitten alone.
+function trips(level, run) {
+  const here = riddles.passengersOn(run, run.boat);
+  const groups = [[]].concat(here.map(function (id) { return [id]; }));
+  here.forEach(function (first, index) { here.slice(index + 1).forEach(function (second) { groups.push([first, second]); }); });
+  return groups.map(function (group) {
+    const next = structuredClone(run);
+    group.forEach(function (id) { riddles.boardPassenger(level, next, id); });
+    return next.aboard.length === group.length && riddles.crossRiver(level, next) && !next.danger ? next : null;
+  }).filter(Boolean);
+}
+
+// Fewest trips to solve a crossing without any mistake, or null.
+function fewestTrips(level) {
+  const seen = new Set();
+  let states = [riddles.createRun(level)];
+  while (states.length) {
+    if (states.some(function (run) { return run.solved; })) return states[0].moves;
+    states = states.flatMap(function (run) { return trips(level, run); }).filter(function (run) {
+      const key = JSON.stringify([run.boat, run.banks, run.time]);
+      return !seen.has(key) && seen.add(key);
+    });
+  }
+  return null;
+}
+
+test("every crossing can be solved, in the number of trips of the study", function () {
+  const expected = { traversee: 7, matou: 5, pont: 3, "chats-souris": 11 };
+  const levels = riddles.LEVELS.filter(function (level) { return level.kind === "crossing"; });
+  assert.deepEqual(levels.map(function (level) { return level.id; }).sort(), Object.keys(expected).sort());
+  levels.forEach(function (level) { assert.equal(fewestTrips(level), expected[level.id], level.id); });
+});
+
+test("the lantern leaves no spare minute", function () {
+  const bridge = riddles.levelById("pont");
+  assert.equal(fewestTrips(Object.assign({}, bridge, { maxTime: 7 })), null);
+  const run = riddles.createRun(bridge);
+  [["fast", "medium"], ["medium"], ["medium", "slow"]].forEach(function (group) {
+    group.forEach(function (id) { riddles.boardPassenger(bridge, run, id); });
+    riddles.crossRiver(bridge, run);
+  });
+  assert.equal(run.time, 9);
+  assert.equal(run.solved, false);
+  assert.equal(riddles.undoCrossing(run), false, "taking back the last trip would not help");
+  assert.equal(riddles.restartCrossing(bridge, run), true);
+  assert.equal(run.time, 0);
+});
+
+test("a full boat makes room for the last passenger, and never leaves empty without the kitten", function () {
+  const level = riddles.levelById("matou");
+  const run = riddles.createRun(level);
+  assert.equal(riddles.crossRiver(level, run), false);
+  riddles.boardPassenger(level, run, "kitten1");
+  riddles.boardPassenger(level, run, "kitten2");
+  riddles.boardPassenger(level, run, "tomcat");
+  assert.deepEqual(run.aboard, ["tomcat"]);
+  riddles.boardPassenger(level, run, "kitten1");
+  assert.deepEqual(run.aboard, ["kitten1"]);
+});
+
+test("a trip that went wrong can be taken back, and still counts as a mistake", function () {
+  const level = riddles.levelById("chats-souris");
+  const run = riddles.createRun(level);
+  riddles.boardPassenger(level, run, "mouse1");
+  riddles.crossRiver(level, run);
+  assert.match(run.danger.text, /Trop de chats/);
+  assert.equal(riddles.undoCrossing(run), true);
+  assert.deepEqual([run.boat, run.moves, run.mistakes, run.danger], ["left", 0, 1, null]);
+  assert.equal(riddles.passengersOn(run, "left").length, 6);
+});
+
+function permutations(ids) {
+  if (!ids.length) return [[]];
+  return ids.flatMap(function (id) {
+    return permutations(ids.filter(function (other) { return other !== id; })).map(function (rest) { return [id].concat(rest); });
+  });
+}
+
+test("every order riddle has a single solution", function () {
+  const levels = riddles.LEVELS.filter(function (level) { return level.kind === "order"; });
+  assert.equal(levels.length, 4);
+  levels.forEach(function (level) {
+    assert.equal(level.slots.length, level.items.length, level.id);
+    const possible = permutations(level.items.map(function (item) { return item.id; })).filter(function (order) {
+      return level.clues.every(function (clue) { return clue.isTrue(function (id) { return order.indexOf(id); }); });
+    });
+    assert.deepEqual(possible, [level.answer], level.id);
+  });
+});
+
+test("an order is checked once full, and the same mistake is never paid twice", function () {
+  const level = riddles.levelById("banc");
+  const run = riddles.createRun(level);
+  assert.equal(riddles.putItem(level, run, "noisette"), true);
+  assert.equal(riddles.putItem(level, run, "noisette"), false);
+  assert.equal(riddles.checkOrder(level, run), false);
+  riddles.putItem(level, run, "caramel");
+  riddles.putItem(level, run, "reglisse");
+  assert.equal(riddles.checkOrder(level, run), true);
+  assert.deepEqual([run.mistakes, run.solved, riddles.canCheckOrder(run)], [1, false, false]);
+  riddles.takeItem(run, 0);
+  riddles.takeItem(run, 1);
+  riddles.putItem(level, run, "caramel");
+  riddles.putItem(level, run, "noisette");
+  riddles.checkOrder(level, run);
+  assert.equal(run.solved, true);
+});
+
+test("the small sliding puzzle is solvable, whatever the shuffle", function () {
+  const level = riddles.levelById("poisson");
+  assert.equal(level.picture.length, level.rows * 2);
+  // Every position reached from the finished picture by real moves.
+  const reached = new Set(["0,1,2,3,4,5"]);
+  let states = [[0, 1, 2, 3, 4, 5]];
+  while (states.length) {
+    states = states.flatMap(function (tiles) {
+      return tiles.map(function (unused, position) {
+        const run = { tiles: tiles.slice(), columns: 3, empty: 5, moves: 0, solved: false };
+        return riddles.slideTile(run, position) ? run.tiles : null;
+      }).filter(function (next) { return next && !reached.has(next.join()) && reached.add(next.join()); });
+    });
+  }
+  assert.equal(reached.size, 360);
+  for (let game = 0; game < 200; game += 1) assert.ok(reached.has(riddles.createRun(level).tiles.join()));
 });
 
 test("the sliding portrait is always shuffled and solvable", function () {
@@ -50,7 +176,7 @@ test("the sliding portrait is always shuffled and solvable", function () {
     const tiles = riddles.createRun(sliding).tiles;
     assert.ok(tiles.some(function (tile, position) { return tile !== position; }));
     // On a grid three tiles wide, an even number of inversions means that the puzzle can be solved.
-    const order = tiles.filter(function (tile) { return tile !== riddles.EMPTY_TILE; });
+    const order = tiles.filter(function (tile) { return tile !== 8; });
     const inversions = order.reduce(function (sum, tile, index) {
       return sum + order.slice(index + 1).filter(function (other) { return other < tile; }).length;
     }, 0);
@@ -107,7 +233,7 @@ test("ten riddles open first, then five more every five solved", function () {
   const player = rules.createPlayer(data.characters[0]);
   const main = riddles.LEVELS.filter(function (level) { return !level.bonusGuest; });
   const open = function () { return riddles.openLevels(player, riddles.LEVELS).length; };
-  assert.equal(main.length, 19);
+  assert.equal(main.length, 27);
   assert.equal(open(), 10);
   assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 5, solve: 5 });
   main.slice(0, 4).forEach(function (level) { player.riddleBest[level.id] = 5; });
@@ -116,10 +242,15 @@ test("ten riddles open first, then five more every five solved", function () {
   player.riddleBest[main[7].id] = 5;
   assert.equal(open(), 15);
   main.slice(8, 13).forEach(function (level) { player.riddleBest[level.id] = 5; });
-  assert.equal(open(), 19);
+  assert.equal(open(), 20);
+  main.slice(13, 22).forEach(function (level) { player.riddleBest[level.id] = 5; });
+  assert.equal(open(), 25);
+  assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 2, solve: 1 });
+  player.riddleBest[main[22].id] = 5;
+  assert.equal(open(), 27);
   assert.equal(riddles.nextOpening(player, riddles.LEVELS), null);
   player.houseGuests.push("page");
-  assert.equal(open(), 20, "a guest of the house gives a bonus riddle");
+  assert.equal(open(), 28, "a guest of the house gives a bonus riddle");
 });
 
 test("a solved riddle always gives some yarn", function () {

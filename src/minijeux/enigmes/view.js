@@ -5,7 +5,7 @@
   const views = root.GameViews = root.GameViews || {};
   const common = views.common;
   const escapeHtml = common.escapeHtml;
-  const PIXEL_COLORS = { b: "#ffe9b8", o: "#e8923a", d: "#2b2118", p: "#ff9aa8", w: "#ffffff" };
+  const PIXEL_COLORS = { a: "#8fd0ee", b: "#ffe9b8", o: "#e8923a", d: "#2b2118", p: "#ff9aa8", w: "#ffffff" };
 
   function plural(count, singular, pluralForm) {
     return count + " " + (count > 1 ? pluralForm : singular);
@@ -35,14 +35,23 @@
     </section>`;
   }
 
-  function renderRow(ctx, player, level) {
+  // Solved riddles are sorted by family, in the order of the salon.
+  function renderFamilies(ctx, player, levels) {
+    const families = Array.from(new Set(levels.map(function (level) { return level.family; })));
+    return families.map(function (family) {
+      const rows = levels.filter(function (level) { return level.family === family; }).map(function (level) { return renderRow(ctx, player, level, true); }).join("");
+      return `<h3 class="riddle-family">${escapeHtml(family)}</h3><div class="mosaic-level-list">${rows}</div>`;
+    }).join("");
+  }
+
+  function renderRow(ctx, player, level, hideFamily) {
     const best = ctx.riddleRules.bestYarn(player, level);
     return common.renderChoiceRow({
       className: best ? "is-done" : "",
       attributes: `data-action="riddle-open" data-level-id="${level.id}"`,
       icon: level.icon,
       title: level.name,
-      text: level.family + " · " + (best ? best + " sur " + yarnText(level.reward) : yarnText(level.reward))
+      text: (hideFamily ? "" : level.family + " · ") + (best ? best + " sur " + yarnText(level.reward) : yarnText(level.reward))
     });
   }
 
@@ -63,7 +72,8 @@
     const todo = open.filter(function (level) { return solved.indexOf(level) === -1; });
     const tab = ctx.riddleTab === "solved" ? "solved" : "todo";
     const tabs = [{ id: "todo", label: "À résoudre (" + todo.length + ")" }, { id: "solved", label: "Résolues (" + solved.length + ")" }];
-    const rows = (tab === "solved" ? solved : todo).map(function (level) { return renderRow(ctx, player, level); }).join("");
+    const list = tab === "solved" ? renderFamilies(ctx, player, solved)
+      : todo.length ? `<div class="mosaic-level-list">${todo.map(function (level) { return renderRow(ctx, player, level); }).join("")}</div>` : "";
     const note = tab === "todo" ? renderListNote(ctx, player, levels, todo)
       : `<p class="hint">${solved.length ? "Rejoue une énigme pour améliorer ton résultat." : "Tes énigmes résolues seront rangées ici."}</p>`;
     return `<section class="panel-card mosaic-card" aria-labelledby="riddle-list-title">
@@ -71,61 +81,89 @@
       <p>Ici, pas de calcul : il faut observer et réfléchir. Chaque énigme résolue donne une pièce-indice et des pelotes d'or, pour meubler la Maison du Chaton.</p>
       <p class="riddle-total"><b>🧶 ${rules.totalYarn(player)} sur ${yarnText(rules.maxYarn())}</b><span>Rang : ${rules.rank(player)}</span></p>
       ${common.renderTabs("riddle-tab", "Énigmes à afficher", tabs, tab)}
-      ${rows ? `<div class="mosaic-level-list">${rows}</div>` : ""}
+      ${list}
       ${note}
     </section>`;
   }
 
+  function renderRules(rules) {
+    return `<ul class="riddle-rules">${rules.map(function (rule) { return `<li>${escapeHtml(rule)}</li>`; }).join("")}</ul>`;
+  }
+
   // --- Crossing ---
 
+  function renderPassenger(level, run, passenger) {
+    const aboard = run.aboard.indexOf(passenger.id) !== -1;
+    const here = run.boat === run.banks[passenger.id] && !run.danger;
+    return `<button class="riddle-passenger ${aboard ? "is-aboard" : ""} ${passenger.size > 1 ? "is-big" : ""}" type="button" data-action="riddle-board" data-passenger-id="${passenger.id}" aria-pressed="${aboard}" aria-label="${escapeHtml(passenger.name)}${passenger.time ? ", " + plural(passenger.time, "minute", "minutes") : ""}" ${here ? "" : "disabled"}>${passenger.icon}${passenger.time ? `<small>${passenger.time} min</small>` : ""}</button>`;
+  }
+
   function renderBank(level, run, bank, label) {
-    const here = run.cat === bank;
-    const passengers = level.passengers.filter(function (passenger) { return run.banks[passenger.id] === bank; }).map(function (passenger) {
-      const aboard = run.aboard === passenger.id;
-      return `<button class="riddle-passenger ${aboard ? "is-aboard" : ""}" type="button" data-action="riddle-board" data-passenger-id="${passenger.id}" aria-pressed="${aboard}" aria-label="${escapeHtml(passenger.name)}" ${here && !run.danger ? "" : "disabled"}>${passenger.icon}</button>`;
-    }).join("");
-    return `<div class="riddle-bank" role="group" aria-label="${label}${here ? ", le chaton est ici" : ""}">
+    const here = run.boat === bank;
+    const passengers = level.passengers.filter(function (passenger) { return run.banks[passenger.id] === bank; });
+    return `<div class="riddle-bank" role="group" aria-label="${label}${here ? (level.driver ? ", le chaton est ici" : ", départ du prochain voyage") : ""}">
       <strong>${label}</strong>
-      ${here ? '<span class="riddle-cat" aria-hidden="true">🐱</span>' : ""}
-      ${passengers}
+      ${here ? `<span class="riddle-cat" aria-hidden="true">${level.driver ? "🐱" : level.vehicle}</span>` : ""}
+      <div class="riddle-passengers">${passengers.map(function (passenger) { return renderPassenger(level, run, passenger); }).join("")}</div>
     </div>`;
   }
 
-  function renderCrossing(level, run) {
-    const aboard = level.passengers.find(function (passenger) { return passenger.id === run.aboard; });
-    const button = run.danger
-      ? '<button class="btn btn-green" type="button" data-action="riddle-restart">Recommencer la traversée</button>'
-      : `<button class="btn btn-green" type="button" data-action="riddle-cross">⛵ Traverser ${aboard ? "avec " + escapeHtml(aboard.name) : "sans passager"}</button>`;
-    return `<p>Le chaton veut faire traverser tout le monde, avec <b>un seul passager à la fois</b>. Quand il n'est pas là, <b>la souris mange le fromage</b> et <b>le chien chasse la souris</b>.</p>
-      <div class="riddle-river">
-        ${renderBank(level, run, "left", "Rive gauche")}
-        <div class="riddle-water" aria-hidden="true">🌊<span>${aboard ? aboard.icon : "⛵"}</span>🌊</div>
-        ${renderBank(level, run, "right", "Rive droite")}
-      </div>
-      ${button}`;
+  function crossingLabel(level, aboard) {
+    const twins = aboard.length === 2 && aboard[0].name === aboard[1].name;
+    const names = twins ? aboard[0].twoNames : aboard.map(function (passenger) { return passenger.name; }).join(" et ");
+    if (level.driver) return "Traverser " + (names ? "avec " + names : "sans passager");
+    return names ? "Traverser : " + names : "Choisis qui traverse";
   }
 
-  // --- Sliding portrait ---
+  function renderCrossingButtons(ctx, level, run, aboard) {
+    const restart = run.moves ? '<button class="btn btn-cream" type="button" data-action="riddle-restart">Tout recommencer</button>' : "";
+    if (run.danger) return `<div class="button-row">${run.danger.final ? "" : '<button class="btn btn-green" type="button" data-action="riddle-undo">Annuler ce voyage</button>'}${restart}</div>`;
+    return `<button class="btn btn-green" type="button" data-action="riddle-cross" ${ctx.riddleRules.canCross(level, run) ? "" : 'aria-disabled="true"'}>${level.vehicle} ${escapeHtml(crossingLabel(level, aboard))}</button>${restart}`;
+  }
+
+  function renderCrossing(ctx, level, run) {
+    const aboard = run.aboard.map(function (id) { return level.passengers.find(function (passenger) { return passenger.id === id; }); });
+    const crowded = level.passengers.length > 3;
+    return `<p>${escapeHtml(level.question)}</p>
+      ${renderRules(level.rules)}
+      <div class="riddle-river ${crowded ? "is-crowded" : ""}">
+        ${renderBank(level, run, "left", "Départ")}
+        <div class="riddle-water ${level.maxTime ? "is-bridge" : ""}" aria-hidden="true"><span>${aboard.map(function (passenger) { return passenger.icon; }).join("<br>")}</span></div>
+        ${renderBank(level, run, "right", "Arrivée")}
+      </div>
+      <p class="riddle-moves">${level.maxTime ? `Temps passé : <b>${run.time} sur ${level.maxTime} minutes</b>` : `Voyages : <b>${run.moves}</b>`}</p>
+      ${renderCrossingButtons(ctx, level, run, aboard)}`;
+  }
+
+  // --- Sliding puzzle ---
 
   function renderPixels(rows) {
     return rows.join("").split("").map(function (code) { return `<i style="background:${PIXEL_COLORS[code]}"></i>`; }).join("");
   }
 
-  function tilePixels(ctx, level, tile) {
-    const row = Math.floor(tile / ctx.riddleRules.SIDE) * 2;
-    const column = tile % ctx.riddleRules.SIDE * 2;
+  function tilePixels(level, tile) {
+    const row = Math.floor(tile / level.columns) * 2;
+    const column = tile % level.columns * 2;
     return renderPixels([row, row + 1].map(function (line) { return level.picture[line].slice(column, column + 2); }));
+  }
+
+  // "1, 2, 3, puis 4, 5": the numbers of the finished picture, row by row, without the hole.
+  function tileOrder(level) {
+    return Array.from({ length: level.rows }, function (unused, row) {
+      return Array.from({ length: level.columns }, function (none, column) { return row * level.columns + column + 1; })
+        .filter(function (number) { return number < level.rows * level.columns; }).join(", ");
+    }).join(", puis ");
   }
 
   function renderSliding(ctx, level, run) {
     const rules = ctx.riddleRules;
     const tiles = run.tiles.map(function (tile, position) {
-      if (tile === rules.EMPTY_TILE) return '<span class="riddle-tile is-empty" role="img" aria-label="Case vide"></span>';
+      if (tile === run.empty) return '<span class="riddle-tile is-empty" role="img" aria-label="Case vide"></span>';
       return `<button class="riddle-tile" type="button" data-action="riddle-slide" data-position="${position}" aria-label="Tuile ${tile + 1}" ${rules.canSlide(run, position) ? "" : 'aria-disabled="true"'}>
-        <span class="riddle-pixels" aria-hidden="true">${tilePixels(ctx, level, tile)}</span><b aria-hidden="true">${tile + 1}</b>
+        <span class="riddle-pixels" aria-hidden="true">${tilePixels(level, tile)}</span><b aria-hidden="true">${tile + 1}</b>
       </button>`;
     }).join("");
-    return `<p>Touche une tuile à côté de la case vide pour la faire glisser. Remets le portrait en ordre : <b>1, 2, 3</b> en haut, puis <b>4, 5, 6</b>, puis <b>7, 8</b>.</p>
+    return `<p>Touche une tuile à côté de la case vide pour la faire glisser. Remets le dessin en ordre, rangée par rangée : <b>${tileOrder(level)}</b>.</p>
       <div class="riddle-tiles">${tiles}</div>
       <p class="riddle-moves">Coups joués : <b>${run.moves}</b></p>`;
   }
@@ -161,6 +199,31 @@
       <div class="riddle-options" role="group" aria-label="Ta réponse">${options}</div>`;
   }
 
+  // --- Order ---
+
+  function renderSlot(level, run, slot) {
+    const item = level.items.find(function (entry) { return entry.id === run.placed[slot]; });
+    const label = escapeHtml(level.slots[slot]);
+    const content = item
+      ? `<button class="riddle-placed" type="button" data-action="riddle-take" data-slot="${slot}" aria-label="${label} : ${escapeHtml(item.label)}. Retirer"><span aria-hidden="true">${item.icon}</span>${escapeHtml(item.label)}</button>`
+      : '<span class="riddle-placed is-empty"><span class="sr-only">Place libre</span><span aria-hidden="true">?</span></span>';
+    return `<li><strong>${label}</strong>${content}</li>`;
+  }
+
+  function renderOrder(ctx, level, run) {
+    const slots = level.slots.map(function (unused, slot) { return renderSlot(level, run, slot); }).join("");
+    const left = level.items.filter(function (item) { return run.placed.indexOf(item.id) === -1; }).map(function (item) {
+      return `<button class="btn btn-cream" type="button" data-action="riddle-put" data-item-id="${item.id}"><span aria-hidden="true">${item.icon}</span> ${escapeHtml(item.label)}</button>`;
+    }).join("");
+    return `<p>${escapeHtml(level.question)}</p>
+      ${renderRules(level.clues.map(function (clue) { return clue.text; }))}
+      <ol class="riddle-slots" style="--slots: ${level.slots.length}">${slots}</ol>
+      ${left ? `<p class="hint">Touche une réponse : elle va dans la première place libre. Touche une place pour la vider.</p>
+        <div class="riddle-options" role="group" aria-label="À placer">${left}</div>`
+    : `<button class="btn btn-green" type="button" data-action="riddle-check" ${ctx.riddleRules.canCheckOrder(run) ? "" : "disabled"}>Vérifier</button>
+        <p class="hint">Touche une place pour la vider.</p>`}`;
+  }
+
   // --- Open riddle ---
 
   function renderHints(ctx, player, level) {
@@ -168,7 +231,7 @@
     const bought = rules.hintsBought(player, level);
     const total = level.hints.length;
     const hints = level.hints.slice(0, bought).map(function (hint, index) {
-      const picture = index === 0 && level.picture ? `<span class="riddle-pixels riddle-preview" role="img" aria-label="Portrait d'un chat roux">${renderPixels(level.picture)}</span>` : "";
+      const picture = index === 0 && level.picture ? `<span class="riddle-pixels riddle-preview" role="img" aria-label="${escapeHtml(level.pictureName)}">${renderPixels(level.picture)}</span>` : "";
       return `<li><b>Indice ${index + 1} :</b> ${escapeHtml(hint)}${picture}</li>`;
     }).join("");
     const label = bought === total ? "Tous les indices sont ouverts" : `💡 Indice ${bought + 1} sur ${total} (1 pièce)`;
@@ -181,9 +244,10 @@
 
   function renderPlay(ctx, player, level) {
     const riddle = ctx.riddle;
-    const zone = level.kind === "crossing" ? renderCrossing(level, riddle.run)
+    const zone = level.kind === "crossing" ? renderCrossing(ctx, level, riddle.run)
       : level.kind === "sliding" ? renderSliding(ctx, level, riddle.run)
-        : renderChoice(level, riddle.run);
+        : level.kind === "order" ? renderOrder(ctx, level, riddle.run)
+          : renderChoice(level, riddle.run);
     return `<p class="riddle-value">En jeu : <b>🧶 ${yarnText(ctx.riddleRules.currentYarn(level, riddle.run))}</b></p>
       ${riddle.notice ? `<p class="mosaic-feedback is-wrong">${escapeHtml(riddle.notice)}</p>` : ""}
       ${zone}

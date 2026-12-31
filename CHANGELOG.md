@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.101.0 — 31 décembre 2026
+
+- Salon des Énigmes : huit nouvelles énigmes, soit 27 et quatre bonus. Quatre demandent de ranger des chatons ou des objets en suivant des indices, trois sont des traversées, une est un portrait glissant plus petit.
+- Salon des Énigmes : un voyage raté s'annule sans tout recommencer, et les énigmes résolues sont rangées par famille.
+
 ## 0.100.0 — 31 décembre 2026
 
 - Taverne des Moustaches : plus d'écran d'accueil, le jeu s'ouvre sur la préparation du jour. « Recommencer à zéro » est en bas de la préparation.

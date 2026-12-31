@@ -15,8 +15,18 @@
 .riddle-hints ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .riddle-hints li { border-radius: 12px; background: var(--cream); padding: 8px 12px; line-height: 1.4; }
 
-/* La traversée : deux rives et la rivière. */
+.riddle-family { margin: 6px 0 0; font: 800 1.05rem/1.2 var(--font-title); }
+.riddle-rules { display: grid; gap: 6px; margin: 0; padding-left: 20px; font-weight: 700; }
+.riddle-card .btn[aria-disabled="true"] { cursor: default; filter: grayscale(.6); opacity: .55; }
+
+/* Les traversées : deux rives, et la rivière ou le pont au milieu. */
 .riddle-river { display: grid; grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; }
+.riddle-river.is-crowded { grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); }
+.riddle-passengers { display: grid; justify-items: center; gap: 6px; }
+.is-crowded .riddle-passengers { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.is-crowded .riddle-passenger { width: 100%; }
+.riddle-passenger.is-big { font-size: 2.6rem; }
+.riddle-passenger small { display: block; margin-top: 2px; font-size: .8rem; font-weight: 800; }
 .riddle-bank {
   display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 236px;
   border: 2px solid #a9cf8c; border-radius: 14px; background: #eef8e2; padding: 8px 4px;
@@ -32,6 +42,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: space-around;
   border-radius: 14px; background: linear-gradient(180deg, #9fdcf7, #4fb1de); font-size: 1.6rem;
 }
+.riddle-water.is-bridge { background: repeating-linear-gradient(180deg, #b98552 0 14px, #8a5a33 14px 17px); }
 
 /* Le portrait glissant. */
 .riddle-tiles { display: grid; grid-template-columns: repeat(3, min(92px, 28%)); justify-content: center; gap: 4px; }
@@ -44,6 +55,17 @@
 .riddle-tile b { position: absolute; top: 3px; left: 3px; border-radius: 8px; background: rgba(43,33,24,.8); padding: 0 7px; color: #fff; font-size: .9rem; }
 .riddle-pixels { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; height: 100%; }
 .riddle-preview { grid-template-columns: repeat(6, 16px); grid-auto-rows: 16px; width: max-content; height: auto; margin: 8px auto 0; border: 2px solid var(--wood-dark); }
+
+/* Ordre : une place par réponse. */
+.riddle-slots { display: grid; grid-template-columns: repeat(var(--slots), minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.riddle-slots li { display: grid; grid-template-rows: 1fr auto; gap: 4px; text-align: center; font-size: .9rem; }
+.riddle-slots strong { align-self: end; }
+.riddle-placed {
+  display: grid; width: 100%; min-height: 84px; place-content: center; justify-items: center; gap: 4px; border: 2px solid var(--wood-dark);
+  border-radius: 12px; background: #fffaf0; padding: 4px 0; color: var(--ink); font: 800 .75rem/1.1 var(--font-title); cursor: pointer;
+}
+.riddle-placed > span[aria-hidden] { font-size: 1.7rem; line-height: 1.1; }
+.riddle-placed.is-empty { border-style: dashed; border-color: var(--card-line); cursor: default; }
 
 /* Questions à choix : phrases des témoins, suite de signes, horloge. */
 .riddle-clues { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }

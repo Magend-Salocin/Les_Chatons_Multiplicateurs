@@ -1,6 +1,6 @@
 # Étude Professeur Layton et suite du Salon des Énigmes
 
-Ce document garde ce qui manque pour compléter le mini-jeu [enigmes/](enigmes/) : enseignements des jeux Professeur Layton, catalogue de 50 énigmes, et jeux alimentés par les pelotes d'or. Le lot 1 et la Maison du Chaton sont faits ; le reste n'est pas codé, sauf mention « fait ». Les règles en place sont dans [docs/systemes/enigmes.md](../../docs/systemes/enigmes.md).
+Ce document garde ce qui manque pour compléter le mini-jeu [enigmes/](enigmes/) : enseignements des jeux Professeur Layton, catalogue de 50 énigmes, et jeux alimentés par les pelotes d'or. Les lots 1 et 2 et la Maison du Chaton sont faits ; le reste n'est pas codé, sauf mention « fait ». Les règles en place sont dans [docs/systemes/enigmes.md](../../docs/systemes/enigmes.md).
 
 Fiabilité : les faits marqués (e) viennent d'extraits de moteur de recherche, la page n'a pas pu être ouverte. À vérifier avant de les citer ailleurs. Les titres français des jeux sont donnés de mémoire.
 
@@ -29,7 +29,7 @@ Source : [Wikipedia, Professor Layton](https://en.wikipedia.org/wiki/Professor_L
 | Pièces-indices | 10 au départ dans deux épisodes, puis cachées dans les décors en nombre limité | 1 au départ, 7 cachées, 1 par énigme résolue, 1 par invité content | Rééquilibrer à chaque lot |
 | Indices | Trois à 1 pièce, puis un super-indice à 2 pièces depuis Le Destin perdu. Ils ne baissent pas les points (e) | Trois à 1 pièce, sans effet sur les pelotes | Super-indice qui donne presque la réponse, pour ne jamais rester bloqué |
 | Mémo | Calque de dessin par-dessus l'énigme | Absent | Utile pour les déductions et les chemins |
-| Index | Énigmes rejouables, classées selon la réussite | Onglets « À résoudre » et « Résolues », famille indiquée | Filtre par famille au lot 2 |
+| Index | Énigmes rejouables, classées selon la réussite | Onglets « À résoudre » et « Résolues », celles-ci rangées par famille | Rien |
 | Énigmes ratées | Gardées par un personnage (Mamie Énigme) | Sans objet, tout est dans le salon | Rien |
 
 Sources : [Curious Village](https://en.wikipedia.org/wiki/Professor_Layton_and_the_Curious_Village), [Diabolical Box](https://en.wikipedia.org/wiki/Professor_Layton_and_the_Diabolical_Box), [manuel de Miracle Mask](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_3ds_2/professor_layton_and_the_miracle_mask/ElectronicManual_Nintendo3DS_ProfessorLaytonAndTheMiracleMask_EN.pdf), [manuel d'Azran Legacy](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_3ds_2/professor_layton_and_the_azran_legacy/ElectronicManual_Nintendo3DS_ProfessorLaytonAndTheAzranLegacy_EN.pdf), [indices](https://layton.fandom.com/wiki/Hints) (e).
@@ -80,9 +80,9 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
 | 1 | La traversée du chaton (fait) | Souris, fromage, chien, un passager à la fois | 7 voyages | ★★★ | Traversée |
-| 2 | Le gros matou | Deux chatons et un gros matou. Le radeau porte deux chatons ou un matou | 5 voyages | ★★ | Traversée |
-| 3 | Trois chats, trois souris | Barque à deux places. Jamais plus de chats que de souris sur une rive où il y a des souris | 11 voyages | ★★★ | Traversée |
-| 4 | Le pont à la lanterne | Trois chats traversent en 1, 2 et 5 minutes, à deux au plus, avec une seule lanterne. Le plus lent donne le rythme | 8 minutes : 1 et 2, retour de 1, puis 1 et 5 | ★★ | Traversée |
+| 2 | Le gros matou (fait) | Deux chatons et un gros matou. Le radeau porte deux chatons ou un matou | 5 voyages | ★★ | Traversée |
+| 3 | Trois chats, trois souris (fait) | Barque à deux places. Jamais plus de chats que de souris sur une rive où il y a des souris | 11 voyages | ★★★ | Traversée |
+| 4 | Le pont à la lanterne (fait) | Trois amis traversent en 1, 2 et 5 minutes, à deux au plus, avec une seule lanterne. Le plus lent donne le rythme | 8 minutes : 1 et 2, retour de 1, puis 1 et 5 | ★★ | Traversée |
 | 5 | Les grenouilles du bassin | Deux vertes et deux bleues échangent leurs places sur cinq nénuphars, en avançant ou en sautant une grenouille de l'autre couleur | 8 déplacements | ★★ | Pions |
 
 ### Pièces à glisser
@@ -90,7 +90,7 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
 | 6 | Le portrait glissant (fait) | Taquin 3 × 3 | Mélange au hasard, toujours soluble | ★★ | Taquin |
-| 7 | Le petit poisson glissant | Taquin de 2 × 3 cases | Mélange au hasard, toujours soluble | ★ | Taquin |
+| 7 | Le petit poisson glissant (fait) | Taquin de 2 × 3 cases | Mélange au hasard, toujours soluble | ★ | Taquin |
 | 8 | Le panier coincé | Dégager le panier vers la sortie en glissant les caisses | Grille à créer et à vérifier par programme | ★★ | Pions |
 | 9 | Les coussins de la réserve | Pousser trois coussins sur leurs marques, sans pouvoir les tirer | Grille à créer et à vérifier par programme | ★★★ | Pions |
 
@@ -101,12 +101,12 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 | 10 | Qui ment ? (fait) | Un seul des trois chats dit la vérité | Mistigri | ★★ | Choix |
 | 11 | Les trois boîtes (fait) | Rouge : « Le poisson est ici. » Bleue : « Le poisson n'est pas ici. » Verte : « Le poisson n'est pas dans la rouge. » Une seule étiquette dit vrai | La bleue | ★★ | Choix |
 | 12 | Les étiquettes mélangées (fait) | Trois sacs : pelotes, grelots, mélange. Toutes les étiquettes sont fausses. Dans quel sac prendre un seul objet pour tout savoir ? | Le sac « mélange » | ★★★ | Choix |
-| 13 | Le banc du parc | Trois chats de gauche à droite. Noisette est au milieu. Réglisse est juste à droite de Noisette. Et Caramel ? | Caramel, Noisette, Réglisse | ★ | Ordre |
-| 14 | La course des toits | Noisette arrive dernière. Réglisse arrive juste après Caramel. Flocon n'est pas premier | Caramel, Réglisse, Flocon, Noisette | ★★ | Ordre |
+| 13 | Le banc du parc (fait) | Trois chats de gauche à droite. Noisette est au milieu. Réglisse est juste à droite de Noisette. Et Caramel ? | Caramel, Noisette, Réglisse | ★ | Ordre |
+| 14 | La course des toits (fait) | Noisette arrive dernière. Réglisse arrive juste après Caramel. Praline n'est pas premier | Caramel, Réglisse, Praline, Noisette | ★★ | Ordre |
 | 15 | Le gâteau disparu (fait) | Caramel : « C'est Noisette. » Noisette : « C'est Praline. » Réglisse : « Ce n'est pas moi. » Praline : « Noisette ment. » Un seul dit vrai | Réglisse | ★★★ | Choix |
 | 16 | Les deux gardiens (fait) | Un gardien ment toujours, l'autre jamais. Quelle question poser pour trouver la bonne porte ? | « Quelle porte l'autre gardien me montrerait-il ? », puis prendre l'autre porte | ★★★ | Choix |
 | 17 | Les chapeaux (fait) | Deux chapeaux rouges et un bleu pour deux chats. Le premier voit le second et dit : « Je ne sais pas la couleur du mien. » Quelle est celle du second ? | Rouge | ★★★ | Choix |
-| 18 | À chacun son jouet | Caramel, Noisette et Réglisse ont une pelote, un livre et une clochette. Caramel n'a pas la pelote. Noisette n'a ni la pelote ni le livre | Caramel le livre, Noisette la clochette, Réglisse la pelote | ★★ | Ordre |
+| 18 | À chacun son jouet (fait) | Caramel, Noisette et Réglisse ont une pelote, un livre et une clochette. Caramel n'a pas la pelote. Noisette n'a ni la pelote ni le livre | Caramel le livre, Noisette la clochette, Réglisse la pelote | ★★ | Ordre |
 
 ### Balances
 
@@ -114,7 +114,7 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 |---|---|---|---|---|---|
 | 19 | La pelote trop lourde | Huit pelotes, une plus lourde, deux pesées | Peser 3 contre 3, puis 1 contre 1 dans le bon groupe | ★★★ | Balance |
 | 20 | La pelote creuse | Trois pelotes, une plus légère, une pesée | Peser 1 contre 1 ; à égalité, c'est la troisième | ★ | Balance |
-| 21 | Du plus lourd au plus léger | Le poisson pèse plus que la pelote, le livre plus que le poisson, la clochette moins que la pelote | Livre, poisson, pelote, clochette | ★ | Ordre |
+| 21 | Du plus lourd au plus léger (fait) | Le poisson pèse plus que la pelote, le livre plus que le poisson, la clochette moins que la pelote | Livre, poisson, pelote, clochette | ★ | Ordre |
 
 ### Bâtonnets
 
@@ -185,7 +185,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 |---|---|---|---|
 | Fait | Traversée, Taquin, « Qui ment ? » | 1, 6, 10 | 3 |
 | 1 (fait) | Moteur Choix, en généralisant « Qui ment ? », sans dessin à créer | 11, 12, 15, 16, 17, 34, 36, 38, 39, 40, 42 à 47 | 19 |
-| 2 | Moteur Ordre ; Traversée et Taquin étendus à d'autres données | 2, 3, 4, 7, 13, 14, 18, 21 | 27 |
+| 2 (fait) | Moteur Ordre ; Traversée et Taquin étendus à d'autres données | 2, 3, 4, 7, 13, 14, 18, 21 | 27 |
 | 3 | Moteurs Chemin et Grille d'images ; dessins pour le moteur Choix | 26 à 31, 33, 35, 37, 41 | 37 |
 | 4 | Moteurs Pions, Balance, Cruches | 5, 8, 9, 19, 20, 48, 49, 50 | 45 |
 | 5 | Moteurs Bâtonnets et Différences | 22 à 25, 32 | 50 |
@@ -194,7 +194,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 - **Ouverture progressive** (fait) : 10 énigmes ouvertes, puis 5 de plus toutes les 5 résolues. On n'est jamais bloqué par une seule énigme.
 - **Pièces-indices** (fait) : une pièce par énigme résolue la première fois, et des objets à fouiller renouvelés à chaque palier.
-- **Liste** : filtre « à résoudre » fait ; regroupement par famille au lot 2.
+- **Liste** : filtre « à résoudre » fait ; regroupement par famille fait dans « Résolues ».
 - **Solution expliquée** : une ou deux phrases après la réussite, comme « Qui ment ? » le fait déjà.
 - **Mémo** : calque de dessin, à partir du lot 3.
 - **Tests** : pour chaque énigme, une solution unique ou un solveur qui prouve qu'elle est faisable.
@@ -206,7 +206,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les pelotes gagnées dans les lots suivants (570 de plus) demandent de nouveaux meubles ou le perroquet.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les pelotes gagnées dans les lots suivants (140 au lot 2, 430 ensuite) demandent de nouveaux meubles ou le perroquet.
 
 ### Le Perroquet messager
 

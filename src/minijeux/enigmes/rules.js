@@ -12,9 +12,8 @@
   // Each mistake removes a quarter of the reward, but a solved riddle always gives something.
   const MISTAKE_COST = 0.25;
   const MIN_YARN = 5;
-  const SIDE = 3;
-  const EMPTY_TILE = SIDE * SIDE - 1;
   const SHUFFLE_MOVES = 60;
+  const WRONG_ORDER = "Au moins une phrase n'est pas respectée. Relis-les une par une !";
 
   // Objects to search in the room. coin: a hint coin is hidden there. after: riddles to solve before the object appears.
   const OBJECTS = [
@@ -30,16 +29,24 @@
     { id: "chair", icon: "🪑", name: "la chaise", coin: true, after: 10 }
   ];
 
-  // kind: "crossing", "sliding" or "choice", the three ways to play (see createRun). reward: golden yarn balls without a mistake.
+  // kind: "crossing", "sliding", "order" or "choice", the four ways to play (see createRun). reward: golden yarn balls without a mistake.
   // family: shown in the list. bonusGuest: guest of the Maison du Chaton who gives the riddle.
-  // Crossing: passengers, and the pairs that cannot be left without the kitten.
-  // Sliding: maxMoves is the last number of moves that gives this yarn; fallback after that. picture: 6 × 6 pixels, 2 × 2 per tile.
+  // Crossing: rules shown to the player, seats of the boat and passengers (size: seats taken, 1 by default). driver: the kitten
+  // rows and takes no seat; without it, somebody must be aboard. twoNames: text for two passengers with the same name.
+  // What stops the crossing: dangers (pairs that cannot be left without the boat), crowd (never more "many" than "few" on a
+  // bank where there are "few") or maxTime (minutes of the slowest passenger of each trip, added up).
+  // Sliding: columns and rows of tiles. maxMoves is the last number of moves that gives this yarn; fallback after that.
+  // picture: 2 × 2 pixels per tile.
+  // Order: items to put in the slots; answer lists the items slot by slot. isTrue receives the slot number of an item, for the tests.
   // Choice: a question, its options and the id of the answer. Around it: clues (sentences), sequence (signs in a row) or
   // clock (hour drawn in the mirror). wrong: text after a mistake. noPenalty: a trick question, mistakes cost nothing.
   // truths: number of true clues; isTrue says whether the clue holds for a given option, so that the tests prove the answer.
   const LEVELS = [
     {
       id: "traversee", kind: "crossing", family: "Voyage", name: "La traversée du chaton", icon: "🛶", reward: 30,
+      question: "Le chaton veut faire traverser tout le monde.",
+      rules: ["Il prend un seul passager à la fois.", "Quand il n'est pas là, la souris mange le fromage et le chien chasse la souris."],
+      driver: true, seats: 1, vehicle: "⛵",
       passengers: [
         { id: "mouse", icon: "🐭", name: "la souris" },
         { id: "cheese", icon: "🧀", name: "le fromage" },
@@ -59,6 +66,7 @@
     {
       id: "taquin", kind: "sliding", family: "Puzzle", name: "Le portrait glissant", icon: "🧩", reward: 20,
       scores: [{ maxMoves: 40, yarn: 20 }, { maxMoves: 80, yarn: 15 }], fallback: 10,
+      columns: 3, rows: 3, pictureName: "Portrait d'un chat roux",
       picture: ["obbbbo", "oooooo", "odoodo", "ooppoo", "owddwo", "boooob"],
       hints: [
         "Voici le portrait terminé.",
@@ -233,6 +241,122 @@
       hints: ["Il faut une question dont la réponse a le même sens avec les deux gardiens.", "Le gardien honnête sait que l'autre ment. Le menteur ment aussi sur l'autre.", "Cherche une question qui mélange toujours un mensonge et une vérité."],
       success: "Les deux gardiens montrent alors la mauvaise porte. Il suffit de prendre l'autre !"
     },
+    {
+      id: "banc", kind: "order", family: "Déduction", name: "Le banc du parc", icon: "🌳", reward: 10,
+      question: "Trois chats sont assis sur un banc, en face de toi. Mets chacun à sa place.",
+      clues: [
+        { text: "Noisette est au milieu.", isTrue: function (slot) { return slot("noisette") === 1; } },
+        { text: "Réglisse est juste à droite de Noisette.", isTrue: function (slot) { return slot("reglisse") === slot("noisette") + 1; } }
+      ],
+      slots: ["À gauche", "Au milieu", "À droite"],
+      items: [{ id: "reglisse", icon: "🐈‍⬛", label: "Réglisse" }, { id: "caramel", icon: "🐱", label: "Caramel" }, { id: "noisette", icon: "🐈", label: "Noisette" }],
+      answer: ["caramel", "noisette", "reglisse"], wrong: WRONG_ORDER,
+      hints: ["Commence par la phrase qui donne une place exacte.", "Noisette est au milieu. Il reste la place de gauche et celle de droite.", "Réglisse prend la place de droite. Qui reste-t-il pour la gauche ?"],
+      success: "Caramel, Noisette, puis Réglisse. Aucune phrase ne parle de Caramel : il prend la place qui reste."
+    },
+    {
+      id: "poisson", kind: "sliding", family: "Puzzle", name: "Le petit poisson glissant", icon: "🐟", reward: 10,
+      scores: [{ maxMoves: 30, yarn: 10 }], fallback: 5,
+      columns: 3, rows: 2, pictureName: "Un poisson orange dans l'eau",
+      picture: ["aoooao", "odoooo", "oooooo", "aoooao"],
+      hints: ["Voici le dessin terminé.", "Place d'abord les tuiles 1 et 4, à gauche, puis n'y touche plus.", "Fais ensuite tourner les dernières tuiles dans le carré de droite."],
+      success: "Le petit poisson est en un seul morceau !"
+    },
+    {
+      id: "poids", kind: "order", family: "Déduction", name: "Du plus lourd au plus léger", icon: "⚖️", reward: 10,
+      question: "Range ces quatre objets, du plus lourd au plus léger.",
+      clues: [
+        { text: "Le poisson est plus lourd que la pelote.", isTrue: function (slot) { return slot("poisson") < slot("pelote"); } },
+        { text: "Le livre est plus lourd que le poisson.", isTrue: function (slot) { return slot("livre") < slot("poisson"); } },
+        { text: "La clochette est plus légère que la pelote.", isTrue: function (slot) { return slot("clochette") > slot("pelote"); } }
+      ],
+      slots: ["Le plus lourd", "2e", "3e", "Le plus léger"],
+      items: [{ id: "pelote", icon: "🧶", label: "La pelote" }, { id: "clochette", icon: "🔔", label: "La clochette" }, { id: "poisson", icon: "🐟", label: "Le poisson" }, { id: "livre", icon: "📕", label: "Le livre" }],
+      answer: ["livre", "poisson", "pelote", "clochette"], wrong: WRONG_ORDER,
+      hints: ["Range d'abord deux objets, puis ajoute les autres autour.", "Le poisson est plus lourd que la pelote, mais plus léger que le livre.", "Rien n'est plus lourd que le livre."],
+      success: "Le livre, le poisson, la pelote, puis la clochette."
+    },
+    {
+      id: "jouets", kind: "order", family: "Déduction", name: "À chacun son jouet", icon: "🧸", reward: 20,
+      question: "Caramel, Noisette et Réglisse ont chacun un jouet. Donne à chacun le sien.",
+      clues: [
+        { text: "Caramel n'a pas la pelote.", isTrue: function (slot) { return slot("pelote") !== 0; } },
+        { text: "Noisette n'a ni la pelote, ni le livre.", isTrue: function (slot) { return slot("pelote") !== 1 && slot("livre") !== 1; } }
+      ],
+      slots: ["Caramel", "Noisette", "Réglisse"],
+      items: [{ id: "pelote", icon: "🧶", label: "La pelote" }, { id: "livre", icon: "📕", label: "Le livre" }, { id: "clochette", icon: "🔔", label: "La clochette" }],
+      answer: ["livre", "clochette", "pelote"], wrong: WRONG_ORDER,
+      hints: ["Commence par le chat dont on sait le plus de choses.", "Noisette n'a ni la pelote, ni le livre : il ne reste qu'un jouet possible.", "Noisette a la clochette. Et Caramel n'a pas la pelote…"],
+      success: "Noisette a forcément la clochette. Caramel n'a pas la pelote : il a donc le livre, et Réglisse a la pelote."
+    },
+    {
+      id: "matou", kind: "crossing", family: "Voyage", name: "Le gros matou", icon: "🐈", reward: 20,
+      question: "Deux chatons et un gros matou veulent traverser la rivière.",
+      rules: ["Le radeau porte deux chatons, ou le matou tout seul.", "Il faut toujours quelqu'un sur le radeau pour le conduire."],
+      seats: 2, vehicle: "🛶",
+      passengers: [
+        { id: "kitten1", icon: "😺", name: "un chaton", twoNames: "deux chatons" },
+        { id: "kitten2", icon: "😸", name: "un chaton", twoNames: "deux chatons" },
+        { id: "tomcat", icon: "😾", name: "le matou", size: 2 }
+      ],
+      hints: [
+        "Si le matou part en premier, qui ramènera le radeau ?",
+        "Envoie d'abord les deux chatons, puis fais revenir l'un d'eux.",
+        "Quand le matou a traversé, le chaton qui attendait là-bas ramène le radeau."
+      ],
+      success: "Il faut cinq voyages : les chatons font la navette pour le matou."
+    },
+    {
+      id: "pont", kind: "crossing", family: "Voyage", name: "Le pont à la lanterne", icon: "🏮", reward: 20,
+      question: "Il fait nuit. Trois amis traversent un vieux pont, et leur lanterne éclaire pendant 8 minutes.",
+      rules: ["Le pont porte deux amis au plus.", "Il faut la lanterne pour traverser : quelqu'un doit la ramener.", "À deux, on marche à la vitesse du plus lent."],
+      seats: 2, vehicle: "🏮", maxTime: 8, tooLate: "La lanterne s'éteint avant que tout le monde soit passé !",
+      passengers: [
+        { id: "fast", icon: "😺", name: "Noisette", time: 1 },
+        { id: "medium", icon: "🐈", name: "Caramel", time: 2 },
+        { id: "slow", icon: "🐢", name: "Papi Tortue", time: 5 }
+      ],
+      hints: [
+        "Papi Tortue est très lent : il ne doit traverser qu'une seule fois.",
+        "La lanterne doit revenir une fois. Qui la ramène le plus vite ?",
+        "Noisette traverse à chaque voyage."
+      ],
+      success: "Noisette accompagne chacun son tour et ramène la lanterne : tout le monde passe en 8 minutes."
+    },
+    {
+      id: "course", kind: "order", family: "Déduction", name: "La course des toits", icon: "🏁", reward: 20,
+      question: "Quatre chats ont fait la course sur les toits. Retrouve l'ordre d'arrivée.",
+      clues: [
+        { text: "Noisette arrive en dernier.", isTrue: function (slot) { return slot("noisette") === 3; } },
+        { text: "Réglisse arrive juste après Caramel.", isTrue: function (slot) { return slot("reglisse") === slot("caramel") + 1; } },
+        { text: "Praline n'arrive pas en premier.", isTrue: function (slot) { return slot("praline") !== 0; } }
+      ],
+      slots: ["1er", "2e", "3e", "Dernier"],
+      items: [{ id: "praline", icon: "😺", label: "Praline" }, { id: "noisette", icon: "🐈", label: "Noisette" }, { id: "reglisse", icon: "🐈‍⬛", label: "Réglisse" }, { id: "caramel", icon: "🐱", label: "Caramel" }],
+      answer: ["caramel", "reglisse", "praline", "noisette"], wrong: WRONG_ORDER,
+      hints: ["Place d'abord Noisette.", "Réglisse et Caramel se suivent : ils sont premier et deuxième, ou deuxième et troisième.", "Si Caramel était deuxième, qui serait premier ? Relis la dernière phrase !"],
+      success: "Caramel, Réglisse, Praline, puis Noisette."
+    },
+    {
+      id: "chats-souris", kind: "crossing", family: "Voyage", name: "Trois chats, trois souris", icon: "🐭", reward: 30,
+      question: "Trois chats et trois souris veulent traverser la rivière avec une barque.",
+      rules: ["La barque a deux places, et il faut toujours quelqu'un pour ramer.", "Sur une rive où il y a des souris, les chats ne doivent jamais être plus nombreux qu'elles."],
+      seats: 2, vehicle: "🛶", crowd: { few: "mouse", many: "cat", text: "Trop de chats sur une rive : les souris se sauvent !" },
+      passengers: [
+        { id: "mouse1", group: "mouse", icon: "🐭", name: "une souris", twoNames: "deux souris" },
+        { id: "cat1", group: "cat", icon: "🐱", name: "un chat", twoNames: "deux chats" },
+        { id: "mouse2", group: "mouse", icon: "🐭", name: "une souris", twoNames: "deux souris" },
+        { id: "cat2", group: "cat", icon: "🐱", name: "un chat", twoNames: "deux chats" },
+        { id: "mouse3", group: "mouse", icon: "🐭", name: "une souris", twoNames: "deux souris" },
+        { id: "cat3", group: "cat", icon: "🐱", name: "un chat", twoNames: "deux chats" }
+      ],
+      hints: [
+        "Des chats seuls sur une rive ne posent aucun problème. Commence par faire traverser deux chats.",
+        "Un chat ramène la barque, puis deux chats repartent, et un chat revient encore. Ensuite, c'est au tour de deux souris.",
+        "Au milieu du voyage, une souris et un chat doivent revenir ensemble. Deux souris repartent aussitôt."
+      ],
+      success: "Onze voyages, et pas une souris n'a eu peur !"
+    },
     // Bonus riddles, given by the guests of the Maison du Chaton (src/minijeux/maison/rules.js).
     {
       id: "retard", kind: "choice", family: "Bonus", bonusGuest: "page", name: "Les invités de Madame Page", icon: "🫖", reward: 10,
@@ -364,7 +488,8 @@
   function createRun(level, random) {
     const run = { mistakes: 0, moves: 0, solved: false };
     if (level.kind === "crossing") return Object.assign(run, { danger: null }, crossingStart(level));
-    if (level.kind === "sliding") return Object.assign(run, { tiles: shuffledTiles(random || Math.random) });
+    if (level.kind === "sliding") return Object.assign(run, slidingStart(level, random || Math.random));
+    if (level.kind === "order") return Object.assign(run, { placed: level.slots.map(function () { return null; }), tried: [] });
     return Object.assign(run, { tried: [] });
   }
 
@@ -378,89 +503,173 @@
     return Math.max(MIN_YARN, Math.round(level.reward * (1 - MISTAKE_COST * run.mistakes)));
   }
 
-  // --- Crossing: everyone starts on the left bank; the boat carries the kitten and one passenger at most ---
+  // --- Crossing: everyone starts on the left bank, with the boat ---
 
+  // run.boat: bank where the boat is. run.previous: the state before the last trip, to take it back.
   function crossingStart(level) {
     const banks = {};
     level.passengers.forEach(function (passenger) { banks[passenger.id] = "left"; });
-    return { cat: "left", aboard: null, banks: banks };
+    return { boat: "left", aboard: [], banks: banks, time: 0, previous: null };
   }
 
   function passengersOn(run, bank) {
     return Object.keys(run.banks).filter(function (id) { return run.banks[id] === bank; });
   }
 
-  // Puts a passenger in the boat, or takes it out. Returns false when it is on the other bank.
-  function boardPassenger(run, id) {
-    if (run.solved || run.danger || run.banks[id] !== run.cat) return false;
-    run.aboard = run.aboard === id ? null : id;
+  function passengerById(level, id) {
+    return level.passengers.find(function (passenger) { return passenger.id === id; });
+  }
+
+  function seatsTaken(level, run) {
+    return run.aboard.reduce(function (sum, id) { return sum + (passengerById(level, id).size || 1); }, 0);
+  }
+
+  // Puts a passenger in the boat, or takes it out. When the boat is full, the first ones aboard leave their seat.
+  // Returns false when the passenger is on the other bank.
+  function boardPassenger(level, run, id) {
+    if (run.solved || run.danger || run.banks[id] !== run.boat) return false;
+    if (run.aboard.indexOf(id) !== -1) {
+      run.aboard = run.aboard.filter(function (other) { return other !== id; });
+      return true;
+    }
+    run.aboard.push(id);
+    while (seatsTaken(level, run) > level.seats) run.aboard.shift();
     return true;
   }
 
-  function crossRiver(level, run) {
-    if (run.solved || run.danger) return false;
-    const from = run.cat;
-    run.cat = from === "left" ? "right" : "left";
-    if (run.aboard) run.banks[run.aboard] = run.cat;
-    run.aboard = null;
-    run.moves += 1;
-    const alone = passengersOn(run, from);
-    run.danger = level.dangers.find(function (danger) {
+  function canCross(level, run) {
+    return !run.solved && !run.danger && (Boolean(level.driver) || run.aboard.length > 0);
+  }
+
+  // What goes wrong after a trip, or null. final: taking back the last trip would not help.
+  function findDanger(level, run) {
+    const alone = passengersOn(run, run.boat === "left" ? "right" : "left");
+    const pair = (level.dangers || []).find(function (danger) {
       return danger.pair.every(function (id) { return alone.indexOf(id) !== -1; });
-    }) || null;
+    });
+    if (pair) return { text: pair.text };
+    const crowded = level.crowd && ["left", "right"].some(function (bank) {
+      const count = function (group) {
+        return passengersOn(run, bank).filter(function (id) { return passengerById(level, id).group === group; }).length;
+      };
+      return count(level.crowd.few) > 0 && count(level.crowd.many) > count(level.crowd.few);
+    });
+    if (crowded) return { text: level.crowd.text };
+    if (level.maxTime && (run.time > level.maxTime || run.time === level.maxTime && !everyoneAcross(level, run))) {
+      return { text: level.tooLate, final: true };
+    }
+    return null;
+  }
+
+  function everyoneAcross(level, run) {
+    return passengersOn(run, "right").length === level.passengers.length;
+  }
+
+  function crossRiver(level, run) {
+    if (!canCross(level, run)) return false;
+    run.previous = { boat: run.boat, banks: Object.assign({}, run.banks), time: run.time };
+    run.boat = run.boat === "left" ? "right" : "left";
+    run.aboard.forEach(function (id) { run.banks[id] = run.boat; });
+    run.time += Math.max.apply(null, [0].concat(run.aboard.map(function (id) { return passengerById(level, id).time || 0; })));
+    run.aboard = [];
+    run.moves += 1;
+    run.danger = findDanger(level, run);
     if (run.danger) run.mistakes += 1;
-    run.solved = passengersOn(run, "right").length === level.passengers.length;
+    run.solved = !run.danger && everyoneAcross(level, run);
+    return true;
+  }
+
+  // Takes back the trip that went wrong; the mistake still counts.
+  function undoCrossing(run) {
+    if (!run.danger || run.danger.final) return false;
+    Object.assign(run, run.previous, { previous: null, danger: null });
+    run.moves -= 1;
     return true;
   }
 
   function restartCrossing(level, run) {
-    if (!run.danger) return false;
-    Object.assign(run, crossingStart(level), { danger: null });
+    if (run.solved || !run.moves) return false;
+    Object.assign(run, crossingStart(level), { danger: null, moves: 0 });
     return true;
   }
 
-  // --- Sliding puzzle: tiles[position] is the tile there; EMPTY_TILE is the hole ---
+  // --- Sliding puzzle: tiles[position] is the tile there; the last tile, run.empty, is the hole ---
 
-  function neighbours(position) {
-    const column = position % SIDE;
+  function neighbours(run, position) {
+    const column = position % run.columns;
     return [
-      position - SIDE, position + SIDE,
+      position - run.columns, position + run.columns,
       column > 0 ? position - 1 : -1,
-      column < SIDE - 1 ? position + 1 : -1
-    ].filter(function (next) { return next >= 0 && next < SIDE * SIDE; });
+      column < run.columns - 1 ? position + 1 : -1
+    ].filter(function (next) { return next >= 0 && next < run.tiles.length; });
   }
 
   function tilesSolved(tiles) {
     return tiles.every(function (tile, position) { return tile === position; });
   }
 
-  function moveHole(tiles, position) {
-    tiles[tiles.indexOf(EMPTY_TILE)] = tiles[position];
-    tiles[position] = EMPTY_TILE;
+  function moveHole(run, position) {
+    run.tiles[run.tiles.indexOf(run.empty)] = run.tiles[position];
+    run.tiles[position] = run.empty;
   }
 
   // Shuffled with real moves, so that the puzzle can always be solved.
-  function shuffledTiles(random) {
-    const tiles = Array.from({ length: SIDE * SIDE }, function (unused, index) { return index; });
+  function slidingStart(level, random) {
+    const count = level.columns * level.rows;
+    const start = { columns: level.columns, empty: count - 1, tiles: Array.from({ length: count }, function (unused, index) { return index; }) };
     let previous = -1;
-    for (let move = 0; move < SHUFFLE_MOVES || tilesSolved(tiles); move += 1) {
-      const hole = tiles.indexOf(EMPTY_TILE);
-      const choices = neighbours(hole).filter(function (position) { return position !== previous; });
-      moveHole(tiles, choices[Math.floor(random() * choices.length)]);
+    for (let move = 0; move < SHUFFLE_MOVES || tilesSolved(start.tiles); move += 1) {
+      const hole = start.tiles.indexOf(start.empty);
+      const choices = neighbours(start, hole).filter(function (position) { return position !== previous; });
+      moveHole(start, choices[Math.floor(random() * choices.length)]);
       previous = hole;
     }
-    return tiles;
+    return start;
   }
 
   function canSlide(run, position) {
-    return !run.solved && neighbours(position).indexOf(run.tiles.indexOf(EMPTY_TILE)) !== -1;
+    return !run.solved && neighbours(run, position).indexOf(run.tiles.indexOf(run.empty)) !== -1;
   }
 
   function slideTile(run, position) {
     if (!canSlide(run, position)) return false;
-    moveHole(run.tiles, position);
+    moveHole(run, position);
     run.moves += 1;
     run.solved = tilesSolved(run.tiles);
+    return true;
+  }
+
+  // --- Order: run.placed[slot] is the item there, or null ---
+
+  // Puts an item in the first free slot.
+  function putItem(level, run, itemId) {
+    const slot = run.placed.indexOf(null);
+    const known = level.items.some(function (item) { return item.id === itemId; });
+    if (run.solved || !known || slot === -1 || run.placed.indexOf(itemId) !== -1) return false;
+    run.placed[slot] = itemId;
+    return true;
+  }
+
+  function takeItem(run, slot) {
+    if (run.solved || !run.placed[slot]) return false;
+    run.placed[slot] = null;
+    return true;
+  }
+
+  // An order that was already refused cannot be checked again: it would cost yarn for nothing.
+  function canCheckOrder(run) {
+    return !run.solved && run.placed.indexOf(null) === -1 && run.tried.indexOf(run.placed.join()) === -1;
+  }
+
+  function checkOrder(level, run) {
+    if (!canCheckOrder(run)) return false;
+    run.moves += 1;
+    if (run.placed.join() === level.answer.join()) {
+      run.solved = true;
+    } else {
+      run.tried.push(run.placed.join());
+      run.mistakes += 1;
+    }
     return true;
   }
 
@@ -480,11 +689,12 @@
   }
 
   const api = {
-    SIDE: SIDE, EMPTY_TILE: EMPTY_TILE, MIN_YARN: MIN_YARN, OBJECTS: OBJECTS, LEVELS: LEVELS,
+    MIN_YARN: MIN_YARN, OBJECTS: OBJECTS, LEVELS: LEVELS,
     levelById: levelById, hintsBought: hintsBought, visibleObjects: visibleObjects, coins: coins, openLevels: openLevels, nextOpening: nextOpening, canBuyHint: canBuyHint,
     bestYarn: bestYarn, totalYarn: totalYarn, maxYarn: maxYarn, rank: rank,
     createRun: createRun, currentYarn: currentYarn,
-    passengersOn: passengersOn, boardPassenger: boardPassenger, crossRiver: crossRiver, restartCrossing: restartCrossing,
+    passengersOn: passengersOn, boardPassenger: boardPassenger, canCross: canCross, crossRiver: crossRiver, undoCrossing: undoCrossing, restartCrossing: restartCrossing,
+    putItem: putItem, takeItem: takeItem, canCheckOrder: canCheckOrder, checkOrder: checkOrder,
     canSlide: canSlide, slideTile: slideTile, chooseOption: chooseOption
   };
   root.GameRiddles = api;
