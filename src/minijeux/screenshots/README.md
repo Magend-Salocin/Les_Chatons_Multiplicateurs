@@ -8,7 +8,7 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | --- | --- |
 | Mosaïque | `mosaique-1-liste`, `mosaique-2-plateau`, `mosaique-3-en-jeu` |
 | Cargaison | `cargaison-1-liste`, `cargaison-2-cale` |
-| Livraison | `livraison-1-liste`, `livraison-2-route` |
+| Livraison | `livraison-1-liste`, `livraison-2-depart`, `livraison-3-route` |
 | Accès depuis la boutique | `boutique-boutons-minijeux` |
 | Jeu de cartes | `cartes-1-debut`, `cartes-2-carte-choisie`, `cartes-3-calcul`, `cartes-4-tour-du-commercant` |
 | Forge | `forge-1-accueil-*` à `forge-5-resultat-*` |

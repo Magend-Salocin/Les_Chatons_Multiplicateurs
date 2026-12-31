@@ -68,6 +68,7 @@
   // Delivery round on the Collines road: not saved either, leaving the relay drops it.
   let delivery = null;
   let deliveryFrame = null;
+  let deliveryFullscreen = false;
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
@@ -1430,7 +1431,7 @@
   const MINI_GAME_TAPS = {
     "mosaic-open": "mini-appui", "mosaic-close": "mini-appui", "mosaic-toggle": "mini-depart",
     "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
-    "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-toggle": "mini-depart",
+    "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
     "minigame-open": "mini-appui"
   };
@@ -1621,6 +1622,29 @@
   function closeDelivery() {
     pauseDelivery();
     delivery = null;
+    leaveDeliveryFullscreen();
+  }
+
+  // Hides the browser bars too, where the browser allows it. Elsewhere (iPhone) the round simply fills the page.
+  function enterDeliveryFullscreen() {
+    const page = document.documentElement;
+    if (!page.requestFullscreen || document.fullscreenElement) return;
+    page.requestFullscreen({ navigationUI: "hide" }).then(function () {
+      deliveryFullscreen = true;
+      if (!delivery) leaveDeliveryFullscreen();
+    }).catch(function () {});
+  }
+
+  function leaveDeliveryFullscreen() {
+    if (deliveryFullscreen && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    deliveryFullscreen = false;
+  }
+
+  // Escape or the back gesture leaves the full screen: the round waits.
+  function handleDeliveryFullscreenChange() {
+    if (document.fullscreenElement) return;
+    deliveryFullscreen = false;
+    if (delivery && delivery.running) toggleDelivery();
   }
 
   function onPost() {
@@ -1631,9 +1655,18 @@
     const level = deliveryRules.LEVELS.find(function (entry) { return entry.id === levelId; });
     if (!onPost() || !placeOffers("post", deliveryRules.LEVELS, level) || !deliveryRules.levelUnlocked(level, currentPlayer())) return;
     closeDelivery();
-    delivery = { levelId: level.id, phase: "play", run: deliveryRules.createRun(level), running: false, reward: null };
+    delivery = { levelId: level.id, phase: "start", run: deliveryRules.createRun(level), running: false, reward: null };
     render();
     window.scrollTo(0, 0);
+  }
+
+  // From the start card, or again after a result.
+  function startDelivery() {
+    if (!delivery || delivery.phase === "play") return;
+    delivery.run = deliveryRules.createRun(delivery.run.level);
+    delivery.reward = null;
+    delivery.phase = "play";
+    toggleDelivery();
   }
 
   function toggleDelivery() {
@@ -1644,6 +1677,7 @@
       return;
     }
     delivery.running = true;
+    enterDeliveryFullscreen();
     render();
     let last = null;
     function frame(time) {
@@ -2197,6 +2231,8 @@
         closeDelivery();
         render();
         window.scrollTo(0, 0);
+      } else if (action === "delivery-start") {
+        startDelivery();
       } else if (action === "delivery-toggle") {
         toggleDelivery();
       } else if (action === "delivery-move") {
@@ -2383,6 +2419,8 @@
   document.addEventListener("keydown", handleKeypadKeys);
   document.addEventListener("keydown", handleCargoKeys);
   document.addEventListener("keydown", handleDeliveryKeys);
+  document.addEventListener("fullscreenchange", handleDeliveryFullscreenChange);
+  window.addEventListener("resize", drawDelivery);
   app.addEventListener("pointerdown", handleDeliveryPointerDown);
   app.addEventListener("pointerup", handleDeliveryPointerUp);
   document.addEventListener("keydown", function (event) {

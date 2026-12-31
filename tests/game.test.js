@@ -2816,7 +2816,7 @@ test("every mini-game level renders in every phase, in every village place", fun
       reward: function (level, run) { return mosaic.mosaicReward(level, run, 0); } },
     quay: { view: gameViews.cargo.renderQuay, rules: cargo, key: "cargo", phases: ["play", "question", "result", "lost"],
       reward: function (level) { return cargo.cargoReward(level, true, 0); } },
-    post: { view: gameViews.delivery.renderPlace, rules: delivery, key: "delivery", phases: ["play", "result", "lost"],
+    post: { view: gameViews.delivery.renderPlace, rules: delivery, key: "delivery", phases: ["start", "play", "result", "lost"],
       reward: function (level, run) { return delivery.deliveryReward(level, run, 0); } }
   };
   let rendered = 0;

@@ -161,12 +161,21 @@ test("the delivery screen lists the rounds, then shows the road, the result or t
   assert.match(list, /data-level-id="boulangerie" disabled/);
   assert.match(list, /1 tournée faite/);
 
-  ctx.delivery = { levelId: "moulin", phase: "play", run: delivery.createRun(delivery.LEVELS[0], fixed(0)), running: false, reward: null };
+  ctx.delivery = { levelId: "moulin", phase: "start", run: delivery.createRun(delivery.LEVELS[0], fixed(0)), running: false, reward: null };
+  const start = view.renderPlace(ctx, player);
+  assert.match(start, /data-action="delivery-start" autofocus>En route !/);
+  assert.match(start, /data-action="delivery-close">Autres tournées/);
+  assert.doesNotMatch(start, /data-delivery-canvas/, "the road waits for the start");
+
+  ctx.delivery.phase = "play";
   const road = view.renderPlace(ctx, player);
   assert.match(road, /data-delivery-canvas/);
   assert.match(road, /1 × 2 = \?/);
-  assert.match(road, /data-action="delivery-toggle">En route !/);
-  assert.match(road, /data-action="delivery-move" data-dx="-1" aria-label="Voie de gauche" disabled/, "the paws wait for the start");
+  assert.match(road, /data-action="delivery-close">Terminé/);
+  assert.match(road, /data-action="delivery-toggle">Reprendre/);
+  assert.match(road, /data-action="delivery-move" data-dx="-1" aria-label="Voie de gauche" disabled/, "the paws wait during a pause");
+  ctx.delivery.running = true;
+  assert.doesNotMatch(view.renderPlace(ctx, player), /Reprendre/);
 
   ctx.delivery.phase = "result";
   ctx.delivery.reward = delivery.deliveryReward(delivery.LEVELS[0], ctx.delivery.run, 0);

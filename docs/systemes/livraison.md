@@ -27,9 +27,21 @@ Une rangée de colis n'apparaît que lorsqu'il n'y en a plus sur la route. Entre
 
 Commandes : flèches gauche et droite, flèche du haut pour le turbo, Espace pour la pause. Sur l'écran, glisser le doigt vers la gauche ou la droite, ou les touches pattes.
 
+### Écran
+
+La tournée remplace toute la page, sans en-tête ni onglets :
+
+1. Carte de départ : consigne, commandes, « En route ! » et « Autres tournées ».
+2. Tournée : compteurs en haut, touches en bas, la route prend toute la hauteur restante. « Terminé » abandonne la tournée et ramène à la liste. Téléphone couché : compteurs à gauche, touches à droite.
+3. Résultat ou défaite : la tournée se rejoue sans repasser par la carte de départ.
+
+« En route ! » et « Reprendre » demandent aussi le plein écran du navigateur. S'il est refusé ou absent (iPhone), la tournée remplit la page. Quitter le plein écran (Échap, geste retour) met la tournée en pause. Le plein écran se ferme avec la tournée.
+
 ### Dessin de la route
 
 [road.js](../../src/minijeux/livraison/road.js) dessine la route, le coursier et les effets (poussière, étincelles, textes, secousse). Le décor dépend de la tournée (`LEVEL_THEMES`) : village, verger, collines ou forêt. Avec le réglage « réduire les animations », la route défile mais les effets disparaissent.
+
+La route est dessinée pour 400 px de large, puis agrandie ou réduite. Sa largeur ne dépasse pas 95 % de la hauteur : sur un écran large, elle reste au centre et la prairie remplit les côtés.
 
 ## Les 8 tournées
 

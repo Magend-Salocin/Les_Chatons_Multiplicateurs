@@ -1,4 +1,4 @@
-// Livraison de croquettes: list of the rounds, then the counters, the controls and the reward. The road is drawn by road.js.
+// Livraison de croquettes: list of the rounds, then on the whole screen the start card, the counters, the controls and the reward. The road is drawn by road.js.
 (function (root) {
   "use strict";
 
@@ -61,16 +61,38 @@
     </div>`;
   }
 
-  function renderPlay(ctx, delivery) {
-    const label = delivery.running ? "Pause" : delivery.run.elapsed ? "Reprendre" : "En route !";
-    return `<div class="delivery-hud" data-delivery-hud>${renderHud(ctx, delivery)}</div>
+  function renderHeading(level) {
+    return `<h1 class="mosaic-heading">${level.icon} ${escapeHtml(level.name)} · table de ${level.table}</h1>`;
+  }
+
+  // Shown before the round: the start button is also the tap the browser asks for before going full screen.
+  function renderStart(level) {
+    return `<p>Livre ${plural(level.orders, "colis", "colis")} avant la fin du temps. Lis la commande, puis attrape le colis qui porte le bon résultat.</p>
+      <ul class="delivery-help">
+        <li><b>Changer de voie</b> glisse le doigt sur la route, touche les pattes ou les flèches ←&nbsp;→</li>
+        <li><b>Turbo</b> la patte à l'éclair ou la flèche ↑</li>
+        <li><b>Pause</b> le bouton en haut ou la barre d'espace</li>
+      </ul>
+      <button class="btn btn-green btn-large" type="button" data-action="delivery-start" autofocus>En route !</button>
+      <button class="btn btn-cream" type="button" data-action="delivery-close">Autres tournées</button>`;
+  }
+
+  function renderPlay(ctx, delivery, level) {
+    const paused = delivery.running ? "" : `<div class="delivery-paused">
+          <button class="btn btn-green btn-large" type="button" data-action="delivery-toggle">Reprendre</button>
+        </div>`;
+    return `<div class="delivery-bar">
+        <button class="btn btn-cream btn-small" type="button" data-action="delivery-close">Terminé</button>
+        ${renderHeading(level)}
+        <button class="btn btn-cream btn-small" type="button" data-action="delivery-toggle" ${delivery.running ? "" : "disabled"}>Pause</button>
+      </div>
+      <div class="delivery-hud" data-delivery-hud>${renderHud(ctx, delivery)}</div>
       <div class="delivery-road">
         <canvas data-delivery-canvas role="img" aria-label="La route du coursier : trois voies, les colis arrivent par le haut."></canvas>
         <p class="delivery-toast" data-delivery-toast aria-live="polite"></p>
+        ${paused}
       </div>
-      ${renderControls(ctx, delivery)}
-      <button class="btn ${delivery.running ? "btn-cream" : "btn-green"} delivery-toggle" type="button" data-action="delivery-toggle">${label}</button>
-      <p class="hint">Au clavier : flèches gauche et droite pour changer de voie, flèche du haut pour le turbo, Espace pour la pause. Sur l'écran, glisse le doigt vers la gauche ou la droite.</p>`;
+      ${renderControls(ctx, delivery)}`;
   }
 
   function renderResult(ctx, delivery) {
@@ -88,7 +110,7 @@
       <p class="mosaic-total mosaic-appear">${common.coin()} <b>+${reward.gold}</b> pièces d'or</p>
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="delivery-close">Autres tournées</button>
-        <button class="btn btn-green" type="button" data-action="delivery-open" data-level-id="${delivery.levelId}">Rejouer</button>
+        <button class="btn btn-green" type="button" data-action="delivery-start">Rejouer</button>
       </div>`;
   }
 
@@ -97,17 +119,19 @@
     return `<p class="mosaic-feedback is-wrong mosaic-appear">Le temps est écoulé ! ${plural(delivery.run.delivered, "colis livré", "colis livrés")} sur ${level.orders}. Lis bien la commande avant de changer de voie, et réessaie.</p>
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="delivery-close">Autres tournées</button>
-        <button class="btn btn-green" type="button" data-action="delivery-open" data-level-id="${delivery.levelId}">Réessayer</button>
+        <button class="btn btn-green" type="button" data-action="delivery-start">Réessayer</button>
       </div>`;
   }
 
-  function renderLive(ctx) {
+  // The round takes the whole screen: a card before and after it, the road in between.
+  function renderStage(ctx) {
     const delivery = ctx.delivery;
     const level = levelById(ctx, delivery.levelId);
+    if (delivery.phase === "play") return `<main class="delivery-stage" aria-label="Tournée en cours">${renderPlay(ctx, delivery, level)}</main>`;
     const body = delivery.phase === "result" ? renderResult(ctx, delivery)
       : delivery.phase === "lost" ? renderLost(ctx, delivery)
-        : renderPlay(ctx, delivery);
-    return `<h2 class="mosaic-heading">${level.icon} ${escapeHtml(level.name)} · table de ${level.table}</h2>${body}`;
+        : renderStart(level);
+    return `<main class="delivery-stage delivery-stage--card"><section class="panel-card mosaic-card">${renderHeading(level)}${body}</section></main>`;
   }
 
   // A short message over the road; a new one replaces the previous.
@@ -133,7 +157,7 @@
     eventText: eventText,
     renderPlace: function (ctx, player) {
       if (!ctx.delivery) return renderLevelList(ctx, player);
-      return `<section class="panel-card mosaic-card delivery-card" aria-label="Tournée en cours">${renderLive(ctx)}</section>`;
+      return renderStage(ctx);
     },
     // Updates the counters and the turbo button in place, without redrawing the page.
     patchHud: function (hud, turbo, ctx) {

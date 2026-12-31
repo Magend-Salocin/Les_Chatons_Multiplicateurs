@@ -7,6 +7,10 @@
   const LANE_STEP = 0.21;
   const ROAD_LEFT = 0.185;
   const SCENERY_GAP = 118;
+  const SCENERY_COLUMN = 110;
+  // The road is drawn for a phone, then enlarged or reduced. On a wide screen it stays in the middle of the meadow.
+  const DRAWN_WIDTH = 400;
+  const ROAD_RATIO = 0.95;
   const INK = "#4a2e1b";
 
   // Ground, road and what stands along it. Each round belongs to one of these places.
@@ -140,12 +144,13 @@
     }
   };
 
-  function drawGround(g, W, H, distance, theme, time) {
+  // margin: meadow visible on each side of the W pixels of the road and its edges.
+  function drawGround(g, W, H, margin, distance, theme, time) {
     g.fillStyle = theme.ground;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(-margin, 0, W + margin * 2, H);
     // Darker bands of grass give the speed of the road.
     g.fillStyle = theme.dark;
-    for (let y = distance % 80 - 80; y < H; y += 80) g.fillRect(0, y, W, 40);
+    for (let y = distance % 80 - 80; y < H; y += 80) g.fillRect(-margin, y, W + margin * 2, 40);
     const left = W * ROAD_LEFT;
     const width = W * (1 - ROAD_LEFT * 2);
     g.fillStyle = theme.edge;
@@ -174,14 +179,19 @@
     });
     g.stroke();
     g.setLineDash([]);
-    // Scenery: one item per slot on each side, chosen from its number, so nothing overlaps or changes on the way.
-    [0, 1].forEach(function (side) {
-      const offset = side * SCENERY_GAP * 0.5;
+    // Scenery: one item per slot in each column, chosen from its number, so nothing overlaps or changes on the way.
+    const columns = [];
+    for (let out = 0; out * SCENERY_COLUMN < margin + SCENERY_COLUMN / 2; out += 1) {
+      columns.push({ x: W * 0.085 - out * SCENERY_COLUMN, side: out * 2 }, { x: W * 0.915 + out * SCENERY_COLUMN, side: out * 2 + 1 });
+    }
+    columns.forEach(function (column) {
+      const side = column.side;
+      const offset = (side + (side >> 1)) % 2 * SCENERY_GAP * 0.5;
       const slot = Math.floor((distance + offset) / SCENERY_GAP);
       for (let i = slot + 1; i >= slot - Math.ceil(H / SCENERY_GAP) - 1; i -= 1) {
         const number = Math.abs(i * 7 + side * 3);
         g.save();
-        g.translate(side ? W * 0.915 : W * 0.085, distance + offset - i * SCENERY_GAP);
+        g.translate(column.x, distance + offset - i * SCENERY_GAP);
         SCENERY[theme.scenery[number % theme.scenery.length]](g, number, time);
         g.restore();
       }
@@ -368,15 +378,20 @@
   function drawRoad(canvas, run, rules) {
     const size = fitCanvas(canvas);
     const g = size.g;
-    const W = size.W;
-    const H = size.H;
+    const roadWidth = Math.min(size.W, size.H * ROAD_RATIO);
+    const scale = Math.max(0.6, Math.min(1.8, roadWidth / DRAWN_WIDTH));
+    const W = roadWidth / scale;
+    const H = size.H / scale;
+    const margin = (size.W / scale - W) / 2;
     const still = reducedMotion();
     const fx = effectsOf(run);
     const time = run.distanceTime;
     stepEffects(fx, run, rules);
     g.save();
+    g.scale(scale, scale);
+    g.translate(margin, 0);
     if (fx.shake > 0 && !still) g.translate(Math.sin(time * 70) * 14 * fx.shake, 0);
-    drawGround(g, W, H, run.distance * H, THEMES[LEVEL_THEMES[run.level.id] || "village"], still ? 0 : time);
+    drawGround(g, W, H, margin, run.distance * H, THEMES[LEVEL_THEMES[run.level.id] || "village"], still ? 0 : time);
     run.objects.forEach(function (object) {
       g.save();
       g.translate(laneX(W, object.lane), object.y * H);

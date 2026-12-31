@@ -177,7 +177,8 @@ async function main() {
   await shot("livraison-1-liste", true);
   await click('[data-action="delivery-open"][data-level-id="ferme"]');
   await wait(400);
-  await click('[data-action="delivery-toggle"]');
+  await shot("livraison-2-depart");
+  await click('[data-action="delivery-start"]');
   await evaluate(`new Promise(function (resolve) {
     let moves = 0;
     const timer = setInterval(function () {
@@ -186,7 +187,7 @@ async function main() {
       if (++moves > 12) { clearInterval(timer); resolve(); }
     }, 400);
   })`);
-  await shot("livraison-2-route", true);
+  await shot("livraison-3-route");
 
   console.log("Mini-jeux de la boutique et jeu de cartes");
   await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });

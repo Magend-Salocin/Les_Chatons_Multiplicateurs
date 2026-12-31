@@ -206,10 +206,10 @@
   }
 
   function renderPost(ctx, player) {
-    const back = ctx.delivery ? { action: "delivery-close", label: "Retour aux tournées" } : { action: "village-home", label: "Retour au village" };
+    const back = { action: "village-home", label: "Retour au village" };
     const ribbon = common.renderRibbon(ctx.post.name, { icon: "📦", back: back, id: "village-title" });
-    const speech = ctx.delivery ? "" : common.renderSpeech(ctx.post.portrait, ctx.post.keeper, ctx.post.greeting, "speech--merchant");
-    return `${ctx.delivery ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("post", ribbon, speech, sceneSlot(ctx, "post"))}
+    const speech = common.renderSpeech(ctx.post.portrait, ctx.post.keeper, ctx.post.greeting, "speech--merchant");
+    return `${renderScene("post", ribbon, speech, sceneSlot(ctx, "post"))}
       ${views.delivery.renderPlace(ctx, player)}`;
   }
 

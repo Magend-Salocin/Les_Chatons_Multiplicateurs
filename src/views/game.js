@@ -21,6 +21,8 @@
   views.game = function (ctx) {
     if (ctx.setup.view === "setup" || !ctx.state) return views.setup(ctx);
     const player = ctx.currentPlayer();
+    // A delivery round replaces the whole page, header and tabs included.
+    if (ctx.delivery) return views.delivery.renderPlace(ctx, player);
     const main = ctx.state.area === "village"
       ? views.village(ctx, player)
       : views.dungeon(ctx);
