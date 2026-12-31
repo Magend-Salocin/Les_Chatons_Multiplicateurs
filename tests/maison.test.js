@@ -56,7 +56,7 @@ test("the whole house can be finished, room after room, with the yarn of the rid
   house.ROOMS.forEach(function (room, index) {
     assert.equal(house.roomOpen(player, room.id), true, room.id + " is open");
     house.ROOMS.slice(index + 1).forEach(function (later) { assert.equal(house.roomOpen(player, later.id), false); });
-    house.FURNITURE.filter(function (item) { return item.room === room.id; }).forEach(function (item) {
+    house.FURNITURE.filter(function (item) { return item.room === room.id && !item.treasure; }).forEach(function (item) {
       assert.equal(house.buy(player, item.id, available), true, item.id + " can be paid");
     });
     assert.equal(arrange(player, room), true, "the guests of " + room.id + " can be happy together");
@@ -75,6 +75,36 @@ test("furniture is bought once, in an open room, with enough yarn", function () 
   assert.equal(house.buy(player, "sofa", 25), false);
   assert.equal(house.yarnLeft(player, 25), 15);
   assert.equal(house.buy(player, "unknown", RICH), false);
+});
+
+test("the treasures wait for the finished house, and share the yarn with the parrot routes", function () {
+  const player = kitten();
+  const treasures = house.FURNITURE.filter(function (item) { return item.treasure; });
+  assert.equal(house.buy(player, "painting", RICH), false, "the house is not finished");
+  player.houseGuests = house.GUESTS.map(function (guest) { return guest.id; });
+  player.parrotRoutes = ["gustave"];
+  assert.equal(house.buy(player, "painting", parrot.yarnLeft(player, 29)), false, "the route is already paid");
+  assert.equal(house.buy(player, "painting", parrot.yarnLeft(player, 30)), true);
+  house.ROOMS.forEach(function (room) {
+    assert.equal(treasures.filter(function (item) { return item.room === room.id; }).length, 3, room.id);
+  });
+  house.GUESTS.forEach(function (guest) {
+    guest.wishes.forEach(function (wish) { assert.ok(!house.itemById(wish.item).treasure, "no guest waits for a treasure"); });
+  });
+});
+
+test("all the furniture fits in the house, with different ids and icons", function () {
+  const player = kitten();
+  player.houseGuests = house.GUESTS.map(function (guest) { return guest.id; });
+  player.houseItems = house.FURNITURE.map(function (item) { return item.id; });
+  ["id", "icon"].forEach(function (key) {
+    assert.equal(new Set(house.FURNITURE.map(function (item) { return item[key]; })).size, house.FURNITURE.length, key);
+  });
+  const cells = house.ROOMS.flatMap(function (room) { return Array.from({ length: house.CELLS }, function (unused, cell) { return [room.id, cell]; }); })
+    .filter(function (entry) { return !house.thingAt(player, entry[0], entry[1]); });
+  assert.ok(cells.length >= house.FURNITURE.length);
+  house.FURNITURE.forEach(function (item, index) { assert.equal(house.place(player, item.id, cells[index][0], cells[index][1]), true, item.id); });
+  assert.equal(house.storedItems(player).length, 0);
 });
 
 test("a furniture stands alone on a free cell of an open room", function () {
@@ -161,7 +191,9 @@ test("the house is drawn for every room, empty, in progress and finished", funct
   player.houseItems = ["sofa"];
   assert.match(render("salon", "sofa"), /house-cell is-target/);
   assert.match(render("salon", "sofa"), /20 pelotes d'or/);
+  assert.doesNotMatch(render("salon", null), /data-item-id="painting"/);
   player.houseGuests = house.GUESTS.map(function (guest) { return guest.id; });
+  assert.match(render("salon", null), /data-item-id="painting"/);
   house.ROOMS.forEach(function (room) { render(room.id, null); });
   assert.match(render("grenier", null), /Le Perroquet messager/);
 });

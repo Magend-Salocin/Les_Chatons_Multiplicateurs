@@ -2163,7 +2163,7 @@
 
   function buyFurniture(itemId) {
     const player = currentPlayer();
-    if (!inHouse() || !houseRules.buy(player, itemId, riddleRules.totalYarn(player))) return;
+    if (!inHouse() || !houseRules.buy(player, itemId, parrotRules.yarnLeft(player, riddleRules.totalYarn(player)))) return;
     const item = houseRules.itemById(itemId);
     house.selectedId = itemId;
     playEffect("mini-etoile");
@@ -2206,7 +2206,7 @@
     miniFx.confetti();
     const next = houseRules.ROOMS[houseRules.ROOMS.indexOf(doneRoom) + 1];
     if (next) notify("Nouvelle pièce ouverte : " + next.name + " !", { icon: next.icon, tone: "quest" });
-    else notify("La maison est complète ! Papaye le perroquet s'installe au grenier.", { icon: "🦜", tone: "quest" });
+    else notify("La maison est complète ! Papaye le perroquet s'installe au grenier, et Papi Rabot sort ses trésors.", { icon: "🦜", tone: "quest" });
   }
 
   // Perroquet messager: stretch the ropes, then watch the flight. Only at the finished house.

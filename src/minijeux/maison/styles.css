@@ -42,6 +42,7 @@ button.house-cell { cursor: pointer; }
 .house-guest .is-granted { color: #2e6b16; font-weight: 800; }
 
 .house-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.house-treasures { margin: 8px 0 0; font-family: var(--font-title); }
 .house-offer {
   display: grid; width: 100%; height: 100%; justify-items: center; align-content: start; gap: 2px; border: 2px solid var(--card-line); border-radius: 14px;
   background: #fffaf0; padding: 8px 6px; color: var(--ink); font: inherit; line-height: 1.2; cursor: pointer;

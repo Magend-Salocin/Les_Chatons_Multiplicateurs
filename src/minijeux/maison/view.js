@@ -62,7 +62,7 @@
     return `<section class="panel-card mosaic-card" aria-labelledby="house-title">
       <h2 class="panel-tab" id="house-title"><span aria-hidden="true">🏡</span> La Maison du Chaton</h2>
       ${renderRoomTabs(ctx, player, room)}
-      ${ctx.houseRules.houseDone(player) ? '<p class="mosaic-feedback is-correct">La maison est complète ! Papaye le perroquet s\'est installé au grenier. Ses livraisons sont juste au-dessus.</p>' : ""}
+      ${ctx.houseRules.houseDone(player) ? '<p class="mosaic-feedback is-correct">La maison est complète ! Papaye le perroquet s\'est installé au grenier. Ses livraisons sont juste au-dessus, et Papi Rabot a sorti ses trésors.</p>' : ""}
       <div class="house-grid house-grid--${room.id}" role="group" aria-label="${escapeHtml(room.name)}">${cells}</div>
       ${renderInstruction(ctx, player)}
       ${renderReserve(ctx, player)}
@@ -91,21 +91,31 @@
     </section>`;
   }
 
+  function renderOffer(ctx, player, item, total) {
+    const owned = ctx.houseRules.owns(player, item.id);
+    return `<li><button type="button" class="house-offer ${owned ? "is-owned" : ""}" data-action="house-buy" data-item-id="${item.id}" ${ctx.houseRules.canBuy(player, item.id, total) ? "" : "disabled"}>
+        <span aria-hidden="true">${item.icon}</span><strong>${escapeHtml(capital(item.name))}</strong><small>${owned ? "Chez toi" : "🧶 " + views.riddles.yarnText(item.price)}</small>
+      </button></li>`;
+  }
+
   // Bought furniture stays in the list, so that a double tap never buys the next one.
   function renderShop(ctx, player, room) {
     const rules = ctx.houseRules;
-    const total = ctx.riddleRules.totalYarn(player);
-    const left = ctx.parrotRules.yarnLeft(player, rules.yarnLeft(player, total));
-    const rows = rules.FURNITURE.filter(function (item) { return item.room === room.id; }).map(function (item) {
-      const owned = rules.owns(player, item.id);
-      return `<li><button type="button" class="house-offer ${owned ? "is-owned" : ""}" data-action="house-buy" data-item-id="${item.id}" ${rules.canBuy(player, item.id, total) ? "" : "disabled"}>
-        <span aria-hidden="true">${item.icon}</span><strong>${escapeHtml(capital(item.name))}</strong><small>${owned ? "Chez toi" : "🧶 " + views.riddles.yarnText(item.price)}</small>
-      </button></li>`;
-    }).join("");
+    const total = ctx.parrotRules.yarnLeft(player, ctx.riddleRules.totalYarn(player));
+    const offers = rules.FURNITURE.filter(function (item) { return item.room === room.id; });
+    const renderOffers = function (items) {
+      return `<ul class="house-shop">${items.map(function (item) { return renderOffer(ctx, player, item, total); }).join("")}</ul>`;
+    };
+    const treasures = rules.houseDone(player)
+      ? `<h3 class="house-treasures">Les trésors de Papi Rabot</h3>
+      <p>Juste pour le plaisir des yeux ! Chaque pièce a les siens, et tu peux les poser où tu veux.</p>
+      ${renderOffers(offers.filter(function (item) { return item.treasure; }))}`
+      : '<p class="hint">Quand toute la maison sera terminée, Papi Rabot sortira ses trésors.</p>';
     return `<section class="panel-card mosaic-card" aria-labelledby="house-shop-title">
       <h2 class="panel-tab" id="house-shop-title"><span aria-hidden="true">🪚</span> Les meubles de Papi Rabot</h2>
-      <p class="riddle-total"><b>🧶 ${views.riddles.yarnText(left)}</b><span>à dépenser</span></p>
-      <ul class="house-shop">${rows}</ul>
+      <p class="riddle-total"><b>🧶 ${views.riddles.yarnText(rules.yarnLeft(player, total))}</b><span>à dépenser</span></p>
+      ${renderOffers(offers.filter(function (item) { return !item.treasure; }))}
+      ${treasures}
       <p class="hint">Les pelotes d'or se gagnent au Salon des Énigmes.</p>
     </section>`;
   }

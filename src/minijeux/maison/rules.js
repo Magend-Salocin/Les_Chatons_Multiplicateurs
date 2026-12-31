@@ -17,6 +17,7 @@
   ];
 
   // room: the furniture is sold once this room is open, but it can stand in any open room. price in golden yarn balls.
+  // treasure: only for decoration, sold once the house is finished so that it never takes the yarn a guest needs.
   const FURNITURE = [
     { id: "sofa", room: "salon", icon: "🛋️", name: "le canapé", price: 10 },
     { id: "shelf", room: "salon", icon: "📚", name: "l'étagère", price: 10 },
@@ -41,7 +42,19 @@
     { id: "ladder", room: "grenier", icon: "🪜", name: "l'échelle", price: 10 },
     { id: "toolbox", room: "grenier", icon: "🧰", name: "la boîte à outils", price: 15 },
     { id: "crystal", room: "grenier", icon: "🔮", name: "la boule de cristal", price: 15 },
-    { id: "piano", room: "grenier", icon: "🎹", name: "le piano", price: 20 }
+    { id: "piano", room: "grenier", icon: "🎹", name: "le piano", price: 20 },
+    { id: "painting", room: "salon", icon: "🖼️", name: "le tableau", price: 20, treasure: true },
+    { id: "radio", room: "salon", icon: "📻", name: "la radio", price: 30, treasure: true },
+    { id: "lantern", room: "salon", icon: "🏮", name: "la lanterne", price: 40, treasure: true },
+    { id: "dolls", room: "chambre", icon: "🪆", name: "les poupées russes", price: 20, treasure: true },
+    { id: "chime", room: "chambre", icon: "🎐", name: "le carillon", price: 30, treasure: true },
+    { id: "carousel", room: "chambre", icon: "🎠", name: "le petit manège", price: 40, treasure: true },
+    { id: "honey", room: "cuisine", icon: "🍯", name: "le pot de miel", price: 20, treasure: true },
+    { id: "basket", room: "cuisine", icon: "🧺", name: "le panier de pique-nique", price: 30, treasure: true },
+    { id: "cupcake", room: "cuisine", icon: "🧁", name: "le présentoir à gâteaux", price: 40, treasure: true },
+    { id: "kite", room: "grenier", icon: "🪁", name: "le cerf-volant", price: 20, treasure: true },
+    { id: "compass", room: "grenier", icon: "🧭", name: "la boussole", price: 30, treasure: true },
+    { id: "sailboat", room: "grenier", icon: "⛵", name: "le voilier miniature", price: 40, treasure: true }
   ];
 
   // wishes: kind "near" (side by side), "away" (same room, not side by side), "corner", "together" (same room)
@@ -136,9 +149,14 @@
     return ROOMS.every(function (room) { return roomDone(player, room.id); });
   }
 
+  function onSale(player, item) {
+    return item.treasure ? houseDone(player) : roomOpen(player, item.room);
+  }
+
+  // totalYarn: golden yarn balls won, minus those spent outside the furniture shop (the parrot routes).
   function canBuy(player, itemId, totalYarn) {
     const item = byId(FURNITURE, itemId);
-    return Boolean(item) && !owns(player, itemId) && roomOpen(player, item.room) && yarnLeft(player, totalYarn) >= item.price;
+    return Boolean(item) && !owns(player, itemId) && onSale(player, item) && yarnLeft(player, totalYarn) >= item.price;
   }
 
   function buy(player, itemId, totalYarn) {

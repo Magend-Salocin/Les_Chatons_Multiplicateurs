@@ -206,7 +206,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 demandent de nouveaux meubles ou de nouvelles livraisons.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Sur les 430 des lots 3 à 5, 360 paient les trésors de Papi Rabot, douze meubles de décoration vendus une fois la maison finie.
 
 ### Le Perroquet messager (fait)
 

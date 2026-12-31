@@ -26,7 +26,20 @@ Grille de 4 × 3 cases. Les éléments fixes occupent une case.
 | Cuisine | Fourneau, fenêtre, porte | Table, chaise, théière, gâteau, seau, aquarium | 80 | Mina, Tavernier Moustache, Gustave |
 | Grenier | Fenêtre, trappe, perchoir | Longue-vue, globe, échelle, boîte à outils, boule de cristal, piano | 100 | Capitaine Barbe-Grise, Maître Rocaille, Dame Sépia |
 
-Total : 300 pelotes d'or, pour 930 possibles sans les énigmes bonus. Un meuble acheté peut aller dans n'importe quelle pièce ouverte. Il ne se revend pas.
+Total : 300 pelotes d'or. Un meuble acheté peut aller dans n'importe quelle pièce ouverte. Il ne se revend pas.
+
+## Trésors de Papi Rabot
+
+Douze meubles de décoration, qu'aucun invité ne demande. Ils sont en vente une fois la maison terminée, pour ne jamais prendre les pelotes nécessaires à un invité. Dans `rules.js`, ils portent `treasure: true`.
+
+| Pièce où ils sont vendus | 20 pelotes | 30 pelotes | 40 pelotes |
+|---|---|---|---|
+| Petit salon | Tableau | Radio | Lanterne |
+| Chambre | Poupées russes | Carillon | Petit manège |
+| Cuisine | Pot de miel | Panier de pique-nique | Présentoir à gâteaux |
+| Grenier | Cerf-volant | Boussole | Voilier miniature |
+
+Total : 360 pelotes d'or. Avec les meubles des invités (300) et les livraisons du perroquet (130), tout acheter demande 790 pelotes sur 930 possibles sans les énigmes bonus. Les 140 restantes laissent une marge pour les erreurs. Les 36 meubles tiennent tous dans les 38 cases libres de la maison.
 
 ## Envies
 
@@ -56,4 +69,4 @@ Les pelotes restantes se calculent : total des énigmes moins le prix des meuble
 
 ## Vérification automatique
 
-[tests/maison.test.js](../../tests/maison.test.js) finit la maison entière pièce par pièce : meubles payables, et une disposition qui contente les trois invités à la fois. À relancer après tout changement de prix ou d'envie.
+[tests/maison.test.js](../../tests/maison.test.js) finit la maison entière pièce par pièce : meubles payables, et une disposition qui contente les trois invités à la fois. Il vérifie aussi que les trésors attendent la fin de la maison et que tous les meubles y tiennent. À relancer après tout changement de prix ou d'envie.

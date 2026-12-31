@@ -38,7 +38,7 @@ Avant le premier vol, les pointillés montrent sa chute sans corde.
 | Capitaine Barbe-Grise | 3 | 20 | Colis et deux orages |
 | Madame Page | 4 | 20 | Colis et orage |
 
-Total : 130 pelotes d'or. Avec les 300 des meubles, il en faut 430 sur 930 possibles sans les énigmes bonus. Les livraisons s'achètent dans n'importe quel ordre : une livraison difficile ne bloque pas les autres.
+Total : 130 pelotes d'or. Avec les meubles des invités (300) et les [trésors](maison.md#trésors-de-papi-rabot) (360), tout acheter en demande 790 sur 930 possibles sans les énigmes bonus. Les livraisons s'achètent dans n'importe quel ordre : une livraison difficile ne bloque pas les autres.
 
 ## Gains
 

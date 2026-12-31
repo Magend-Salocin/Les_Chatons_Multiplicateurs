@@ -227,6 +227,18 @@ async function main() {
   await shot("maison-1-salon", true);
   await click('[data-action="house-select"][data-item-id="shelf"]');
   await shot("maison-2-poser", true);
+  // The finished house, with some treasures of Papi Rabot already on show.
+  await evaluate(`(function () {
+    const profiles = JSON.parse(localStorage.getItem("chatons-multiplicateurs-profiles-v1"));
+    const player = profiles[0].player;
+    GameRiddles.LEVELS.slice(0, 30).forEach(function (level) { player.riddleBest[level.id] = level.reward; });
+    player.houseItems = GameHouse.FURNITURE.filter(function (item) { return !item.treasure; }).map(function (item) { return item.id; }).concat(["painting", "lantern"]);
+    player.houseGuests = GameHouse.GUESTS.map(function (guest) { return guest.id; });
+    player.houseLayout = { sofa: "salon:2", yarn: "salon:6", plant: "salon:11", shelf: "salon:3", clock: "salon:4", candle: "salon:9", painting: "salon:0", lantern: "salon:5" };
+    localStorage.setItem("chatons-multiplicateurs-profiles-v1", JSON.stringify(profiles));
+  })()`);
+  await open("index.html", PHONE);
+  await shot("maison-3-tresors", true);
 
   console.log("Perroquet");
   await openGameAt({ villageId: "bibliotheque", villageLocation: "house" });
@@ -235,7 +247,7 @@ async function main() {
     const profiles = JSON.parse(localStorage.getItem("chatons-multiplicateurs-profiles-v1"));
     const player = profiles[0].player;
     GameRiddles.LEVELS.slice(0, 24).forEach(function (level) { player.riddleBest[level.id] = level.reward; });
-    player.houseItems = GameHouse.FURNITURE.map(function (item) { return item.id; });
+    player.houseItems = GameHouse.FURNITURE.filter(function (item) { return !item.treasure; }).map(function (item) { return item.id; });
     player.houseGuests = GameHouse.GUESTS.map(function (guest) { return guest.id; });
     player.parrotRoutes = ["gustave", "rocaille", "sylve"];
     player.parrotDone = ["mitaine", "biscotte"];
