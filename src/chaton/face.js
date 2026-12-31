@@ -120,7 +120,7 @@
     return topknot + kit.shape(side ? HEAD : FRONT_HEAD, fur.color, (marks.crown || "") + centre(marks.brow) + cheeks + front) + (view === "dos" ? "" : drawFace(kit));
   }
 
-  const api = { drawHead: drawHead, MOODS: Object.keys(MOODS) };
+  const api = { EYES: EYES.cote, drawEye: drawEye, drawHead: drawHead, MOODS: Object.keys(MOODS) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.KittenParts.face = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -77,13 +77,14 @@
   function createKit(look, view, prefix, settings) {
     const color = function (fieldId) { return catalog.choiceOf(fieldId, look[fieldId]).color; };
     const tints = settings.tints || {};
-    const furColors = catalog.choiceOf("fur", look.fur);
+    const parts = settings.parts || {};
+    const furColors = parts.fur || catalog.choiceOf("fur", look.fur);
     const pointed = look.pattern === "siamois" ? dark(furColors.mark, 0.25) : furColors.color;
     return {
-      look: look, view: view, fur: furColors, tints: tints, mood: settings.mood,
+      look: look, view: view, parts: parts, fur: furColors, tints: tints, mood: settings.mood,
       held: gear.HELD[settings.prop] ? settings.prop : look.held,
       pose: settings.pose || {},
-      marks: fur.MARKS[look.pattern](furColors),
+      marks: parts.marks || fur.MARKS[look.pattern](furColors),
       earColor: pointed, lidColor: look.glasses === "masque" ? "#4b4550" : pointed,
       shape: createShaper(prefix),
       colors: {
@@ -95,14 +96,15 @@
   }
 
   function drawHeld(kit, angle) {
-    const held = gear.HELD[kit.held];
+    const held = kit.parts.held || gear.HELD[kit.held];
     return `<g transform="translate(334 394) rotate(${angle === undefined ? held.angle : angle})">${held.draw(kit, kit.colors.held)}</g>`;
   }
 
   function drawHeadAndHat(kit, prefix) {
     const hat = gear.HATS[kit.look.hat];
     const hatPart = function (name) { return hat[name] ? hat[name](kit, kit.colors.hat) : ""; };
-    const ears = fur.drawEar(kit, "far") + fur.drawEar(kit, "near");
+    const drawEar = kit.parts.ear || fur.drawEar;
+    const ears = drawEar(kit, "far") + drawEar(kit, "near");
     if (!hat.brim) return ears + face.drawHead(kit) + hatPart("overEars");
     return face.drawHead(kit) + hatPart("crown") + `<clipPath id="${prefix}-brim"><path d="${gear.ABOVE_BRIM}"/></clipPath><g clip-path="url(#${prefix}-brim)">${ears}</g>` + hatPart("brim");
   }
@@ -115,6 +117,7 @@
     const costume = clothes.COSTUMES[look.costume];
     const cape = clothes.CAPES[look.cape];
     const sleeves = costume.sleeves(kit, colors.costume);
+    const extra = function (name) { return kit.parts[name] ? kit.parts[name](kit) : ""; };
     const sway = (kit.pose.step || 0) * 6;
     const bob = Math.abs(kit.pose.step || 0) * -7;
     const shield = function (x, y) { return look.shield === "aucun" ? "" : `<g transform="translate(${x} ${y})">${gear.SHIELDS[look.shield](kit, colors.shield)}</g>`; };
@@ -123,23 +126,24 @@
     const freeArm = group("kitten-arm kitten-arm--free", view === "cote"
       ? fur.drawNearArm(kit, sleeves.near) + shield(158, 418)
       : mirror(fur.drawFarArm(kit, sleeves.far, "")).replace(/-clip-/g, "-free-clip-") + shield(68, 396));
-    const tail = group("kitten-tail", fur.drawTail(kit), `transform="rotate(${sway} ${view === "dos" ? 220 : 150} 490)" style="transform-origin:${view === "dos" ? 220 : 150}px 490px"`);
+    const tail = group("kitten-tail", (kit.parts.tail || fur.drawTail)(kit), `transform="rotate(${sway} ${view === "dos" ? 220 : 150} 490)" style="transform-origin:${view === "dos" ? 220 : 150}px 490px"`);
     const capeBack = group("kitten-cape", view === "cote" && look.cape !== "sac" ? `<g transform="matrix(1 0 -.12 1 42 0)">${cape.back(kit, colors.cape)}</g>` : cape.back(kit, colors.cape));
     const legs = fur.drawLegs(kit, clothes.drawLegwear(kit));
     const body = fur.drawBody(kit) + costume.body(kit, colors.costume);
     const collar = `<g transform="translate(${view === "cote" ? 8 : 0} 0)">${cape.front(kit, colors.cape) + clothes.NECKS[look.neck](kit, colors.neck)}</g>`;
-    const head = group("kitten-head", `<g transform="rotate(${view === "cote" ? -6 : 0} 200 320)">${drawHeadAndHat(kit, prefix)}</g>`);
+    const head = group("kitten-head", `<g transform="rotate(${view === "cote" ? -6 : 0} 200 320)">${extra("behindHead") + drawHeadAndHat(kit, prefix) + extra("onHead")}</g>`);
 
     const upper = function (content) { return group("kitten-upper", `<g transform="rotate(${view === "cote" ? 3 : 0} 200 490)">${content}</g>`, `transform="translate(0 ${bob})"`); };
     if (view === "dos") return legs + upper(mirror(heldArm + freeArm) + body + capeBack + collar) + tail + upper(head).replace(/-brim/g, "-back-brim");
     if (view === "face") return capeBack + tail + legs + upper(heldArm + freeArm + body + collar + head);
-    return capeBack + tail + legs + upper(heldArm + body + freeArm + collar + head);
+    return extra("behindBody") + capeBack + tail + legs + upper(heldArm + body + freeArm + collar + head);
   }
 
   // options.view : VIEWS. crop : CROPS. label : texte de remplacement.
   // paper : grain et tremblé des images du jeu, pour une image fixe. animation : ANIMATIONS, sans le grain.
   // pose.step (-1 à 1) : étape d'une course. heldAngle : inclinaison de l'objet. shadow: false : sans ombre au sol.
   // mood : happy, eating, sad ou angry. prop : objet prêté par un mini-jeu, tenu à la place du sien (PROPS dans gear.js).
+  // parts : pièces d'un autre animal, de trois quarts seulement (tools/cartes/animaux.js) : fur, marks, ear, tail, held, behindBody, behindHead, onHead.
   // fragment : seulement le contenu, à placer dans une autre image SVG.
   function draw(rawLook, options) {
     const settings = options || {};

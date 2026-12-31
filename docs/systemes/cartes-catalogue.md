@@ -230,6 +230,27 @@ La première carte de chaque commerçant est celle qu'il offre.
 
 ## Ajouter ou modifier une carte
 
-1. Modifier `STARTERS` ou `SELLERS` dans `catalog.js` : `id`, `name`, `short` (12 caractères au plus), `icon`, `team`, `effect` (une clé de `EFFECTS`), `cost` et `image`. L'influence et le texte viennent de l'effet.
-2. Sans portrait dans le jeu, ajouter une ligne à `DRAWINGS` dans [dessiner_cartes.js](../../tools/dessiner_cartes.js) et le lancer.
+1. Modifier `STARTERS` ou `SELLERS` dans `catalog.js` : `id`, `name`, `short` (12 caractères au plus), `icon`, `team`, `effect` (une clé de `EFFECTS`), et `cost`. L'influence et le texte viennent de l'effet.
+2. Ajouter le personnage, au même identifiant, dans [personnages.js](../../tools/cartes/personnages.js), puis lancer `node tools/dessiner_cartes.js <id>`. L'image est écrite dans `src/minijeux/cartes/images/carte-<id>.svg`. Sans identifiant, les 102 cartes sont redessinées.
 3. Mettre à jour ce catalogue, lancer `node --test tests/cartes.test.js` et vérifier l'équilibre avec `node tools/simuler_cartes.js`.
+
+## Dessin d'une carte
+
+Chaque image place un personnage devant le lieu où il vit. Ne pas modifier les SVG à la main : ils sont réécrits par l'outil.
+
+| Fichier de `tools/cartes/` | Contenu |
+| --- | --- |
+| `personnages.js` | Pour chaque carte : lieu, tenue, objet tenu |
+| `decors.js` | Les lieux, plusieurs par village (`SCENES`) |
+| `objets.js` | Les objets tenus propres aux cartes ; ceux de la garde-robe se choisissent avec `held` dans la tenue |
+| `animaux.js` | Les autres animaux : pièces posées sur le corps du chaton (`PARTS`) ou animal entier (`CREATURES`) |
+
+Un chat utilise les pièces de la [garde-robe](garde-robe.md) :
+
+```js
+"mina": { scene: "marche", look: { fur: "roux", pattern: "tigre", costume: "salopette", costumeColor: "bleu", held: "poisson" } }
+```
+
+Un animal habillé ajoute `animal` (`mouse`, `fox`, `ram`…), et `fur` pour choisir ses couleurs. Un animal entier remplace `look` par `creature` (`bird`, `crab`, `octopus`…).
+
+Le personnage occupe le milieu de l'image. Dans un décor, ce qui raconte le lieu va sur les côtés et en haut. Le personnage doit vivre dans un lieu du village indiqué dans `catalog.js`.

@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.117.0 — 31 décembre 2026
+
+- Les 102 cartes du royaume des territoires sont redessinées dans le même style que le chaton : chats, souris, oiseaux, crabes et autres habitants, souvent avec un objet lié à leur rôle.
+- Chaque personnage est devant un lieu de son village : 38 décors, de la forge aux fonds marins et aux archives.
+- L'image remplit la carte dans la main, l'album et la vente. Sur le plateau, les pastilles montrent le visage du personnage.
+- Pour le projet : `node tools/dessiner_cartes.js` dessine les cartes à partir de `tools/cartes/`.
+
 ## 0.116.0 — 31 décembre 2026
 
 - Les sept villages ont un plan illustré, avec leur décor et leurs propres bâtiments, à la place des points ronds. Ces bâtiments remplacent aussi les emojis sur les cartes de la place.

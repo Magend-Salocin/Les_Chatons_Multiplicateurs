@@ -43,6 +43,7 @@ Un nouveau champ se place à la fin de `FIELDS` : `encode()` dépend de l'ordre.
 | `pose.step` | De -1 à 1 : étape d'une course dessinée image par image |
 | `tints`, `heldAngle` | Couleurs et inclinaison imposées par le jeu |
 | `fragment` | Seulement le contenu, à placer dans un autre SVG |
+| `parts` | Pièces d'un autre animal, de trois quarts seulement : utilisé par [l'outil des cartes](cartes-catalogue.md#dessin-dune-carte) |
 
 - **SVG** : la Patrouille insère un fragment et déplace `.kitten-leg` et `.kitten-arm--held`.
 - **Canvas** : la Livraison dessine les images de `KittenSprites.runFrames(look, "dos", 8)`.

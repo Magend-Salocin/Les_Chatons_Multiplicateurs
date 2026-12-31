@@ -53,7 +53,8 @@
 /* Les chats posés débordent sous le lieu : le chaton à gauche, le commerçant à droite. */
 .cards-place-units { position: absolute; right: -5px; bottom: -11px; left: -5px; display: flex; justify-content: space-between; }
 .cards-presence { display: flex; align-items: center; border: 2px solid #fff; border-radius: 14px; padding-right: 5px; color: #fff; font-style: normal; white-space: nowrap; box-shadow: 0 2px 0 rgba(74,46,27,.3); }
-.cards-presence img { width: 20px; height: 20px; border-radius: 50%; background: #fff6e3; object-fit: cover; object-position: top; }
+/* object-view-box ne garde que le visage ; sans lui, on voit la carte entière. */
+.cards-presence img { width: 20px; height: 20px; border-radius: 50%; background: #fff6e3; object-fit: cover; object-view-box: inset(8% 26% 33% 22%); }
 .cards-presence img + img { margin-left: -9px; }
 .cards-presence b { margin-left: 3px; font-size: .78rem; }
 .cards-presence--0 { background: var(--side-0); }
@@ -76,8 +77,8 @@
 .cards-hand-card.is-chosen { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 0 0 3px #ffe066, 0 5px 0 var(--card-shadow); }
 .cards-hand-card:disabled { cursor: not-allowed; opacity: .6; }
 .cards-hand-card strong { overflow: hidden; max-width: 100%; font-size: .7rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
-.cards-art { display: grid; place-items: center; width: 100%; height: 66px; border-radius: 9px; background: radial-gradient(circle at 50% 60%, #fff, var(--family-soft) 75%); padding-top: 14px; overflow: hidden; }
-.cards-art img { width: 100%; height: 52px; object-fit: cover; object-position: top; }
+.cards-art { display: grid; place-items: center; width: 100%; height: 66px; border-radius: 9px; background: var(--family-soft); overflow: hidden; }
+.cards-art img { width: 100%; height: 100%; object-fit: cover; }
 .cards-cost { position: absolute; z-index: 1; top: 3px; right: 3px; border-radius: 9px; background: #ffe7a6; padding: 1px 5px; font-size: .68rem; font-weight: 900; }
 .cards-hand-card.is-too-dear .cards-art { opacity: .45; }
 .cards-hand-card.is-too-dear .cards-cost { background: #fdd; color: var(--red-dark); }
@@ -118,7 +119,7 @@
 /* La carte qui vole ; les autres effets sont dans src/minijeux/fx.css. */
 .cards-fx-card { width: 64px; height: 76px; border: 3px solid #e46a8f; border-radius: 12px; background: #fffaf0; overflow: hidden; box-shadow: 0 8px 14px rgba(74,46,27,.35); }
 .cards-fx-card--1 { border-color: #3d9be9; }
-.cards-fx-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cards-fx-card img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 400px) {
   .cards-side { grid-template-columns: 32px minmax(0, 1fr); column-gap: 4px; padding: 5px 4px; }
@@ -166,7 +167,7 @@
 /* Petites cartes à toucher, et la fiche de la carte choisie qui reste en bas. */
 .cards-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .cards-tile { position: relative; display: grid; align-content: start; justify-items: center; gap: 3px; min-width: 0; border: 3px solid var(--family); border-radius: 14px; background: #fff; padding: 4px 4px 7px; color: var(--ink); font-family: inherit; cursor: pointer; box-shadow: 0 3px 0 var(--card-shadow); }
-.cards-tile img { width: 100%; height: 66px; object-fit: contain; }
+.cards-tile img { width: 100%; height: auto; aspect-ratio: 500 / 440; border-radius: 8px; }
 .cards-tile:not(.is-in-deck) { border-style: dashed; background: #fbf5e8; }
 .cards-tile:not(.is-in-deck) img { opacity: .6; }
 .cards-tile.is-active { box-shadow: 0 0 0 4px #fbd58d; }
@@ -176,7 +177,7 @@
 .cards-dots i { width: 10px; height: 10px; border: 2px solid var(--green-dark); border-radius: 50%; }
 .cards-dots i.is-on { background: var(--green); }
 .cards-sheet { position: sticky; z-index: 5; bottom: calc(72px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px 10px; border: 3px solid var(--family); border-radius: 18px; background: #fff; padding: 10px; box-shadow: 0 -2px 14px rgba(74,46,27,.25); }
-.cards-sheet > img { width: 64px; height: 76px; object-fit: contain; }
+.cards-sheet > img { width: 64px; height: 76px; border-radius: 10px; object-fit: cover; }
 .cards-sheet > div:not(.cards-sheet-actions) { display: grid; gap: 4px; }
 .cards-sheet strong { font: 800 1.1rem/1.15 var(--font-title); }
 .cards-sheet p { font-size: .85rem; line-height: 1.3; }
@@ -190,8 +191,7 @@
 .cards-filter.is-active { border-color: var(--action-blue-edge); background: var(--action-blue); color: #fff; }
 .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .cards-full { position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; border: 3px solid var(--family); border-radius: 16px; background: #fff; padding: 6px; box-shadow: 0 3px 0 var(--card-shadow); }
-.cards-full .cards-art { height: 122px; padding-top: 8px; }
-.cards-full .cards-art img { height: 112px; object-fit: contain; object-position: center; }
+.cards-full .cards-art { height: auto; aspect-ratio: 500 / 440; }
 .cards-full .cards-cost, .cards-power { top: 10px; font-size: .9rem; }
 .cards-full .cards-cost { right: 10px; }
 .cards-power { position: absolute; z-index: 1; left: 10px; border-radius: 9px; background: #fff; padding: 1px 5px; font-weight: 900; box-shadow: 0 1px 2px rgba(74,46,27,.25); }

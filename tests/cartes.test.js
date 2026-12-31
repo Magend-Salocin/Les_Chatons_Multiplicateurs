@@ -48,6 +48,39 @@ test("le catalogue compte 102 cartes : 12 de départ et 6 par commerçant du jeu
   });
 });
 
+test("chaque personnage est dessiné devant un lieu de son village", function () {
+  const { SCENES } = require("../tools/cartes/decors.js");
+  const characters = require("../tools/cartes/personnages.js");
+  const places = {
+    "chatons": ["rue", "ruisseau", "marche", "taverne", "cuisine", "forge", "laine", "ecole", "souterrain", "tresor", "remparts"],
+    "port": ["quai", "pont", "plage", "voilerie", "entrepot"],
+    "grand-thon": ["fonds", "epave", "cale", "cambuse", "scaphandres", "pont"],
+    "collines": ["moulin", "bles", "boulangerie", "mecanique", "ciel"],
+    "foret": ["sousbois", "sanctuaire", "menuiserie", "herbes"],
+    "montagnes": ["sommet", "chalet", "chantier", "nuit"],
+    "bibliotheque": ["rayons", "infirmerie", "archives", "ecritoire"]
+  };
+  assert.deepEqual(Object.keys(characters).sort(), catalog.CARDS.map(function (card) { return card.id; }).sort());
+  catalog.CARDS.forEach(function (card) {
+    const scene = characters[card.id].scene;
+    assert.ok(SCENES[scene] && places[card.village].includes(scene), card.id + " : le lieu « " + scene + " » n'est pas dans son village");
+  });
+});
+
+test("la tenue de chaque personnage n'utilise que des pièces connues", function () {
+  const { choiceOf } = require("../src/chaton/catalog.js");
+  const objects = Object.assign({}, require("../src/chaton/gear.js").HELD, require("../tools/cartes/objets.js"));
+  const { PARTS } = require("../tools/cartes/animaux.js");
+  Object.entries(require("../tools/cartes/personnages.js")).forEach(function ([id, character]) {
+    (character.group || [character]).forEach(function (figure) {
+      assert.ok(figure.look || figure.creature, id + " a une tenue ou une espèce");
+      Object.entries(figure.look || {}).forEach(function ([field, choice]) { assert.ok(choiceOf(field, choice), id + " : " + field + " = " + choice); });
+      assert.ok(!figure.object || objects[figure.object], id + " : objet " + figure.object);
+      assert.ok(!figure.animal || PARTS[figure.animal], id + " : animal " + figure.animal);
+    });
+  });
+});
+
 test("une chaîne compte les chats différents du même village ou de la même équipe", function () {
   const sizes = function (ids) { return cards.chains(ids.map(function (id) { return unit(0, id); })).map(function (chain) { return [chain.id, chain.bonus]; }); };
   assert.deepEqual(sizes(["divina", "grisette"]), []);
