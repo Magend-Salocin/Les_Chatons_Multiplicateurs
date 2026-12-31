@@ -1295,11 +1295,16 @@ test("the about page shows the latest changelog version and supplied legal conta
 
 test("the music tracks compile with full-length parts", function () {
   const sound = require("../src/sound/index.js");
-  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier", "cargaison", "livraison", "cartes", "taverne", "forge", "enigmes", "croquettes"]);
+  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier", "cargaison", "livraison", "cartes", "taverne", "forge", "enigmes", "croquettes",
+    "port", "grand-thon", "collines", "foret", "montagnes", "bibliotheque", "classe", "voyage",
+    "taverne-chatons", "taverne-port", "taverne-grand-thon", "taverne-collines", "taverne-foret", "taverne-montagnes", "taverne-bibliotheque",
+    "donjon-port", "donjon-grand-thon", "donjon-collines", "donjon-foret", "donjon-montagnes", "donjon-bibliotheque", "gardien"]);
   Object.keys(sound.TRACKS).forEach(function (id) {
     const track = sound.compileTrack(id, sound.TRACKS[id]);
     assert.equal(track.melody.length, track.length);
     assert.ok(track.melody.some(Boolean), id + " has melody notes");
+    ["melody", "bass", "comp"].concat(track.arp ? "arp" : [], track.counter ? "counter" : []).forEach(function (part) { assert.ok(track.voices[part] && track.voices[part].gain, id + " has an instrument for " + part); });
+    Object.keys(track.drums).forEach(function (kind) { assert.ok(track.drumLevels[kind], id + " has a level for " + kind); });
   });
 });
 
@@ -1308,14 +1313,19 @@ test("every music track is loaded by the page and each standalone mini-game has 
   const miniGames = require("../src/minijeux/launcher.js");
   const homePage = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   const trackIds = sound.tracks.map(function (track) { return track.id; });
-  trackIds.forEach(function (id) { assert.ok(homePage.includes("src/sound/soundtracks/" + id + ".js"), id + " is loaded"); });
+  const soundFiles = Array.from(homePage.matchAll(/src\/sound\/((?:soundtracks\/)?[\w-]+\.js)/g), function (match) { return match[1]; });
+  fs.readdirSync(path.join(__dirname, "../src/sound/soundtracks")).forEach(function (file) { assert.ok(soundFiles.includes("soundtracks/" + file), file + " is loaded"); });
+  assert.ok(soundFiles.indexOf("instruments.js") < soundFiles.indexOf("soundtracks/lieux.js"), "the instruments come before the tracks that use them");
+  const villageTracks = data.villages.flatMap(function (village) { return [village.music.square, village.music.tavern, village.music.dungeon]; });
+  assert.equal(new Set(villageTracks).size, data.villages.length * 3, "every village, tavern and dungeon has its own track");
+  villageTracks.forEach(function (id) { assert.ok(trackIds.includes(id), id + " is a known track"); });
   miniGames.GAMES.forEach(function (game) { assert.ok(trackIds.includes(game.music), game.id + " has a known track"); });
   assert.equal(miniGames.openMusic(), null, "no mini-game music while no page is open");
 });
 
 test("the tavern jukebox offers every track and follows the music setting", function () {
   const sound = require("../src/sound/index.js");
-  const jukeboxIds = data.jukebox.map(function (entry) { return entry.trackId; });
+  const jukeboxIds = data.jukebox.flatMap(function (group) { return group.tracks.map(function (entry) { return entry.trackId; }); });
   assert.deepEqual(jukeboxIds.slice().sort(), sound.tracks.map(function (track) { return track.id; }).sort());
   const context = { window: { GameViews: { quests: { unheardCount: function () { return 0; } }, character: {} } } };
   ["common.js", "village.js"].forEach(function (file) {
@@ -1326,7 +1336,7 @@ test("the tavern jukebox offers every track and follows the music setting", func
     return context.window.GameViews.village({
       state: { villageLocation: "tavern" }, village: village, tavern: village.tavern, tavernTab: "jukebox", mobileView: "village",
       shops: data.shops, conversations: [], rules: rules, currentPlayer: function () { return {}; },
-      jukebox: [{ id: "forge", icon: "🔥", title: "Le violoncelle de Brindille", text: "La Forge" }], jukeboxTrackId: "forge", musicEnabled: musicEnabled
+      jukebox: [{ name: "Les mini-jeux", tracks: [{ id: "forge", icon: "🔥", title: "Le violoncelle de Brindille", text: "La Forge" }] }], jukeboxTrackId: "forge", musicEnabled: musicEnabled
     }, rules.createPlayer(data.characters[0]));
   };
   assert.match(render(true), /data-track-id="forge" aria-pressed="true"/);

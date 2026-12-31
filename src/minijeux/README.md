@@ -41,7 +41,7 @@ Chaque mini-jeu a son morceau dans [src/sound/soundtracks/](../sound/soundtracks
 - Partie de cartes : `cartes`, pendant la partie seulement.
 - Pages autonomes : champ `music` de `GAMES` dans [launcher.js](launcher.js). À la fermeture, le morceau du lieu reprend.
 
-Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste de [src/sound/index.js](../sound/index.js) et dans `jukebox` de [src/data.js](../data.js), qui remplit le jukebox des tavernes.
+Les morceaux des villages, des tavernes et des donjons, et la façon d'en ajouter un, sont décrits dans [musique.md](../../docs/systemes/musique.md).
 
 ## Petits sons
 

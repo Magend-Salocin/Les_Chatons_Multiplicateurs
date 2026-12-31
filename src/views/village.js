@@ -136,13 +136,16 @@
 
   // The jukebox needs the music setting: when it is off, the tracks are disabled and a button turns it back on.
   function renderJukebox(ctx) {
-    const rows = ctx.jukebox.map(function (track) {
+    const renderTrack = function (track) {
       const playing = ctx.musicEnabled && ctx.jukeboxTrackId === track.id;
       return `<button class="mosaic-level jukebox-track ${playing ? "is-playing" : ""}" type="button" data-action="jukebox-play" data-track-id="${track.id}" aria-pressed="${playing}" ${ctx.musicEnabled ? "" : "disabled"}>
         <span class="mosaic-level-icon" aria-hidden="true">${track.icon}</span>
         <span class="mosaic-level-copy"><strong>${escapeHtml(track.title)}</strong><small>${escapeHtml(track.text)}</small></span>
         <span class="jukebox-state" aria-hidden="true">${playing ? "⏹" : "▶"}</span>
       </button>`;
+    };
+    const groups = ctx.jukebox.map(function (group) {
+      return `<h3 class="jukebox-group">${escapeHtml(group.name)}</h3><div class="mosaic-level-list">${group.tracks.map(renderTrack).join("")}</div>`;
     }).join("");
     const musicOff = ctx.musicEnabled ? "" : `<p>La musique est coupée.</p>
       <button class="btn btn-cream" type="button" data-action="toggle-music">🎵 Activer la musique</button>`;
@@ -150,7 +153,7 @@
       <h2 class="panel-tab" id="jukebox-title"><span aria-hidden="true">🎶</span> Le jukebox</h2>
       <p>Choisis un morceau : il joue tant que tu restes à la taverne.</p>
       ${musicOff}
-      <div class="mosaic-level-list">${rows}</div>
+      ${groups}
     </section>`;
   }
 

@@ -5,13 +5,14 @@
   // Les navigateurs n'ouvrent le son qu'après un geste : le contexte audio naît au premier clic ou à la première touche.
   // Les effets sonores (combat, achats) passent par un bus séparé et ont leur propre interrupteur.
   //
-  // Ordre de chargement : core.js, sequencer.js, soundtracks/*.js, effects/*.js, puis ce fichier.
+  // Ordre de chargement : core.js, sequencer.js, instruments.js, soundtracks/*.js, effects/*.js, puis ce fichier.
 
   // Sous Node (tests), charge les modules dans l'ordre que le navigateur suit via index.html.
   if (typeof module !== "undefined" && module.exports) {
     [
       "./core.js",
       "./sequencer.js",
+      "./instruments.js",
       "./soundtracks/village.js",
       "./soundtracks/donjon.js",
       "./soundtracks/combat.js",
@@ -24,6 +25,9 @@
       "./soundtracks/forge.js",
       "./soundtracks/enigmes.js",
       "./soundtracks/croquettes.js",
+      "./soundtracks/lieux.js",
+      "./soundtracks/tavernes.js",
+      "./soundtracks/donjons.js",
       "./effects/combat.js",
       "./effects/boutique.js",
       "./effects/mosaique.js",
@@ -63,6 +67,8 @@
   let session = null;
   // Dernier morceau demandé par le jeu, lancé dès que le son est débloqué et la musique active.
   let requestedTrackId = null;
+  // Où chaque morceau s'est arrêté ({ step, pass }) : il reprend là, au début de la mesure, au lieu de rejouer ses premières notes.
+  const positions = {};
 
   /** Enregistre les réglages dans le stockage local, si le navigateur le permet. */
   function savePrefs() {
@@ -72,14 +78,15 @@
   /**
    * Prépare la lecture d'un morceau : bus de sortie dédié et fondu d'entrée.
    * @param {Object} track Morceau compilé.
-   * @returns {Object} Lecture { track, input, echo, step, nextTime, timer }.
+   * @returns {Object} Lecture { track, input, echo, step, pass, nextTime, timer }.
    */
   function createSession(track) {
     const startTime = audio.engine.ctx.currentTime + 0.05;
     const bus = core.createBus(audio.engine, track.reverb, track.echoTime);
     bus.input.gain.setValueAtTime(0.0001, startTime);
-    bus.input.gain.exponentialRampToValueAtTime(1, startTime + FADE_IN_SECONDS);
-    return { track: track, input: bus.input, echo: bus.echo, step: 0, nextTime: startTime, timer: null };
+    bus.input.gain.exponentialRampToValueAtTime(track.level || 1, startTime + FADE_IN_SECONDS);
+    const position = positions[track.id] || { step: 0, pass: 0 };
+    return { track: track, input: bus.input, echo: bus.echo, step: position.step, pass: position.pass, nextTime: startTime, timer: null };
   }
 
   /**
@@ -94,12 +101,13 @@
     while (current.nextTime < now + LOOKAHEAD_SECONDS) {
       sequencer.playStep(current, current.step, current.nextTime);
       current.step = (current.step + 1) % current.track.length;
+      if (current.step === 0) current.pass += 1;
       current.nextTime += current.track.stepDuration;
     }
   }
 
   /**
-   * Arrête le morceau en cours puis démarre le morceau demandé depuis le début.
+   * Arrête le morceau en cours puis démarre le morceau demandé, là où il s'était arrêté.
    * @param {string} id Identifiant du morceau.
    */
   function startTrack(id) {
@@ -115,6 +123,7 @@
     const current = session;
     if (!current) return;
     session = null;
+    positions[current.track.id] = { step: current.step - current.step % current.track.stepsPerBar, pass: current.pass };
     root.clearInterval(current.timer);
     const now = audio.engine.ctx.currentTime;
     current.input.gain.cancelScheduledValues(now);

@@ -562,6 +562,7 @@
   const villages = [
     {
       id: "chatons", name: "Village des Chatons", shortName: "Village", icon: "🏠", travelIcon: "🏡", dungeonId: "arbre",
+      music: { square: "village", tavern: "taverne-chatons", dungeon: "donjon" },
       shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true,
       places: [{ kind: "workshop", levelIds: ["coussin", "pelote", "poisson", "tasse", "chapeau", "clochette", "fromage", "blason", "carte", "roi"] }, {
         kind: "silo", levelIds: ["gamelle", "gouter", "brulees", "duo", "farceuses", "grand-bol", "fournee", "banquet", "sans-fond"]
@@ -575,6 +576,7 @@
     },
     {
       id: "port", name: "Port des Moustaches", shortName: "Port", icon: "⚓", travelIcon: "⛵", dungeonId: "crique",
+      music: { square: "port", tavern: "taverne-port", dungeon: "donjon-port" },
       shopIds: ["harbor", "sailmaker"], classroom: false,
       places: [{ kind: "quay", levelIds: ["barque", "canot", "goelette", "chalutier", "marchand", "voilier"] }], unlock: { table: 5, hint: "Réussis l'épreuve de la table de 5 pour embarquer.", label: "Table de 5" },
       marketText: "Soupe chaude, crochets et coquilles.", welcome: "Ça sent la mer !",
@@ -586,6 +588,7 @@
     },
     {
       id: "grand-thon", name: "Épave du Grand Thon", shortName: "Épave", icon: "🚢", travelIcon: "⛵", dungeonId: "grand-thon",
+      music: { square: "grand-thon", tavern: "taverne-grand-thon", dungeon: "donjon-grand-thon" },
       shopIds: ["galley", "diving-shop"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "epave-crates", levelIds: ["hublot", "cale"], name: "L'Atelier des Hublots", mapLabel: "L'Atelier",
@@ -603,6 +606,7 @@
     },
     {
       id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
+      music: { square: "collines", tavern: "taverne-collines", dungeon: "donjon-collines" },
       shopIds: ["bakery", "mill-forge"], classroom: false,
       places: [{ kind: "post", levelIds: ["moulin", "boulangerie", "lavoir", "verger", "ferme", "pont", "colline", "grand-moulin"] }, {
         kind: "silo", levelIds: ["farine", "four", "trio", "grenier", "ailes", "cheminee", "quatuor", "grand-silo", "silo-sans-fond"], name: "Le Grenier du Moulin", mapLabel: "Le Grenier",
@@ -621,6 +625,7 @@
     // Arc 5 : ouverte par le Moulin des Collines (arc 4).
     {
       id: "foret", name: "Forêt Interdite", shortName: "Forêt", icon: "🌲", travelIcon: "🌳", travelText: "Le sentier de la forêt est ouvert.", dungeonId: "foret-sanctuaire",
+      music: { square: "foret", tavern: "taverne-foret", dungeon: "donjon-foret" },
       shopIds: ["herbalist", "bark-workshop"], classroom: false,
       places: [{
         kind: "post", unlockQuest: "foret-seeds", levelIds: ["sentier-fougeres", "pont-racines"], name: "Le Relais des Sentiers", mapLabel: "Le Relais",
@@ -638,6 +643,7 @@
     },
     {
       id: "montagnes", name: "Montagnes des Bâtisseurs", shortName: "Montagnes", icon: "⛰️", travelIcon: "🏔️", travelText: "Le chemin des montagnes est ouvert.", dungeonId: "montagnes-ouvrages",
+      music: { square: "montagnes", tavern: "taverne-montagnes", dungeon: "donjon-montagnes" },
       shopIds: ["peak-kitchen", "builders-yard"], classroom: false,
       places: [{
         kind: "quay", unlockQuest: "montagnes-plans", levelIds: ["monte-charge", "grand-chantier"], name: "Le Monte-charge des bâtisseurs", mapLabel: "Le Monte-charge",
@@ -656,6 +662,7 @@
     // Arc 7.
     {
       id: "bibliotheque", name: "La Grande Bibliothèque", shortName: "Bibliothèque", icon: "📚", travelIcon: "📖", travelText: "La route de la Grande Bibliothèque est ouverte.", dungeonId: "bibliotheque-archives",
+      music: { square: "bibliotheque", tavern: "taverne-bibliotheque", dungeon: "donjon-bibliotheque" },
       shopIds: ["archive-remedies", "archive-treasures"], classroom: false,
       places: [{
         kind: "workshop", unlockQuest: "bibliotheque-pages", levelIds: ["vitrail-batisseurs", "vitrail-ariane"], name: "L'Atelier des Vitraux", mapLabel: "Les Vitraux",
@@ -1888,20 +1895,51 @@
     ] }
   ];
 
-  // Morceaux du jukebox des tavernes : trackId est un morceau de src/sound/soundtracks/, qui fournit le titre.
+  // Morceaux du jukebox des tavernes, par famille. trackId : un morceau de src/sound/soundtracks/, qui fournit le titre.
+  // villageId : le morceau n'apparaît qu'une fois ce village ouvert.
   const jukebox = [
-    { trackId: "taverne", icon: "🎻", text: "Le Restaurant des Moustaches" },
-    { trackId: "cargaison", icon: "⛵", text: "La Cargaison de Pelotes" },
-    { trackId: "livraison", icon: "📦", text: "La Livraison de croquettes" },
-    { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },
-    { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
-    { trackId: "enigmes", icon: "🕵️", text: "Le Salon des Énigmes" },
-    { trackId: "croquettes", icon: "🥣", text: "La Pluie de Croquettes" },
-    { trackId: "village", icon: "⛲", text: "Les villages" },
-    { trackId: "boutique", icon: "🧺", text: "Le marché et les boutiques" },
-    { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" },
-    { trackId: "donjon", icon: "🏰", text: "Les donjons" },
-    { trackId: "combat", icon: "⚔️", text: "Les combats" }
+    { name: "Les villages", tracks: [
+      { trackId: "village", icon: "🏡", text: "Village des Chatons" },
+      { trackId: "port", icon: "⛵", text: "Port des Moustaches", villageId: "port" },
+      { trackId: "grand-thon", icon: "🚢", text: "Épave du Grand Thon", villageId: "grand-thon" },
+      { trackId: "collines", icon: "🌾", text: "Collines des Moulins", villageId: "collines" },
+      { trackId: "foret", icon: "🌲", text: "Forêt Interdite", villageId: "foret" },
+      { trackId: "montagnes", icon: "⛰️", text: "Montagnes des Bâtisseurs", villageId: "montagnes" },
+      { trackId: "bibliotheque", icon: "📖", text: "Grande Bibliothèque", villageId: "bibliotheque" },
+      { trackId: "boutique", icon: "🧺", text: "Les boutiques" },
+      { trackId: "classe", icon: "🎓", text: "La salle de classe" },
+      { trackId: "voyage", icon: "🗺️", text: "La carte du royaume" }
+    ] },
+    { name: "Les tavernes", tracks: [
+      { trackId: "taverne-chatons", icon: "🏡", text: "Taverne des Pelotes" },
+      { trackId: "taverne-port", icon: "⛵", text: "Taverne du Phare", villageId: "port" },
+      { trackId: "taverne-grand-thon", icon: "🚢", text: "Cabane du Hublot", villageId: "grand-thon" },
+      { trackId: "taverne-collines", icon: "🌾", text: "Taverne du Moulin", villageId: "collines" },
+      { trackId: "taverne-foret", icon: "🌲", text: "Refuge des Racines", villageId: "foret" },
+      { trackId: "taverne-montagnes", icon: "⛰️", text: "Refuge des Cimes", villageId: "montagnes" },
+      { trackId: "taverne-bibliotheque", icon: "📖", text: "Salle des Archives", villageId: "bibliotheque" }
+    ] },
+    { name: "Les donjons", tracks: [
+      { trackId: "donjon", icon: "🏰", text: "L'Arbre à Chat" },
+      { trackId: "donjon-port", icon: "🦀", text: "La Crique des Moustaches", villageId: "port" },
+      { trackId: "donjon-grand-thon", icon: "🐙", text: "L'Épave du Grand Thon", villageId: "grand-thon" },
+      { trackId: "donjon-collines", icon: "⚙️", text: "Le Moulin des Engrenages", villageId: "collines" },
+      { trackId: "donjon-foret", icon: "🍄", text: "Le Sanctuaire des Racines", villageId: "foret" },
+      { trackId: "donjon-montagnes", icon: "🔨", text: "Les Grands Ouvrages", villageId: "montagnes" },
+      { trackId: "donjon-bibliotheque", icon: "🗝️", text: "Les Archives de la Grande Tricoteuse", villageId: "bibliotheque" },
+      { trackId: "combat", icon: "⚔️", text: "Les combats" },
+      { trackId: "gardien", icon: "👑", text: "Les gardiens des donjons" }
+    ] },
+    { name: "Les mini-jeux", tracks: [
+      { trackId: "taverne", icon: "🍲", text: "Le Restaurant des Moustaches" },
+      { trackId: "cargaison", icon: "🧶", text: "La Cargaison de Pelotes" },
+      { trackId: "livraison", icon: "📦", text: "La Livraison de croquettes" },
+      { trackId: "cartes", icon: "🎴", text: "La partie de cartes" },
+      { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
+      { trackId: "enigmes", icon: "🕵️", text: "Le Salon des Énigmes" },
+      { trackId: "croquettes", icon: "🥣", text: "La Pluie de Croquettes" },
+      { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" }
+    ] }
   ];
 
   root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, silo: silo, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits, leftFacingPortraits: leftFacingPortraits };

@@ -36,8 +36,8 @@
   const CAT_WALK_MS = 700;
   // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
-  // Music of the village places that host a mini-game.
-  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison", silo: "croquettes", salon: "enigmes", house: "enigmes" };
+  // Music of the village places. The square, the market and the map use the theme of the village (music in src/data.js).
+  const PLACE_MUSIC = { shop: "boutique", classroom: "classe", workshop: "atelier", quay: "cargaison", post: "livraison", silo: "croquettes", salon: "enigmes", house: "enigmes" };
   const setup = { character: characters[0], gender: "chaton", view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -755,10 +755,13 @@
 
   // Titles come from the scores themselves; without the sound engine the jukebox is hidden.
   function jukeboxTracks() {
-    if (!window.GameSound) return [];
-    return jukebox.map(function (entry) {
-      const track = window.GameSound.tracks.find(function (candidate) { return candidate.id === entry.trackId; });
-      return { id: entry.trackId, icon: entry.icon, title: track.title, text: entry.text };
+    if (!window.GameSound || !state) return [];
+    return jukebox.map(function (group) {
+      const open = group.tracks.filter(function (entry) { return !entry.villageId || rules.villageUnlocked(villageById(entry.villageId), currentPlayer()); });
+      return { name: group.name, tracks: open.map(function (entry) {
+        const track = window.GameSound.tracks.find(function (candidate) { return candidate.id === entry.trackId; });
+        return { id: entry.trackId, icon: entry.icon, title: track.title, text: entry.text };
+      }) };
     });
   }
 
@@ -767,14 +770,19 @@
     if (miniGameTrack) return miniGameTrack;
     if (!state || setup.view === "setup") return "village";
     const challengeKind = state.challenge && state.challenge.kind;
-    if (challengeKind === "combat") return "combat";
+    if (challengeKind === "combat") return state.combat && state.combat.enemy.boss ? "gardien" : "combat";
     if (challengeKind === "shop" || challengeKind === "shop-select") return "boutique";
-    if (state.area === "dungeon") return "donjon";
+    if (state.area === "dungeon") {
+      const owner = villages.find(function (village) { return village.dungeonId === state.dungeonId; });
+      return owner ? owner.music.dungeon : "donjon";
+    }
     if (state.villageLocation === "tavern" && jukeboxTrackId) return jukeboxTrackId;
+    if (mobileView === "carte" && worldVillageId) return "voyage";
+    const music = currentVillage().music;
     if (mobileView === "village" && state.villageLocation === "shop" && cards) return "cartes";
-    if (mobileView === "village" && (state.villageLocation === "market" || state.villageLocation === "shop")) return "boutique";
+    if (mobileView === "village" && state.villageLocation === "tavern") return music.tavern;
     if (mobileView === "village" && PLACE_MUSIC[state.villageLocation]) return PLACE_MUSIC[state.villageLocation];
-    return "village";
+    return music.square;
   }
 
   function playCurrentMusic() {

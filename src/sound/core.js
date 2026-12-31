@@ -121,7 +121,8 @@
    * et enveloppe attaque, décroissance, maintien, relâchement.
    * @param {Object} destination Bus de sortie ({ input, echo }).
    * @param {Object} voice Timbre : oscillateurs, gain, attack, decay, sustain, release, cutoff,
-   * et facultativement cutoffEnvelope (ouverture du filtre à l'attaque) et echo (envoi vers l'écho).
+   * et facultativement cutoffEnvelope (ouverture du filtre à l'attaque), echo (envoi vers l'écho)
+   * et vibrato ({ rate, depth, delay } : hertz, centièmes de demi-ton, secondes avant qu'il s'installe).
    * @param {number} midi Hauteur de la note au format MIDI.
    * @param {number} time Instant de départ, sur l'horloge du contexte audio.
    * @param {number} duration Durée tenue avant le relâchement, en secondes.
@@ -145,6 +146,18 @@
       envelope.connect(send).connect(destination.echo);
     }
     const stopTime = time + Math.max(duration, voice.attack) + voice.release * 2;
+    // Vibrato réservé aux notes assez longues pour l'entendre.
+    let vibrato = null;
+    if (voice.vibrato && duration > voice.vibrato.delay) {
+      const wobble = ctx.createOscillator();
+      wobble.frequency.value = voice.vibrato.rate;
+      vibrato = ctx.createGain();
+      vibrato.gain.setValueAtTime(0, time);
+      vibrato.gain.setTargetAtTime(voice.vibrato.depth, time + voice.vibrato.delay, 0.15);
+      wobble.connect(vibrato);
+      wobble.start(time);
+      wobble.stop(stopTime);
+    }
     voice.oscillators.forEach(function (layer) {
       const oscillator = ctx.createOscillator();
       oscillator.type = layer.wave;
@@ -152,6 +165,7 @@
       oscillator.detune.value = layer.detune || 0;
       const level = ctx.createGain();
       level.gain.value = layer.level === undefined ? 1 : layer.level;
+      if (vibrato) vibrato.connect(oscillator.detune);
       oscillator.connect(level).connect(filter);
       oscillator.start(time);
       oscillator.stop(stopTime);

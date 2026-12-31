@@ -7,8 +7,12 @@
   // - melody : nom de note (C4, F#5, Bb3), "." silence, "-" prolonge la note précédente ;
   // - bass : degré de l'accord de la mesure ("1" fondamentale, "3" tierce, "5" quinte, "8" octave), joué une octave plus bas ;
   // - comp : "x" joue l'accord de la mesure ;
+  // - arp (facultatif) : degré de l'accord, à la hauteur de l'accord ("8" et "10" : fondamentale et tierce à l'octave) ;
+  // - counter (facultatif) : seconde mélodie, écrite comme melody ;
   // - drums : "x" coup fort, "o" coup doux.
-  // bass, comp et drums peuvent tenir en une seule mesure, répétée sur tout le morceau.
+  // level (facultatif) : volume du morceau, 1 par défaut, pour rester au niveau des autres.
+  // voices.second (facultatif) : instrument qui reprend la mélodie un passage sur deux.
+  // bass, arp, comp et drums peuvent tenir en une seule mesure, répétée sur tout le morceau.
 
   const parts = root.GameSoundParts;
   const core = parts.core;
@@ -87,6 +91,14 @@
     return chord[DEGREES[degree]] - 12;
   }
 
+  /** Note MIDI d'un degré d'arpège, à la hauteur de l'accord. */
+  function arpNote(chord, degree) {
+    if (degree === "8") return chord[0] + 12;
+    if (degree === "10") return chord[1] + 12;
+    if (!(degree in DEGREES)) throw new Error("Degré d'arpège inconnu : " + degree);
+    return chord[DEGREES[degree]];
+  }
+
   /**
    * Compile la définition textuelle d'un morceau en données directement lisibles par le séquenceur :
    * valide les partitions, convertit les notes en MIDI et calcule la durée d'un pas.
@@ -101,9 +113,16 @@
     const stepsPerBar = definition.stepsPerBar;
     const chordAt = function (step) { return chords[Math.floor(step / stepsPerBar)]; };
 
-    const melody = parsePart(id, "melody", definition.melody, stepsPerBar, length).map(function (event) {
-      return event && { midi: core.noteToMidi(event.value), steps: event.steps };
-    });
+    const parseNotes = function (partName) {
+      return parsePart(id, partName, definition[partName], stepsPerBar, length).map(function (event) {
+        return event && { midi: core.noteToMidi(event.value), steps: event.steps };
+      });
+    };
+    const melody = parseNotes("melody");
+    const counter = definition.counter ? parseNotes("counter") : null;
+    const arp = definition.arp ? parsePart(id, "arp", definition.arp, stepsPerBar, length).map(function (event, step) {
+      return event && { midi: arpNote(chordAt(step), event.value), steps: event.steps };
+    }) : null;
     const bass = parsePart(id, "bass", definition.bass, stepsPerBar, length).map(function (event, step) {
       return event && { midi: bassNote(chordAt(step), event.value), steps: event.steps };
     });
@@ -123,6 +142,8 @@
       length: length,
       stepDuration: 60 / definition.bpm / definition.stepsPerBeat,
       melody: melody,
+      counter: counter,
+      arp: arp,
       bass: bass,
       comp: comp,
       drums: drums
@@ -133,7 +154,7 @@
    * Joue toutes les notes et percussions qui démarrent à un pas du morceau.
    * Les pas impairs sont retardés selon le swing du morceau.
    * Les notes sont légèrement raccourcies (90 %) pour rester détachées.
-   * @param {Object} session Lecture en cours : { track, input, echo }, sert aussi de bus de sortie.
+   * @param {Object} session Lecture en cours : { track, input, echo, pass }, sert aussi de bus de sortie.
    * @param {number} step Index du pas dans le morceau.
    * @param {number} time Instant prévu pour ce pas, sur l'horloge du contexte audio.
    */
@@ -144,7 +165,12 @@
     const melody = track.melody[step];
     const bass = track.bass[step];
     const comp = track.comp[step];
-    if (melody) core.playVoice(session, track.voices.melody, melody.midi, start, seconds(melody.steps) * 0.9);
+    const counter = track.counter && track.counter[step];
+    const arp = track.arp && track.arp[step];
+    const leader = track.voices.second && session.pass % 2 ? track.voices.second : track.voices.melody;
+    if (counter) core.playVoice(session, track.voices.counter, counter.midi, start, seconds(counter.steps) * 0.95);
+    if (arp) core.playVoice(session, track.voices.arp, arp.midi, start, seconds(arp.steps) * 0.9);
+    if (melody) core.playVoice(session, leader, melody.midi, start, seconds(melody.steps) * 0.9);
     if (bass) core.playVoice(session, track.voices.bass, bass.midi, start, seconds(bass.steps) * 0.9);
     if (comp) comp.chord.forEach(function (midi) { core.playVoice(session, track.voices.comp, midi, start, seconds(comp.steps) * 0.9); });
     Object.keys(track.drums).forEach(function (kind) {

@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.118.0 — 31 décembre 2026
+
+- 22 nouveaux morceaux : chaque village, chaque taverne et chaque donjon a maintenant sa propre musique, dans l'ambiance du lieu. L'école, la carte du royaume et les combats contre les gardiens ont aussi la leur.
+- De nouveaux instruments : violon, violoncelle, piano, harpe, flûte, clarinette, cor, accordéon et célesta. Dans la plupart des nouveaux morceaux, un autre instrument reprend la mélodie un passage sur deux.
+- Un morceau reprend là où il s'était arrêté quand on revient dans un lieu.
+- Le jukebox des tavernes est rangé par famille. Les musiques d'un village s'y ajoutent quand il est ouvert.
+
 ## 0.117.0 — 31 décembre 2026
 
 - Les 102 cartes du royaume des territoires sont redessinées dans le même style que le chaton : chats, souris, oiseaux, crabes et autres habitants, souvent avec un objet lié à leur rôle.
