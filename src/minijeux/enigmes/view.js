@@ -256,6 +256,15 @@
 
   const ARROWS = [["up", "En haut", "m5 15 7-7 7 7"], ["left", "À gauche", "M15 5 8 12l7 7"], ["down", "En bas", "m5 9 7 7 7-7"], ["right", "À droite", "m9 5 7 7-7 7"]];
 
+  // Four paws, one per direction. field: data attribute that carries the direction.
+  function renderPad(action, field, isOpen, label) {
+    const paws = ARROWS.map(function (arrow) {
+      return common.renderPawButton(`data-action="${action}" data-${field}="${arrow[0]}" aria-label="${arrow[1]}" ${isOpen(arrow[0]) ? "" : 'aria-disabled="true"'}`,
+        `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${arrow[2]}"/></svg>`, "paw-key--game is-" + arrow[0]);
+    }).join("");
+    return `<div class="riddle-pad" role="group" aria-label="${label}">${paws}</div>`;
+  }
+
   function renderBackButtons(ctx, level, run) {
     const off = ctx.riddleRules.canStepBack(level, run) ? "" : 'aria-disabled="true"';
     return `<div class="button-row">
@@ -278,15 +287,11 @@
       return line.split("").map(function (sign, column) { return renderWalkCell(ctx, level, run, sign, [column, row]); }).join("");
     }).join("");
     const status = level.walk === "once" ? `Salles à visiter : <b>${rules.roomsLeft(level, run)}</b>` : `Déplacements : <b>${run.moves}</b>`;
-    const pad = ARROWS.map(function (arrow) {
-      return common.renderPawButton(`data-action="riddle-walk" data-direction="${arrow[0]}" aria-label="${arrow[1]}" ${rules.nextCell(level, run, cat, arrow[0]) ? "" : 'aria-disabled="true"'}`,
-        `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${arrow[2]}"/></svg>`, "paw-key--game is-" + arrow[0]);
-    }).join("");
     return `<p>${escapeHtml(level.question)}</p>
       ${renderRules(level.rules)}
       <div class="riddle-map is-${level.walk}" style="--columns: ${level.map[0].length}" role="img" aria-label="Plan de ${level.map.length} lignes et ${level.map[0].length} colonnes. Le chaton est ligne ${cat[1] + 1}, colonne ${cat[0] + 1}">${rooms}</div>
       <p class="riddle-moves" aria-live="polite">${rules.isStuck(level, run) ? "Plus aucune salle ouverte à côté : recule !" : status}</p>
-      <div class="riddle-pad" role="group" aria-label="Déplacer le chaton">${pad}</div>
+      ${renderPad("riddle-walk", "direction", function (direction) { return rules.nextCell(level, run, cat, direction); }, "Déplacer le chaton")}
       ${renderBackButtons(ctx, level, run)}`;
   }
 
@@ -338,7 +343,7 @@
     const riddle = ctx.riddle;
     return `<p class="riddle-value">En jeu : <b>🧶 ${yarnText(ctx.riddleRules.currentYarn(level, riddle.run))}</b></p>
       ${riddle.notice ? `<p class="mosaic-feedback is-wrong">${escapeHtml(riddle.notice)}</p>` : ""}
-      ${ZONES[level.kind](ctx, level, riddle.run)}
+      ${(ZONES[level.kind] || views.riddleMoves[level.kind])(ctx, level, riddle.run)}
       ${renderHints(ctx, player, level)}`;
   }
 
@@ -363,6 +368,8 @@
 
   views.riddles = {
     yarnText: yarnText,
+    // Shared with moves-view.js, which adds the screens of moves.js in views.riddleMoves.
+    tools: { renderRules: renderRules, renderPad: renderPad, renderBackButtons: renderBackButtons },
     renderSalon: function (ctx, player) {
       if (!ctx.riddle) return renderLevelList(ctx, player) + renderRoom(ctx, player);
       const level = ctx.riddleRules.levelById(ctx.riddle.levelId);

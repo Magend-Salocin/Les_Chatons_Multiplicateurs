@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.106.0 — 31 décembre 2026
+
+- Salon des Énigmes : huit nouvelles énigmes, soit 45 et quatre bonus. Grenouilles, lampes, tour de coussins, cruches, panier coincé, coussins à pousser et deux balances.
+- Salon des Énigmes : aux balances, la chance ne sert à rien. Une réponse n'est acceptée que si les pesées la rendent certaine.
+
 ## 0.105.0 — 31 décembre 2026
 
 - Salon des Énigmes : dix nouvelles énigmes, soit 37 et quatre bonus. Quatre chemins à parcourir ou à tracer, cinq énigmes dessinées et une étagère à remplir.

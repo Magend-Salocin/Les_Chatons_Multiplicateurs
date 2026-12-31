@@ -148,3 +148,51 @@
 .riddle-point.is-open::before { background: #ffd97a; }
 .riddle-point.is-here::before { background: var(--action-green); }
 .riddle-point[aria-disabled="true"] { cursor: default; }
+
+/* Mécanismes (moves-view.js) : grenouilles, lampes, coussins, cruches, caisses et balance. */
+.riddle-pond { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; border-radius: 16px; background: linear-gradient(180deg, #9fdcf7, #4fb1de); padding: 16px 8px; }
+.riddle-pad-leaf { display: grid; min-height: 72px; place-content: center; justify-items: center; border: 3px solid #3f8a3a; border-radius: 50% 50% 46% 46%; background: #8fcf73; padding: 0; color: var(--ink); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+span.riddle-pad-leaf { background: #b9e4a4; border-style: dashed; cursor: default; }
+.riddle-pad-leaf b { font-size: 1.2rem; }
+.riddle-pad-leaf.is-blue { border-color: #2c5f9e; background: #a9cdf2; }
+.riddle-pad-leaf.is-blue > span { filter: hue-rotate(100deg); }
+.riddle-pad-leaf[aria-disabled="true"] { cursor: default; }
+.riddle-lamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; border-radius: 16px; background: #4a3a5c; padding: 16px 8px; }
+.riddle-lamp { min-height: 72px; border: 3px solid #7a688f; border-radius: 16px; background: #5f4d74; padding: 0; font-size: 1.9rem; line-height: 1; cursor: pointer; }
+.riddle-lamp > span { filter: grayscale(1) brightness(.6); }
+.riddle-lamp.is-on { border-color: #ffd34d; background: #fff3b8; }
+.riddle-lamp.is-on > span { filter: none; }
+.riddle-piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.riddle-pile { display: grid; grid-template-rows: 110px auto; gap: 6px; border: 2px solid var(--card-line); border-radius: 14px; background: #fffaf0; padding: 8px 4px; color: var(--ink); font: inherit; cursor: pointer; }
+.riddle-pile.is-picked { border-color: var(--action-green); background: #e9f7df; }
+.riddle-pile > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-bottom: 5px solid var(--wood-dark); }
+.riddle-pile i { height: 30px; border: 2px solid var(--ink); border-radius: 14px; }
+.riddle-pile .is-size-1 { width: 38%; background: #f3c53c; }
+.riddle-pile .is-size-2 { width: 64%; background: #e46a8f; }
+.riddle-pile .is-size-3 { width: 92%; background: #4a8fd6; }
+.riddle-pile.is-picked i:first-child { transform: translateY(-10px); }
+.riddle-jugs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.riddle-jugs li { display: grid; grid-template-rows: auto 170px; justify-items: stretch; gap: 8px; text-align: center; }
+.riddle-jug { position: relative; align-self: end; justify-self: center; width: 84px; height: calc(var(--size) * 33px); overflow: hidden; border: 4px solid var(--wood-dark); border-top: 0; border-radius: 6px 6px 22px 22px; background: #f3e3c3; }
+.riddle-jug i { position: absolute; right: 0; bottom: 0; left: 0; background: #fff; box-shadow: inset 0 3px 0 #cfdbe6; transition: height .3s; }
+.riddle-jug b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; }
+.riddle-crates { position: relative; width: calc(100% - 34px); max-width: 300px; margin: 0 auto; aspect-ratio: 1; border: 4px solid var(--wood-dark); border-radius: 10px; background: #f6e7c8; }
+.riddle-crate { position: absolute; border: 0; background: none; padding: 2px; cursor: pointer; }
+.riddle-crate > span { display: grid; width: 100%; height: 100%; place-items: center; border: 3px solid #7b4a22; border-radius: 10px; background: #d9a066; color: var(--ink); font: 800 1.2rem/1 var(--font-title); }
+.riddle-crate.is-basket > span { border-color: var(--red-dark); background: #ffd9cf; font-size: 1.7rem; }
+.riddle-crate.is-picked > span { border-color: var(--action-green); box-shadow: 0 0 0 2px var(--action-green); }
+.riddle-exit { position: absolute; top: var(--exit); right: -28px; display: grid; height: var(--cell); place-items: center; color: var(--action-green); font-size: 1.4rem; }
+.riddle-map.is-push { max-width: 320px; }
+.riddle-map.is-push .riddle-room { border: 1px solid #e6cf9f; }
+.riddle-room.is-wall { border-color: transparent; }
+.riddle-room.is-mark { box-shadow: inset 0 0 0 4px #e46a8f; }
+.riddle-room > i { width: 76%; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 30%; background: #4a8fd6; }
+.riddle-room.is-mark.has-cushion > i { background: #5fae4f; }
+.riddle-scales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-bottom: 6px solid var(--wood-dark); border-radius: 0 0 14px 14px; padding-bottom: 8px; }
+.riddle-pan { display: grid; align-content: start; gap: 6px; min-height: 130px; border: 3px solid #c79a3e; border-radius: 10px 10px 34px 34px; background: #fff6da; padding: 8px 6px 16px; text-align: center; }
+.riddle-balls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.riddle-table { min-height: 56px; border-radius: 12px; background: var(--cream); padding: 6px; }
+.riddle-ball { position: relative; width: 52px; height: 52px; border: 2px solid var(--card-line); border-radius: 50%; background: #fffdf6; padding: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.riddle-ball b { position: absolute; right: -4px; bottom: -4px; display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; }
+.riddle-pan .riddle-ball { width: 46px; height: 46px; }
+.riddle-weighings { display: grid; gap: 4px; margin: 0; border-radius: 12px; background: #e9f3fb; padding: 8px 12px 8px 30px; }

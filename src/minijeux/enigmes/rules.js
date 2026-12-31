@@ -4,6 +4,7 @@
 (function (root) {
   "use strict";
 
+  const moves = root.GameRiddleMoves || require("./moves.js");
   const START_COINS = 1;
   // Riddles open at first, then more of them each time a few are solved: a single riddle never blocks the way.
   const OPEN_AT_START = 10;
@@ -13,6 +14,7 @@
   const MISTAKE_COST = 0.25;
   const MIN_YARN = 5;
   const SHUFFLE_MOVES = 60;
+  const NOT_SURE = "Ce n'est pas sûr : tes pesées laissent une autre possibilité. Recommence les pesées !";
   const WRONG_ORDER = "Au moins une phrase n'est pas respectée. Relis-les une par une !";
 
   // Objects to search in the room. coin: a hint coin is hidden there. after: riddles to solve before the object appears.
@@ -29,7 +31,8 @@
     { id: "chair", icon: "🪑", name: "la chaise", coin: true, after: 10 }
   ];
 
-  // kind: "crossing", "sliding", "order", "grid", "walk", "trace" or "choice", the ways to play (see createRun). reward: golden yarn balls without a mistake.
+  // kind: "crossing", "sliding", "order", "grid", "walk", "trace", "choice", or one of moves.js: "frogs", "lamps", "tower", "jugs",
+  // "crates", "push" and "scales". See createRun. reward: golden yarn balls without a mistake.
   // family: shown in the list. bonusGuest: guest of the Maison du Chaton who gives the riddle.
   // Crossing: rules shown to the player, seats of the boat and passengers (size: seats taken, 1 by default). driver: the kitten
   // rows and takes no seat; without it, somebody must be aboard. twoNames: text for two passengers with the same name.
@@ -475,6 +478,70 @@
       hints: ["Cherche d'abord d'où il faut arriver pour s'arrêter dans le panier.", "Par le haut ou par le bas, le chaton passe sans s'arrêter. Il doit arriver par la gauche.", "Il faut donc s'arrêter juste à gauche du panier, en descendant depuis tout en haut."],
       success: "Quelle glissade ! Sept suffisent pour rejoindre le panier."
     },
+    {
+      id: "creuse", kind: "scales", family: "Mécanismes", name: "La pelote creuse", icon: "⚖️", reward: 10,
+      question: "Une de ces trois pelotes est creuse : elle est plus légère que les autres.", rules: ["Tu n'as droit qu'à une seule pesée."],
+      balls: 3, weighings: 1, odd: "light", ask: "Quelle est la pelote creuse ?", wrong: NOT_SURE,
+      hints: ["Tu n'es pas obligé de peser toutes les pelotes.", "Pose une pelote de chaque côté, et laisse la troisième sur la table.", "Si un plateau monte, c'est lui qui porte la pelote creuse. Et si rien ne bouge ?"],
+      success: "Une contre une : la plus légère monte. Si rien ne bouge, c'est celle qui est restée sur la table."
+    },
+    {
+      id: "lampes", kind: "lamps", family: "Mécanismes", name: "Les cinq lampes", icon: "💡", reward: 20,
+      question: "Allume les cinq lampes.", rules: ["Toucher une lampe la change, et change aussi ses voisines.", "Une lampe allumée s'éteint, une lampe éteinte s'allume."],
+      lamps: 5, scores: [{ maxMoves: 6, yarn: 20 }, { maxMoves: 15, yarn: 15 }], fallback: 10,
+      hints: ["Toucher deux fois la même lampe ne sert à rien.", "Une lampe du bord change deux lampes. Une lampe du milieu en change trois.", "Deux et trois font cinq : deux touches suffisent !"],
+      success: "Deux touches suffisent : la 1 et la 4, ou bien la 2 et la 5."
+    },
+    {
+      id: "grenouilles", kind: "frogs", family: "Voyage", name: "Les grenouilles du bassin", icon: "🐸", reward: 20,
+      question: "Les grenouilles vertes et les bleues veulent échanger leurs places.",
+      rules: ["Une grenouille avance sur le nénuphar libre devant elle.", "Elle peut sauter par-dessus une seule grenouille de l'autre couleur.", "Elle ne recule jamais."],
+      pads: ["g", "g", null, "b", "b"], scores: [{ maxMoves: 16, yarn: 20 }, { maxMoves: 32, yarn: 15 }], fallback: 10,
+      hints: ["Si deux grenouilles de la même couleur se suivent au milieu, tout se bloque.", "Avance une verte, puis fais sauter une bleue par-dessus.", "Après ce saut, avance l'autre bleue, puis fais sauter les deux vertes."],
+      success: "Huit déplacements suffisent, en alternant les deux couleurs."
+    },
+    {
+      id: "tour", kind: "tower", family: "Mécanismes", name: "La tour de coussins", icon: "🛋️", reward: 20,
+      question: "Déplace toute la tour de coussins sur la pile d'arrivée.", rules: ["On prend un seul coussin à la fois, celui du dessus.", "Un coussin ne se pose jamais sur un plus petit."],
+      cushions: 3, scores: [{ maxMoves: 12, yarn: 20 }, { maxMoves: 24, yarn: 15 }], fallback: 10,
+      hints: ["Le grand coussin doit partir quand la pile d'arrivée est vide.", "Avant cela, le petit et le moyen doivent être ensemble au milieu.", "Commence par poser le petit coussin sur la pile d'arrivée."],
+      success: "Sept déplacements suffisent. Avec un coussin de plus, il en faudrait quinze !"
+    },
+    {
+      id: "panier", kind: "crates", family: "Mécanismes", name: "Le panier coincé", icon: "🧺", reward: 20,
+      question: "Fais sortir le panier par la droite.", rules: ["Chaque caisse glisse seulement dans le sens de sa longueur.", "Rien ne passe par-dessus une autre caisse."],
+      size: 5,
+      pieces: [
+        { at: [0, 2], wide: 2, high: 1 }, { at: [2, 2], wide: 1, high: 2 }, { at: [3, 1], wide: 1, high: 2 }, { at: [3, 0], wide: 2, high: 1 },
+        { at: [3, 4], wide: 2, high: 1 }, { at: [0, 0], wide: 2, high: 1 }, { at: [4, 2], wide: 1, high: 2 }, { at: [0, 3], wide: 1, high: 2 }
+      ],
+      scores: [{ maxMoves: 25, yarn: 20 }, { maxMoves: 50, yarn: 15 }], fallback: 10,
+      hints: ["Trois caisses barrent la route du panier : la 1, la 2 et la 6.", "La caisse 1 peut monter tout en haut.", "La caisse 2 doit descendre tout en bas : pousse d'abord la caisse 4 vers la gauche."],
+      success: "Le panier est sorti, sans renverser une seule caisse !"
+    },
+    {
+      id: "cruches", kind: "jugs", family: "Mécanismes", name: "Les deux cruches", icon: "🏺", reward: 30,
+      question: "Il faut exactement 4 bols de lait dans une cruche. Tu n'as que deux cruches, sans aucune marque.",
+      rules: ["La grande contient 5 bols, la petite 3 bols.", "On verse jusqu'à ce que l'une soit vide ou l'autre pleine."],
+      jugs: [5, 3], target: 4, scores: [{ maxMoves: 12, yarn: 30 }, { maxMoves: 24, yarn: 20 }], fallback: 10,
+      hints: ["Remplis la grande cruche, puis verse dans la petite : que reste-t-il dans la grande ?", "Il reste 2 bols. Vide la petite cruche et verses-y ces 2 bols.", "Il manque alors un seul bol dans la petite. Remplis la grande, et sers-t'en pour la compléter."],
+      success: "La grande cruche pleine donne un bol à la petite : il en reste 4."
+    },
+    {
+      id: "lourde", kind: "scales", family: "Mécanismes", name: "La pelote trop lourde", icon: "⚖️", reward: 30,
+      question: "Une de ces huit pelotes est plus lourde que les autres.", rules: ["Tu n'as droit qu'à deux pesées.", "La chance ne suffit pas : il faut être sûr de ta réponse."],
+      balls: 8, weighings: 2, odd: "heavy", ask: "Quelle est la pelote la plus lourde ?", wrong: NOT_SURE,
+      hints: ["Peser quatre contre quatre laisse quatre pelotes possibles : c'est trop pour une seule pesée.", "Une pesée peut donner trois réponses : à gauche, à droite, ou équilibre.", "Commence par peser trois pelotes contre trois."],
+      success: "Trois contre trois, puis une contre une : deux pesées suffisent toujours."
+    },
+    {
+      id: "coussins", kind: "push", family: "Mécanismes", name: "Les coussins de la réserve", icon: "📦", reward: 30,
+      question: "Pousse les trois coussins sur les trois marques.", rules: ["Le chaton pousse un seul coussin à la fois.", "Il ne peut pas tirer. S'il coince un coussin, il faut reculer."],
+      map: ["#######", "#...###", "#...o.#", "###o..#", "###..S#", "#xxxo.#", "#######"],
+      scores: [{ maxMoves: 60, yarn: 30 }, { maxMoves: 120, yarn: 20 }], fallback: 10,
+      hints: ["Le coussin du bas est le plus simple : pousse-le à fond vers la gauche.", "Le coussin du haut gêne le passage. Pousse-le de deux cases à gauche, puis fais descendre celui du milieu.", "Termine par le coussin du haut : repousse-le d'une case à droite, puis fais-le descendre."],
+      success: "La réserve est rangée. Quel coup de patte !"
+    },
     // Bonus riddles, given by the guests of the Maison du Chaton (src/minijeux/maison/rules.js).
     {
       id: "retard", kind: "choice", family: "Bonus", bonusGuest: "page", name: "Les invités de Madame Page", icon: "🫖", reward: 10,
@@ -611,6 +678,8 @@
     if (level.kind === "grid") return Object.assign(run, { placed: level.given.join("").split("").map(function (sign) { return sign === "." ? null : sign; }), tried: [] });
     if (level.kind === "walk") return Object.assign(run, { trail: [[findCell(level, "S")]] });
     if (level.kind === "trace") return Object.assign(run, { trail: [] });
+    if (level.kind === "scales") return Object.assign(run, moves.startScales(level));
+    if (moves.hasMachine(level)) return Object.assign(run, moves.startMachine(level));
     return Object.assign(run, { tried: [] });
   }
 
@@ -889,31 +958,34 @@
     return true;
   }
 
-  // --- Walk and trace: going back is free, but every move played counts in the score ---
+  // --- Walk, trace and machines of moves.js: going back is free, but every move played counts in the score ---
 
   function trailStart(level) {
     return level.kind === "walk" ? 1 : 0;
   }
 
   function canStepBack(level, run) {
-    return !run.solved && run.trail.length > trailStart(level);
+    return !run.solved && (moves.hasMachine(level) ? run.past.length > 0 : run.trail.length > trailStart(level));
   }
 
   function stepBack(level, run) {
     if (!canStepBack(level, run)) return false;
-    run.trail.pop();
+    if (moves.hasMachine(level)) run.state = run.past.pop();
+    else run.trail.pop();
     return true;
   }
 
   function startAgain(level, run) {
     if (!canStepBack(level, run)) return false;
-    run.trail = run.trail.slice(0, trailStart(level));
+    if (moves.hasMachine(level)) Object.assign(run, moves.startMachine(level));
+    else run.trail = run.trail.slice(0, trailStart(level));
     return true;
   }
 
   // No way forward: the kitten has to step back.
   function isStuck(level, run) {
     if (run.solved) return false;
+    if (moves.hasMachine(level)) return level.kind === "frogs" && !level.pads.some(function (unused, pad) { return moves.canPlay(level, run, String(pad)); });
     if (level.kind === "walk") return level.walk === "once" && !exits(level, run, position(run)).length;
     return run.trail.length > 0 && !level.points.some(function (unused, point) { return canTrace(level, run, point); });
   }

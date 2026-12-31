@@ -14,6 +14,7 @@ const cardsFx = require("../src/minijeux/cartes/fx.js");
 const delivery = require("../src/minijeux/livraison/rules.js");
 const forge = require("../src/minijeux/forge/rules.js");
 const riddles = require("../src/minijeux/enigmes/rules.js");
+const riddleMoves = require("../src/minijeux/enigmes/moves.js");
 const house = require("../src/minijeux/maison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
@@ -2808,7 +2809,7 @@ test("a story chapter accepted late counts the rooms already searched, not the w
 test("every mini-game level renders in every phase, in every village place", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews, setTimeout: setTimeout, clearTimeout: clearTimeout, devicePixelRatio: 1 } };
-  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/enigmes/drawings.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js"].forEach(function (file) {
+  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/enigmes/drawings.js", "minijeux/enigmes/view.js", "minijeux/enigmes/moves-view.js", "minijeux/maison/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
   });
   const player = rules.createPlayer(data.characters[0]);
@@ -2832,7 +2833,7 @@ test("every mini-game level renders in every phase, in every village place", fun
       const kind = kinds[place.kind];
       const levels = rules.placeLevels(place, kind.rules.LEVELS);
       assert.equal(levels.length, place.levelIds.length, village.id + " " + place.kind + " lists only known levels");
-      const ctx = { rules: rules, quests: data.quests, mosaicRules: mosaic, cargoRules: cargo, deliveryRules: delivery, workshop: place, quay: place, post: place, salon: place, riddleRules: riddles };
+      const ctx = { rules: rules, quests: data.quests, mosaicRules: mosaic, cargoRules: cargo, deliveryRules: delivery, workshop: place, quay: place, post: place, salon: place, riddleRules: riddles, riddleMoves: riddleMoves };
       ctx[kind.key] = null;
       assert.ok(kind.view(ctx, player).length > 0, village.id + " " + place.kind + " list");
       levels.forEach(function (level) {

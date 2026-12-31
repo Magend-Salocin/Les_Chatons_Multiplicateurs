@@ -9,6 +9,7 @@
   const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
   const riddleRules = window.GameRiddles;
+  const riddleMoves = window.GameRiddleMoves;
   const houseRules = window.GameHouse;
   const parrotRules = window.GameParrot;
   const cardsFx = window.GameCardsFx;
@@ -600,6 +601,7 @@
       riddle: riddle,
       riddleTab: riddleTab,
       riddleRules: riddleRules,
+      riddleMoves: riddleMoves,
       housePlace: housePlace,
       house: house,
       houseRules: houseRules,
@@ -1461,6 +1463,7 @@
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
     "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
     "riddle-fill": "mini-pose", "riddle-trace": "mini-appui", "riddle-back": "mini-appui", "riddle-again": "mini-appui",
+    "riddle-pick": "mini-appui", "riddle-ball": "mini-pose", "riddle-weigh": "mini-depart", "riddle-know": "mini-appui",
     "house-room": "mini-appui", "house-select": "mini-appui",
     "parrot-open": "mini-appui", "parrot-close": "mini-appui", "parrot-launch": "mini-depart",
     "minigame-open": "mini-appui"
@@ -2093,6 +2096,15 @@
     }, '[data-direction="' + direction + '"]');
   }
 
+  // Riddles of moves.js: move is a direction, or what was touched.
+  function moveRiddle(move) {
+    playRiddle(function (level, run) {
+      const moved = riddleMoves.play(level, run, move);
+      if (moved) playEffect("mini-glisse");
+      return moved;
+    }, '[data-move="' + move + '"]');
+  }
+
   // The best result of each riddle counts: solving it again only adds the difference.
   function finishRiddle(level) {
     const player = currentPlayer();
@@ -2320,9 +2332,10 @@
 
   function handleRiddleKeys(event) {
     const level = riddle && riddle.phase === "play" && riddleRules.levelById(riddle.levelId);
-    if (!level || level.kind !== "walk" || !WALK_KEYS[event.key] || event.ctrlKey || event.metaKey || event.altKey || settingsOpen) return;
+    if (!level || ["walk", "crates", "push"].indexOf(level.kind) === -1 || !WALK_KEYS[event.key] || event.ctrlKey || event.metaKey || event.altKey || settingsOpen) return;
     event.preventDefault();
-    walkRiddle(WALK_KEYS[event.key]);
+    if (level.kind === "walk") walkRiddle(WALK_KEYS[event.key]);
+    else moveRiddle(WALK_KEYS[event.key]);
   }
 
   function handleCargoKeys(event) {
@@ -2606,6 +2619,21 @@
         playRiddle(riddleRules.stepBack, '[data-action="riddle-back"]');
       } else if (action === "riddle-again") {
         playRiddle(riddleRules.startAgain, '[data-action="riddle-again"]');
+      } else if (action === "riddle-move") {
+        moveRiddle(actionButton.dataset.move);
+      } else if (action === "riddle-pick") {
+        const index = Number(actionButton.dataset.pick);
+        playRiddle(function (level, run) { return riddleMoves.pick(level, run, index); }, '[data-pick="' + index + '"]');
+      } else if (action === "riddle-ball") {
+        const ball = Number(actionButton.dataset.ball);
+        playRiddle(function (level, run) { return riddleMoves.moveBall(level, run, ball); }, '[data-ball="' + ball + '"]');
+      } else if (action === "riddle-weigh") {
+        playRiddle(function (level, run) { return riddleMoves.weigh(level, run); }, '[data-ball="0"]');
+      } else if (action === "riddle-know") {
+        playRiddle(function (level, run) { return riddleMoves.startAnswer(run); }, '[data-ball="0"]');
+      } else if (action === "riddle-odd") {
+        const odd = Number(actionButton.dataset.ball);
+        playRiddle(function (level, run) { return riddleMoves.answerBall(level, run, odd); }, '[data-ball="0"]');
       } else if (action === "riddle-tab") {
         riddleTab = actionButton.dataset.tab;
         render();

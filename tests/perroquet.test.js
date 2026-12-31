@@ -127,7 +127,7 @@ test("the yarn of the riddles pays the furniture and every route", function () {
     assert.equal(parrot.openRoute(player, level, afterHouse), true, level.id);
     assert.equal(parrot.openRoute(player, level, afterHouse), false, "bought once");
   });
-  assert.equal(parrot.yarnLeft(player, afterHouse), 230);
+  assert.equal(parrot.yarnLeft(player, afterHouse), 410);
 });
 
 test("each parcel delivered gives one hint coin", function () {

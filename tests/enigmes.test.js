@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const data = require("../src/data.js");
 const rules = require("../src/game.js");
 const riddles = require("../src/minijeux/enigmes/rules.js");
+const moves = require("../src/minijeux/enigmes/moves.js");
 
 const crossing = riddles.levelById("traversee");
 const sliding = riddles.levelById("taquin");
@@ -362,6 +363,120 @@ test("the drawings have a single right answer", function () {
   });
 });
 
+// Every move a player can try in a riddle of moves.js, as { picked, move }.
+function possibleMoves(level) {
+  const directions = ["up", "right", "down", "left"];
+  const list = {
+    frogs: function () { return level.pads.map(function (unused, pad) { return { move: String(pad) }; }); },
+    lamps: function () { return Array.from({ length: level.lamps }, function (unused, lamp) { return { move: String(lamp) }; }); },
+    tower: function () { return [0, 1, 2].flatMap(function (from) { return [0, 1, 2].map(function (to) { return { move: from + "-" + to }; }); }); },
+    jugs: function () { return ["fill", "empty", "pour"].flatMap(function (name) { return [0, 1].map(function (jug) { return { move: name + "-" + jug }; }); }); },
+    crates: function () { return level.pieces.flatMap(function (unused, piece) { return directions.map(function (move) { return { picked: piece, move: move }; }); }); },
+    push: function () { return directions.map(function (move) { return { move: move }; }); }
+  };
+  return list[level.kind]();
+}
+
+test("the riddles of moves.js are solved in the fewest moves of the study, for the whole reward", function () {
+  const expected = { grenouilles: 8, lampes: 2, tour: 7, cruches: 6, panier: 10, coussins: 30 };
+  assert.deepEqual(riddles.LEVELS.filter(moves.hasMachine).map(function (level) { return level.id; }).sort(), Object.keys(expected).sort());
+  Object.keys(expected).forEach(function (id) {
+    const level = riddles.levelById(id);
+    const seen = new Set();
+    let states = [riddles.createRun(level).state];
+    let count = 0;
+    let solved = false;
+    while (states.length && !solved) {
+      count += 1;
+      states = states.flatMap(function (state) {
+        return possibleMoves(level).map(function (entry) {
+          const run = { state: state, past: [], picked: entry.picked === undefined ? null : entry.picked, moves: 0, solved: false };
+          if (!moves.play(level, run, entry.move)) return null;
+          solved = solved || run.solved;
+          return run.state;
+        }).filter(function (next) { return next && !seen.has(JSON.stringify(next)) && seen.add(JSON.stringify(next)); });
+      });
+    }
+    assert.deepEqual([solved, count], [true, expected[id]], id);
+    assert.equal(riddles.currentYarn(level, { moves: count }), level.reward, id);
+  });
+});
+
+test("a move can be taken back, but still counts", function () {
+  const level = riddles.levelById("grenouilles");
+  const run = riddles.createRun(level);
+  assert.equal(moves.play(level, run, "0"), false, "no jump over a frog of the same colour");
+  assert.equal(moves.play(level, run, "1"), true);
+  assert.equal(moves.play(level, run, "0"), true);
+  assert.equal(riddles.isStuck(level, run), true);
+  assert.equal(riddles.stepBack(level, run), true);
+  assert.deepEqual(run.state, ["g", null, "g", "b", "b"]);
+  assert.equal(riddles.startAgain(level, run), true);
+  assert.deepEqual([run.state, run.moves, riddles.canStepBack(level, run)], [level.pads, 2, false]);
+});
+
+test("a cushion never goes on a smaller one, and the kitten never pushes two cushions", function () {
+  const tower = riddles.levelById("tour");
+  const run = riddles.createRun(tower);
+  assert.equal(moves.pick(tower, run, 1), false, "empty pile");
+  moves.pick(tower, run, 0);
+  moves.pick(tower, run, 2);
+  assert.deepEqual([run.state, run.picked], [[[3, 2], [], [1]], null]);
+  moves.pick(tower, run, 0);
+  moves.pick(tower, run, 2);
+  assert.deepEqual([run.state[2], run.picked, run.moves], [[1], 2, 1], "the refused pile is chosen instead");
+  const room = { kind: "push", map: ["Soo.x"] };
+  assert.equal(moves.play(room, riddles.createRun(room), "right"), false);
+  assert.equal(moves.play({ kind: "push", map: ["So#x"] }, riddles.createRun({ kind: "push", map: ["So#x"] }), "right"), false);
+});
+
+// Can the player always be sure, whatever the scales answer? groups: size of each pan for this weighing.
+function weighGroup(level, run, size, random) {
+  const order = run.possible.concat(run.pans.map(function (unused, ball) { return ball; }).filter(function (ball) { return run.possible.indexOf(ball) === -1; }));
+  order.slice(0, size).forEach(function (ball) { moves.moveBall(level, run, ball); });
+  order.slice(size, size * 2).forEach(function (ball) { moves.moveBall(level, run, ball); moves.moveBall(level, run, ball); });
+  assert.equal(moves.weigh(level, run, function () { return random; }), true);
+}
+
+test("the scales give the right ball to the right method only", function () {
+  [0, 0.4, 0.99].forEach(function (first) {
+    [0, 0.4, 0.99].forEach(function (second) {
+      const heavy = riddles.levelById("lourde");
+      const run = riddles.createRun(heavy);
+      weighGroup(heavy, run, 3, first);
+      assert.equal(run.possible.length, 3);
+      weighGroup(heavy, run, 1, second);
+      assert.equal(run.possible.length, 1);
+      assert.equal(moves.answerBall(heavy, run, run.possible[0]), true);
+      assert.deepEqual([run.solved, riddles.currentYarn(heavy, run)], [true, 30]);
+      const lazy = riddles.createRun(heavy);
+      weighGroup(heavy, lazy, 4, first);
+      weighGroup(heavy, lazy, 1, second);
+      assert.equal(lazy.possible.length, 2, "four against four is not enough");
+      moves.answerBall(heavy, lazy, lazy.possible[0]);
+      assert.deepEqual([lazy.solved, lazy.mistakes, lazy.weighings.length], [false, 1, 0]);
+    });
+    const light = riddles.levelById("creuse");
+    const run = riddles.createRun(light);
+    weighGroup(light, run, 1, first);
+    assert.equal(run.possible.length, 1);
+    const last = run.weighings[0];
+    if (last.down) assert.equal(last[last.down].indexOf(run.possible[0]), -1, "the light ball goes up");
+  });
+});
+
+test("the scales need as many balls on each side", function () {
+  const level = riddles.levelById("creuse");
+  const run = riddles.createRun(level);
+  assert.equal(moves.weigh(level, run), false);
+  moves.moveBall(level, run, 0);
+  assert.equal(moves.canWeigh(level, run), false);
+  moves.moveBall(level, run, 1);
+  moves.moveBall(level, run, 1);
+  assert.equal(moves.canWeigh(level, run), true);
+  assert.equal(moves.answerBall(level, run, 0), false, "weigh first, or say that you know");
+});
+
 test("a trick question costs nothing", function () {
   const trick = riddles.levelById("mois");
   assert.equal(riddles.currentYarn(trick, { mistakes: 2 }), trick.reward);
@@ -371,7 +486,7 @@ test("ten riddles open first, then five more every five solved", function () {
   const player = rules.createPlayer(data.characters[0]);
   const main = riddles.LEVELS.filter(function (level) { return !level.bonusGuest; });
   const open = function () { return riddles.openLevels(player, riddles.LEVELS).length; };
-  assert.equal(main.length, 37);
+  assert.equal(main.length, 45);
   assert.equal(open(), 10);
   assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 5, solve: 5 });
   main.slice(0, 4).forEach(function (level) { player.riddleBest[level.id] = 5; });
@@ -384,11 +499,11 @@ test("ten riddles open first, then five more every five solved", function () {
   main.slice(13, 22).forEach(function (level) { player.riddleBest[level.id] = 5; });
   assert.equal(open(), 25);
   assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 5, solve: 1 });
-  main.slice(22, 33).forEach(function (level) { player.riddleBest[level.id] = 5; });
-  assert.equal(open(), 37);
+  main.slice(22, 40).forEach(function (level) { player.riddleBest[level.id] = 5; });
+  assert.equal(open(), 45);
   assert.equal(riddles.nextOpening(player, riddles.LEVELS), null);
   player.houseGuests.push("page");
-  assert.equal(open(), 38, "a guest of the house gives a bonus riddle");
+  assert.equal(open(), 46, "a guest of the house gives a bonus riddle");
 });
 
 test("a solved riddle always gives some yarn", function () {

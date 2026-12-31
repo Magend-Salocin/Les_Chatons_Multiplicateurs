@@ -656,7 +656,7 @@
         cardText: "Vitraux de révision des tables avec Dame Sépia.",
         greeting: "Les vitraux de la Grande Bibliothèque racontent l'histoire d'Ariane. Les souris les ont couverts de taches : rends-leur leurs couleurs !"
       }, {
-        kind: "salon", unlockQuest: "bibliotheque-book", levelIds: ["traversee", "taquin", "menteur", "intrus", "ronde", "famille", "boites", "girouette", "mystere", "miroir", "banc", "ombre", "poisson", "rayonnages", "grenier", "semaine", "vitrail", "matou", "fils", "poids", "gateau", "facteur", "mois", "jouets", "etageres", "pont", "trait", "lumiere", "tampon", "course", "chapeaux", "nuit", "chats-souris", "etiquettes", "cire", "grimoire", "gardiens", "retard", "reflet", "tarte", "escalier"]
+        kind: "salon", unlockQuest: "bibliotheque-book", levelIds: ["traversee", "taquin", "menteur", "intrus", "ronde", "famille", "boites", "girouette", "mystere", "miroir", "banc", "ombre", "poisson", "rayonnages", "grenier", "semaine", "vitrail", "creuse", "matou", "fils", "lampes", "poids", "gateau", "facteur", "grenouilles", "mois", "jouets", "etageres", "tour", "pont", "trait", "lumiere", "tampon", "panier", "course", "chapeaux", "nuit", "cruches", "chats-souris", "etiquettes", "lourde", "cire", "grimoire", "coussins", "gardiens", "retard", "reflet", "tarte", "escalier"]
       }, {
         kind: "house", unlockQuest: "bibliotheque-book"
       }],

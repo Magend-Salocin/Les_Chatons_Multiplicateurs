@@ -83,7 +83,7 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 | 2 | Le gros matou (fait) | Deux chatons et un gros matou. Le radeau porte deux chatons ou un matou | 5 voyages | ★★ | Traversée |
 | 3 | Trois chats, trois souris (fait) | Barque à deux places. Jamais plus de chats que de souris sur une rive où il y a des souris | 11 voyages | ★★★ | Traversée |
 | 4 | Le pont à la lanterne (fait) | Trois amis traversent en 1, 2 et 5 minutes, à deux au plus, avec une seule lanterne. Le plus lent donne le rythme | 8 minutes : 1 et 2, retour de 1, puis 1 et 5 | ★★ | Traversée |
-| 5 | Les grenouilles du bassin | Deux vertes et deux bleues échangent leurs places sur cinq nénuphars, en avançant ou en sautant une grenouille de l'autre couleur | 8 déplacements | ★★ | Pions |
+| 5 | Les grenouilles du bassin (fait) | Deux vertes et deux bleues échangent leurs places sur cinq nénuphars, en avançant ou en sautant une grenouille de l'autre couleur | 8 déplacements | ★★ | Pions |
 
 ### Pièces à glisser
 
@@ -91,8 +91,8 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 |---|---|---|---|---|---|
 | 6 | Le portrait glissant (fait) | Taquin 3 × 3 | Mélange au hasard, toujours soluble | ★★ | Taquin |
 | 7 | Le petit poisson glissant (fait) | Taquin de 2 × 3 cases | Mélange au hasard, toujours soluble | ★ | Taquin |
-| 8 | Le panier coincé | Dégager le panier vers la sortie en glissant les caisses | Grille à créer et à vérifier par programme | ★★ | Pions |
-| 9 | Les coussins de la réserve | Pousser trois coussins sur leurs marques, sans pouvoir les tirer | Grille à créer et à vérifier par programme | ★★★ | Pions |
+| 8 | Le panier coincé (fait) | Dégager le panier vers la sortie en glissant les caisses | 10 glissades | ★★ | Pions |
+| 9 | Les coussins de la réserve (fait) | Pousser trois coussins sur leurs marques, sans pouvoir les tirer | 30 déplacements | ★★★ | Pions |
 
 ### Menteurs et déductions
 
@@ -112,8 +112,8 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
-| 19 | La pelote trop lourde | Huit pelotes, une plus lourde, deux pesées | Peser 3 contre 3, puis 1 contre 1 dans le bon groupe | ★★★ | Balance |
-| 20 | La pelote creuse | Trois pelotes, une plus légère, une pesée | Peser 1 contre 1 ; à égalité, c'est la troisième | ★ | Balance |
+| 19 | La pelote trop lourde (fait) | Huit pelotes, une plus lourde, deux pesées | Peser 3 contre 3, puis 1 contre 1 dans le bon groupe | ★★★ | Balance |
+| 20 | La pelote creuse (fait) | Trois pelotes, une plus légère, une pesée | Peser 1 contre 1 ; à égalité, c'est la troisième | ★ | Balance |
 | 21 | Du plus lourd au plus léger (fait) | Le poisson pèse plus que la pelote, le livre plus que le poisson, la clochette moins que la pelote | Livre, poisson, pelote, clochette | ★ | Ordre |
 
 ### Bâtonnets
@@ -171,9 +171,9 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
-| 48 | Les deux cruches | Cruches de 5 et 3 bols, en mesurer 4 | 6 gestes | ★★★ | Cruches |
-| 49 | Les cinq lampes | Toucher une lampe change aussi ses voisines. Tout allumer | Deux touches : la 1 et la 4, ou la 2 et la 5 | ★★ | Pions |
-| 50 | La tour de coussins | Trois coussins, trois piles, jamais un grand sur un petit | 7 déplacements | ★★ | Pions |
+| 48 | Les deux cruches (fait) | Cruches de 5 et 3 bols, en mesurer 4 | 6 gestes | ★★★ | Cruches |
+| 49 | Les cinq lampes (fait) | Toucher une lampe change aussi ses voisines. Tout allumer | Deux touches : la 1 et la 4, ou la 2 et la 5 | ★★ | Pions |
+| 50 | La tour de coussins (fait) | Trois coussins, trois piles, jamais un grand sur un petit | 7 déplacements | ★★ | Pions |
 
 Quatre énigmes bonus, hors des 50, sont données par les invités de la maison : Les invités de Madame Page, Le mot du miroir, La tarte de Gustave, Le secret du grenier (60 pelotes en tout).
 
@@ -187,7 +187,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 | 1 (fait) | Moteur Choix, en généralisant « Qui ment ? », sans dessin à créer | 11, 12, 15, 16, 17, 34, 36, 38, 39, 40, 42 à 47 | 19 |
 | 2 (fait) | Moteur Ordre ; Traversée et Taquin étendus à d'autres données | 2, 3, 4, 7, 13, 14, 18, 21 | 27 |
 | 3 (fait) | Moteurs Chemin et Grille d'images ; dessins pour le moteur Choix | 26 à 31, 33, 35, 37, 41 | 37 |
-| 4 | Moteurs Pions, Balance, Cruches | 5, 8, 9, 19, 20, 48, 49, 50 | 45 |
+| 4 (fait) | Moteurs Pions, Balance, Cruches | 5, 8, 9, 19, 20, 48, 49, 50 | 45 |
 | 5 | Moteurs Bâtonnets et Différences | 22 à 25, 32 | 50 |
 
 À prévoir en plus :
@@ -206,7 +206,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 (dont 160 déjà jouables) demanderont de nouveaux meubles ou de nouvelles livraisons.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 (dont 340 déjà jouables) demanderont de nouveaux meubles ou de nouvelles livraisons.
 
 ### Le Perroquet messager (fait)
 
