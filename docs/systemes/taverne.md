@@ -31,6 +31,12 @@ La page s'ouvre directement sur la préparation du jour ; la partie se crée seu
 
 Tests : `node --test tests/taverne.test.js` (dont une journée complète jouée par un robot).
 
+## Habillage
+
+La page suit le thème « Les Échoppes de la Guilde », comme la forge : auvent brun, enseigne avec le nom de l'écran, bulle avec le portrait de l'hôte (`HOST_PORTRAITS` dans `data.js`). Les éléments communs sont dans [echoppe.css](../../src/minijeux/echoppe.css), la salle, la cuisine et les fenêtres dans `taverne/styles.css`. Les plats, les ingrédients et le matériel sont encore des emojis.
+
+Un nouvel hôte demande une entrée dans `HOST_PORTRAITS` ; sans elle, le portrait de Moustache s'affiche.
+
 ## Une journée
 
 1. **Préparation** : menu (3 à 6 plats selon le niveau), ingrédients, employés, améliorations.

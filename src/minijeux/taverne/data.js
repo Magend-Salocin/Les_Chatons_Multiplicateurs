@@ -241,9 +241,17 @@
     { id: "level4", text: "Devenir la Taverne étoilée", stat: "tavernLevel", target: 4, reward: 100 }
   ];
 
+  // Portrait de l'hôte selon la taverne d'où la page est ouverte (assets/visuel/game/pnj/).
+  const HOST_PORTRAITS = {
+    "Tavernier Moustache": "pnj-tavernier.webp",
+    "Capitaine Barbe-Grise": "pnj-capitaine.webp",
+    "Gustave le meunier": "pnj-gustave.webp",
+    "Dame Sépia": "pnj-dame-sepia.webp"
+  };
+
   const data = {
     INGREDIENTS, INGREDIENT_UNIT_PRICE, RECIPES, CUSTOMERS, ROYAL_CUSTOMER, STAFF, WAGE_PER_LEVEL, TRAINING, TAVERN_LEVELS,
-    EQUIPMENT, INGREDIENT_PACKS, EVENTS, OBJECTIVES
+    EQUIPMENT, INGREDIENT_PACKS, EVENTS, OBJECTIVES, HOST_PORTRAITS
   };
   root.TaverneData = data;
   if (typeof module !== "undefined" && module.exports) module.exports = data;

@@ -7,11 +7,18 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.104.0 — 31 décembre 2026
+
+- Taverne des Moustaches : même habillage « Les Échoppes de la Guilde » que la forge, avec auvent brun, enseigne et fond clair. Les règles ne changent pas.
+- Taverne des Moustaches : la bulle de conseil montre le portrait de l'hôte du village (Moustache, Barbe-Grise, Gustave ou Dame Sépia).
+- Taverne des Moustaches : textes plus contrastés, boutons d'au moins 44 px et listes plus lisibles sur les petits téléphones.
+
 ## 0.103.0 — 31 décembre 2026
 
 - Forge de Brindille : nouvel habillage « Les Échoppes de la Guilde ». Auvent rayé, enseigne en bois et atelier clair remplacent le fond sombre. Les règles et les commandes ne changent pas.
 - Forge de Brindille : une étape finie porte une coche et la zone parfaite du marteau une étoile, pour ne pas dépendre des couleurs.
 - Mini-jeux : les styles communs de ce thème sont dans `src/minijeux/echoppe.css`, prêts pour les autres pages autonomes.
+
 ## 0.102.0 — 31 décembre 2026
 
 - Le Perroquet messager : une fois la Maison du Chaton terminée, Papaye livre des colis en rebondissant sur des cordes à tendre entre des clous. Dix livraisons, d'une à quatre cordes.

@@ -62,7 +62,7 @@ Chaque fichier est chargé par [index.html](../../index.html).
 
 ## Les Échoppes de la Guilde
 
-[echoppe.css](echoppe.css) donne aux pages autonomes l'habillage du jeu principal : auvent (`shop-awning`), enseigne (`shop-sign`), étapes (`steps`), bulle de l'hôte (`advice`), panneau de commandes (`controls`), boutons (`btn`, `btn-go`), étoiles et jauges. La forge l'utilise ; la taverne garde encore ses propres styles.
+[echoppe.css](echoppe.css) donne aux pages autonomes l'habillage du jeu principal : auvent (`shop-awning`), enseigne (`shop-sign`), étapes (`steps`), bulle de l'hôte (`advice`), panneau de commandes (`controls`), boutons (`btn`, `btn-go`), étoiles et jauges. La forge et la taverne l'utilisent.
 
 Pour l'adopter : charger `echoppe.css` avant le `styles.css` de la page, mettre la classe `shop` sur `<main>` et régler deux couleurs.
 

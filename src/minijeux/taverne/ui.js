@@ -77,7 +77,7 @@
   function stars(count, max) {
     let html = "";
     for (let i = 0; i < max; i++) html += i < count ? "★" : "☆";
-    return '<span class="stars" aria-label="' + count + " sur " + max + '">' + html + "</span>";
+    return '<span class="rating" role="img" aria-label="' + count + " sur " + max + '">' + html + "</span>";
   }
 
   function hud() {
@@ -100,8 +100,13 @@
 
   function topBar(title, back) {
     return '<header class="topbar">' +
-      (back ? '<button class="btn btn-small btn-ghost" data-action="' + back + '">← Préparation</button>' : '<span class="brand">🐾</span>') +
-      "<h1>" + title + "</h1>" + soundButton() + "</header>";
+      (back ? '<button class="btn btn-small back-btn" data-action="' + back + '" aria-label="Retour à la préparation">←</button>' : "") +
+      '<h1 class="shop-sign">' + title + "</h1>" + soundButton() + "</header>";
+  }
+
+  function hostPortrait() {
+    const file = D.HOST_PORTRAITS[host] || D.HOST_PORTRAITS["Tavernier Moustache"];
+    return '<img src="../../../assets/visuel/game/pnj/' + file + '" alt="" width="60" height="60">';
   }
 
   function eventCard(event, compact) {
@@ -152,7 +157,7 @@
     const menu = state.menu.map(function (id) { const recipe = R.recipe(id); return '<span class="menu-pill">' + recipe.icon + " " + esc(recipe.name) + "</span>"; }).join("");
     return topBar("Jour " + state.day + " · Préparation") + hud() +
       FX.tavernScene(state, D, R) +
-      '<div class="advice">' + FX.moustache("neutral", 44) + '<p class="bubble">' + esc(greeting() + moustacheAdvice()) + "</p></div>" +
+      '<div class="advice">' + hostPortrait() + '<p>' + esc(greeting() + moustacheAdvice()) + "</p></div>" +
       eventCard(event) +
       '<div class="card"><h3>📜 Menu du jour</h3><div class="menu-pills">' + menu + "</div></div>" +
       '<nav class="hub-nav">' +
@@ -162,7 +167,7 @@
       '<button class="btn nav-btn" data-action="panel" data-id="upgrades">🔨<span>Améliorations</span></button>' +
       "</nav>" +
       '<div class="card"><h3>🎯 Objectifs <button class="link" data-action="panel" data-id="objectives">tout voir</button></h3><ul class="objectives">' + (objectives || "<li>Tous les objectifs sont réussis. Bravo, chef !</li>") + "</ul></div>" +
-      '<button class="btn btn-big btn-primary open-btn" data-action="open">☀️ Ouvrir la taverne · ' + R.customerCount(state, event) + " clients attendus</button>" +
+      '<button class="btn btn-big btn-go open-btn" data-action="open">☀️ Ouvrir la taverne · ' + R.customerCount(state, event) + " clients attendus</button>" +
       '<div class="hub-foot"><button class="link" data-action="panel" data-id="help">Comment jouer</button> · <button class="link" data-action="new-game">Recommencer à zéro</button></div>';
   }
 
@@ -270,7 +275,7 @@
     return topBar("Améliorations", screen === "panel" && report ? "after-report" : "hub") + hud() +
       FX.tavernScene(state, D, R) + levelCard +
       '<div class="card"><h3>🧰 Matériel</h3><ul class="recipe-list">' + equipment + "</ul></div>" +
-      (report ? '<button class="btn btn-big btn-primary" data-action="after-report">Préparer le jour ' + state.day + " →</button>" : "");
+      (report ? '<button class="btn btn-big btn-go" data-action="after-report">Préparer le jour ' + state.day + " →</button>" : "");
   }
 
   function renderObjectivesPanel() {
@@ -296,7 +301,7 @@
       "<li>Surveille la <b>jauge de patience</b> : plus tu sers vite, plus le pourboire et la réputation sont grands.</li>" +
       "<li>Une souris dans la cuisine ? Touche-la vite avant qu'elle vole un ingrédient. Touche les tables sales pour les nettoyer.</li>" +
       "</ol></div>" +
-      '<button class="btn btn-big btn-primary" data-action="hub">C\'est parti !</button>';
+      '<button class="btn btn-big btn-go" data-action="hub">C\'est parti !</button>';
   }
 
   const PANELS = { menu: renderMenuPanel, pantry: renderPantryPanel, staff: renderStaffPanel, upgrades: renderUpgradesPanel, objectives: renderObjectivesPanel, help: renderHelpPanel };
@@ -320,10 +325,9 @@
     }
     const xp = r.staffXp.map(function (entry) { return "<li><span>" + esc(entry.name) + "</span><b>+" + entry.xp + " XP</b></li>"; }).join("");
     const objectives = r.objectives.map(function (objective) { return "<li>🎯 " + esc(objective.text) + " · +" + objective.reward + " 🪙</li>"; }).join("");
-    const mood = r.left === 0 ? "happy" : r.left > r.served ? "angry" : "neutral";
     const comment = r.perfect ? "Journée parfaite ! Aucun client n'est reparti fâché." : r.left > r.served ? "Journée difficile... Prépare plus d'ingrédients et cuisine en avance !" : "Belle journée, chef !";
     return topBar("Bilan du jour " + r.day) +
-      '<div class="advice">' + FX.moustache(mood, 54) + '<p class="bubble">' + comment + "</p></div>" +
+      '<div class="advice">' + hostPortrait() + '<p>' + comment + "</p></div>" +
       '<div class="card"><ul class="report" id="report-numbers">' +
       row("😺 Clients servis", r.served) +
       row("😾 Clients partis", r.left, r.left ? "bad" : "") +
@@ -344,7 +348,7 @@
       (objectives ? '<div class="card"><h3>Objectifs réussis</h3><ul class="objectives">' + objectives + "</ul></div>" : "") +
       '<div class="report-actions">' +
       '<button class="btn btn-big btn-gold" data-action="report-upgrades">🔨 Améliorer la taverne</button>' +
-      '<button class="btn btn-big btn-primary" data-action="after-report">Préparer le jour ' + state.day + " →</button>" +
+      '<button class="btn btn-big btn-go" data-action="after-report">Préparer le jour ' + state.day + " →</button>" +
       (page.embedded ? '<button class="btn btn-ghost" data-action="finish">Terminé</button>' : "") + "</div>";
   }
 
@@ -616,12 +620,12 @@
         }).join("") + "</div>" + feedback + "</div>";
     } else if (modal.kind === "pause") {
       html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>⏸ Pause</h2><p>Les clients attendent sagement.</p>' +
-        '<button class="btn btn-big btn-primary" data-action="resume">▶ Reprendre</button>' +
+        '<button class="btn btn-big btn-go" data-action="resume">▶ Reprendre</button>' +
         '<button class="btn btn-ghost" data-action="abandon">Annuler la journée</button>' +
         '<p class="muted small">Annuler rend les ingrédients utilisés et ne fait pas passer de jour.</p></div>';
     } else if (modal.kind === "new-game") {
       html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>Recommencer à zéro ?</h2><p>La taverne actuelle (jour ' + state.day + ") sera effacée.</p>" +
-        '<button class="btn btn-big btn-primary" data-action="confirm-new-game">Oui, recommencer</button>' +
+        '<button class="btn btn-big btn-go" data-action="confirm-new-game">Oui, recommencer</button>' +
         '<button class="btn btn-ghost" data-action="close-modal">Non, garder ma taverne</button></div>';
     }
     box.innerHTML = html;
