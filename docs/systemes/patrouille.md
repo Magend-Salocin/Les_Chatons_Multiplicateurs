@@ -4,15 +4,16 @@ Mini-jeu autonome : le chaton lancier avance seul, fonce dans les chapardeurs et
 
 ## Où y jouer
 
-Le bouton « Patrouiller pour <tavernier> » est dans la taverne. L'hôte, passé dans l'adresse (`hote=`), choisit la route.
+Le bouton « Patrouiller pour <tavernier> » est dans la taverne, dès l'arrivée au village et sans quête à rendre. L'hôte, passé dans l'adresse (`hote=`), choisit la route.
 
-| Village | Hôte | Chapitre à rendre | Tables | Chef |
-|---|---|---|---|---|
-| Épave du Grand Thon | Père Hublot | 2, « Le mécanisme noyé » | 6 et 7 | Groin-de-Sel |
-| Forêt Interdite | Sylve la gardienne | 1, « Le chemin des racines » | 7 et 8 | Groin-de-Mousse |
-| Montagnes des Bâtisseurs | Maître Rocaille | 2, « Le passage des hauteurs » | 8 et 9 | Groin-de-Roc |
+| Village | Hôte | Tables | Chef |
+|---|---|---|---|
+| Village des Chatons | Tavernier Moustache | 2 et 3 | Groin-de-Foin |
+| Épave du Grand Thon | Père Hublot | 4 et 5 | Groin-de-Sel |
+| Forêt Interdite | Sylve la gardienne | 6 et 7 | Groin-de-Mousse |
+| Montagnes des Bâtisseurs | Maître Rocaille | 8 et 9 | Groin-de-Roc |
 
-Ouverte seule dans un navigateur, la page joue la route de l'Épave. Les noms des chefs et les textes des hôtes sont provisoires.
+Les tables sont celles que le chaton connaît déjà en arrivant, sauf au Village des Chatons, où il découvre celles de 2 et de 3. Ouverte seule dans un navigateur, la page joue la route du Village des Chatons. Les noms des chefs et les textes des hôtes sont provisoires.
 
 ## Une patrouille
 
@@ -31,7 +32,7 @@ Une patrouille gagnée dure 30 à 55 secondes, sans compter les calculs.
 
 ## Équipement
 
-Il s'achète en croquettes, gardées même après une défaite. Il est commun aux trois routes et change le dessin du chaton. Cinq niveaux par objet : 15, 30, 50, 75 et 110 croquettes.
+Il s'achète en croquettes, gardées même après une défaite. Il est commun à toutes les routes et change le dessin du chaton. Cinq niveaux par objet : 15, 30, 50, 75 et 110 croquettes.
 
 | Objet | Par niveau |
 |---|---|
@@ -48,6 +49,7 @@ Niveau d'équipement (des quatre objets) auquel un robot de test gagne presque t
 
 | Route | Balade | Aventure | Exploit |
 |---|---|---|---|
+| Village des Chatons | 0 | 0 | 1 |
 | Épave | 0 | 1 | 2 |
 | Forêt | 1 | 2 | 3 |
 | Montagnes | 2 | 3 | 4 |

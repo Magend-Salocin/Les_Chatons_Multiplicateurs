@@ -1,4 +1,4 @@
-// La Patrouille du Chaton : dessins SVG du chaton, des chapardeurs et des trois routes.
+// La Patrouille du Chaton : dessins SVG du chaton, des chapardeurs et des routes.
 // Un personnage est dessiné les pieds en (0, 0), tourné vers la droite ; les chapardeurs sont ensuite retournés.
 (function (root) {
   "use strict";
@@ -39,8 +39,9 @@
       ${shield}`);
   }
 
-  // Coiffe de la bande, selon la route : bandana de plage, feuille, casque de chantier.
+  // Coiffe de la bande, selon la route : chapeau de paille, bandana de plage, feuille, casque de chantier.
   const HATS = {
+    chatons: `<path d="M-13-61q1-19 16-19t17 19z" fill="#f3d06b"/><path d="M-13-64q16 5 33 0" fill="none" stroke="#d9411e" stroke-width="4"/><path d="M-26-60q30 9 60 0" fill="none" stroke-width="8"/><path d="M-26-60q30 9 60 0" fill="none" stroke="#f3d06b" stroke-width="3.500"/>`,
     epave: `<path d="M-19-58q3-18 22-18t21 17q-21-6-43 1z" fill="#d9411e"/><path d="M-18-59l-13-4 3 12z" fill="#d9411e"/><circle cx="-2" cy="-67" r="2" fill="#fff" stroke="none"/><circle cx="10" cy="-69" r="2" fill="#fff" stroke="none"/>`,
     foret: `<path d="M-19-60q10-22 40-16-2 18-40 16z" fill="#6cb04a"/><path d="M-14-61q14-2 28-11" fill="none" stroke-width="2"/>`,
     montagnes: `<path d="M-18-59q1-19 21-19t21 19z" fill="#ffc533"/><path d="M-21-59h50" fill="none" stroke-width="5"/><circle cx="13" cy="-68" r="5" fill="#fff8d0"/>`
@@ -103,6 +104,13 @@
 
   // Décor : une bande lointaine et une bande proche, chacune répétée deux fois et décalée à des vitesses différentes.
   const ROADS = {
+    chatons: {
+      sky: ["#9fdcf5", "#fdf3d6"], ground: "#e6c892", edge: "#c49a5c",
+      far: `<path d="M0 150q60-50 130-20 60-46 130-10 50-26 100 30v50H0z" fill="#a5d383"/><path d="M0 172q90-34 180-8 100-28 180 8v28H0z" fill="#86c065"/><g fill="#fff"><path d="M50 58q2-14 17-12 8-14 22-4 16-2 16 16z"/><path d="M236 40q2-12 14-10 8-12 20-2 14 0 14 12z"/></g>`,
+      near: `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M24 190v-52h76v52z" fill="#fff0d0"/><path d="M12 140l8-38 16 14h52l16-14 8 38z" fill="#d9603a"/><path d="M52 190v-24q10-14 20 0v24z" fill="#9b5e28"/><circle cx="62" cy="128" r="7" fill="#9fdcf7"/>
+        <path d="M226 190v-42h64v42z" fill="#fbe3c0"/><path d="M216 150l7-32 14 11h42l14-11 7 32z" fill="#4d8fc4"/><path d="M236 160h16v14h-16z" fill="#9fdcf7"/><path d="M264 190v-22h16v22z" fill="#9b5e28"/>
+        <path d="M132 190v-22l6-6 6 6v22zM156 190v-22l6-6 6 6v22zM180 190v-22l6-6 6 6v22z" fill="#e8b26a"/><path d="M126 176h72" stroke-width="6"/><circle cx="326" cy="178" r="13" fill="#e46a8f"/><path d="M315 173q12-3 22 7M318 186q3-14 15-18" fill="none" stroke-width="2"/></g>`
+    },
     epave: {
       sky: ["#8fd3f0", "#e4f6fb"], ground: "#f1d79a", edge: "#d9b566",
       far: `<path d="M0 138h360v60H0z" fill="#4aa3c7"/><path d="M20 152h40M120 160h50M230 150h36M300 163h40" stroke="#bfe6f2" stroke-width="3"/>

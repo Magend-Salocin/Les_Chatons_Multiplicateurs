@@ -7,14 +7,18 @@
   const SAVE_VERSION = 1;
 
   // Une route par village. host : tavernier qui propose la patrouille, d'où la page choisit la route.
-  // tables : tables déjà apprises quand la route s'ouvre. power : force des chapardeurs.
+  // tables : tables déjà apprises en arrivant au village, ou les deux premières à apprendre au Village des Chatons. power : force des chapardeurs.
   const ROUTES = [
     {
-      id: "epave", host: "Père Hublot", portrait: "pnj-pere-hublot.webp", name: "La plage de l'Épave", tables: [6, 7], power: 1, boss: "Groin-de-Sel",
+      id: "chatons", host: "Tavernier Moustache", portrait: "pnj-tavernier.webp", name: "Le chemin du village", tables: [2, 3], power: 0.7, boss: "Groin-de-Foin",
+      welcome: "Des chapardeurs lorgnent mes tartes ! Moi, j'en ai chassé cent d'un coup de louche. À ton tour !"
+    },
+    {
+      id: "epave", host: "Père Hublot", portrait: "pnj-pere-hublot.webp", name: "La plage de l'Épave", tables: [4, 5], power: 1, boss: "Groin-de-Sel",
       welcome: "Des chapardeurs rôdent sur la plage ! Prends ta lance et ouvre-moi la route, petit mousse."
     },
     {
-      id: "foret", host: "Sylve la gardienne", portrait: "pnj-sylve.webp", name: "Le sentier des Racines", tables: [7, 8], power: 1.2, boss: "Groin-de-Mousse",
+      id: "foret", host: "Sylve la gardienne", portrait: "pnj-sylve.webp", name: "Le sentier des Racines", tables: [6, 7], power: 1.2, boss: "Groin-de-Mousse",
       welcome: "Les chapardeurs ont pris le sentier. Avance sans crainte, la forêt est avec toi."
     },
     {

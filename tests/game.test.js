@@ -2045,9 +2045,9 @@ test("the tavern game opens from the Village tavern after the first quest", func
   const miniGames = require("../src/minijeux/launcher.js");
   const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
   const player = rules.createPlayer(data.characters[0]);
-  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player), []);
+  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["patrouille"], "only the patrol is open on arrival");
   player.completedQuests.push("find-yarn");
-  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["taverne"]);
+  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["taverne", "patrouille"]);
   assert.deepEqual(miniGames.gamesForTavern(village("port"), player), []);
   data.shops.forEach(function (shop) {
     assert.ok(miniGames.gamesForShop(shop, player).every(function (game) { return game.id !== "taverne"; }), shop.id);

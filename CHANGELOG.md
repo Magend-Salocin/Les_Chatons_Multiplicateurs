@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.113.0 — 31 décembre 2026
+
+- Nouveau mini-jeu, la Patrouille du Chaton : le chaton lancier avance seul, charge les chapardeurs, monte de niveau et affronte un chef. Le lait et la halte se gagnent avec une multiplication.
+- Patrouille : quatre routes de trois difficultés, dans les tavernes du Village des Chatons, de l'Épave, de la Forêt et des Montagnes, ouvertes dès l'arrivée au village.
+- Patrouille : lance, casque, bouclier et bottes se renforcent avec les croquettes ramassées, gardées même après une défaite. La progression suit le chaton dans la sauvegarde exportée.
+- Nouveau mini-jeu, la Pluie de Croquettes : des pièces tombent dans la gamelle et un chat mange les lignes pleines. À la Réserve de Croquettes du Village des Chatons et au Grenier du Moulin des Collines.
+- Mes cartes : trois vues, « Mon paquet », « Toutes » et « Équipes », et une fiche par carte pour l'ajouter ou la retirer.
+- Mes quêtes : l'onglet « Quêtes » montre les quêtes en cours ; les quêtes terminées sont dans l'onglet Chaton.
+
 ## 0.112.0 — 31 décembre 2026
 
 - Onglet Chaton : une tuile par page, avec le sac, les quêtes, les cartes, les mini-jeux et le carnet du héros. La fiche présente la compétence du métier.

@@ -4,7 +4,7 @@
   "use strict";
 
   // unlockQuest: quête à avoir rendue à la taverne. shopIds: boutiques qui le proposent ("all" : toutes).
-  // villages: villages dont la taverne le propose, avec le chapitre qui l'y ouvre ; {merchant} est alors le tavernier.
+  // villages: villages dont la taverne le propose, avec le chapitre qui l'y ouvre (null : dès l'arrivée) ; {merchant} est alors le tavernier.
   // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse,
   // avec le nom de l'hôte (hote=) quand elle s'ouvre depuis une taverne.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
@@ -23,8 +23,8 @@
     {
       id: "patrouille", name: "La Patrouille du Chaton", icon: "🛡️", page: "src/minijeux/patrouille/index.html", music: "combat",
       shopIds: [], label: "Patrouiller pour {merchant}", perProfile: true,
-      // L'équipement est commun aux trois routes ; l'hôte choisit la route (ROUTES dans patrouille/rules.js).
-      villages: { "grand-thon": "epave-mechanism", foret: "foret-path", montagnes: "montagnes-bridge" }
+      // L'équipement est commun à toutes les routes ; l'hôte choisit la route (ROUTES dans patrouille/rules.js).
+      villages: { chatons: null, "grand-thon": null, foret: null, montagnes: null }
     }
   ];
 
@@ -41,7 +41,7 @@
   function gamesForTavern(village, player) {
     return GAMES.filter(function (game) {
       const quest = (game.villages || {})[village.id];
-      return Boolean(quest) && player.completedQuests.indexOf(quest) !== -1;
+      return quest === null || (Boolean(quest) && player.completedQuests.indexOf(quest) !== -1);
     });
   }
 
