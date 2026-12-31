@@ -9,7 +9,7 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | Mosaïque | `mosaique-1-liste`, `mosaique-2-plateau`, `mosaique-3-en-jeu` |
 | Cargaison | `cargaison-1-liste`, `cargaison-2-cale` |
 | Livraison | `livraison-1-liste`, `livraison-2-depart`, `livraison-3-route` |
-| Énigmes | `enigmes-1-salon`, `enigmes-2-traversee`, `enigmes-3-portrait`, `enigmes-4-menteur`, `enigmes-5-miroir`, `enigmes-6-jouets`, `enigmes-7-pont`, `enigmes-8-rayonnages`, `enigmes-9-ombre`, `enigmes-10-fils`, `enigmes-11-etageres`, `enigmes-12-lampes`, `enigmes-13-tour`, `enigmes-14-panier`, `enigmes-15-cruches` |
+| Énigmes | `enigmes-1-salon`, `enigmes-2-traversee`, `enigmes-3-portrait`, `enigmes-4-menteur`, `enigmes-5-miroir`, `enigmes-6-jouets`, `enigmes-7-pont`, `enigmes-8-rayonnages`, `enigmes-9-ombre`, `enigmes-10-fils`, `enigmes-11-etageres`, `enigmes-12-lampes`, `enigmes-13-tour`, `enigmes-14-panier`, `enigmes-15-cruches`, `enigmes-16-poisson`, `enigmes-17-differences` |
 | Maison | `maison-1-salon`, `maison-2-poser` |
 | Perroquet | `perroquet-1-livraisons`, `perroquet-2-cordes` |
 | Accès depuis la boutique | `boutique-boutons-minijeux` |

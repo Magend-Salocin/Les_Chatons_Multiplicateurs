@@ -8,7 +8,7 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches), Monte-charge des bâtisseurs (Montagnes) | par table, voir [règles](../../docs/systemes/chargement.md) |
 | [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins), Relais des Sentiers (Forêt) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
-| [enigmes/](enigmes/) | Le Salon des Énigmes, voir [suite prévue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
+| [enigmes/](enigmes/) | Le Salon des Énigmes, voir [étude et catalogue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
 | [maison/](maison/) | La Maison du Chaton, meublée avec les pelotes d'or des énigmes | intégré | Maison du Chaton (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/maison.md) |
 | [perroquet/](perroquet/) | Le Perroquet messager, dont les cordes se paient en pelotes d'or | intégré | Maison du Chaton (Bibliothèque) | maison terminée, voir [règles](../../docs/systemes/perroquet.md) |
 | [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |

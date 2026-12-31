@@ -196,3 +196,27 @@ span.riddle-pad-leaf { background: #b9e4a4; border-style: dashed; cursor: defaul
 .riddle-ball b { position: absolute; right: -4px; bottom: -4px; display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; }
 .riddle-pan .riddle-ball { width: 46px; height: 46px; }
 .riddle-weighings { display: grid; gap: 4px; margin: 0; border-radius: 12px; background: #e9f3fb; padding: 8px 12px 8px 30px; }
+
+/* Bâtonnets : les unités sont celles du dessin, d'où --stick et --touch. */
+.riddle-sticks { display: block; width: 100%; max-width: 320px; margin: 0 auto; border: 2px solid var(--card-line); border-radius: 14px; background: #fffdf6; }
+.stick { stroke: #e3d6bd; stroke-width: calc(var(--stick) * .6); stroke-linecap: round; }
+.is-filled .stick { stroke: #b06f14; stroke-width: calc(var(--stick) * 1.6); }
+.is-picked .stick { stroke: var(--action-green); }
+.stick-touch { stroke: transparent; stroke-width: var(--touch); cursor: pointer; }
+/* Pas de contour ici : son épaisseur suivrait l'échelle du dessin et cacherait tout. */
+.riddle-sticks line.stick-touch[data-slot] { outline: none; }
+.riddle-sticks line.stick-touch[data-slot]:focus-visible { stroke: rgba(45, 129, 24, .35); stroke-width: calc(var(--stick) * 4); }
+.stick-token { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+
+/* Les sept différences : deux dessins et une zone à toucher par objet. */
+.riddle-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.riddle-picture { position: relative; overflow: hidden; border: 3px solid var(--wood-dark); border-radius: 12px; aspect-ratio: 100 / 72; }
+.riddle-room-drawing { max-width: none; height: 100%; }
+.room-line { stroke: var(--ink); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.room-line:not([fill]) { fill: none; }
+.room-thin { stroke: var(--ink); stroke-width: .5; }
+.room-wood { stroke: var(--wood-dark); stroke-width: 1.6; }
+.room-wood:not([fill]) { fill: none; }
+.riddle-zone { position: absolute; border: 0; border-radius: 40%; background: none; padding: 0; cursor: pointer; }
+.riddle-zone.is-found { box-shadow: inset 0 0 0 4px var(--action-green); cursor: default; }
+.riddle-zone.is-same { background: rgba(255, 253, 246, .55); cursor: default; }

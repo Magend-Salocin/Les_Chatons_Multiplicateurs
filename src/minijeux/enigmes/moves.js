@@ -1,8 +1,11 @@
-// Riddles of the Salon des Énigmes played by moving things: frogs, lamps, tower, jugs, crates and cushions, then the scales.
+// Riddles of the Salon des Énigmes played by moving things: frogs, lamps, tower, jugs, crates, cushions and sticks, then the scales
+// and the differences between two pictures.
 // Pure rules, used by rules.js and by the tests.
 (function (root) {
   "use strict";
 
+  // Farthest touch from the middle of a stick; a stick is about one unit long.
+  const MAX_TOUCH = 0.8;
   const DIRECTIONS = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
 
   function sameCell(first, second) {
@@ -117,8 +120,59 @@
       done: function (level, state) {
         return cellsWith(level, "x*").every(function (mark) { return state.cushions.some(function (cushion) { return sameCell(cushion, mark); }); });
       }
+    },
+
+    // state: slots that hold a stick, in order. move: slot touched, or "from-to" when sticks are moved.
+    sticks: {
+      start: function (level) { return level.start.slice(); },
+      play: function (level, state, move) {
+        const slots = move.split("-").map(Number);
+        const from = slots[0];
+        if (!slots.every(function (slot) { return level.slots[slot]; })) return null;
+        const filled = state.indexOf(from) !== -1;
+        const without = state.filter(function (slot) { return slot !== from; });
+        if (level.play === "add") return filled ? without : state.length < level.most ? inOrder(state.concat(from)) : null;
+        if (!filled) return null;
+        if (level.play === "move" && (slots.length < 2 || state.indexOf(slots[1]) !== -1)) return null;
+        const next = level.play === "move" ? inOrder(without.concat(slots[1])) : without;
+        return sticksMoved(level, next) <= level.most ? next : null;
+      },
+      done: function (level, state) {
+        if (level.goals) return level.goals.some(function (goal) { return goal.join() === state.join(); });
+        const complete = completeShapes(level, state);
+        return complete.length === level.wanted && state.every(function (slot) { return complete.some(function (shape) { return shape.indexOf(slot) !== -1; }); });
+      }
     }
   };
+
+  function inOrder(slots) {
+    return slots.sort(function (first, second) { return first - second; });
+  }
+
+  // Sticks of the start that are no longer in their place.
+  function sticksMoved(level, state) {
+    return level.start.filter(function (slot) { return state.indexOf(slot) === -1; }).length;
+  }
+
+  // Slot meant by a touch: lines can cross or overlap, so the nearest middle wins. Without a stick in the paw, free slots do not count.
+  function nearestSlot(level, run, point) {
+    const onlySticks = level.play === "remove" || level.play === "move" && run.picked === null;
+    const distance = function (slot) {
+      const line = level.slots[slot];
+      return Math.hypot((line[0] + line[2]) / 2 - point[0], (line[1] + line[3]) / 2 - point[1]);
+    };
+    const candidates = onlySticks ? run.state : level.slots.map(function (unused, slot) { return slot; });
+    const nearest = candidates.reduce(function (best, slot) { return best === null || distance(slot) < distance(best) ? slot : best; }, null);
+    return nearest !== null && distance(nearest) < MAX_TOUCH ? nearest : null;
+  }
+
+  function touchStick(level, run, slot) {
+    return level.play === "move" ? pick(level, run, slot) : play(level, run, String(slot));
+  }
+
+  function completeShapes(level, state) {
+    return level.shapes.filter(function (shape) { return shape.every(function (slot) { return state.indexOf(slot) !== -1; }); });
+  }
 
   function pieceCells(piece, at) {
     return Array.from({ length: piece.wide * piece.high }, function (unused, index) {
@@ -171,11 +225,12 @@
       run.picked = null;
       return true;
     }
+    if (level.kind === "sticks" && run.picked === null && run.state.indexOf(index) === -1) return false;
     if (run.picked !== null && play(level, run, run.picked + "-" + index)) {
       run.picked = null;
       return true;
     }
-    if (!run.state[index] || !run.state[index].length) return false;
+    if (level.kind === "sticks" ? run.state.indexOf(index) === -1 : !run.state[index] || !run.state[index].length) return false;
     run.picked = index;
     return true;
   }
@@ -243,7 +298,29 @@
     return true;
   }
 
+  // --- Differences: views gives what each of the two pictures shows for an object ---
+
+  function isDifferent(object) {
+    return object.views[0] !== object.views[1];
+  }
+
+  // An object that is the same on both sides counts as a mistake, once.
+  function touchObject(level, run, id) {
+    const object = level.objects.find(function (entry) { return entry.id === id; });
+    if (run.solved || !object || run.found.indexOf(id) !== -1 || run.tried.indexOf(id) !== -1) return false;
+    run.moves += 1;
+    if (!isDifferent(object)) {
+      run.tried.push(id);
+      run.mistakes += 1;
+      return true;
+    }
+    run.found.push(id);
+    run.solved = run.found.length === level.objects.filter(isDifferent).length;
+    return true;
+  }
+
   const api = {
+    sticksMoved: sticksMoved, nearestSlot: nearestSlot, touchStick: touchStick, completeShapes: completeShapes, isDifferent: isDifferent, touchObject: touchObject,
     hasMachine: hasMachine, startMachine: startMachine, canPlay: canPlay, play: play, pick: pick, cellsWith: cellsWith,
     startScales: startScales, moveBall: moveBall, ballsIn: ballsIn, canWeigh: canWeigh, weigh: weigh, startAnswer: startAnswer, answerBall: answerBall
   };

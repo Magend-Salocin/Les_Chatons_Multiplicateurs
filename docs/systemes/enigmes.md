@@ -1,6 +1,6 @@
 # Le Salon des Énigmes
 
-Mini-jeu de logique, sans calcul, tenu par Madame Page à la Grande Bibliothèque. Le code fait foi : règles dans [src/minijeux/enigmes/rules.js](../../src/minijeux/enigmes/rules.js), écran dans [src/minijeux/enigmes/view.js](../../src/minijeux/enigmes/view.js), mécanismes et balances dans [moves.js](../../src/minijeux/enigmes/moves.js) et [moves-view.js](../../src/minijeux/enigmes/moves-view.js), dessins dans [src/minijeux/enigmes/drawings.js](../../src/minijeux/enigmes/drawings.js). La suite prévue (50 énigmes) est dans [l'étude Layton](../../src/minijeux/enigmes-etude-layton.md).
+Mini-jeu de logique, sans calcul, tenu par Madame Page à la Grande Bibliothèque. Le code fait foi : règles dans [src/minijeux/enigmes/rules.js](../../src/minijeux/enigmes/rules.js), écran dans [src/minijeux/enigmes/view.js](../../src/minijeux/enigmes/view.js), mécanismes et balances dans [moves.js](../../src/minijeux/enigmes/moves.js) et [moves-view.js](../../src/minijeux/enigmes/moves-view.js), dessins dans [src/minijeux/enigmes/drawings.js](../../src/minijeux/enigmes/drawings.js). Le catalogue des 50 énigmes et ses sources sont dans [l'étude Layton](../../src/minijeux/enigmes-etude-layton.md).
 
 ## Déblocage
 
@@ -16,6 +16,8 @@ Le lieu apparaît sur la place et sur la carte quand le chapitre 2 de la Bibliot
 | Grille d'images (1) | Remplir une étagère de 4 × 4 : chaque objet une fois par ligne et par colonne | 20 | La grille refusée ne peut pas être vérifiée une deuxième fois |
 | Chemins (4) | Labyrinthe, ronde qui ferme les salles, sol qui glisse, maison d'un seul trait | 10, 20 ou 30, moins au-delà d'un nombre de coups | Aucune. Reculer est gratuit, mais les coups annulés comptent |
 | Mécanismes (6) | Grenouilles, lampes, tour de coussins, cruches, panier coincé, coussins à pousser | 20 ou 30, moins au-delà d'un nombre de coups | Aucune. Reculer est gratuit, mais les coups annulés comptent |
+| Bâtonnets (4) | En poser, en retirer ou en déplacer pour obtenir une figure | 10, 20 ou 30, moins au-delà d'un nombre de coups | Aucune. Reculer est gratuit, mais les coups annulés comptent |
+| Différences (1) | Sept différences entre deux dessins du salon | 10 | L'objet touché est identique des deux côtés |
 | Balances (2) | Trouver la pelote différente en une ou deux pesées | 10 ou 30 | Les pesées recommencent |
 | Questions à choix (22, plus 4 bonus) | Déduction, observation, suites et malice, en trois ou quatre réponses, parfois dessinées | 10, 20 ou 30 selon la difficulté | La réponse essayée est fermée |
 
@@ -28,7 +30,7 @@ La balance donne toujours le résultat qui laisse le plus de pelotes possibles. 
 - Chaque erreur retire un quart du gain, arrondi. Une énigme résolue rapporte au moins 5 pelotes. Les énigmes de malice (`noPenalty`) ne perdent rien.
 - Seul le meilleur résultat de chaque énigme compte. Rejouer ajoute la différence, sans jamais rien retirer.
 - Le rang suit la part du total possible : Curieux, Apprenti enquêteur (25 %), Fin limier (55 %), Détective moustachu (85 %).
-- Les pelotes d'or ne s'échangent pas contre des pièces d'or. Elles achètent les meubles de la [Maison du Chaton](maison.md), puis les livraisons du [Perroquet messager](perroquet.md). Total possible : 840, et 900 avec les bonus.
+- Les pelotes d'or ne s'échangent pas contre des pièces d'or. Elles achètent les meubles de la [Maison du Chaton](maison.md), puis les livraisons du [Perroquet messager](perroquet.md). Total possible : 930, et 990 avec les bonus.
 
 ## Pièces-indices
 

@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.107.0 — 31 décembre 2026
+
+- Salon des Énigmes : cinq nouvelles énigmes, soit 50 et quatre bonus. Deux tentes, deux carrés, croquette dans la pelle, poisson qui fait demi-tour et sept différences.
+- Bâtonnets : le jeu choisit le bâtonnet le plus proche du doigt.
+
 ## 0.106.0 — 31 décembre 2026
 
 - Salon des Énigmes : huit nouvelles énigmes, soit 45 et quatre bonus. Grenouilles, lampes, tour de coussins, cruches, panier coincé, coussins à pousser et deux balances.

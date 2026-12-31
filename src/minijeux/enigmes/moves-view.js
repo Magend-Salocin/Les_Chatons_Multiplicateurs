@@ -1,4 +1,5 @@
-// Screens of the riddles played by moving things (rules in moves.js): frogs, lamps, tower, jugs, crates, cushions and scales.
+// Screens of the riddles played by moving things (rules in moves.js): frogs, lamps, tower, jugs, crates, cushions, sticks and scales,
+// then the two pictures to compare.
 (function (root) {
   "use strict";
 
@@ -130,5 +131,55 @@
       ${run.weighings.length ? '<button class="btn btn-cream" type="button" data-action="riddle-know">Je sais laquelle !</button>' : ""}`;
   }
 
-  views.riddleMoves = { frogs: renderFrogs, lamps: renderLamps, tower: renderTower, jugs: renderJugs, crates: renderCrates, push: renderPush, scales: renderScales };
+  // --- Sticks ---
+
+  const STICK_HINTS = { move: "Touche un bâtonnet, puis le trait gris où le poser.", remove: "Touche un bâtonnet pour le retirer.", add: "Touche un trait gris pour y poser un bâtonnet." };
+
+  function sticksStatus(ctx, level, run) {
+    if (level.play === "add") return `Bâtonnets posés : <b>${run.state.length} sur ${level.most}</b>`;
+    const used = ctx.riddleMoves.sticksMoved(level, run.state);
+    const full = used === level.most ? ". Ce n'est pas ça : recule, ou recommence !" : "";
+    return `Bâtonnets ${level.play === "move" ? "déplacés" : "retirés"} : <b>${used} sur ${level.most}</b>${full}`;
+  }
+
+  // Each slot is a thin line with a wide transparent one over it, for the keyboard and screen readers. A finger touches the whole
+  // board: the nearest slot answers (see nearestSlot).
+  function renderStick(level, run, slot, index) {
+    const filled = run.state.indexOf(index) !== -1;
+    const line = `x1="${slot[0]}" y1="${slot[1]}" x2="${slot[2]}" y2="${slot[3]}"`;
+    const open = filled || level.play === "add" || level.play === "move" && run.picked !== null;
+    return `<g class="riddle-stick ${filled ? "is-filled" : ""} ${run.picked === index ? "is-picked" : ""}"><line class="stick" ${line}/>
+      <line class="stick-touch" ${line} data-slot="${index}" ${open ? 'role="button" tabindex="0"' : ""} aria-label="${filled ? "Bâtonnet" : "Place libre"} ${index + 1}"/></g>`;
+  }
+
+  function renderSticks(ctx, level, run) {
+    // Filled slots come last, so that they are drawn over the free ones.
+    const slots = level.slots.map(function (slot, index) { return { slot: slot, index: index }; }).sort(function (first, second) {
+      return run.state.indexOf(first.index) === -1 ? (run.state.indexOf(second.index) === -1 ? 0 : -1) : run.state.indexOf(second.index) === -1 ? 1 : 0;
+    });
+    const margin = level.width * 0.08;
+    const token = level.token ? `<text class="stick-token" x="${level.token.at[0]}" y="${level.token.at[1]}" font-size="${level.width * 0.17}" role="img" aria-label="${level.token.name}">${level.token.icon}</text>` : "";
+    return renderIntro(level) + `<svg class="riddle-sticks" data-action="riddle-stick" style="--stick: ${level.width / 40}; --touch: ${level.width / 7}" viewBox="${-margin} ${-margin} ${level.width + 2 * margin} ${level.height + 2 * margin}" role="group" aria-label="Les bâtonnets">
+        ${token}${slots.map(function (entry) { return renderStick(level, run, entry.slot, entry.index); }).join("")}</svg>
+      <p class="hint">${STICK_HINTS[level.play]}</p>` + renderFoot(ctx, level, run, sticksStatus(ctx, level, run));
+  }
+
+  // --- Differences ---
+
+  function renderPicture(ctx, level, run, side) {
+    const zones = level.objects.map(function (object) {
+      const state = run.found.indexOf(object.id) !== -1 ? "is-found" : run.tried.indexOf(object.id) !== -1 ? "is-same" : "";
+      const style = `left:${object.at[0]}%;top:${object.at[1] / 0.72}%;width:${object.at[2]}%;height:${object.at[3] / 0.72}%`;
+      return `<button class="riddle-zone ${state}" type="button" style="${style}" data-action="riddle-spot" data-object-id="${object.id}" aria-label="${escapeHtml(object.name)} : ${escapeHtml(object.views[side])}${state === "is-found" ? ", différence trouvée" : state ? ", pareil" : ""}" ${off(!state)}></button>`;
+    }).join("");
+    return `<div class="riddle-picture" role="group" aria-label="${side ? "Deuxième" : "Premier"} dessin">${views.riddleDrawing({ kind: "room", objects: level.objects, side: side })}${zones}</div>`;
+  }
+
+  function renderDifferences(ctx, level, run) {
+    const total = level.objects.filter(ctx.riddleMoves.isDifferent).length;
+    return renderIntro(level) + `<div class="riddle-pictures">${renderPicture(ctx, level, run, 0)}${renderPicture(ctx, level, run, 1)}</div>
+      <p class="riddle-moves" aria-live="polite">Différences trouvées : <b>${run.found.length} sur ${total}</b></p>`;
+  }
+
+  views.riddleMoves = { frogs: renderFrogs, lamps: renderLamps, tower: renderTower, jugs: renderJugs, crates: renderCrates, push: renderPush, sticks: renderSticks, scales: renderScales, differences: renderDifferences };
 })(window);

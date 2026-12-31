@@ -372,13 +372,18 @@ function possibleMoves(level) {
     tower: function () { return [0, 1, 2].flatMap(function (from) { return [0, 1, 2].map(function (to) { return { move: from + "-" + to }; }); }); },
     jugs: function () { return ["fill", "empty", "pour"].flatMap(function (name) { return [0, 1].map(function (jug) { return { move: name + "-" + jug }; }); }); },
     crates: function () { return level.pieces.flatMap(function (unused, piece) { return directions.map(function (move) { return { picked: piece, move: move }; }); }); },
+    sticks: function () {
+      return level.slots.flatMap(function (unused, from) {
+        return level.play === "move" ? level.slots.map(function (none, to) { return { move: from + "-" + to }; }) : [{ move: String(from) }];
+      });
+    },
     push: function () { return directions.map(function (move) { return { move: move }; }); }
   };
   return list[level.kind]();
 }
 
 test("the riddles of moves.js are solved in the fewest moves of the study, for the whole reward", function () {
-  const expected = { grenouilles: 8, lampes: 2, tour: 7, cruches: 6, panier: 10, coussins: 30 };
+  const expected = { grenouilles: 8, lampes: 2, tour: 7, cruches: 6, panier: 10, coussins: 30, tentes: 5, carres: 2, pelle: 2, "demi-tour": 3 };
   assert.deepEqual(riddles.LEVELS.filter(moves.hasMachine).map(function (level) { return level.id; }).sort(), Object.keys(expected).sort());
   Object.keys(expected).forEach(function (id) {
     const level = riddles.levelById(id);
@@ -438,6 +443,87 @@ function weighGroup(level, run, size, random) {
   assert.equal(moves.weigh(level, run, function () { return random; }), true);
 }
 
+test("the fish keeps its shape when it turns round, and so does the shovel", function () {
+  // The shape of a set of slots, wherever it is on the board. change: what is done to each point.
+  const shape = function (level, slots, change) {
+    const lines = slots.map(function (slot) {
+      const line = level.slots[slot];
+      return [change([line[0], line[1]]), change([line[2], line[3]])];
+    });
+    const left = Math.min.apply(null, lines.flat().map(function (point) { return point[0]; }));
+    const top = Math.min.apply(null, lines.flat().map(function (point) { return point[1]; }));
+    return lines.map(function (line) { return line.map(function (point) { return (point[0] - left) + " " + (point[1] - top); }).sort().join("/"); }).sort();
+  };
+  const same = function (point) { return point; };
+  const fish = riddles.levelById("demi-tour");
+  assert.deepEqual(shape(fish, fish.goals[0], same), shape(fish, fish.start, function (point) { return [-point[0], point[1]]; }));
+  const shovel = riddles.levelById("pelle");
+  shovel.goals.forEach(function (goal) {
+    assert.deepEqual(shape(shovel, goal, same), shape(shovel, shovel.start, function (point) { return [point[0], -point[1]]; }));
+  });
+});
+
+test("two squares are left in one way only, seen from each corner", function () {
+  const level = riddles.levelById("carres");
+  const won = new Set();
+  level.start.forEach(function (first) {
+    level.start.forEach(function (second) {
+      const run = riddles.createRun(level);
+      moves.play(level, run, String(first));
+      moves.play(level, run, String(second));
+      if (run.solved) won.add(run.state.join());
+    });
+  });
+  assert.equal(won.size, 4);
+  const run = riddles.createRun(level);
+  ["0", "1"].forEach(function (slot) { assert.equal(moves.play(level, run, slot), true); });
+  assert.equal(moves.play(level, run, "2"), false, "only two sticks can be removed");
+});
+
+test("a stick is picked, then put down on a free line", function () {
+  const level = riddles.levelById("pelle");
+  const run = riddles.createRun(level);
+  const free = level.slots.findIndex(function (unused, slot) { return level.start.indexOf(slot) === -1; });
+  assert.equal(moves.pick(level, run, free), false);
+  assert.equal(moves.pick(level, run, level.start[0]), true);
+  assert.equal(moves.pick(level, run, level.start[1]), true);
+  assert.equal(run.picked, level.start[1], "another stick is picked instead");
+  assert.equal(moves.pick(level, run, free), true);
+  assert.deepEqual([run.picked, run.moves, run.state.includes(free), run.state.includes(level.start[1])], [null, 1, true, false]);
+});
+
+test("a touch finds the stick meant, even where lines overlap", function () {
+  riddles.LEVELS.filter(function (level) { return level.kind === "sticks"; }).forEach(function (level) {
+    const middle = function (slot) { const line = level.slots[slot]; return [(line[0] + line[2]) / 2, (line[1] + line[3]) / 2]; };
+    const run = riddles.createRun(level);
+    run.state.forEach(function (slot) { assert.equal(moves.nearestSlot(level, run, middle(slot)), slot, level.id); });
+    if (level.play !== "remove") {
+      run.picked = run.state[0];
+      level.slots.forEach(function (unused, slot) { assert.equal(moves.nearestSlot(level, run, middle(slot)), slot, level.id); });
+    }
+    assert.equal(moves.nearestSlot(level, run, [-5, -5]), null);
+  });
+});
+
+test("there are seven differences, and what is the same costs yarn once", function () {
+  const level = riddles.levelById("differences");
+  const run = riddles.createRun(level);
+  const different = level.objects.filter(moves.isDifferent);
+  assert.equal(different.length, 7);
+  assert.equal(moves.touchObject(level, run, "rug"), true);
+  assert.equal(moves.touchObject(level, run, "rug"), false);
+  assert.equal(run.mistakes, 1);
+  different.forEach(function (object) { assert.equal(moves.touchObject(level, run, object.id), true); });
+  assert.equal(run.solved, true);
+  level.objects.forEach(function (object, index) {
+    assert.ok(object.at[2] >= 15 && object.at[3] >= 15 || object.id === "rug", object.id + " is large enough to touch");
+    level.objects.slice(index + 1).forEach(function (other) {
+      const apart = object.at[0] + object.at[2] <= other.at[0] || other.at[0] + other.at[2] <= object.at[0] || object.at[1] + object.at[3] <= other.at[1] || other.at[1] + other.at[3] <= object.at[1];
+      assert.ok(apart, object.id + " / " + other.id);
+    });
+  });
+});
+
 test("the scales give the right ball to the right method only", function () {
   [0, 0.4, 0.99].forEach(function (first) {
     [0, 0.4, 0.99].forEach(function (second) {
@@ -486,7 +572,7 @@ test("ten riddles open first, then five more every five solved", function () {
   const player = rules.createPlayer(data.characters[0]);
   const main = riddles.LEVELS.filter(function (level) { return !level.bonusGuest; });
   const open = function () { return riddles.openLevels(player, riddles.LEVELS).length; };
-  assert.equal(main.length, 45);
+  assert.equal(main.length, 50, "the fifty riddles of the study");
   assert.equal(open(), 10);
   assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 5, solve: 5 });
   main.slice(0, 4).forEach(function (level) { player.riddleBest[level.id] = 5; });
@@ -499,11 +585,11 @@ test("ten riddles open first, then five more every five solved", function () {
   main.slice(13, 22).forEach(function (level) { player.riddleBest[level.id] = 5; });
   assert.equal(open(), 25);
   assert.deepEqual(riddles.nextOpening(player, riddles.LEVELS), { riddles: 5, solve: 1 });
-  main.slice(22, 40).forEach(function (level) { player.riddleBest[level.id] = 5; });
-  assert.equal(open(), 45);
+  main.slice(22, 45).forEach(function (level) { player.riddleBest[level.id] = 5; });
+  assert.equal(open(), 50);
   assert.equal(riddles.nextOpening(player, riddles.LEVELS), null);
   player.houseGuests.push("page");
-  assert.equal(open(), 46, "a guest of the house gives a bonus riddle");
+  assert.equal(open(), 51, "a guest of the house gives a bonus riddle");
 });
 
 test("a solved riddle always gives some yarn", function () {

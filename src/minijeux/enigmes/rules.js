@@ -32,7 +32,9 @@
   ];
 
   // kind: "crossing", "sliding", "order", "grid", "walk", "trace", "choice", or one of moves.js: "frogs", "lamps", "tower", "jugs",
-  // "crates", "push" and "scales". See createRun. reward: golden yarn balls without a mistake.
+  // "crates", "push", "sticks", "scales" and "differences". See createRun.
+  // Sticks: slots where a stick can lie, as [x1, y1, x2, y2] on a board of width × height; start: slots filled at first; most: sticks
+  // that can be moved, removed or added. Solved with one of the goals, or with the wanted number of shapes and no useless stick. reward: golden yarn balls without a mistake.
   // family: shown in the list. bonusGuest: guest of the Maison du Chaton who gives the riddle.
   // Crossing: rules shown to the player, seats of the boat and passengers (size: seats taken, 1 by default). driver: the kitten
   // rows and takes no seat; without it, somebody must be aboard. twoNames: text for two passengers with the same name.
@@ -542,6 +544,67 @@
       hints: ["Le coussin du bas est le plus simple : pousse-le à fond vers la gauche.", "Le coussin du haut gêne le passage. Pousse-le de deux cases à gauche, puis fais descendre celui du milieu.", "Termine par le coussin du haut : repousse-le d'une case à droite, puis fais-le descendre."],
       success: "La réserve est rangée. Quel coup de patte !"
     },
+    {
+      id: "tentes", kind: "sticks", play: "add", family: "Bâtonnets", name: "Les deux tentes", icon: "⛺", reward: 10,
+      question: "Construis exactement deux triangles avec cinq bâtonnets.", rules: ["Touche un trait gris pour y poser un bâtonnet.", "Touche un bâtonnet pour le reprendre."],
+      width: 2, height: 1.8, start: [], most: 5,
+      slots: [[0.5, 0.9, 1, 0], [1, 0, 1.5, 0.9], [0.5, 0.9, 1.5, 0.9], [0, 1.8, 0.5, 0.9], [0.5, 0.9, 1, 1.8], [1, 1.8, 1.5, 0.9], [1.5, 0.9, 2, 1.8], [0, 1.8, 1, 1.8], [1, 1.8, 2, 1.8]],
+      shapes: [[0, 1, 2], [3, 4, 7], [5, 6, 8], [2, 4, 5], [0, 1, 3, 6, 7, 8]], wanted: 2, shapeName: "triangles",
+      scores: [{ maxMoves: 15, yarn: 10 }], fallback: 5,
+      hints: ["Deux triangles séparés demanderaient six bâtonnets. Il en manque un !", "Un même bâtonnet peut servir à deux triangles.", "Colle les deux tentes : elles partagent un côté."],
+      success: "Les deux tentes partagent un côté : cinq bâtonnets suffisent."
+    },
+    {
+      id: "carres", kind: "sticks", play: "remove", family: "Bâtonnets", name: "Deux carrés seulement", icon: "🔲", reward: 20,
+      question: "Retire deux bâtonnets pour qu'il reste exactement deux carrés.", rules: ["Les carrés peuvent avoir des tailles différentes.", "Chaque bâtonnet qui reste doit faire partie d'un carré."],
+      width: 2, height: 2, start: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], most: 2,
+      slots: [[0, 0, 1, 0], [1, 0, 2, 0], [0, 1, 1, 1], [1, 1, 2, 1], [0, 2, 1, 2], [1, 2, 2, 2], [0, 0, 0, 1], [1, 0, 1, 1], [2, 0, 2, 1], [0, 1, 0, 2], [1, 1, 1, 2], [2, 1, 2, 2]],
+      shapes: [[0, 2, 6, 7], [1, 3, 7, 8], [2, 4, 9, 10], [3, 5, 10, 11], [0, 1, 4, 5, 6, 8, 9, 11]], wanted: 2, shapeName: "carrés",
+      scores: [{ maxMoves: 6, yarn: 20 }, { maxMoves: 12, yarn: 15 }], fallback: 10,
+      hints: ["Au départ, il y a cinq carrés : quatre petits et un grand.", "Garde le grand carré : ne touche pas au tour.", "Retire deux bâtonnets du milieu qui se touchent en formant un coin."],
+      success: "Il reste le grand carré, et un petit dans un coin."
+    },
+    {
+      id: "pelle", kind: "sticks", play: "move", family: "Bâtonnets", name: "La croquette dans la pelle", icon: "🥄", reward: 20,
+      question: "Déplace deux bâtonnets pour que la croquette ne soit plus dans la pelle.", rules: ["À la fin, la pelle doit avoir la même forme, même retournée.", "La croquette ne bouge pas."],
+      width: 2, height: 2, start: [1, 2, 6, 10], most: 2, token: { icon: "🍪", at: [1, 0.4], name: "La croquette" },
+      slots: [[0, 0, 0, 1], [0.5, 0, 0.5, 1], [1.5, 0, 1.5, 1], [2, 0, 2, 1], [0, 1, 0, 2], [0.5, 1, 0.5, 2], [1, 1, 1, 2], [1.5, 1, 1.5, 2], [2, 1, 2, 2], [0, 1, 1, 1], [0.5, 1, 1.5, 1], [1, 1, 2, 1]],
+      goals: [[2, 6, 8, 11], [1, 4, 6, 9]],
+      scores: [{ maxMoves: 8, yarn: 20 }, { maxMoves: 16, yarn: 15 }], fallback: 10,
+      hints: ["La pelle peut finir la tête en bas.", "Fais glisser le bâtonnet couché d'un demi-pas sur le côté.", "Un des deux bords est maintenant tout seul. Déplace-le en bas pour refaire la pelle."],
+      success: "La pelle s'est retournée, et la croquette est dehors !"
+    },
+    {
+      id: "demi-tour", kind: "sticks", play: "move", family: "Bâtonnets", name: "Le poisson fait demi-tour", icon: "🐟", reward: 30,
+      question: "Ce poisson nage vers la gauche. Déplace trois bâtonnets pour qu'il nage vers la droite.", rules: ["À la fin, le poisson doit avoir exactement la même forme, mais retournée."],
+      width: 5, height: 5, start: [2, 6, 7, 8, 11, 12, 13, 17], most: 3,
+      slots: [[0, 1, 1, 0], [1, 0, 2, 1], [2, 1, 3, 0], [3, 0, 4, 1], [4, 1, 5, 0], [0, 1, 1, 2], [1, 2, 2, 1], [2, 1, 3, 2], [3, 2, 4, 1], [4, 1, 5, 2], [0, 3, 1, 2], [1, 2, 2, 3], [2, 3, 3, 2], [3, 2, 4, 3], [4, 3, 5, 2], [0, 3, 1, 4], [1, 4, 2, 3], [2, 3, 3, 4], [3, 4, 4, 3], [4, 3, 5, 4], [0, 5, 1, 4], [1, 4, 2, 5], [2, 5, 3, 4], [3, 4, 4, 5], [4, 5, 5, 4]],
+      goals: [[7, 11, 12, 13, 16, 17, 18, 22]],
+      scores: [{ maxMoves: 12, yarn: 30 }, { maxMoves: 24, yarn: 20 }], fallback: 10,
+      hints: ["Cinq bâtonnets ne bougent pas. Le poisson descend un peu en se retournant.", "Les trois bâtonnets à déplacer sont en haut : un de la tête, un de la nageoire, un de la queue.", "Pose-les tout en bas, pour former la nouvelle tête à droite et la nouvelle nageoire."],
+      success: "Trois bâtonnets du haut passent en bas, et le poisson repart vers la droite !"
+    },
+    {
+      id: "differences", kind: "differences", family: "Observation", name: "Les sept différences", icon: "🔍", reward: 10,
+      question: "Madame Page a dessiné le salon deux fois. Trouve les sept différences.", rules: ["Touche ce qui change, sur l'un des deux dessins."],
+      wrong: "Ici, c'est pareil sur les deux dessins.",
+      // at: left, top, width and height on a drawing of 100 × 72. views: what each drawing shows.
+      objects: [
+        { id: "window", name: "La fenêtre", at: [2, 3, 22, 22], views: ["lune", "soleil"] },
+        { id: "clock", name: "L'horloge", at: [28, 4, 16, 16], views: ["trois heures", "neuf heures"] },
+        { id: "frame", name: "Le tableau", at: [49, 4, 20, 16], views: ["poisson", "poisson"] },
+        { id: "lantern", name: "La lanterne", at: [76, 2, 18, 22], views: ["allumée", "éteinte"] },
+        { id: "shelf", name: "L'étagère", at: [2, 29, 24, 18], views: ["cinq livres", "quatre livres"] },
+        { id: "cat", name: "Le chat", at: [34, 22, 28, 31], views: ["queue à droite", "queue à gauche"] },
+        { id: "plant", name: "La plante", at: [74, 27, 20, 25], views: ["avec une fleur", "sans fleur"] },
+        { id: "yarn", name: "La pelote", at: [3, 54, 17, 16], views: ["fil à droite", "fil en haut"] },
+        { id: "rug", name: "Le tapis", at: [28, 56, 36, 14], views: ["trois rayures", "trois rayures"] },
+        { id: "bowl", name: "Le bol", at: [67, 55, 15, 15], views: ["plein", "plein"] },
+        { id: "mouse", name: "La souris", at: [84, 55, 15, 15], views: ["assise", "assise"] }
+      ],
+      hints: ["Compare un objet à la fois, de gauche à droite.", "Regarde bien ce qui est au mur : trois objets ont changé.", "Compte les livres, puis regarde la queue du chat, la plante et la pelote."],
+      success: "La fenêtre, l'horloge, la lanterne, les livres, la queue du chat, la fleur et le fil de la pelote. Quel œil !"
+    },
     // Bonus riddles, given by the guests of the Maison du Chaton (src/minijeux/maison/rules.js).
     {
       id: "retard", kind: "choice", family: "Bonus", bonusGuest: "page", name: "Les invités de Madame Page", icon: "🫖", reward: 10,
@@ -678,6 +741,7 @@
     if (level.kind === "grid") return Object.assign(run, { placed: level.given.join("").split("").map(function (sign) { return sign === "." ? null : sign; }), tried: [] });
     if (level.kind === "walk") return Object.assign(run, { trail: [[findCell(level, "S")]] });
     if (level.kind === "trace") return Object.assign(run, { trail: [] });
+    if (level.kind === "differences") return Object.assign(run, { found: [], tried: [] });
     if (level.kind === "scales") return Object.assign(run, moves.startScales(level));
     if (moves.hasMachine(level)) return Object.assign(run, moves.startMachine(level));
     return Object.assign(run, { tried: [] });

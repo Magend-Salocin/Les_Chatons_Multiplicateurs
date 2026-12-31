@@ -120,10 +120,10 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
-| 22 | Le poisson fait demi-tour | Poisson de 8 bâtonnets, en déplacer 3 pour le retourner | Positions à dessiner | ★★★ | Bâtonnets |
-| 23 | Deux carrés seulement | Carré de 2 × 2 cases en 12 bâtonnets, en retirer 2 pour garder exactement deux carrés | Retirer deux bâtonnets intérieurs qui se touchent en angle droit | ★★ | Bâtonnets |
-| 24 | Les deux tentes | Faire deux triangles avec 5 bâtonnets | Un côté commun | ★ | Bâtonnets |
-| 25 | La croquette dans la pelle | Pelle de 4 bâtonnets, en déplacer 2 pour que la croquette soit dehors | Glisser celui du milieu, puis déplacer celui qui reste seul | ★★ | Bâtonnets |
+| 22 | Le poisson fait demi-tour (fait) | Poisson de 8 bâtonnets, en déplacer 3 pour le retourner | Descendre les trois bâtonnets du haut | ★★★ | Bâtonnets |
+| 23 | Deux carrés seulement (fait) | Carré de 2 × 2 cases en 12 bâtonnets, en retirer 2 pour garder exactement deux carrés | Retirer deux bâtonnets intérieurs qui se touchent en angle droit | ★★ | Bâtonnets |
+| 24 | Les deux tentes (fait) | Faire deux triangles avec 5 bâtonnets | Un côté commun | ★ | Bâtonnets |
+| 25 | La croquette dans la pelle (fait) | Pelle de 4 bâtonnets, en déplacer 2 pour que la croquette soit dehors | Glisser celui du milieu, puis déplacer celui qui reste seul | ★★ | Bâtonnets |
 
 ### Chemins
 
@@ -140,7 +140,7 @@ Difficulté et gain : ★ 10 pelotes, ★★ 20, ★★★ 30. Total : 930 pelot
 
 | N° | Énigme | Principe | Réponse | Diff. | Moteur |
 |---|---|---|---|---|---|
-| 32 | Les sept différences | Comparer deux vues du salon | Dessins à créer | ★ | Différences |
+| 32 | Les sept différences (fait) | Comparer deux vues du salon | Fenêtre, horloge, lanterne, livres, queue du chat, fleur, fil de la pelote | ★ | Différences |
 | 33 | L'ombre du chat (fait) | Relier une ombre à la bonne silhouette | L'ombre D | ★ | Choix |
 | 34 | L'intrus (fait) | Chat, lion, chien, tigre | Le chien : les autres sont des félins | ★ | Choix |
 | 35 | Le morceau manquant (fait) | Choisir la pièce qui complète un vitrail | Le morceau B | ★ | Choix |
@@ -188,7 +188,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 | 2 (fait) | Moteur Ordre ; Traversée et Taquin étendus à d'autres données | 2, 3, 4, 7, 13, 14, 18, 21 | 27 |
 | 3 (fait) | Moteurs Chemin et Grille d'images ; dessins pour le moteur Choix | 26 à 31, 33, 35, 37, 41 | 37 |
 | 4 (fait) | Moteurs Pions, Balance, Cruches | 5, 8, 9, 19, 20, 48, 49, 50 | 45 |
-| 5 | Moteurs Bâtonnets et Différences | 22 à 25, 32 | 50 |
+| 5 (fait) | Moteurs Bâtonnets et Différences | 22 à 25, 32 | 50 |
 
 À prévoir en plus :
 
@@ -198,7 +198,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 - **Solution expliquée** : une ou deux phrases après la réussite, comme « Qui ment ? » le fait déjà.
 - **Mémo** : calque de dessin. Pas nécessaire au lot 3, où reculer est gratuit. À revoir si les enfants le demandent.
 - **Tests** : pour chaque énigme, une solution unique ou un solveur qui prouve qu'elle est faisable.
-- **Images** : scène du salon, vignette du lieu, dessin de l'énigme 32. Ceux des énigmes 29, 31, 33, 35 et 37 sont tracés par le code ([enigmes/drawings.js](enigmes/drawings.js)). À ajouter à [file-images.md](../../docs/style/file-images.md).
+- **Images** : scène du salon, vignette du lieu. Les dessins des énigmes 29, 31, 32, 33, 35 et 37 sont tracés par le code ([enigmes/drawings.js](enigmes/drawings.js)). À ajouter à [file-images.md](../../docs/style/file-images.md).
 
 ## 4. À quoi servent les pelotes d'or
 
@@ -206,7 +206,7 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 (dont 340 déjà jouables) demanderont de nouveaux meubles ou de nouvelles livraisons.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots 3 à 5 demandent de nouveaux meubles ou de nouvelles livraisons.
 
 ### Le Perroquet messager (fait)
 

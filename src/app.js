@@ -2105,6 +2105,23 @@
     }, '[data-move="' + move + '"]');
   }
 
+  function touchRiddleStick(slot) {
+    playRiddle(function (level, run) {
+      const touched = riddleMoves.touchStick(level, run, slot);
+      if (touched) playEffect("mini-pose");
+      return touched;
+    }, '[data-slot="' + slot + '"]');
+  }
+
+  // From the place of the finger on the screen to the units of the board.
+  function touchRiddleBoard(board, event) {
+    const level = riddle && riddle.phase === "play" && riddleRules.levelById(riddle.levelId);
+    if (!level) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(board.getScreenCTM().inverse());
+    const slot = riddleMoves.nearestSlot(level, riddle.run, [point.x, point.y]);
+    if (slot !== null) touchRiddleStick(slot);
+  }
+
   // The best result of each riddle counts: solving it again only adds the difference.
   function finishRiddle(level) {
     const player = currentPlayer();
@@ -2332,6 +2349,12 @@
 
   function handleRiddleKeys(event) {
     const level = riddle && riddle.phase === "play" && riddleRules.levelById(riddle.levelId);
+    // Sticks are drawn lines: unlike real buttons, they need help to answer the keyboard.
+    if (level && level.kind === "sticks" && (event.key === "Enter" || event.key === " ") && event.target.closest && event.target.closest(".stick-touch")) {
+      event.preventDefault();
+      touchRiddleStick(Number(event.target.dataset.slot));
+      return;
+    }
     if (!level || ["walk", "crates", "push"].indexOf(level.kind) === -1 || !WALK_KEYS[event.key] || event.ctrlKey || event.metaKey || event.altKey || settingsOpen) return;
     event.preventDefault();
     if (level.kind === "walk") walkRiddle(WALK_KEYS[event.key]);
@@ -2624,6 +2647,15 @@
       } else if (action === "riddle-pick") {
         const index = Number(actionButton.dataset.pick);
         playRiddle(function (level, run) { return riddleMoves.pick(level, run, index); }, '[data-pick="' + index + '"]');
+      } else if (action === "riddle-stick") {
+        touchRiddleBoard(actionButton, event);
+      } else if (action === "riddle-spot") {
+        const objectId = actionButton.dataset.objectId;
+        playRiddle(function (level, run) {
+          const touched = riddleMoves.touchObject(level, run, objectId);
+          if (touched && run.found.indexOf(objectId) !== -1) playEffect("mini-etoile");
+          return touched;
+        }, '[data-action="riddle-spot"][data-object-id="' + objectId + '"]');
       } else if (action === "riddle-ball") {
         const ball = Number(actionButton.dataset.ball);
         playRiddle(function (level, run) { return riddleMoves.moveBall(level, run, ball); }, '[data-ball="' + ball + '"]');

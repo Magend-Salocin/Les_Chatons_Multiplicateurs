@@ -77,7 +77,53 @@
     return svg(drawing.rows[0].length * 10 + 16, drawing.rows.length * 10 + 16, "riddle-drawing riddle-stamp" + (drawing.print ? " is-print" : ""), dots);
   }
 
-  const DRAWINGS = { threads: threads, streets: streets, cat: cat, glass: glass, stamp: stamp };
+  // The salon, drawn twice: each object receives what it shows on this side. Coordinates are those of its zone.
+  const FURNITURE = {
+    window: function (view) {
+      const sky = view === "lune" ? ["#3f4f86", '<path d="M13 5a6 6 0 1 0 4 10 7 7 0 0 1-4-10z" fill="#ffe9a8"/>'] : ["#a9dcf5", '<circle cx="11" cy="11" r="5" fill="#ffd34d"/>'];
+      return `<rect x="1" y="1" width="20" height="20" rx="2" fill="${sky[0]}"/>${sky[1]}<path class="room-wood" d="M1 1h20v20H1zM11 1v20M1 11h20"/>`;
+    },
+    clock: function (view) {
+      return `<circle class="room-line" cx="8" cy="8" r="7" fill="#fffdf6"/><path class="room-line" d="M8 8V3M8 8h${view === "trois heures" ? 4 : -4}"/>`;
+    },
+    frame: function () {
+      return '<rect class="room-wood" x="1" y="1" width="18" height="14" fill="#cfe9f5"/><path d="M4 8c3-5 8-4 9 0-1 4-6 5-9 0zM12 8l4-3v6z" fill="#e8923a"/>';
+    },
+    lantern: function (view) {
+      return `<path class="room-line" d="M9 0v5"/><path class="room-line" d="M4 8 9 4l5 4v11H4z" fill="${view === "allumée" ? "#ffd34d" : "#8a8094"}"/><path class="room-line" d="M3 19h12"/>`;
+    },
+    shelf: function (view) {
+      const colours = ["#e0574c", "#4a8fd6", "#5fae4f", "#f3c53c", "#8b5cc7"].slice(0, view === "cinq livres" ? 5 : 4);
+      return colours.map(function (colour, index) { return `<rect class="room-thin" x="${2 + index * 4}" y="${index % 2 ? 3 : 1}" width="4" height="${index % 2 ? 12 : 14}" fill="${colour}"/>`; }).join("") + '<path class="room-wood" d="M0 16h24"/>';
+    },
+    cat: function (view) {
+      const flip = view === "queue à droite" ? "" : ' transform="translate(28 0) scale(-1 1)"';
+      return `<path d="M20 28c7 0 6-9 3-12"${flip} fill="none" stroke="#e8923a" stroke-width="3" stroke-linecap="round"/><path d="M7 8 7 0l6 4zM21 8l0-8-6 4z" fill="#e8923a"/><circle cx="14" cy="9" r="7.5" fill="#e8923a"/><path d="M6 30c0-9 3-14 8-14s8 5 8 14z" fill="#e8923a"/><path class="room-line" d="M11 8v1.5M17 8v1.5M12.5 12q1.5 1.5 1.5 0q0 1.5 1.5 0"/>`;
+    },
+    plant: function (view) {
+      const flower = view === "avec une fleur" ? '<circle cx="10" cy="4" r="3.5" fill="#e46a8f"/><circle cx="10" cy="4" r="1.3" fill="#ffd34d"/>' : "";
+      return `<path d="M10 16V5" stroke="#3f8a3a" stroke-width="1.5"/><path d="M10 16C3 15 2 9 3 7c5 1 7 5 7 9zM10 16c7-1 8-7 7-9-5 1-7 5-7 9z" fill="#5fae4f"/>${flower}<path class="room-line" d="M4 16h12l-2 8H6z" fill="#c9743c"/>`;
+    },
+    yarn: function (view) {
+      return `<path d="${view === "fil à droite" ? "M10 14q4 2 6-1" : "M9 4q1-4 5-3"}" fill="none" stroke="#b8453a" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="9" r="6" fill="#e0574c"/><path d="M4 6q4 1 7 7M3 9q4 0 5 6M8 3q3 2 5 7" fill="none" stroke="#8f2c25" stroke-width=".8"/>`;
+    },
+    rug: function () {
+      return '<ellipse class="room-line" cx="18" cy="7" rx="17" ry="6" fill="#8b5cc7"/><path d="M8 3v8M18 1.500v11M28 3v8" stroke="#ffe9a8" stroke-width="1.5"/>';
+    },
+    bowl: function () {
+      return '<path d="M3 8q4.5-5 9 0z" fill="#a5673a"/><path class="room-line" d="M1 8h13l-2 6H3z" fill="#4a8fd6"/>';
+    },
+    mouse: function () {
+      return '<path d="M12 13q3 0 2-4" fill="none" stroke="#8a8094" stroke-width="1"/><circle cx="4" cy="4" r="2.5" fill="#a79db2"/><circle cx="10" cy="4" r="2.5" fill="#a79db2"/><ellipse cx="7" cy="9" rx="5" ry="5" fill="#a79db2"/><path class="room-line" d="M5.5 7.500v.5M8.5 7.500v.5"/><circle cx="7" cy="10" r=".8" fill="#e46a8f"/>';
+    }
+  };
+
+  function room(drawing) {
+    return svg(100, 72, "riddle-drawing riddle-room-drawing", '<rect width="100" height="52" fill="#f6e3bf"/><rect y="52" width="100" height="20" fill="#d9a873"/><path class="room-wood" d="M0 52h100"/>'
+      + drawing.objects.map(function (object) { return `<g transform="translate(${object.at[0]} ${object.at[1]})">${FURNITURE[object.id](object.views[drawing.side])}</g>`; }).join(""));
+  }
+
+  const DRAWINGS = { threads: threads, streets: streets, cat: cat, glass: glass, stamp: stamp, room: room };
 
   views.riddleDrawing = function (drawing) {
     return DRAWINGS[drawing.kind](drawing);
