@@ -183,6 +183,9 @@
       completedDeliveries: {},
       tavernRewards: { date: "", count: 0 },
       cardWins: {},
+      // Cards won or bought, and copies in the deck (empty: starter deck). See src/minijeux/cartes/collection.js.
+      cardCollection: {},
+      cardDeck: {},
       // Salon des Énigmes: best result and hints bought per riddle, objects of the room already searched.
       riddleBest: {},
       riddleHints: {},
@@ -677,6 +680,8 @@
     if (!normalized.completedCargo || typeof normalized.completedCargo !== "object") normalized.completedCargo = {};
     if (!normalized.completedDeliveries || typeof normalized.completedDeliveries !== "object") normalized.completedDeliveries = {};
     if (!normalized.cardWins || typeof normalized.cardWins !== "object") normalized.cardWins = {};
+    if (!normalized.cardCollection || typeof normalized.cardCollection !== "object") normalized.cardCollection = {};
+    if (!normalized.cardDeck || typeof normalized.cardDeck !== "object") normalized.cardDeck = {};
     if (!normalized.riddleBest || typeof normalized.riddleBest !== "object") normalized.riddleBest = {};
     if (!normalized.riddleHints || typeof normalized.riddleHints !== "object") normalized.riddleHints = {};
     if (!normalized.houseLayout || typeof normalized.houseLayout !== "object") normalized.houseLayout = {};

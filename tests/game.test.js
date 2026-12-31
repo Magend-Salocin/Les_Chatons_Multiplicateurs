@@ -10,6 +10,7 @@ const rules = require("../src/game.js");
 const mosaic = require("../src/minijeux/mosaique/rules.js");
 const cargo = require("../src/minijeux/cargaison/rules.js");
 const cards = require("../src/minijeux/cartes/rules.js");
+const cardsCollection = require("../src/minijeux/cartes/collection.js");
 const cardsFx = require("../src/minijeux/cartes/fx.js");
 const delivery = require("../src/minijeux/livraison/rules.js");
 const forge = require("../src/minijeux/forge/rules.js");
@@ -18,7 +19,7 @@ const riddleMoves = require("../src/minijeux/enigmes/moves.js");
 const house = require("../src/minijeux/maison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
-  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "views/village.js"];
+  "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "minijeux/cartes/album.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
 
@@ -966,7 +967,7 @@ function fullProfile() {
     badges: ["table-2", "savior"], activeQuests: [{ id: "port-crab", progress: 0, readyToClaim: false }], completedQuests: ["find-yarn", "port-pearl"],
     unlockedTables: [2, 3, 4, 5], heardConversations: ["welcome"], heardStories: ["clawsmith:machine"], dungeonsCompleted: 2, completedDungeons: { arbre: 2 },
     completedMosaics: { coussin: 1 }, completedCargo: { barque: 2 }, completedDeliveries: { ferme: 1 }, tavernRewards: { date: "2026-12-30", count: 1 },
-    cardWins: { clawsmith: 3 }, riddleBest: { traversee: 23 }, riddleHints: { taquin: 2 }, salonSearched: ["books", "candle"],
+    cardWins: { clawsmith: 3 }, cardCollection: { azur: 2 }, cardDeck: { azur: 2, milo: 1 }, riddleBest: { traversee: 23 }, riddleHints: { taquin: 2 }, salonSearched: ["books", "candle"],
     houseItems: ["sofa"], houseLayout: { sofa: "salon:0" }, houseGuests: ["mitaine"], parrotRoutes: ["gustave"], parrotDone: ["mitaine"], dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
   });
   return profile;
@@ -2115,7 +2116,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     });
   });
   const homePage = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
-  ["src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/fx.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {
+  ["src/minijeux/cartes/catalog.js", "src/minijeux/cartes/collection.js", "src/minijeux/cartes/rules.js", "src/minijeux/cartes/view.js", "src/minijeux/cartes/album.js", "src/minijeux/cartes/fx.js", "src/minijeux/cartes/styles.css"].forEach(function (file) {
     assert.ok(homePage.includes('"' + file + '"'), file + " is loaded by the game");
   });
   const gameViews = {};
@@ -2124,7 +2125,7 @@ test("the card game and the forge open after the Mouse King, from the shops", fu
     vm.runInNewContext(fs.readFileSync(path.join(projectRoot, "src", file), "utf8"), context);
   });
   const shopContext = {
-    items: data.items, quests: data.quests, rules: rules, shopTab: "games", miniGames: miniGames, cardsRules: cards, shopCooldown: false, state: { challenge: null },
+    items: data.items, quests: data.quests, rules: rules, shopTab: "games", miniGames: miniGames, cardsRules: cards, cardsCollection: cardsCollection, shopCooldown: false, state: { challenge: null },
     currentPlayer: function () { return player; }, playerDiscount: function () { return 0; },
     inventoryCount: function () { return 0; }, isEquipment: function (entry) { return Boolean(rules.slotOf(entry)); }
   };
@@ -2171,7 +2172,7 @@ function seeded(seed) {
   };
 }
 
-test("a side with no cards left gets a fresh set of the twelve cards", function () {
+test("a side with no cards left gets its whole deck again", function () {
   const match = cards.createMatch(seeded(5));
   const merchant = match.players[1];
   merchant.deck = [];
@@ -2180,7 +2181,7 @@ test("a side with no cards left gets a fresh set of the twelve cards", function 
   cards.endTurn(match);
   assert.equal(match.current, 1);
   assert.equal(merchant.hand.length, cards.HAND_SIZE);
-  merchant.hand.forEach(function (id) { assert.ok(cards.card(id), id + " is a real card"); });
+  merchant.hand.forEach(function (id) { assert.ok(merchant.cards.indexOf(id) !== -1, id + " comes from the deck"); });
 });
 
 test("a card match starts with five cards each and both families in the village", function () {
@@ -2196,7 +2197,7 @@ test("a card match starts with five cards each and both families in the village"
     assert.ok(cards.territoryInfo(pathEnds[0]) && cards.territoryInfo(pathEnds[1]), pathEnds.join("-") + " joins two places");
   });
   cards.CARDS.forEach(function (entry) {
-    assert.equal(entry.text, cards.FAMILIES[entry.family].text, entry.id + " does what its family does");
+    assert.equal(entry.text, cards.EFFECTS[entry.effect].text, entry.id + " says what its effect does");
   });
 });
 
@@ -2205,7 +2206,7 @@ test("a card placed past the defence takes the place, and held places score at t
   const side = match.players[0];
   side.hand = ["divina", "grisette"];
   side.food = 10;
-  assert.deepEqual(cards.preview(match, 0, "divina", "jardin"), { before: 0, after: 3, bonus: 0, def: 5, enemyBefore: 0, enemyAfter: 0, takes: false, takesWithBonus: false, missing: 2 });
+  assert.deepEqual(cards.preview(match, 0, "divina", "jardin"), { before: 0, after: 3, chain: 0, bonus: 0, def: 5, enemyBefore: 0, enemyAfter: 0, takes: false, takesWithBonus: false, missing: 2 });
   const played = cards.playCard(match, 0, 0, "jardin");
   assert.equal(played.kind, "play");
   assert.equal(side.food, 7, "Divina costs 3");
@@ -2233,7 +2234,7 @@ test("a card placed past the defence takes the place, and held places score at t
 test("the preview counts the × bonus and the − weakening", function () {
   const match = cards.createMatch(seeded(9));
   const boost = cards.preview(match, 0, "miaouline", "village");
-  assert.deepEqual([boost.before, boost.after, boost.bonus, boost.takes, boost.takesWithBonus], [2, 5, 2, true, true]);
+  assert.deepEqual([boost.before, boost.after, boost.chain, boost.bonus, boost.takes, boost.takesWithBonus], [2, 7, 2, 2, true, true], "Milo and Miaouline are both from the village: +2");
   const weaken = cards.preview(match, 0, "grisette", "village");
   assert.deepEqual([weaken.enemyBefore, weaken.enemyAfter, weaken.takes], [2, 1, true]);
 });
@@ -2365,8 +2366,8 @@ test("the merchant always finishes its turn and every match ends", function () {
 });
 
 test("only a win against the merchant pays, less after the first one", function () {
-  assert.equal(cards.reward({ winner: 0 }, 0), 15);
-  assert.equal(cards.reward({ winner: 0 }, 2), 6);
+  assert.equal(cards.reward({ winner: 0 }, 0), 30);
+  assert.equal(cards.reward({ winner: 0 }, 2), 12);
   assert.equal(cards.reward({ winner: 1 }, 0), 0);
   assert.equal(cards.reward({ winner: null }, 0), 0);
   assert.deepEqual(rules.createPlayer(data.characters[0]).cardWins, {});

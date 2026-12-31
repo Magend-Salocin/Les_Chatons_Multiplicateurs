@@ -74,11 +74,12 @@
   function renderPreview(look, held) {
     const bonus = look.bonus ? ` <small>(+${look.bonus})</small>` : "";
     const verdict = held ? "à toi" : look.takes ? "pris !" : look.takesWithBonus ? "pris si juste" : "encore " + look.missing;
-    return `<span class="cards-preview ${look.takes ? "is-take" : look.takesWithBonus ? "is-maybe" : ""}" aria-hidden="true">${look.before} → <b>${look.after}</b>${bonus}<em>${verdict}</em></span>`;
+    const chain = look.chain > 0 ? "🔗" : "";
+    return `<span class="cards-preview ${look.takes ? "is-take" : look.takesWithBonus ? "is-maybe" : ""}" aria-hidden="true">${look.before} → <b>${look.after}</b>${chain}${bonus}<em>${verdict}</em></span>`;
   }
 
   function previewLabel(look, held) {
-    return " Avec ce coup : " + look.before + " devient " + look.after + (look.bonus ? ", " + (look.after + look.bonus) + " avec une bonne réponse" : "") + "." +
+    return " Avec ce coup : " + look.before + " devient " + look.after + (look.chain > 0 ? " grâce à une chaîne" : "") + (look.bonus ? ", " + (look.after + look.bonus) + " avec une bonne réponse" : "") + "." +
       (held ? " Ce lieu est déjà à toi." : look.takes ? " Le lieu serait pris." : look.takesWithBonus ? " Le lieu serait pris avec une bonne réponse." : " Il manquerait " + look.missing + " pour le prendre.");
   }
 
@@ -91,7 +92,8 @@
     if (!units.length) return "";
     const drop = who === 1 && look && look.enemyAfter !== look.enemyBefore ? "→" + look.enemyAfter : "";
     const cats = units.slice(-SHOWN_CATS).map(function (unit) { return `<img src="${escapeHtml(rules.card(unit.card).image)}" alt="">`; }).join("");
-    return `<i class="cards-presence cards-presence--${who}">${cats}<b>${rules.influence(ctx.cards.match, info.id, who)}${drop}</b></i>`;
+    const link = rules.chains(units).length ? "🔗" : "";
+    return `<i class="cards-presence cards-presence--${who}">${cats}<b>${link}${rules.influence(ctx.cards.match, info.id, who)}${drop}</b></i>`;
   }
 
   function renderPlace(ctx, info, open) {
@@ -155,6 +157,15 @@
     return `<img src="${escapeHtml(def.image)}" alt="">`;
   }
 
+  // Village et équipe de la carte : ce qui forme les chaînes.
+  function renderLinks(ctx, def) {
+    return `<span class="cards-links" aria-hidden="true">${ctx.cardsRules.VILLAGES[def.village].icon}${ctx.cardsRules.TEAMS[def.team].icon}</span>`;
+  }
+
+  function linksLabel(ctx, def) {
+    return ctx.cardsRules.VILLAGES[def.village].name + ", " + ctx.cardsRules.TEAMS[def.team].name;
+  }
+
   // Les cinq cartes tiennent dans la largeur ; le texte de la carte choisie s'affiche dessous (renderCardDetail).
   // Une carte trop chère reste lisible : seul le lieu ne peut pas être choisi.
   function renderHand(ctx) {
@@ -166,13 +177,14 @@
       const def = rules.card(id);
       const chosen = cards.selectedCard === index;
       const tooDear = side.food < def.cost;
-      const label = def.name + ", " + rules.FAMILIES[def.family].name + ", influence " + def.inf + ", coût " + def.cost + (tooDear ? ", trop chère" : "") + ". " + def.text;
-      return `<button class="cards-hand-card cards-hand-card--${def.effect} ${chosen ? "is-chosen" : ""} ${tooDear ? "is-too-dear" : ""}" type="button" data-action="cards-card" data-card-index="${index}"
+      const label = def.name + ", " + rules.FAMILIES[def.family].name + ", influence " + def.inf + ", coût " + def.cost + (tooDear ? ", trop chère" : "") + ". " + def.text + " " + linksLabel(ctx, def) + ".";
+      return `<button class="cards-hand-card cards-hand-card--${def.tone} ${chosen ? "is-chosen" : ""} ${tooDear ? "is-too-dear" : ""}" type="button" data-action="cards-card" data-card-index="${index}"
         aria-label="${escapeHtml(label)}" aria-pressed="${chosen}" ${canAct ? "" : "disabled"}>
         <span class="cards-cost">${def.cost} 🍗</span>
         <span class="cards-art">${renderArt(def)}</span>
+        ${renderLinks(ctx, def)}
         <strong>${escapeHtml(def.short)}</strong>
-        <span class="cards-values"><b>💪${def.inf}</b><i class="cards-family cards-family--${def.effect}">${def.family}</i></span>
+        <span class="cards-values"><b>💪${def.inf}</b><i class="cards-family cards-family--${def.tone}">${def.family}</i></span>
       </button>`;
     }).join("")}</div>`;
   }
@@ -182,7 +194,7 @@
     const cards = ctx.cards;
     if (cards.selectedCard === null) return "";
     const def = rules.card(cards.match.players[0].hand[cards.selectedCard]);
-    return `<p class="cards-detail"><span><strong>${escapeHtml(def.name)}</strong> · ${escapeHtml(rules.FAMILIES[def.family].name)}<br>${escapeHtml(def.text)}</span></p>`;
+    return `<p class="cards-detail"><span><strong>${escapeHtml(def.name)}</strong> · ${escapeHtml(rules.FAMILIES[def.family].name)}<br>${escapeHtml(def.text)}<br>🔗 ${escapeHtml(linksLabel(ctx, def))}</span></p>`;
   }
 
   function renderActions(ctx) {
@@ -202,6 +214,17 @@
     </div>`;
   }
 
+  // Chaînes des deux camps sur un lieu.
+  function renderChains(ctx, info) {
+    const names = sides(ctx);
+    const lines = [0, 1].reduce(function (list, who) {
+      return list.concat(ctx.cardsRules.chains(ctx.cardsRules.unitsOf(ctx.cards.match, who, info.id)).map(function (chain) {
+        return `<span>🔗 ${escapeHtml(names[who].short)} : ${chain.icon} ${escapeHtml(chain.name)} × ${chain.size}, +${chain.bonus} 💪</span>`;
+      }));
+    }, []);
+    return lines.length ? `<p class="cards-chains">${lines.join("")}</p>` : "";
+  }
+
   // Lieu touché sans carte choisie : ses chiffres, et les chats que l'on peut déplacer.
   function renderPlaceDetail(ctx) {
     const rules = ctx.cardsRules;
@@ -218,6 +241,7 @@
     const foes = rules.unitsOf(cards.match, 1, info.id).map(function (unit) { return rules.card(unit.card).name; });
     return `<div class="cards-detail">
       <p><strong>${info.icon} ${escapeHtml(info.name)}</strong> · ${info.pts} points par manche · défense ${info.def} · +${info.food} 🍗 par tour</p>
+      ${renderChains(ctx, info)}
       ${foes.length ? `<p class="hint">En face : ${escapeHtml(foes.join(", "))}.</p>` : ""}
       ${buttons ? `<div class="chip-row">${buttons}</div>` : ""}
     </div>`;
@@ -253,9 +277,11 @@
         return `<span class="${match.winner === who ? "is-winner" : match.winner === null ? "" : "is-loser"}">${match.winner === who ? '<i aria-hidden="true">👑</i>' : ""}<img src="${escapeHtml(names[who].image)}" alt="${escapeHtml(names[who].short)}"><b>${match.players[who].score}</b></span>`;
       }).join("")}</div>
       ${cards.reward ? `<p class="mosaic-total mosaic-appear">${common.coin()} <b>+${cards.reward}</b> pièces d'or</p>` : `<p class="hint">Gagne la partie pour remporter des pièces.</p>`}
+      ${cards.gift ? `<p class="mosaic-total">🎁 ${escapeHtml(names[1].short)} t'offre une carte !</p>${views.cardsAlbum.renderFullCard(ctx, cards.gift, "", "cards-gift")}` : ""}
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="cards-close">Retour à la boutique</button>
         <button class="btn btn-green" type="button" data-action="cards-open" data-shop-id="${cards.shop.id}">Rejouer</button>
+        ${match.winner === 0 ? `<button class="btn btn-cream" type="button" data-action="cards-menu" data-tab="sale">🎴 Cartes à vendre</button>` : ""}
       </div>
     </div>`;
   }
@@ -268,7 +294,8 @@
         <li>À ton tour, tu as ${rules.ACTIONS_PER_TURN} actions : poser une carte, déplacer un chat ou récolter des croquettes 🍗.</li>
         <li>Un lieu est pris quand ton influence 💪 atteint sa défense 🛡️ et dépasse celle de l'adversaire.</li>
         <li>À la fin de chaque manche, tes lieux rapportent leurs points ⭐. Il faut ${rules.GOAL} points, ou le meilleur score après ${rules.ROUNDS} manches.</li>
-        ${Object.keys(rules.FAMILIES).map(function (sign) { return `<li><i class="cards-family cards-family--${rules.FAMILIES[sign].effect}">${sign}</i> ${escapeHtml(rules.FAMILIES[sign].text)}</li>`; }).join("")}
+        <li>🔗 Chaîne : des chats différents du même village ou de la même équipe, réunis sur un lieu, rapportent chacun +1 influence (+${rules.CHAIN_MAX} au plus par chaîne).</li>
+        <li>L'effet de chaque chat est écrit sur sa carte : touche-la pour le lire.</li>
       </ul>
     </details>`;
   }
@@ -290,12 +317,22 @@
     </section>`;
   }
 
-  // Bouton dans la boutique, avec une ligne d'explication.
+  // Boutons dans la boutique : jouer, construire son paquet, acheter des cartes.
   function renderInvite(ctx, shop) {
     if (!ctx.cardsRules || !ctx.cardsRules.unlocked(ctx.currentPlayer())) return "";
+    const collection = ctx.cardsCollection;
+    const player = ctx.currentPlayer();
+    const ready = collection.isReady(player);
+    const busy = Boolean(ctx.state.challenge);
     return common.renderChoiceRow({
       attributes: `data-action="cards-open" data-shop-id="${shop.id}"`, icon: "🗺️", title: "Jouer aux cartes",
-      text: "Prends plus de lieux du royaume que " + shop.merchant + ".", disabled: Boolean(ctx.state.challenge)
+      text: ready ? "Prends plus de lieux du royaume que " + shop.merchant + "." : "Complète d'abord ton paquet de cartes.", disabled: busy || !ready
+    }) + common.renderChoiceRow({
+      attributes: `data-action="cards-menu" data-tab="deck"`, icon: "🎴", title: "Mon paquet de cartes",
+      text: collection.deckSize(player) + " cartes sur " + collection.DECK_SIZE + ". Choisis tes chats.", disabled: busy
+    }) + common.renderChoiceRow({
+      attributes: `data-action="cards-menu" data-tab="sale"`, icon: "🛍️", title: "Cartes à vendre",
+      text: collection.saleOpen(player, shop.id) ? "Six cartes de " + shop.merchant + "." : "Gagne une partie pour ouvrir la vente.", disabled: busy
     });
   }
 

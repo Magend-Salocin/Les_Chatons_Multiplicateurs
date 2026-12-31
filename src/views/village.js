@@ -127,6 +127,10 @@
       const gameRibbon = common.renderRibbon("Partie de cartes", { icon: "🗺️", back: { action: "cards-close", label: "Quitter la partie" }, id: "village-title" });
       return `<div class="mosaic-ribbon">${gameRibbon}</div>${views.cards.renderMatch(ctx)}`;
     }
+    if (ctx.cardsMenu) {
+      const cardsRibbon = common.renderRibbon("Mes cartes", { icon: "🎴", back: { action: "cards-menu-close", label: "Retour à la boutique" }, id: "village-title" });
+      return `<div class="mosaic-ribbon">${cardsRibbon}</div>${views.cardsAlbum.render(ctx)}`;
+    }
     const ribbon = common.renderRibbon(shop.name, { icon: shop.icon, back: { action: "village-market", label: "Retour au marché" }, id: "village-title" });
     const speech = common.renderSpeech(shop.portrait, shop.merchant, views.shop.merchantLine(ctx, shop), "speech--merchant");
     return `${renderScene("market", ribbon, speech, "village-shop-" + shop.id, ctx.shopTab === "talk" ? "scene--talk" : "")}

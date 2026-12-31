@@ -8,6 +8,7 @@
   const cargoRules = window.GameCargo;
   const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
+  const cardsCollection = window.GameCardsCollection;
   const riddleRules = window.GameRiddles;
   const riddleMoves = window.GameRiddleMoves;
   const houseRules = window.GameHouse;
@@ -77,6 +78,8 @@
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
+  // Screen of the cards: { shop, tab: deck or sale, filter, confirmReset }, or null.
+  let cardsMenu = null;
   // Riddle open at the Salon des Énigmes: not saved, leaving the salon drops it. Its hints and its best result are saved.
   let riddle = null;
   // List shown at the salon: "todo" or "solved".
@@ -490,6 +493,7 @@
     closeCargo();
     closeDelivery();
     closeCards();
+    cardsMenu = null;
     riddle = null;
     riddleTab = "todo";
     house = { roomId: FIRST_ROOM, selectedId: null };
@@ -627,6 +631,8 @@
       deliveryRules: deliveryRules,
       cards: cards,
       cardsRules: cardsRules,
+      cardsCollection: cardsCollection,
+      cardsMenu: cardsMenu,
       salon: salon,
       riddle: riddle,
       riddleTab: riddleTab,
@@ -1492,6 +1498,7 @@
     "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
     "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
+    "cards-menu": "mini-carte", "cards-menu-close": "mini-appui", "cards-filter": "mini-appui", "cards-add": "mini-carte", "cards-remove": "mini-carte", "cards-complete": "mini-carte", "cards-reset": "mini-appui",
     "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
     "riddle-fill": "mini-pose", "riddle-trace": "mini-appui", "riddle-back": "mini-appui", "riddle-again": "mini-appui",
     "riddle-pick": "mini-appui", "riddle-ball": "mini-pose", "riddle-weigh": "mini-depart", "riddle-know": "mini-appui",
@@ -1884,9 +1891,13 @@
 
   function openCards(shopId) {
     const shop = shops.find(function (entry) { return entry.id === shopId; });
-    if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer())) return;
+    if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer()) || !cardsCollection.isReady(currentPlayer())) return;
     closeCards();
-    cards = { shop: shop, match: cardsRules.createMatch(Math.random), phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, notice: null, merchantMove: null, merchantTakes: [], reward: 0 };
+    cardsMenu = null;
+    const match = cardsRules.createMatch(Math.random, {
+      decks: [cardsCollection.deckList(currentPlayer()), cardsCollection.merchantDeck(shop.id)], level: cardsCollection.merchantLevel(shop.id)
+    });
+    cards = { shop: shop, match: match, phase: "play", selectedCard: null, selectedPlace: null, moveFrom: null, notice: null, merchantMove: null, merchantTakes: [], reward: 0, gift: null };
     cards.seen = cardsFx.snapshot(cards.match, cardsRules);
     render();
     window.scrollTo(0, 0);
@@ -2057,8 +2068,67 @@
     if (cards.match.winner !== 0) return;
     player.cardWins[shopId] = wins + 1;
     player.gold += cards.reward;
+    cards.gift = cardsCollection.giveGift(player, shopId);
     logMessage(player.name + " gagne la partie de cartes contre " + cards.shop.merchant + " : +" + cards.reward + " pièces.");
     notify("Partie gagnée contre " + cards.shop.merchant + " ! +" + cards.reward + " pièces.", { icon: "🗺️", tone: "success" });
+  }
+
+  // Screen of the cards: build the deck, buy the merchant's cards.
+  function openCardsMenu(tab) {
+    const shop = shops.find(function (entry) { return entry.id === state.villageShopId; });
+    if (!inShop() || !shop || !cardsRules.unlocked(currentPlayer())) return;
+    closeCards();
+    cardsMenu = { shop: shop, tab: tab === "sale" ? "sale" : "deck", filter: "all", confirmReset: false };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function renderCardsMenu(focusSelector) {
+    render();
+    const target = focusSelector && app.querySelector(focusSelector);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function filterCards(filter) {
+    if (!cardsMenu) return;
+    cardsMenu.filter = filter;
+    const selector = '[data-action="cards-filter"][data-filter="' + filter + '"]';
+    renderCardsMenu(selector);
+    // The row of teams scrolls sideways: the chosen one stays in view.
+    const button = app.querySelector(selector);
+    if (button) button.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  function changeDeck(change, action, cardId) {
+    if (!cardsMenu || !inShop() || !change(currentPlayer(), cardId)) return;
+    cardsMenu.confirmReset = false;
+    renderCardsMenu('[data-action="' + action + '"][data-card-id="' + cardId + '"]');
+  }
+
+  function completeCardsDeck() {
+    if (!cardsMenu || !inShop()) return;
+    cardsCollection.completeDeck(currentPlayer());
+    cardsMenu.confirmReset = false;
+    render();
+    announce("Ton paquet est prêt.");
+  }
+
+  // The first tap asks to confirm: the deck built by the kitten would be lost.
+  function resetCardsDeck() {
+    if (!cardsMenu || !inShop()) return;
+    if (cardsMenu.confirmReset) cardsCollection.resetDeck(currentPlayer());
+    cardsMenu.confirmReset = !cardsMenu.confirmReset;
+    renderCardsMenu('[data-action="cards-reset"]');
+  }
+
+  function buyCard(cardId) {
+    const player = currentPlayer();
+    const card = cardsRules.card(cardId);
+    if (!cardsMenu || !inShop() || !card || card.seller !== cardsMenu.shop.id || !cardsCollection.buy(player, cardId)) return;
+    playEffect("mini-etoile");
+    logMessage(player.name + " achète la carte " + card.name + ".");
+    renderCardsMenu('[data-action="cards-buy"][data-card-id="' + cardId + '"]');
+    notify(card.name + " rejoint ta collection. Ajoute-la à ton paquet !", { icon: "🎴", tone: "success" });
   }
 
   // Salon des Énigmes: the room, the hints and the riddle in progress.
@@ -2743,6 +2813,24 @@
         closeCards();
         render();
         window.scrollTo(0, 0);
+      } else if (action === "cards-menu") {
+        openCardsMenu(actionButton.dataset.tab);
+      } else if (action === "cards-menu-close") {
+        cardsMenu = null;
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "cards-filter") {
+        filterCards(actionButton.dataset.filter);
+      } else if (action === "cards-add") {
+        changeDeck(cardsCollection.addCard, action, actionButton.dataset.cardId);
+      } else if (action === "cards-remove") {
+        changeDeck(cardsCollection.removeCard, action, actionButton.dataset.cardId);
+      } else if (action === "cards-complete") {
+        completeCardsDeck();
+      } else if (action === "cards-reset") {
+        resetCardsDeck();
+      } else if (action === "cards-buy") {
+        buyCard(actionButton.dataset.cardId);
       } else if (action === "cards-place") {
         cardsPlace(actionButton.dataset.placeId);
       } else if (action === "cards-card") {
@@ -2841,6 +2929,7 @@
       selectedShopItemId = null;
       shopTab = "sale";
       shopTopic = null;
+      cardsMenu = null;
       render();
       window.scrollTo(0, 0);
       return;

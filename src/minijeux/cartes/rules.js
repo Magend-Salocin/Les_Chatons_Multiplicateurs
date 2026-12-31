@@ -3,6 +3,10 @@
 (function (root) {
   "use strict";
 
+  const catalog = root.GameCardsCatalog || require("./catalog.js");
+  const collection = root.GameCardsCollection || require("./collection.js");
+  const card = catalog.card;
+
   const GOAL = 12;
   const ROUNDS = 6;
   const ACTIONS_PER_TURN = 2;
@@ -15,39 +19,19 @@
   const HARVEST_RIGHT = 3;
   const HARVEST_WRONG = 1;
   const UNLOCK_QUEST = "mouse-king";
-  const REWARD_FIRST_WIN = 15;
-  const REWARD_REPLAY_WIN = 6;
-  // Le commerçant n'est pas parfait : il rate parfois ses calculs et joue parfois un coup au hasard.
-  const MERCHANT_RIGHT = 0.5;
-  const MERCHANT_WHIM = 0.3;
+  const REWARD_FIRST_WIN = 30;
+  const REWARD_REPLAY_WIN = 12;
+  // Le commerçant n'est pas parfait : il rate parfois ses calculs (right) et joue parfois un coup au hasard (whim).
+  // Il progresse d'un village à l'autre (level, de 0 à 6).
+  const MERCHANT_RIGHT = 0.45;
+  const MERCHANT_RIGHT_STEP = 0.03;
+  const MERCHANT_WHIM = 0.35;
+  const MERCHANT_WHIM_STEP = 0.03;
+  // Chaîne : des chats différents du même village ou de la même équipe, réunis sur un lieu.
+  // Chaque chat de la chaîne rapporte +1 influence, jusqu'à CHAIN_MAX.
+  const CHAIN_MAX = 4;
 
-  // Un seul effet par famille : la famille dit ce que fait la carte. ask : l'effet demande une bonne réponse.
-  const FAMILIES = {
-    "+": { name: "Addition", effect: "food", amount: 1, ask: true, text: "Bonne réponse : +1 croquette." },
-    "×": { name: "Multiplication", effect: "boost", amount: 2, ask: true, text: "Bonne réponse : +2 influence." },
-    "−": { name: "Soustraction", effect: "weaken", amount: 1, ask: false, text: "Retire 1 influence au chat adverse le plus fort du lieu." },
-    "÷": { name: "Division", effect: "far", amount: 0, ask: false, text: "Peut aller jusqu'à deux chemins de tes chats." }
-  };
-
-  const PORTRAITS = "assets/visuel/game/pnj/";
-  const DRAWINGS = "src/minijeux/cartes/images/";
-
-  // Les cartes ne diffèrent que par leur famille, leur coût et leur influence.
-  // short : nom affiché dans la main. image : portrait du personnage s'il existe dans le jeu, sinon dessin propre au jeu de cartes.
-  const CARDS = [
-    { id: "milo", name: "Milo tricoteur", short: "Milo", icon: "🧶", family: "+", cost: 2, inf: 2, image: PORTRAITS + "merchant-yarnshop.webp" },
-    { id: "mina", name: "Mina poissonnière", short: "Mina", icon: "🐟", family: "+", cost: 2, inf: 2, image: PORTRAITS + "merchant-fishmonger.webp" },
-    { id: "brindille", name: "Brindille forgeronne", short: "Brindille", icon: "🔨", family: "+", cost: 3, inf: 3, image: PORTRAITS + "merchant-clawsmith.webp" },
-    { id: "pistache", name: "Pistache la coursière", short: "Pistache", icon: "🐈", family: "×", cost: 2, inf: 2, image: PORTRAITS + "pnj-pistache.webp" },
-    { id: "miaouline", name: "Professeure Miaouline", short: "Miaouline", icon: "📚", family: "×", cost: 3, inf: 3, image: PORTRAITS + "pnj-professeure.webp" },
-    { id: "etoile", name: "Étoile des Pelotes", short: "Étoile", icon: "🌟", family: "×", cost: 4, inf: 4, image: DRAWINGS + "etoile.svg" },
-    { id: "grisette", name: "Grisette rusée", short: "Grisette", icon: "🐈‍⬛", family: "−", cost: 2, inf: 2, image: DRAWINGS + "grisette.svg" },
-    { id: "ombre", name: "Ombre moustachue", short: "Ombre", icon: "🌙", family: "−", cost: 3, inf: 3, image: DRAWINGS + "ombre.svg" },
-    { id: "comtesse", name: "Comtesse Griffe-Douce", short: "Comtesse", icon: "🎀", family: "−", cost: 4, inf: 4, image: DRAWINGS + "comtesse.svg" },
-    { id: "partageur", name: "Partageur moustachu", short: "Partageur", icon: "🍰", family: "÷", cost: 2, inf: 2, image: DRAWINGS + "partageur.svg" },
-    { id: "divina", name: "Divina la sage", short: "Divina", icon: "🧠", family: "÷", cost: 3, inf: 3, image: DRAWINGS + "divina.svg" },
-    { id: "capitaine", name: "Capitaine Barbe-Grise", short: "Capitaine", icon: "⚓", family: "÷", cost: 4, inf: 4, image: PORTRAITS + "pnj-capitaine.webp" }
-  ].map(function (entry) { return Object.assign({}, FAMILIES[entry.family], entry); });
+  const DRAWINGS = catalog.DRAWINGS;
 
   // the, at, from : le nom du lieu dans une phrase (« tu prends le Port », « arrive au Port », « part du Port »).
   // Positions en % du plateau (portrait). Le Trésor est à deux chemins du Village, quel que soit le passage.
@@ -59,12 +43,6 @@
     { id: "tresor", name: "Trésor Royal", short: "Trésor", the: "le Trésor", at: "au Trésor", from: "du Trésor", icon: "🏰", image: DRAWINGS + "lieu-tresor.svg", x: 80, y: 83, def: 8, pts: 6, food: 0 }
   ];
   const PATHS = [["village", "jardin"], ["village", "arbre"], ["jardin", "port"], ["jardin", "arbre"], ["port", "tresor"], ["arbre", "tresor"]];
-
-  const DECK = CARDS.map(function (entry) { return entry.id; });
-
-  function card(id) {
-    return CARDS.find(function (entry) { return entry.id === id; });
-  }
 
   function territoryInfo(id) {
     return TERRITORIES.find(function (entry) { return entry.id === id; });
@@ -98,16 +76,18 @@
     return { left: pool[Math.floor(random() * pool.length)], right: 1 + Math.floor(random() * 10) };
   }
 
-  // Paquet vide et défausse vide : le joueur reçoit un nouveau jeu des 12 cartes, pour ne jamais rester sans main.
-  function refillHand(match, who) {
+  // Paquet vide : la défausse est mélangée. Défausse vide aussi : le joueur reçoit de nouveau son paquet complet, pour ne jamais rester sans main.
+  function drawCard(match, who) {
     const side = match.players[who];
-    while (side.hand.length < HAND_SIZE) {
-      if (!side.deck.length) {
-        side.deck = shuffle(side.discard.length ? side.discard : DECK.slice(), match.random);
-        side.discard = [];
-      }
-      side.hand.push(side.deck.pop());
+    if (!side.deck.length) {
+      side.deck = shuffle(side.discard.length ? side.discard : side.cards.slice(), match.random);
+      side.discard = [];
     }
+    side.hand.push(side.deck.pop());
+  }
+
+  function refillHand(match, who) {
+    while (match.players[who].hand.length < HAND_SIZE) drawCard(match, who);
   }
 
   function addLog(match, who, text) {
@@ -119,12 +99,20 @@
     return match.territories.find(function (entry) { return entry.id === id; });
   }
 
-  function createMatch(random) {
+  function starterDeck() {
+    return collection.deckList({ cardCollection: {}, cardDeck: {} });
+  }
+
+  // options.decks : paquets du chaton et du commerçant (celui de départ sinon). options.level : niveau du commerçant.
+  function createMatch(random, options) {
     const draw = random || Math.random;
+    const level = options && options.level || 0;
+    const decks = options && options.decks || [starterDeck(), starterDeck()];
     const match = {
       random: draw,
-      players: [0, 1].map(function () {
-        return { food: FOOD_START, score: 0, deck: shuffle(DECK.concat(DECK), draw), hand: [], discard: [], actions: 0 };
+      merchant: { right: MERCHANT_RIGHT + level * MERCHANT_RIGHT_STEP, whim: MERCHANT_WHIM - level * MERCHANT_WHIM_STEP },
+      players: decks.map(function (cards) {
+        return { food: FOOD_START, score: 0, cards: cards, deck: shuffle(cards.slice(), draw), hand: [], discard: [], actions: 0 };
       }),
       territories: TERRITORIES.map(function (entry) { return { id: entry.id, owner: null, units: [] }; }),
       current: 0,
@@ -145,8 +133,33 @@
     return Math.max(0, card(unit.card).inf + unit.bonus);
   }
 
+  // Chaînes formées par les chats d'un même camp sur un lieu. Deux exemplaires d'une carte comptent pour un seul chat.
+  function chains(units) {
+    const cats = units.map(function (unit) { return card(unit.card); }).filter(function (entry, index, all) { return all.indexOf(entry) === index; });
+    return [["village", catalog.VILLAGES], ["team", catalog.TEAMS]].reduce(function (list, link) {
+      Object.keys(link[1]).forEach(function (id) {
+        const size = cats.filter(function (entry) { return entry[link[0]] === id; }).length;
+        if (size > 1) list.push({ id: id, name: link[1][id].name, icon: link[1][id].icon, size: size, bonus: Math.min(CHAIN_MAX, size) });
+      });
+      return list;
+    }, []);
+  }
+
+  function chainBonus(units) {
+    return chains(units).reduce(function (sum, chain) { return sum + chain.bonus; }, 0);
+  }
+
+  // Influence d'un groupe de chats du même camp : la leur, plus celle de leurs chaînes.
+  function groupInfluence(units) {
+    return units.reduce(function (sum, unit) { return sum + unitValue(unit); }, chainBonus(units));
+  }
+
+  function unitsOf(match, who, placeId) {
+    return territory(match, placeId).units.filter(function (unit) { return unit.owner === who; });
+  }
+
   function influence(match, id, who) {
-    return territory(match, id).units.reduce(function (sum, unit) { return sum + (unit.owner === who ? unitValue(unit) : 0); }, 0);
+    return groupInfluence(unitsOf(match, who, id));
   }
 
   function takes(owner, who, value, def, enemy) {
@@ -168,7 +181,7 @@
     let open = match.territories.filter(function (place) {
       return place.owner === who || place.units.some(function (unit) { return unit.owner === who; });
     }).map(function (place) { return place.id; });
-    const steps = cardId && card(cardId).effect === "far" ? 2 : 1;
+    const steps = cardId && card(cardId).kind === "far" ? 2 : 1;
     for (let step = 0; step < steps; step += 1) {
       open.slice().forEach(function (id) { open = open.concat(neighbours(id)); });
     }
@@ -189,16 +202,31 @@
     return units.reduce(function (best, unit) { return !best || unitValue(unit) > unitValue(best) ? unit : best; }, null);
   }
 
-  // Résultat d'une arrivée sur un lieu, affiché avant de jouer.
+  function withBonus(units, targets, amount) {
+    return units.map(function (unit) {
+      return targets.indexOf(unit) === -1 ? unit : { owner: unit.owner, card: unit.card, bonus: unit.bonus + amount };
+    });
+  }
+
+  // Chats adverses touchés par une carte −.
+  function weakened(def, enemies) {
+    const standing = enemies.filter(unitValue);
+    if (def.kind !== "weaken" || !standing.length) return [];
+    return def.all ? standing : [strongest(standing)];
+  }
+
+  // Résultat d'une arrivée sur un lieu, affiché avant de jouer. mine, enemies : les chats des deux camps après le coup.
+  // chain : influence gagnée grâce aux chaînes, déjà comptée dans after.
   // bonus : influence en plus si le calcul est juste (famille ×) ; takes / takesWithBonus : le lieu serait pris.
   // missing : influence qui manquerait encore pour le prendre, sans le bonus (0 si le lieu est déjà tenu).
-  function arrival(match, who, placeId, added, bonus, enemyAfter) {
+  function arrival(match, who, placeId, mine, enemies, bonus) {
     const owner = territory(match, placeId).owner;
     const def = territoryInfo(placeId).def;
-    const before = influence(match, placeId, who);
-    const after = before + added;
+    const after = groupInfluence(mine);
+    const enemyAfter = groupInfluence(enemies);
     return {
-      before: before, after: after, bonus: bonus, def: def, enemyBefore: influence(match, placeId, 1 - who), enemyAfter: enemyAfter,
+      before: influence(match, placeId, who), after: after, chain: chainBonus(mine) - chainBonus(unitsOf(match, who, placeId)), bonus: bonus, def: def,
+      enemyBefore: influence(match, placeId, 1 - who), enemyAfter: enemyAfter,
       takes: takes(owner, who, after, def, enemyAfter),
       takesWithBonus: takes(owner, who, after + bonus, def, enemyAfter),
       missing: owner === who ? 0 : Math.max(0, Math.max(def, enemyAfter + 1) - after)
@@ -207,41 +235,54 @@
 
   function preview(match, who, cardId, placeId) {
     const def = card(cardId);
-    const enemies = territory(match, placeId).units.filter(function (unit) { return unit.owner !== who; });
-    const target = def.effect === "weaken" ? strongest(enemies) : null;
-    const removed = target ? Math.min(def.amount, unitValue(target)) : 0;
-    return arrival(match, who, placeId, def.inf, def.effect === "boost" ? def.amount : 0, influence(match, placeId, 1 - who) - removed);
-  }
-
-  function unitsOf(match, who, placeId) {
-    return territory(match, placeId).units.filter(function (unit) { return unit.owner === who; });
+    const friends = unitsOf(match, who, placeId);
+    const enemies = unitsOf(match, 1 - who, placeId);
+    const mine = (def.kind === "share" ? withBonus(friends, friends, def.amount) : friends).concat({ owner: who, card: cardId, bonus: 0 });
+    return arrival(match, who, placeId, mine, withBonus(enemies, weakened(def, enemies), -def.amount), def.kind === "boost" ? def.amount : 0);
   }
 
   // loses : le départ du chat donnerait le lieu quitté à l'adversaire.
   function movePreview(match, who, fromId, unitIndex, toId) {
-    const value = unitValue(unitsOf(match, who, fromId)[unitIndex]);
+    const unit = unitsOf(match, who, fromId)[unitIndex];
+    const left = unitsOf(match, who, fromId).filter(function (other) { return other !== unit; });
     const enemy = 1 - who;
-    const loses = takes(territory(match, fromId).owner, enemy, influence(match, fromId, enemy), territoryInfo(fromId).def, influence(match, fromId, who) - value);
-    return Object.assign(arrival(match, who, toId, value, 0, influence(match, toId, enemy)), { loses: loses });
+    const loses = takes(territory(match, fromId).owner, enemy, influence(match, fromId, enemy), territoryInfo(fromId).def, groupInfluence(left));
+    return Object.assign(arrival(match, who, toId, unitsOf(match, who, toId).concat(unit), unitsOf(match, enemy, toId), 0), { loses: loses });
   }
 
-  // Effet de famille de la carte qui vient d'arriver. Renvoie une phrase pour le journal.
+  // Effet de la carte qui vient d'arriver. Renvoie une phrase pour le journal.
   function applyEffect(match, who, unit, placeId, correct) {
     const def = card(unit.card);
     if (def.ask && !correct) return "pas de bonus";
-    if (def.effect === "food") {
-      match.players[who].food = Math.min(FOOD_MAX, match.players[who].food + def.amount);
-      return "+" + def.amount + " croquette";
+    const side = match.players[who];
+    const rival = match.players[1 - who];
+    if (def.kind === "food") {
+      side.food = Math.min(FOOD_MAX, side.food + def.amount);
+      return "+" + def.amount + " croquette" + (def.amount > 1 ? "s" : "");
     }
-    if (def.effect === "boost") {
+    if (def.kind === "draw") {
+      drawCard(match, who);
+      return "+1 carte";
+    }
+    if (def.kind === "boost") {
       unit.bonus += def.amount;
       return "+" + def.amount + " influence";
     }
-    if (def.effect === "weaken") {
-      const enemy = strongest(territory(match, placeId).units.filter(function (other) { return other.owner !== who; }));
-      if (!enemy || !unitValue(enemy)) return "";
-      enemy.bonus -= def.amount;
-      return card(enemy.card).name + " −" + def.amount;
+    if (def.kind === "weaken") {
+      const targets = weakened(def, unitsOf(match, 1 - who, placeId));
+      targets.forEach(function (enemy) { enemy.bonus -= def.amount; });
+      return targets.map(function (enemy) { return card(enemy.card).name + " −" + def.amount; }).join(", ");
+    }
+    if (def.kind === "steal") {
+      const taken = Math.min(def.amount, rival.food, FOOD_MAX - side.food);
+      rival.food -= taken;
+      side.food += taken;
+      return taken ? "prend " + taken + " croquette" : "";
+    }
+    if (def.kind === "share") {
+      const friends = unitsOf(match, who, placeId).filter(function (other) { return other !== unit; });
+      friends.forEach(function (friend) { friend.bonus += def.amount; });
+      return friends.length ? "+" + def.amount + " à " + friends.length + " chat" + (friends.length > 1 ? "s" : "") : "";
     }
     return "";
   }
@@ -269,7 +310,7 @@
       addLog(match, who, def.name + " arrive " + territoryInfo(placeId).at + ".");
       return event;
     }
-    event.effect = applyEffect(match, who, unit, placeId, !def.ask || match.random() < MERCHANT_RIGHT);
+    event.effect = applyEffect(match, who, unit, placeId, !def.ask || match.random() < match.merchant.right);
     event.captured = afterChange(match, placeId, who);
     addLog(match, who, def.name + " arrive " + territoryInfo(placeId).at + (event.effect ? " (" + event.effect + ")" : "") + "." + (event.captured ? " Territoire pris !" : ""));
     finishIfOver(match);
@@ -302,7 +343,7 @@
       match.pending = { kind: "harvest", question: makeQuestion(tables, match.random) };
       return { kind: "harvest", who: who };
     }
-    const gain = match.random() < MERCHANT_RIGHT ? HARVEST_RIGHT : HARVEST_WRONG;
+    const gain = match.random() < match.merchant.right ? HARVEST_RIGHT : HARVEST_WRONG;
     match.players[who].food = Math.min(FOOD_MAX, match.players[who].food + gain);
     addLog(match, who, "récolte " + gain + " croquette" + (gain > 1 ? "s" : "") + ".");
     return { kind: "harvest", who: who };
@@ -372,9 +413,9 @@
     const info = territoryInfo(placeId);
     const owner = territory(match, placeId).owner;
     const look = preview(match, 1, id, placeId);
-    const expected = look.after + look.bonus * MERCHANT_RIGHT;
-    let value = card(id).inf + (look.enemyBefore - look.enemyAfter);
-    if (look.takes || look.takesWithBonus && match.random() < MERCHANT_RIGHT) value += 10 + info.pts * 2;
+    const expected = look.after + look.bonus * match.merchant.right;
+    let value = look.after - look.before + (look.enemyBefore - look.enemyAfter);
+    if (look.takes || look.takesWithBonus && match.random() < match.merchant.right) value += 10 + info.pts * 2;
     else if (owner !== 1) value += Math.max(0, 5 - (info.def - expected));
     if (owner === 1) value -= 4;
     return value - card(id).cost * 0.5;
@@ -391,13 +432,13 @@
         if (canPlay(match, 1, index, placeId)) moves.push({ index: index, place: placeId, value: playValue(match, index, placeId) });
       });
     });
-    const best = moves.length && match.random() < MERCHANT_WHIM ? moves[Math.floor(match.random() * moves.length)]
+    const best = moves.length && match.random() < match.merchant.whim ? moves[Math.floor(match.random() * moves.length)]
       : moves.reduce(function (top, move) { return !top || move.value > top.value ? move : top; }, null);
     if (best && best.value > 0) return playCard(match, 1, best.index, best.place);
     return harvest(match, 1) || { kind: "end", result: endTurn(match) };
   }
 
-  // Or gagné : victoire seulement, moins après la première contre ce commerçant.
+  // Or gagné : victoire seulement, plus la première fois contre ce commerçant.
   function reward(match, winsBefore) {
     if (match.winner !== 0) return 0;
     return winsBefore ? REWARD_REPLAY_WIN : REWARD_FIRST_WIN;
@@ -406,9 +447,10 @@
   const api = {
     GOAL: GOAL, ROUNDS: ROUNDS, HAND_SIZE: HAND_SIZE, FOOD_MAX: FOOD_MAX, ACTIONS_PER_TURN: ACTIONS_PER_TURN,
     HARVEST_RIGHT: HARVEST_RIGHT, HARVEST_WRONG: HARVEST_WRONG,
-    FAMILIES: FAMILIES, CARDS: CARDS, TERRITORIES: TERRITORIES, PATHS: PATHS,
+    CHAIN_MAX: CHAIN_MAX,
+    FAMILIES: catalog.FAMILIES, EFFECTS: catalog.EFFECTS, VILLAGES: catalog.VILLAGES, TEAMS: catalog.TEAMS, CARDS: catalog.CARDS, TERRITORIES: TERRITORIES, PATHS: PATHS,
     card: card, territoryInfo: territoryInfo, territory: territory, neighbours: neighbours, unlocked: unlocked,
-    createMatch: createMatch, influence: influence, reachable: reachable, canAct: canAct, canPlay: canPlay, canHarvest: canHarvest,
+    createMatch: createMatch, influence: influence, chains: chains, reachable: reachable, canAct: canAct, canPlay: canPlay, canHarvest: canHarvest,
     unitsOf: unitsOf, preview: preview, movePreview: movePreview, roundPoints: roundPoints,
     playCard: playCard, moveUnit: moveUnit, harvest: harvest, answerPending: answerPending,
     income: income, endTurn: endTurn, merchantStep: merchantStep, reward: reward

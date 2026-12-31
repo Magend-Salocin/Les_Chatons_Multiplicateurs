@@ -7,6 +7,15 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.110.0 — 31 décembre 2026
+
+- Jeu de cartes : 102 cartes au lieu de 12, soit 12 de départ et 6 par commerçant. Dix effets, dont piocher, voler une croquette, doubler son influence et renforcer ses voisins.
+- Jeu de cartes : le chaton construit son paquet de 24 cartes dans « Mon paquet de cartes », avec deux exemplaires au plus de chacune.
+- Jeu de cartes : la première victoire contre un commerçant offre une carte et ouvre la vente des siennes, de 10 à 60 pièces.
+- Jeu de cartes : des chats différents du même village ou de la même équipe, réunis sur un lieu, forment une chaîne et rapportent chacun +1 influence.
+- Jeu de cartes : une victoire rapporte 30 pièces la première fois, puis 12. Les commerçants jouent de mieux en mieux d'un village à l'autre.
+- Outils : `tools/simuler_cartes.js` mesure l'équilibre des paquets et `tools/dessiner_cartes.js` dessine les cartes sans portrait.
+
 ## 0.109.0 — 31 décembre 2026
 
 - Taverne : les conversations se jouent sur scène, une réplique à la fois, avec deux personnages face à face. La nouvelle quête est annoncée par une notification à la dernière réplique.

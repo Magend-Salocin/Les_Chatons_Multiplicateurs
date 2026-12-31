@@ -1,6 +1,6 @@
 # Le royaume des territoires
 
-Partie de cartes contre un commerçant du village, ouverte depuis sa boutique une fois la quête « Sauveur du village » rendue (Roi des Souris battu). Le code fait foi : règles dans [src/minijeux/cartes/rules.js](../../src/minijeux/cartes/rules.js), écran dans [src/minijeux/cartes/view.js](../../src/minijeux/cartes/view.js), boucle dans [src/app.js](../../src/app.js) (`openCards`, `merchantTick`).
+Partie de cartes contre un commerçant, avec un paquet que le chaton construit lui-même, ouverte depuis sa boutique une fois la quête « Sauveur du village » rendue (Roi des Souris battu). Le code fait foi : règles dans [src/minijeux/cartes/rules.js](../../src/minijeux/cartes/rules.js), écran dans [src/minijeux/cartes/view.js](../../src/minijeux/cartes/view.js), cartes dans [catalog.js](../../src/minijeux/cartes/catalog.js), paquet et achats dans [collection.js](../../src/minijeux/cartes/collection.js), écran du paquet dans [album.js](../../src/minijeux/cartes/album.js), boucle dans [src/app.js](../../src/app.js) (`openCards`, `merchantTick`).
 
 ## Principe
 
@@ -25,27 +25,45 @@ Les calculs se tapent au clavier de pattes et reprennent les tables gagnées par
 | Poser une carte | Coûte ses croquettes et 1 action. Lieux à portée : ceux où l'on a un chat ou que l'on tient, et leurs voisins |
 | Déplacer | 1 action, un chat vers un lieu voisin |
 | Récolter | 1 action, puis un calcul : juste, +3 croquettes ; faux, +1. Impossible avec 10 croquettes |
-| Main | Remplie à 5 cartes au début de chaque tour. Pioche vide : la défausse est mélangée ; défausse vide aussi : un nouveau jeu des 12 cartes |
-| Influence | Somme des chats présents et de leurs bonus |
+| Main | Remplie à 5 cartes au début de chaque tour. Pioche vide : la défausse est mélangée ; défausse vide aussi : le joueur reprend son paquet complet |
+| Influence | Somme des chats présents, de leurs bonus et de leurs chaînes |
 | Prise | Un lieu change de camp quand un joueur atteint sa défense et dépasse l'adversaire. Il reste tenu si les chats partent, sauf si l'adversaire présent atteint alors la défense |
 | Revenu | Au début de son tour : 2 croquettes + la production des lieux tenus (10 au plus) |
 | Fin | 12 points, ou après la 6ᵉ manche. Égalité possible |
 
-## Cartes
+## Chaînes
 
-Un seul effet par famille : la famille dit ce que fait la carte. Les cartes ne diffèrent que par leur coût et leur influence (2, 3 ou 4 ; le coût égale l'influence). Chaque joueur a deux exemplaires des 12 cartes. Fiche de chaque carte : [cartes-catalogue.md](cartes-catalogue.md).
+Des chats différents du même village ou de la même équipe, réunis sur un lieu dans le même camp, forment une chaîne : chacun rapporte +1 influence, jusqu'à +4 par chaîne.
 
-| Famille | Effet | Cartes |
-|---|---|---|
-| + Addition | Bonne réponse : +1 croquette | Milo, Mina, Brindille |
-| × Multiplication | Bonne réponse : +2 influence | Pistache, Miaouline, Étoile |
-| − Soustraction | Retire 1 influence au chat adverse le plus fort du lieu | Grisette, Ombre, Comtesse |
-| ÷ Division | Peut aller jusqu'à deux chemins de ses chats | Partageur, Divina, Capitaine Barbe-Grise |
+- Deux exemplaires de la même carte comptent pour un seul chat.
+- Village et équipe comptent séparément : Milo et Brindille (Chatons et Artisans tous les deux) rapportent +4.
+- Les monstres sont des équipes comme les autres : Souris, Chapardeurs, Gardiens.
+- La chaîne se casse quand un chat part. L'aperçu d'un coup compte déjà les chaînes et les signale par 🔗.
+
+## Cartes et paquet
+
+102 cartes : 12 de départ et 6 par commerçant. Fiches, effets, villages et équipes : [cartes-catalogue.md](cartes-catalogue.md).
+
+| Élément | Règle |
+|---|---|
+| Paquet | 24 cartes, deux exemplaires au plus de chacune. Une partie ne se lance pas avec un paquet incomplet ; « Compléter » le remplit tout seul |
+| Départ | Les 12 cartes de départ, en deux exemplaires. Elles restent toujours possédées |
+| Cadeau | Une victoire offre la première carte du commerçant, si le chaton ne l'a pas encore |
+| Vente | Ouverte dès la première victoire contre ce commerçant. Prix : 10 pièces par croquette de coût (10 à 60) |
+| Commerçant | Il joue ses 6 cartes en deux exemplaires et une fois chaque carte de départ. Une carte vendue reste dans son paquet |
+
+Sauvegarde : `player.cardCollection` (exemplaires gagnés ou achetés) et `player.cardDeck` (exemplaires dans le paquet, vide pour le paquet de départ).
 
 ## Le commerçant
 
-Il joue seul, une action toutes les 1,3 s, et chaque coup est décrit sous le plateau. Ses prises sont annoncées en une seule notification à la fin de son tour. Il pose la carte qui prend un lieu ou s'en approche le plus (il s'appuie sur le même aperçu que le chaton) ; 3 fois sur 10 il joue un coup au hasard, et il réussit ses calculs 5 fois sur 10. Sinon il récolte, ou finit son tour si sa réserve est pleine. Sur 2 000 parties simulées, un joueur qui cherche à prendre des lieux gagne 67 % des parties sans erreur de calcul, 56 % avec 8 bonnes réponses sur 10 et 39 % avec 5 sur 10 ; un joueur qui pose au hasard, 8 %.
+Il joue seul, une action toutes les 1,3 s, et chaque coup est décrit sous le plateau. Ses prises sont annoncées en une seule notification à la fin de son tour. Il pose la carte qui prend un lieu ou s'en approche le plus, en s'appuyant sur le même aperçu que le chaton. Sinon il récolte, ou finit son tour si sa réserve est pleine.
+
+Il progresse d'un village à l'autre : 45 % de calculs justes et 35 % de coups au hasard au Village des Chatons, 63 % et 17 % à la Grande Bibliothèque.
+
+## Équilibre
+
+`node tools/simuler_cartes.js [parties] [justesse]` joue des parties contre un commerçant de chaque village, avec le paquet de départ et cinq paquets à thème. Cible : avec 80 % de bonnes réponses, le paquet de départ gagne environ une partie sur deux, et un bon paquet à thème 10 à 20 points de plus.
 
 ## Récompense
 
-Seule une victoire paie : 15 pièces la première fois contre ce commerçant, 6 ensuite (`player.cardWins`, par boutique). La partie n'est pas sauvegardée : quitter la boutique l'abandonne.
+Seule une victoire paie : 30 pièces la première fois contre ce commerçant, 12 ensuite (`player.cardWins`, par boutique). La partie n'est pas sauvegardée : quitter la boutique l'abandonne.
