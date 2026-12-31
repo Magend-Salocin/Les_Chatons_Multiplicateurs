@@ -6,6 +6,8 @@
 
 .sound { grid-column: 3; width: 44px; height: 44px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 0; font-size: 1.2rem; cursor: pointer; }
 .sound:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+.is-embedded .forge header { display: none; }
+.is-embedded .advice { grid-template-columns: 60px minmax(0, 1fr) 44px; }
 
 .scene { overflow: hidden; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--wood-dark); touch-action: none; user-select: none; }
 .scene svg { display: block; width: 100%; }

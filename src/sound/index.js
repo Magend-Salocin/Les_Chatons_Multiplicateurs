@@ -22,6 +22,7 @@
       "./soundtracks/cartes.js",
       "./soundtracks/taverne.js",
       "./soundtracks/forge.js",
+      "./soundtracks/enigmes.js",
       "./effects/combat.js",
       "./effects/boutique.js",
       "./effects/mosaique.js",

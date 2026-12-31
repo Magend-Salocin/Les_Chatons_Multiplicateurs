@@ -7,11 +7,32 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
-## 0.100.0 — 31 décembre 2026
+## 0.103.0 — 31 décembre 2026
 
 - Forge de Brindille : nouvel habillage « Les Échoppes de la Guilde ». Auvent rayé, enseigne en bois et atelier clair remplacent le fond sombre. Les règles et les commandes ne changent pas.
 - Forge de Brindille : une étape finie porte une coche et la zone parfaite du marteau une étoile, pour ne pas dépendre des couleurs.
 - Mini-jeux : les styles communs de ce thème sont dans `src/minijeux/echoppe.css`, prêts pour les autres pages autonomes.
+## 0.102.0 — 31 décembre 2026
+
+- Le Perroquet messager : une fois la Maison du Chaton terminée, Papaye livre des colis en rebondissant sur des cordes à tendre entre des clous. Dix livraisons, d'une à quatre cordes.
+- Les pelotes d'or achètent aussi les cordes des livraisons. Chaque première livraison donne une pièce-indice.
+
+## 0.101.0 — 31 décembre 2026
+
+- Salon des Énigmes : huit nouvelles énigmes, soit 27 et quatre bonus. Quatre demandent de ranger des chatons ou des objets en suivant des indices, trois sont des traversées, une est un portrait glissant plus petit.
+- Salon des Énigmes : un voyage raté s'annule sans tout recommencer, et les énigmes résolues sont rangées par famille.
+
+## 0.100.0 — 31 décembre 2026
+
+- Taverne des Moustaches : plus d'écran d'accueil, le jeu s'ouvre sur la préparation du jour. « Recommencer à zéro » est en bas de la préparation.
+- Taverne et forge : même bandeau et même flèche de retour que les autres lieux, et un bouton « Terminé » au bilan.
+- Taverne et forge : quitter en pleine partie demande une confirmation. À la taverne, le service se met en pause.
+
+## 0.99.0 — 31 décembre 2026
+
+- Le Salon des Énigmes ouvre à la Grande Bibliothèque : 19 énigmes de logique sans calcul avec Madame Page, des pièces-indices à trouver et des pelotes d'or à gagner.
+- La Maison du Chaton : les pelotes d'or achètent 24 meubles chez Papi Rabot. Bien placés dans les quatre pièces, ils rendent heureux douze invités, qui offrent des pièces-indices et quatre énigmes bonus.
+- Une valse pour ces deux lieux, à réécouter au jukebox.
 
 ## 0.98.0 — 31 décembre 2026
 

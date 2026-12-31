@@ -78,6 +78,8 @@
   let frame = null;
   let openGame = null;
   let returnFocus = null;
+  let leaveWarning = "";   // Ce que l'enfant perd s'il quitte maintenant, annoncé par la page.
+  let leaveDialog = null;
 
   // Morceau de la page ouverte, null si aucune ne l'est.
   function openMusic() { return openGame ? openGame.music : null; }
@@ -85,7 +87,16 @@
   function receive(event) {
     if (!frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
     const message = event.data;
-    if (!message || message.game !== openGame.id || !resultHandler) return;
+    if (!message || message.game !== openGame.id) return;
+    if (message.type === "leave-guard") {
+      leaveWarning = String(message.text || "");
+      return;
+    }
+    if (message.type === "close") {
+      close();
+      return;
+    }
+    if (!resultHandler) return;
     const reply = resultHandler(openGame.id, message);
     if (reply) frame.contentWindow.postMessage(Object.assign({ game: openGame.id }, reply), window.location.origin);
   }
@@ -96,6 +107,8 @@
     overlay = null;
     frame = null;
     openGame = null;
+    leaveWarning = "";
+    leaveDialog = null;
     window.removeEventListener("message", receive);
     document.removeEventListener("keydown", closeOnEscape);
     if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
@@ -103,8 +116,43 @@
     notifyOpenChange();
   }
 
+  // Quitter en pleine partie demande une confirmation ; la page se met en pause pendant ce temps.
+  function requestClose() {
+    if (!leaveWarning) {
+      close();
+      return;
+    }
+    if (leaveDialog) return;
+    frame.contentWindow.postMessage({ game: openGame.id, type: "pause" }, window.location.origin);
+    leaveDialog = document.createElement("div");
+    leaveDialog.className = "modal-backdrop";
+    leaveDialog.innerHTML = `<section class="modal-card minigame-leave" role="alertdialog" aria-modal="true" aria-labelledby="minigame-leave-title" aria-describedby="minigame-leave-text">
+      <h2 id="minigame-leave-title">Quitter la partie ?</h2>
+      <p id="minigame-leave-text"></p>
+      <div class="button-row">
+        <button class="btn btn-cream" type="button" data-leave="yes">Quitter</button>
+        <button class="btn btn-green" type="button" data-leave="no">Continuer à jouer</button>
+      </div>
+    </section>`;
+    leaveDialog.querySelector("p").textContent = leaveWarning;
+    leaveDialog.querySelector('[data-leave="yes"]').addEventListener("click", close);
+    leaveDialog.querySelector('[data-leave="no"]').addEventListener("click", stay);
+    frame.inert = true;
+    overlay.appendChild(leaveDialog);
+    leaveDialog.querySelector('[data-leave="no"]').focus();
+  }
+
+  function stay() {
+    leaveDialog.remove();
+    leaveDialog = null;
+    frame.inert = false;
+    frame.focus();
+  }
+
   function closeOnEscape(event) {
-    if (event.key === "Escape") close();
+    if (event.key !== "Escape") return;
+    if (leaveDialog) stay();
+    else requestClose();
   }
 
   function open(gameId, shop, profileId) {
@@ -117,18 +165,17 @@
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", game.name);
-    const back = document.createElement("button");
-    back.type = "button";
-    back.className = "btn btn-cream minigame-close";
-    back.textContent = "← Retour à " + shop.name;
-    back.addEventListener("click", close);
+    // Même bandeau et même flèche que les lieux du village.
+    overlay.innerHTML = root.GameViews.common.renderRibbon(game.name, { icon: game.icon, back: { action: "minigame-close", label: "Retour : " + shop.name } });
+    const back = overlay.querySelector(".round-back");
+    back.addEventListener("click", requestClose);
     frame = document.createElement("iframe");
     frame.className = "minigame-frame";
     frame.title = game.name;
     frame.src = pageUrl(game, shop, profileId);
     openGame = game;
     window.addEventListener("message", receive);
-    overlay.append(back, frame);
+    overlay.appendChild(frame);
     document.body.appendChild(overlay);
     document.addEventListener("keydown", closeOnEscape);
     back.focus();

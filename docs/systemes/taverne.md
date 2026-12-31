@@ -9,7 +9,7 @@ Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/mini
 | Collines des Moulins | Taverne du Moulin | Gustave le meunier | chapitre 2 (les Mulots) |
 | Grande Bibliothèque | Salle des Archives | Dame Sépia | chapitre 3 (la salle secrète) |
 
-La partie est la même partout ; seul l'accueil change (`hote=` dans l'adresse, texte provisoire). La page se joue aussi seule dans un navigateur.
+La page s'ouvre directement sur la préparation du jour ; la partie se crée seule à la première visite. La partie est la même partout ; seul l'accueil du jour 1, dans la bulle de conseil, change (`hote=` dans l'adresse, texte provisoire). « Recommencer à zéro », en bas de la préparation, efface la partie après confirmation. La page se joue aussi seule dans un navigateur.
 
 ## Lien avec le jeu principal
 
@@ -17,6 +17,7 @@ La partie est la même partout ; seul l'accueil change (`hote=` dans l'adresse, 
 - **Or pour le héros.** À chaque bilan, la page envoie au jeu `{ game: "taverne", type: "day-complete", day, served, eventWon }` par `postMessage`. Le jeu verse l'or, sauvegarde, puis répond `{ type: "reward", gold, hero }`. La page l'affiche dans le bilan. Les messages ne sont acceptés que de la même origine et de la fenêtre du mini-jeu.
 - **Montant** (`tavernReward` dans [launcher.js](../../src/minijeux/launcher.js)) : 5 pièces plus 1 par client servi, 20 au plus, et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour calendaire, la moitié (arrondie au-dessus), comme les autres mini-jeux rejoués. Le compteur est `player.tavernRewards = { date, count }`.
 - Une journée annulée en pause n'envoie rien.
+- Quitter pendant le service met la journée en pause et demande une confirmation : elle serait annulée.
 
 ## Fichiers
 

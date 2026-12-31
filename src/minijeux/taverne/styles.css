@@ -64,7 +64,7 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .btn:focus-visible, .table-card:focus-visible, .recipe-btn:focus-visible, .dish:focus-visible { outline: 3px solid #4a90d9; outline-offset: 2px; }
 .btn-big { min-height: 58px; font-size: 18px; width: 100%; }
 .btn-small { min-height: 40px; padding: 6px 12px; font-size: 14px; }
-.btn-primary { background: var(--pink-dark); color: #fff; box-shadow: 0 4px 0 #a9506a; }
+.btn-primary { background: #2d8118; color: #fff; box-shadow: 0 4px 0 #1d5a0d; }
 .btn-gold { background: var(--gold); box-shadow: 0 4px 0 var(--gold-dark); }
 .btn-green { background: var(--green); color: #173b22; box-shadow: 0 4px 0 var(--green-dark); }
 .btn-ghost { background: rgba(255, 255, 255, .6); box-shadow: 0 3px 0 rgba(91, 58, 41, .25); }
@@ -98,25 +98,6 @@ body[data-screen="service"] .app { max-width: 1040px; }
   font-size: 14px;
   white-space: nowrap;
 }
-
-/* ---------- Accueil ---------- */
-.title-screen { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding-top: 4vh; }
-.title-sign {
-  background: linear-gradient(#8b5a3c, var(--choc));
-  color: #fff3d6;
-  border: 5px solid var(--gold);
-  border-radius: 22px;
-  padding: 14px 22px;
-  box-shadow: 0 8px 0 #3a2418, 0 16px 30px rgba(0, 0, 0, .25);
-  transform: rotate(-2deg);
-}
-.title-sign h1 { font-size: clamp(30px, 9vw, 46px); color: var(--gold); text-shadow: 0 3px 0 #3a2418; }
-.title-small { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--pink); }
-.title-cat { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.title-cat .cat { animation: bob 2.4s ease-in-out infinite; }
-.title-screen .scene { width: 100%; }
-.title-actions { width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.title-foot { font-size: 13px; color: #fff; text-shadow: 0 1px 0 var(--choc); }
 
 .bubble {
   position: relative;
@@ -396,7 +377,7 @@ body[data-screen="service"] .app { max-width: 1040px; }
 .open-btn { animation: glow 2s ease-in-out infinite; }
 .hub-foot { text-align: center; color: #fff; }
 .hub-foot .link { color: #fff; }
-@keyframes glow { 50% { filter: brightness(1.08); box-shadow: 0 4px 0 #a9506a, 0 0 18px rgba(255, 255, 255, .8); } }
+@keyframes glow { 50% { filter: brightness(1.08); box-shadow: 0 4px 0 #1d5a0d, 0 0 18px rgba(255, 255, 255, .8); } }
 
 .recipe-list, .staff-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .recipe-row {

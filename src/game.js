@@ -183,6 +183,17 @@
       completedDeliveries: {},
       tavernRewards: { date: "", count: 0 },
       cardWins: {},
+      // Salon des Énigmes: best result and hints bought per riddle, objects of the room already searched.
+      riddleBest: {},
+      riddleHints: {},
+      salonSearched: [],
+      // Maison du Chaton: furniture owned, where it stands ({ itemId: "room:cell" }) and guests already happy.
+      houseItems: [],
+      houseLayout: {},
+      houseGuests: [],
+      // Perroquet messager: routes bought and parcels delivered.
+      parrotRoutes: [],
+      parrotDone: [],
       dailyQuests: null
     };
   }
@@ -266,8 +277,8 @@
 
   // --- Lieux de mini-jeux (src/minijeux/README.md) ---
   // village.places: { kind, unlockQuest, levelIds, and any field of the default place (name, keeper, portrait, greeting) }.
-  // kind: "workshop" (Mosaïques), "quay" (Cargaison) or "post" (Livraison); one place of each kind per village at most.
-  // defaults: the base place of each kind (GameData.workshop, quay, post).
+  // kind: "workshop" (Mosaïques), "quay" (Cargaison), "post" (Livraison), "salon" (Énigmes) or "house" (Maison); one place of each kind per village at most.
+  // defaults: the base place of each kind (GameData.workshop, quay, post, salon, house).
   function villagePlace(village, kind, player, defaults) {
     const place = ((village && village.places) || []).find(function (entry) { return entry.kind === kind; });
     if (!place) return null;
@@ -647,7 +658,7 @@
   function normalizePlayer(player, characters, items) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
@@ -666,6 +677,9 @@
     if (!normalized.completedCargo || typeof normalized.completedCargo !== "object") normalized.completedCargo = {};
     if (!normalized.completedDeliveries || typeof normalized.completedDeliveries !== "object") normalized.completedDeliveries = {};
     if (!normalized.cardWins || typeof normalized.cardWins !== "object") normalized.cardWins = {};
+    if (!normalized.riddleBest || typeof normalized.riddleBest !== "object") normalized.riddleBest = {};
+    if (!normalized.riddleHints || typeof normalized.riddleHints !== "object") normalized.riddleHints = {};
+    if (!normalized.houseLayout || typeof normalized.houseLayout !== "object") normalized.houseLayout = {};
     if (!normalized.tavernRewards || typeof normalized.tavernRewards !== "object") normalized.tavernRewards = { date: "", count: 0 };
     // No more daily limit on dungeons since 0.69.0.
     delete normalized.dungeonsDoneOn;

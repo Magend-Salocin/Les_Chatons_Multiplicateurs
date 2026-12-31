@@ -8,6 +8,9 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches), Monte-charge des bâtisseurs (Montagnes) | par table, voir [règles](../../docs/systemes/chargement.md) |
 | [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins), Relais des Sentiers (Forêt) | par table, voir [règles](../../docs/systemes/livraison.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
+| [enigmes/](enigmes/) | Le Salon des Énigmes, voir [suite prévue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
+| [maison/](maison/) | La Maison du Chaton, meublée avec les pelotes d'or des énigmes | intégré | Maison du Chaton (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/maison.md) |
+| [perroquet/](perroquet/) | Le Perroquet messager, dont les cordes se paient en pelotes d'or | intégré | Maison du Chaton (Bibliothèque) | maison terminée, voir [règles](../../docs/systemes/perroquet.md) |
 | [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
 | [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
@@ -21,10 +24,10 @@ Chaque village décrit ses lieux de mini-jeux intégrés dans `places` (`src/dat
 places: [{ kind: "quay", levelIds: ["barque", "canot"], unlockQuest: "port-crab", name: "…", keeper: "…", portrait: "…", greeting: "…", cardText: "…", mapLabel: "…" }]
 ```
 
-- `kind` : `workshop` (Mosaïques), `quay` (Cargaison) ou `post` (Livraison) ; un lieu de chaque sorte par village au plus.
-- `levelIds` : niveaux proposés, dans l'ordre (tous les niveaux s'il est absent). Les niveaux sont définis dans le `rules.js` du mini-jeu ; leur progression (`completedMosaics`, `completedCargo`, `completedDeliveries`) est commune à tous les lieux.
+- `kind` : `workshop` (Mosaïques), `quay` (Cargaison), `post` (Livraison), `salon` (Énigmes) ou `house` (Maison, sans niveaux) ; un lieu de chaque sorte par village au plus.
+- `levelIds` : niveaux proposés, dans l'ordre (tous les niveaux s'il est absent). Les niveaux sont définis dans le `rules.js` du mini-jeu ; leur progression (`completedMosaics`, `completedCargo`, `completedDeliveries`, `riddleBest`) est commune à tous les lieux.
 - `unlockQuest` : chapitre à rendre pour que le lieu apparaisse sur la place et sur la carte.
-- Les autres champs remplacent ceux du lieu par défaut (`workshop`, `quay`, `post` dans `src/data.js`).
+- Les autres champs remplacent ceux du lieu par défaut (`workshop`, `quay`, `post`, `salon`, `house` dans `src/data.js`).
 
 Règles : `GameRules.villagePlace(village, kind, player, defaults)` et `GameRules.placeLevels(place, levels)` dans [src/game.js](../game.js).
 
@@ -50,8 +53,8 @@ Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste d
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
 
-- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`).
-- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`).
+- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`, `window.GameRiddles`, `window.GameHouse`, `window.GameParrot`).
+- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`, `GameViews.riddles`, `GameViews.house`, `GameViews.parrot`).
 - `styles.css` : styles propres. Les classes communes aux deux jeux (liste des niveaux, résultat, animations) sont dans [commun.css](commun.css).
 - La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js).
 
@@ -71,7 +74,16 @@ Pour l'adopter : charger `echoppe.css` avant le `styles.css` de la page, mettre 
 
 ## Mini-jeu autonome
 
-Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `window.parent.postMessage({ game: <id>, ... })`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
+Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `GameMiniGamePage.tell`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
+
+La page s'ouvre directement sur ce qu'il y a à faire, sans écran titre : le lieu et son hôte servent déjà d'accueil. Le parcours est le même pour tous : invitation dans le lieu, préparation, partie, bilan. Le bouton qui lance la partie est vert.
+
+Le lanceur affiche le bandeau du jeu (nom et flèche de retour). [page.js](page.js) (`window.GameMiniGamePage`), à charger avant le code de la page, fait le lien avec lui :
+
+- `guardLeave(<id>, <texte>)` : quitter demande une confirmation et affiche ce texte ; un texte vide lève la question. À appeler au début et à la fin d'une partie qui serait perdue.
+- `close(<id>)` : ferme la page (bouton « Terminé » du bilan, affiché si `embedded` est vrai).
+- `tell(<id>, <message>)` : envoie un résultat au jeu.
+- Le lanceur envoie `{ type: "pause" }` quand il affiche la confirmation.
 
 Pour en ajouter un :
 

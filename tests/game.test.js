@@ -13,6 +13,8 @@ const cards = require("../src/minijeux/cartes/rules.js");
 const cardsFx = require("../src/minijeux/cartes/fx.js");
 const delivery = require("../src/minijeux/livraison/rules.js");
 const forge = require("../src/minijeux/forge/rules.js");
+const riddles = require("../src/minijeux/enigmes/rules.js");
+const house = require("../src/minijeux/maison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
 const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
   "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "views/village.js"];
@@ -947,7 +949,8 @@ function fullProfile() {
     badges: ["table-2", "savior"], activeQuests: [{ id: "port-crab", progress: 0, readyToClaim: false }], completedQuests: ["find-yarn", "port-pearl"],
     unlockedTables: [2, 3, 4, 5], heardConversations: ["welcome"], heardStories: ["clawsmith:machine"], dungeonsCompleted: 2, completedDungeons: { arbre: 2 },
     completedMosaics: { coussin: 1 }, completedCargo: { barque: 2 }, completedDeliveries: { ferme: 1 }, tavernRewards: { date: "2026-12-30", count: 1 },
-    cardWins: { clawsmith: 3 }, dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
+    cardWins: { clawsmith: 3 }, riddleBest: { traversee: 23 }, riddleHints: { taquin: 2 }, salonSearched: ["books", "candle"],
+    houseItems: ["sofa"], houseLayout: { sofa: "salon:0" }, houseGuests: ["mitaine"], parrotRoutes: ["gustave"], parrotDone: ["mitaine"], dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
   });
   return profile;
 }
@@ -1131,7 +1134,7 @@ test("the about page shows the latest changelog version and supplied legal conta
 
 test("the music tracks compile with full-length parts", function () {
   const sound = require("../src/sound/index.js");
-  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier", "cargaison", "livraison", "cartes", "taverne", "forge"]);
+  assert.deepEqual(sound.tracks.map(function (track) { return track.id; }), ["village", "donjon", "combat", "boutique", "atelier", "cargaison", "livraison", "cartes", "taverne", "forge", "enigmes"]);
   Object.keys(sound.TRACKS).forEach(function (id) {
     const track = sound.compileTrack(id, sound.TRACKS[id]);
     assert.equal(track.melody.length, track.length);
@@ -2805,7 +2808,7 @@ test("a story chapter accepted late counts the rooms already searched, not the w
 test("every mini-game level renders in every phase, in every village place", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews, setTimeout: setTimeout, clearTimeout: clearTimeout, devicePixelRatio: 1 } };
-  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js"].forEach(function (file) {
+  ["views/common.js", "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), context);
   });
   const player = rules.createPlayer(data.characters[0]);
@@ -2817,15 +2820,19 @@ test("every mini-game level renders in every phase, in every village place", fun
     quay: { view: gameViews.cargo.renderQuay, rules: cargo, key: "cargo", phases: ["play", "question", "result", "lost"],
       reward: function (level) { return cargo.cargoReward(level, true, 0); } },
     post: { view: gameViews.delivery.renderPlace, rules: delivery, key: "delivery", phases: ["start", "play", "result", "lost"],
-      reward: function (level, run) { return delivery.deliveryReward(level, run, 0); } }
+      reward: function (level, run) { return delivery.deliveryReward(level, run, 0); } },
+    salon: { view: gameViews.riddles.renderSalon, rules: riddles, key: "riddle", phases: ["play", "result"],
+      reward: function (level, run) { const yarn = riddles.currentYarn(level, run); return { yarn: yarn, best: yarn, gained: yarn }; } }
   };
   let rendered = 0;
   data.villages.forEach(function (village) {
     (village.places || []).forEach(function (place) {
+      // The house has no levels: see tests/maison.test.js.
+      if (place.kind === "house") return;
       const kind = kinds[place.kind];
       const levels = rules.placeLevels(place, kind.rules.LEVELS);
       assert.equal(levels.length, place.levelIds.length, village.id + " " + place.kind + " lists only known levels");
-      const ctx = { rules: rules, quests: data.quests, mosaicRules: mosaic, cargoRules: cargo, deliveryRules: delivery, workshop: place, quay: place, post: place };
+      const ctx = { rules: rules, quests: data.quests, mosaicRules: mosaic, cargoRules: cargo, deliveryRules: delivery, workshop: place, quay: place, post: place, salon: place, riddleRules: riddles };
       ctx[kind.key] = null;
       assert.ok(kind.view(ctx, player).length > 0, village.id + " " + place.kind + " list");
       levels.forEach(function (level) {

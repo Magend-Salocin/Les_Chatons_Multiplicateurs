@@ -655,6 +655,10 @@
         keeper: "Dame Sépia", portrait: "assets/visuel/game/pnj/pnj-dame-sepia.webp",
         cardText: "Vitraux de révision des tables avec Dame Sépia.",
         greeting: "Les vitraux de la Grande Bibliothèque racontent l'histoire d'Ariane. Les souris les ont couverts de taches : rends-leur leurs couleurs !"
+      }, {
+        kind: "salon", unlockQuest: "bibliotheque-book", levelIds: ["traversee", "taquin", "menteur", "intrus", "ronde", "famille", "boites", "girouette", "mystere", "miroir", "banc", "poisson", "grenier", "semaine", "matou", "poids", "gateau", "mois", "jouets", "pont", "lumiere", "course", "chapeaux", "chats-souris", "etiquettes", "grimoire", "gardiens", "retard", "reflet", "tarte", "escalier"]
+      }, {
+        kind: "house", unlockQuest: "bibliotheque-book"
       }],
       unlock: { dungeon: "montagnes-ouvrages", hint: "Termine les grands ouvrages des Montagnes des Bâtisseurs pour rejoindre la Grande Bibliothèque.", label: "Montagnes franchies" },
       marketText: "Infusions et trésors d'Ariane.", welcome: "Chut ! Ici, même les pages chuchotent.",
@@ -823,6 +827,26 @@
     keeper: "Pistache la coursière",
     portrait: "assets/visuel/game/pnj/pnj-pistache.webp",
     greeting: "Tout le monde a faim dans les Collines ! Lis la commande, trouve le colis avec le bon résultat et attrape-le au vol."
+  };
+
+  // Le Salon des Énigmes, in the Grande Bibliothèque: the riddles themselves are in src/minijeux/enigmes/rules.js.
+  const salon = {
+    name: "Le Salon des Énigmes",
+    mapLabel: "Le Salon",
+    keeper: "Madame Page",
+    portrait: "assets/visuel/game/pnj/pnj-madame-page.webp",
+    cardText: "Énigmes de logique avec Madame Page, sans calcul.",
+    greeting: "Installe-toi près du feu ! Ici, on ne compte pas : on observe, on réfléchit et on se trompe un peu. C'est comme ça qu'on trouve."
+  };
+
+  // La Maison du Chaton, beside the salon: rooms, furniture and guests are in src/minijeux/maison/rules.js.
+  const house = {
+    name: "La Maison du Chaton",
+    mapLabel: "La Maison",
+    keeper: "Papi Rabot",
+    portrait: "assets/visuel/game/pnj/pnj-papi-rabot.webp",
+    cardText: "Meuble ta maison avec tes pelotes d'or et reçois des invités.",
+    greeting: "Cette petite maison est à toi ! Je fournis les meubles contre des pelotes d'or. À toi de trouver la bonne place pour chacun."
   };
 
   // Story quests form one chain per village; story and side quests are revealed by a tavern conversation.
@@ -1576,6 +1600,14 @@
         { speaker: "Dame Sépia", text: "Tant de lecteurs viennent voir la salle secrète d'Ariane ! Il faut les nourrir, et je ne sais faire que le thé." },
         { speaker: "Dame Sépia", text: "Moustache dit que tu es {un vrai chef|une vraie cheffe}. Je t'ouvre la cuisine de la Salle des Archives." }
       ]
+    },
+    {
+      id: "bibliotheque-salon", villageId: "bibliotheque", title: "Le salon de Madame Page", icon: "🕵️", unlock: { quest: "bibliotheque-book" },
+      lines: [
+        { speaker: "Madame Page", text: "Le Ver gourmand est parti, on peut enfin rouvrir le petit salon de lecture. J'y garde ma collection d'énigmes !" },
+        { speaker: "Madame Page", text: "Pas une seule multiplication, promis. Viens au Salon des Énigmes : il faut juste de bons yeux et un peu de malice." },
+        { speaker: "Papi Rabot", text: "Et garde bien tes pelotes d'or ! J'ai réparé une petite maison juste à côté. Elle est à toi, mais elle est vide : viens la meubler." }
+      ]
     }
   ];
 
@@ -1815,6 +1847,7 @@
     { trackId: "livraison", icon: "📦", text: "La Livraison de croquettes" },
     { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },
     { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
+    { trackId: "enigmes", icon: "🕵️", text: "Le Salon des Énigmes" },
     { trackId: "village", icon: "⛲", text: "Les villages" },
     { trackId: "boutique", icon: "🧺", text: "Le marché et les boutiques" },
     { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" },
@@ -1822,6 +1855,6 @@
     { trackId: "combat", icon: "⚔️", text: "Les combats" }
   ];
 
-  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);
