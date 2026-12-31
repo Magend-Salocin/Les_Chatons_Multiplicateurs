@@ -1,4 +1,4 @@
-// La Taverne des Moustaches : écrans, navigation et boucle du service.
+// Le Restaurant des Moustaches : écrans, navigation et boucle du service.
 // Écrans : gestion (préparation et ses sous-écrans), service, bilan. La page s'ouvre sur la préparation du jour.
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
   // Ouverte depuis le jeu, la page reçoit le profil après le # (#profil=…) et lui envoie ses bilans.
   const profileMatch = /profil=([^&]+)/.exec(window.location.hash);
   const saveKey = R.saveKey(profileMatch ? decodeURIComponent(profileMatch[1]) : "");
-  // Hôte de la taverne du village d'où la page est ouverte (le Tavernier Moustache par défaut).
+  // Hôte du restaurant du village d'où la page est ouverte (le Tavernier Moustache par défaut).
   const hostMatch = /hote=([^&]+)/.exec(window.location.hash);
   const host = hostMatch ? decodeURIComponent(hostMatch[1]) : "";
   // Le chaton de l'enfant tient la cuisine ; jamais personnalisé, il laisse la place au tavernier.
@@ -131,7 +131,7 @@
   // Accueil de l'hôte, le premier jour seulement. Texte provisoire pour les hôtes des autres villages.
   function greeting() {
     if (state.day > 1) return "";
-    if (!host || host === "Tavernier Moustache") return "Bienvenue, chef ! Ma taverne a besoin de toi. ";
+    if (!host || host === "Tavernier Moustache") return "Bienvenue, chef ! Mon restaurant a besoin de toi. ";
     return "Bienvenue, chef ! " + host + " te prête sa cuisine. ";
   }
 
@@ -148,9 +148,9 @@
     if (short.length) {
       return "Il manque des ingrédients pour aujourd'hui : " + short.map(function (ingredient) { return ingredient.icon + " " + missing[ingredient.id]; }).join(", ") + ". Passe au garde-manger !";
     }
-    if (state.day === 1) return "Vérifie ton menu, puis ouvre la taverne. Je compte sur toi !";
+    if (state.day === 1) return "Vérifie ton menu, puis ouvre le restaurant. Je compte sur toi !";
     const next = R.nextTavernLevel(state);
-    if (next && state.coins >= next.cost && state.reputation >= next.reputation) return "Tu as de quoi agrandir la taverne ! Regarde les améliorations.";
+    if (next && state.coins >= next.cost && state.reputation >= next.reputation) return "Tu as de quoi agrandir le restaurant ! Regarde les améliorations.";
     if (R.staffCount(state) === 0 && state.coins >= 30) return "Une cuisinière t'aiderait beaucoup. Minette cherche du travail !";
     return event ? "Grand jour aujourd'hui : " + event.name + " ! " : "Tout est prêt ? Les clients ont faim !";
   }
@@ -174,7 +174,7 @@
       '<button class="btn nav-btn" data-action="panel" data-id="upgrades">🔨<span>Améliorations</span></button>' +
       "</nav>" +
       '<div class="card"><h3>🎯 Objectifs <button class="link" data-action="panel" data-id="objectives">tout voir</button></h3><ul class="objectives">' + (objectives || "<li>Tous les objectifs sont réussis. Bravo, chef !</li>") + "</ul></div>" +
-      '<button class="btn btn-big btn-go open-btn" data-action="open">☀️ Ouvrir la taverne · ' + R.customerCount(state, event) + " clients attendus</button>" +
+      '<button class="btn btn-big btn-go open-btn" data-action="open">☀️ Ouvrir le restaurant · ' + R.customerCount(state, event) + " clients attendus</button>" +
       '<div class="hub-foot"><button class="link" data-action="panel" data-id="help">Comment jouer</button> · <button class="link" data-action="new-game">Recommencer à zéro</button></div>';
   }
 
@@ -205,7 +205,7 @@
         '<span class="recipe-action">' + action + "</span></li>";
     }).join("");
     return topBar("Cuisine et menu", "hub") + hud() +
-      '<div class="card"><p>Choisis les plats proposés aujourd\'hui : <b>' + state.menu.length + "/" + level.menuSlots + "</b> places. Agrandir la taverne ajoute des places.</p>" +
+      '<div class="card"><p>Choisis les plats proposés aujourd\'hui : <b>' + state.menu.length + "/" + level.menuSlots + "</b> places. Agrandir le restaurant ajoute des places.</p>" +
       '<p class="muted small">🐟🌾🥕🥛 ingrédients d\'une portion · 🪙 prix de vente · ⏱ cuisson · ★ difficulté</p></div>' +
       '<ul class="recipe-list">' + rows + "</ul>";
   }
@@ -270,13 +270,13 @@
       (next ? '<div class="next-level"><p><b>Prochain niveau : ' + esc(next.name) + "</b><br>" + esc(next.description) + "</p>" +
         "<p>" + next.tables + " tables · " + next.burners + " feu(x) · " + next.menuSlots + " plats · jusqu'à " + next.maxCustomers + " clients</p>" +
         '<button class="btn btn-gold" data-action="upgrade-tavern"' + (state.coins < next.cost || state.reputation < next.reputation ? " disabled" : "") + ">Agrandir · " + next.cost + " 🪙 · ⭐ " + next.reputation + "</button></div>"
-        : "<p>Ta taverne est la plus belle du village !</p>") + "</div>";
+        : "<p>Ton restaurant est le plus beau du village !</p>") + "</div>";
     const equipment = D.EQUIPMENT.map(function (item) {
       const owned = R.hasEquipment(state, item.id);
       const blocked = item.minLevel && state.tavernLevel < item.minLevel;
       const action = owned ? '<span class="tag tag-green">✓ Installé</span>'
         : '<button class="btn btn-small btn-gold" data-action="buy-equipment" data-id="' + item.id + '"' + (blocked || state.coins < item.cost ? " disabled" : "") + ">" + item.cost + " 🪙</button>" +
-          (blocked ? '<span class="muted small">Taverne niveau ' + item.minLevel + "</span>" : "");
+          (blocked ? '<span class="muted small">Restaurant niveau ' + item.minLevel + "</span>" : "");
       return '<li class="recipe-row"><span class="recipe-icon">' + item.icon + '</span><span class="recipe-info"><b>' + esc(item.name) + "</b><span class=\"muted small\">" + esc(item.description) + '</span></span><span class="recipe-action">' + action + "</span></li>";
     }).join("");
     return topBar("Améliorations", screen === "panel" && report ? "after-report" : "hub") + hud() +
@@ -299,8 +299,8 @@
   function renderHelpPanel() {
     return topBar("Comment jouer", "hub") +
       '<div class="card help"><ol>' +
-      "<li><b>Prépare</b> ta journée : choisis le menu, achète des ingrédients, recrute et améliore ta taverne.</li>" +
-      "<li><b>Ouvre</b> la taverne : les clients s'installent aux tables.</li>" +
+      "<li><b>Prépare</b> ta journée : choisis le menu, achète des ingrédients, recrute et améliore ton restaurant.</li>" +
+      "<li><b>Ouvre</b> le restaurant : les clients s'installent aux tables.</li>" +
       "<li>Touche un client avec <b>❗</b> pour prendre sa commande. Sa bulle montre le plat et le nombre de portions.</li>" +
       "<li>En cuisine, touche une <b>recette</b> pour la préparer sur un feu libre. Une portion à la fois !</li>" +
       "<li>Le plat arrive sur le <b>comptoir</b> : touche-le, puis touche le client qui l'a commandé.</li>" +
@@ -356,7 +356,7 @@
       (xp ? '<div class="card"><h3>📚 Expérience de l\'équipe</h3><ul class="report">' + xp + "</ul></div>" : "") +
       (objectives ? '<div class="card"><h3>Objectifs réussis</h3><ul class="objectives">' + objectives + "</ul></div>" : "") +
       '<div class="report-actions">' +
-      '<button class="btn btn-big btn-gold" data-action="report-upgrades">🔨 Améliorer la taverne</button>' +
+      '<button class="btn btn-big btn-gold" data-action="report-upgrades">🔨 Améliorer le restaurant</button>' +
       '<button class="btn btn-big btn-go" data-action="after-report">Préparer le jour ' + state.day + " →</button>" +
       (page.embedded ? '<button class="btn btn-ghost" data-action="finish">Terminé</button>' : "") + "</div>";
   }
@@ -646,9 +646,9 @@
         '<button class="btn btn-ghost" data-action="abandon">Annuler la journée</button>' +
         '<p class="muted small">Annuler rend les ingrédients utilisés et ne fait pas passer de jour.</p></div>';
     } else if (modal.kind === "new-game") {
-      html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>Recommencer à zéro ?</h2><p>La taverne actuelle (jour ' + state.day + ") sera effacée.</p>" +
+      html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>Recommencer à zéro ?</h2><p>Le restaurant actuel (jour ' + state.day + ") sera effacé.</p>" +
         '<button class="btn btn-big btn-go" data-action="confirm-new-game">Oui, recommencer</button>' +
-        '<button class="btn btn-ghost" data-action="close-modal">Non, garder ma taverne</button></div>';
+        '<button class="btn btn-ghost" data-action="close-modal">Non, garder mon restaurant</button></div>';
     }
     box.innerHTML = html;
     const focusable = box.querySelector("button:not([disabled])");

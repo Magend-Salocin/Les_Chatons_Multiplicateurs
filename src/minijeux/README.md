@@ -12,9 +12,9 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [enigmes/](enigmes/) | Le Salon des Énigmes, voir [étude et catalogue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
 | [maison/](maison/) | La Maison du Chaton, meublée avec les pelotes d'or des énigmes | intégré | Maison du Chaton (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/maison.md) |
 | [perroquet/](perroquet/) | Le Perroquet messager, dont les cordes se paient en pelotes d'or | intégré | Maison du Chaton (Bibliothèque) | maison terminée, voir [règles](../../docs/systemes/perroquet.md) |
-| [patrouille/](patrouille/) | La Patrouille du Chaton, voir [règles](../../docs/systemes/patrouille.md) | autonome | tavernes du Village des Chatons, de l'Épave, de la Forêt et des Montagnes | dès l'arrivée au village |
+| [patrouille/](patrouille/) | La Patrouille du Chaton, voir [règles](../../docs/systemes/patrouille.md) | autonome | place du Village des Chatons, de l'Épave, de la Forêt et des Montagnes | dès l'arrivée au village |
 | [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
-| [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
+| [taverne/](taverne/) | Le Restaurant des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | place des sept villages (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 de l'Épave et des Collines, chapitre 3 de la Forêt et de la Bibliothèque, chapitre 2 des Montagnes |
 
 Captures de l'état actuel et points à améliorer : [screenshots/](screenshots/README.md), refaites avec `node tools/capture_minijeux.js`.
 
@@ -76,7 +76,7 @@ Pour l'adopter : charger `echoppe.css` avant le `styles.css` de la page, mettre 
 
 ## Mini-jeu autonome
 
-Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `GameMiniGamePage.tell`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
+Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `GameMiniGamePage.tell`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or du Restaurant des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
 
 La page s'ouvre directement sur ce qu'il y a à faire, sans écran titre : le lieu et son hôte servent déjà d'accueil. Le parcours est le même pour tous : invitation dans le lieu, préparation, partie, bilan. Le bouton qui lance la partie est vert.
 

@@ -1,4 +1,4 @@
-// La Taverne des Moustaches : règles de gestion, sans DOM (partagées avec les tests).
+// Le Restaurant des Moustaches : règles de gestion, sans DOM (partagées avec les tests).
 // Chaque action reçoit l'état de la partie, le modifie et renvoie { ok, message }.
 (function (root) {
   "use strict";
@@ -221,7 +221,7 @@
     if (state.staff[staffId]) return fail(member.name + " travaille déjà ici.");
     if (!spend(state, member.hireCost)) return fail("Pas assez de pièces pour recruter " + member.name + ".");
     state.staff[staffId] = { level: 1, xp: 0 };
-    return done(member.name + " rejoint la taverne !");
+    return done(member.name + " rejoint l'équipe !");
   }
 
   function trainingCost(state, staffId) {
@@ -243,7 +243,7 @@
   function buyEquipment(state, equipmentId) {
     const item = byId(D.EQUIPMENT, equipmentId);
     if (hasEquipment(state, equipmentId)) return fail("Déjà installé.");
-    if (item.minLevel && state.tavernLevel < item.minLevel) return fail("Demande une taverne de niveau " + item.minLevel + ".");
+    if (item.minLevel && state.tavernLevel < item.minLevel) return fail("Demande un restaurant de niveau " + item.minLevel + ".");
     if (!spend(state, item.cost)) return fail("Pas assez de pièces.");
     state.equipment.push(equipmentId);
     return done(item.name + " installé !");
@@ -251,7 +251,7 @@
 
   function upgradeTavern(state) {
     const next = nextTavernLevel(state);
-    if (!next) return fail("Ta taverne est déjà la plus belle du village !");
+    if (!next) return fail("Ton restaurant est déjà le plus beau du village !");
     if (state.reputation < next.reputation) return fail("Il faut " + next.reputation + " points de réputation.");
     if (!spend(state, next.cost)) return fail("Pas assez de pièces.");
     state.tavernLevel = next.level;

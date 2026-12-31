@@ -209,15 +209,15 @@ test("a save survives a round trip, a damaged one starts again", function () {
   assert.deepEqual(patrol.readSave('{"version":1,"croquettes":-5,"gear":{"lance":99,"casque":"<b>"},"wins":{"epave":"x"}}').gear, { lance: 5, casque: 0, bouclier: 0, bottes: 0 });
 });
 
-test("the patrol opens from four taverns, each with its own road and host", function () {
+test("the patrol opens in four villages, each with its own road and host", function () {
   const game = miniGames.GAMES.find(function (entry) { return entry.id === "patrouille"; });
   const villageIds = Object.keys(game.villages);
   assert.equal(villageIds.length, patrol.ROUTES.length);
   villageIds.forEach(function (id, index) {
     const village = data.villages.find(function (entry) { return entry.id === id; });
     const player = rules.createPlayer(data.characters[0]);
-    assert.deepEqual(miniGames.gamesForTavern(village, player), [game], id + " offers it on arrival");
-    const route = patrol.routeForHost(village.tavern.keeper);
+    assert.deepEqual(miniGames.gamesForVillage(village, player), [game], id + " offers it on arrival");
+    const route = patrol.routeForHost(miniGames.villagePlace(game, village).merchant);
     assert.equal(route, patrol.ROUTES[index], village.tavern.keeper);
     assert.equal("assets/visuel/game/pnj/" + route.portrait, village.tavern.portrait);
   });

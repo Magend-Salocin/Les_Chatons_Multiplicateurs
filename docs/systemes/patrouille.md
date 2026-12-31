@@ -4,7 +4,7 @@ Mini-jeu autonome : le chaton lancier court seul, dans le sens choisi, fonce dan
 
 ## Où y jouer
 
-Le bouton « Patrouiller pour <tavernier> » est dans la taverne, dès l'arrivée au village et sans quête à rendre. L'hôte, passé dans l'adresse (`hote=`), choisit la route.
+La Patrouille est un lieu de la place et de la carte du village, dès l'arrivée et sans quête à rendre. Son nom et son texte dans chaque village sont dans [launcher.js](../../src/minijeux/launcher.js). L'hôte, passé dans l'adresse (`hote=`), choisit la route.
 
 | Village | Hôte | Tables | Chef |
 |---|---|---|---|

@@ -1848,7 +1848,20 @@
     else tickDelivery();
   }
 
-  // Journée finie dans la Taverne des Moustaches : de l'or pour le héros, renvoyé à la page pour l'afficher.
+  // A game with its own page, opened from the square of a village (data-village-id) or from a shop (data-shop-id).
+  function openMiniGame(target) {
+    if (!state) return;
+    const village = target.villageId && villageById(target.villageId);
+    let origin = shops.find(function (shop) { return shop.id === target.shopId; });
+    if (village) {
+      const game = miniGames.GAMES.find(function (entry) { return entry.id === target.gameId; });
+      const place = miniGames.villagePlace(game, village);
+      origin = { name: village.name, merchant: place.merchant, gameName: place.name };
+    }
+    miniGames.open(target.gameId, origin, state.profileId, state.player.look && kittenCatalog.encode(state.player.look));
+  }
+
+  // Journée finie dans le Restaurant des Moustaches : de l'or pour le héros, renvoyé à la page pour l'afficher.
   function rewardTavernDay(summary) {
     const player = currentPlayer();
     if (!player) return null;
@@ -1857,8 +1870,8 @@
     const gold = miniGames.tavernReward(summary, player.tavernRewards.count);
     player.tavernRewards.count += 1;
     player.gold += gold;
-    logMessage(player.name + " aide Tavernier Moustache en cuisine : +" + gold + " pièces.");
-    notify("Journée à la taverne : +" + gold + " pièces pour " + player.name + " !", { icon: "🍲", tone: "success" });
+    logMessage(player.name + " tient le restaurant toute une journée : +" + gold + " pièces.");
+    notify("Journée au restaurant : +" + gold + " pièces pour " + player.name + " !", { icon: "🍲", tone: "success" });
     persist();
     render();
     return { type: "reward", gold: gold, hero: player.name };
@@ -3035,8 +3048,7 @@
       } else if (action === "cards-end") {
         cardsAction("end");
       } else if (action === "minigame-open") {
-        const tavernVillage = actionButton.dataset.villageId && villageById(actionButton.dataset.villageId);
-        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }), state && state.profileId, state && state.player.look && kittenCatalog.encode(state.player.look));
+        openMiniGame(actionButton.dataset);
       } else if (action === "cargo-open") {
         openCargo(actionButton.dataset.levelId);
       } else if (action === "cargo-close") {

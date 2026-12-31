@@ -1,4 +1,4 @@
-// La Taverne des Moustaches : données du jeu (recettes, clients, employés, améliorations, événements, objectifs).
+// Le Restaurant des Moustaches : données du jeu (recettes, clients, employés, améliorations, événements, objectifs).
 // Tout ce qui s'équilibre sans toucher à la logique se règle ici.
 (function (root) {
   "use strict";
@@ -66,7 +66,7 @@
       look: { fur: "gris", glasses: "moustache", costume: "pourpoint", costumeColor: "bleu", hat: "pirate", hatColor: "bleu", shoes: "bottes" },
       patience: 1.1, tip: 1.2, likes: ["croquettes", "poisson", "ragout"],
       lines: {
-        order: ["Une bonne taverne se reconnaît à ses croquettes !", "Moussaillon ! De quoi nourrir un vieux loup de mer !"],
+        order: ["Un bon restaurant se reconnaît à ses croquettes !", "Moussaillon ! De quoi nourrir un vieux loup de mer !"],
         happy: ["Par ma barbe ! Digne d'un festin de pirates !", "Je reviendrai, foi de capitaine !"],
         angry: ["Mille sabords ! J'aurais eu le temps de faire le tour du phare !"]
       }
@@ -86,7 +86,7 @@
       look: { fur: "chocolat", pattern: "tigre", costume: "mariniere", costumeColor: "bleu", cape: "sac", capeColor: "brun", neck: "foulard", neckColor: "rouge", hat: "bonnet", hatColor: "rouge" },
       patience: 0.85, tip: 1, likes: ["croquettes", "gateau", "pudding"],
       lines: {
-        order: ["Ohé ! J'ai une faim de baleine !", "Le capitaine dit que c'est la meilleure taverne du village !"],
+        order: ["Ohé ! J'ai une faim de baleine !", "Le capitaine dit que c'est le meilleur restaurant du village !"],
         happy: ["Trop bon ! Je le raconterai à tout l'équipage !", "Hissez haut, c'était délicieux !"],
         angry: ["Je dois retourner sur le quai... Tant pis !"]
       }
@@ -97,7 +97,7 @@
       patience: 1.5, tip: 1.1, likes: ["the", "ragout", "tarte"], minDay: 2,
       lines: {
         order: ["J'ai goûté les plats de cent villages. Voyons le tien.", "Une bonne table après une longue route, voilà le bonheur."],
-        happy: ["Voilà un souvenir que j'emporterai sur la route.", "Je noterai ta taverne dans mon carnet de voyage."],
+        happy: ["Voilà un souvenir que j'emporterai sur la route.", "Je noterai ton restaurant dans mon carnet de voyage."],
         angry: ["Même le plus patient des voyageurs doit reprendre la route."]
       }
     },
@@ -142,7 +142,7 @@
       look: { fur: "blanc", tail: "panache", eyes: "doux", eyeColor: "bleu", costume: "etoilee", costumeColor: "violet", cape: "royale", capeColor: "rouge", hat: "couronne" },
     patience: 0.9, tip: 2, likes: ["gateau", "pudding", "ragout"], royal: true,
     lines: {
-      order: ["La cour a entendu parler de ta taverne. Voyons si c'est mérité.", "Je goûterai votre meilleur plat, je vous prie."],
+      order: ["La cour a entendu parler de ton restaurant. Voyons si c'est mérité.", "Je goûterai votre meilleur plat, je vous prie."],
       happy: ["Exquis. La cour en sera informée !"],
       angry: ["La cour n'attend pas. Adieu."]
     }
@@ -181,9 +181,9 @@
 
   const TAVERN_LEVELS = [
     { level: 1, name: "Petite échoppe", tables: 3, burners: 1, menuSlots: 3, maxCustomers: 7, cost: 0, reputation: 0, description: "Une petite salle avec quelques tables." },
-    { level: 2, name: "Taverne chaleureuse", tables: 4, burners: 2, menuSlots: 4, maxCustomers: 10, cost: 120, reputation: 15, description: "Une salle plus grande et un deuxième feu en cuisine." },
+    { level: 2, name: "Restaurant chaleureux", tables: 4, burners: 2, menuSlots: 4, maxCustomers: 10, cost: 120, reputation: 15, description: "Une salle plus grande et un deuxième feu en cuisine." },
     { level: 3, name: "Auberge des Moustaches", tables: 5, burners: 2, menuSlots: 5, maxCustomers: 13, cost: 300, reputation: 40, description: "Une nouvelle salle et davantage de clients." },
-    { level: 4, name: "Taverne étoilée", tables: 6, burners: 3, menuSlots: 6, maxCustomers: 16, cost: 600, reputation: 80, description: "La grande taverne réputée dans tout le village." }
+    { level: 4, name: "Restaurant étoilé", tables: 6, burners: 3, menuSlots: 6, maxCustomers: 16, cost: 600, reputation: 80, description: "Le grand restaurant réputé dans tout le village." }
   ];
 
   const EQUIPMENT = [
@@ -252,20 +252,23 @@
     { id: "rep20", text: "Atteindre 20 points de réputation", stat: "reputation", target: 20, reward: 30 },
     { id: "calc5", text: "Réussir 5 calculs à la caisse", stat: "goodCalculations", target: 5, reward: 20 },
     { id: "perfect", text: "Finir une journée sans client fâché", stat: "perfectDays", target: 1, reward: 25 },
-    { id: "level2", text: "Agrandir la taverne", stat: "tavernLevel", target: 2, reward: 30 },
+    { id: "level2", text: "Agrandir le restaurant", stat: "tavernLevel", target: 2, reward: 30 },
     { id: "serve50", text: "Servir 50 clients", stat: "servedTotal", target: 50, reward: 40 },
     { id: "event3", text: "Réussir 3 événements", stat: "eventsWon", target: 3, reward: 40 },
     { id: "team", text: "Recruter toute l'équipe", stat: "staffCount", target: 4, reward: 50 },
     { id: "calc25", text: "Réussir 25 calculs à la caisse", stat: "goodCalculations", target: 25, reward: 40 },
-    { id: "level4", text: "Devenir la Taverne étoilée", stat: "tavernLevel", target: 4, reward: 100 }
+    { id: "level4", text: "Devenir le Restaurant étoilé", stat: "tavernLevel", target: 4, reward: 100 }
   ];
 
-  // Portrait de l'hôte selon la taverne d'où la page est ouverte (assets/visuel/game/pnj/).
+  // Portrait de l'hôte selon le village d'où la page est ouverte (assets/visuel/game/pnj/).
   const HOST_PORTRAITS = {
     "Tavernier Moustache": "pnj-tavernier.webp",
     "Capitaine Barbe-Grise": "pnj-capitaine.webp",
     "Gustave le meunier": "pnj-gustave.webp",
-    "Dame Sépia": "pnj-dame-sepia.webp"
+    "Dame Sépia": "pnj-dame-sepia.webp",
+    "Coquillette la cuisinière": "merchant-galley.webp",
+    "Père Sureau le jardinier": "pnj-pere-sureau.webp",
+    "Flocon": "pnj-flocon.webp"
   };
 
   const data = {

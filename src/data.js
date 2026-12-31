@@ -1574,7 +1574,7 @@
       id: "port-kitchen", villageId: "port", title: "La cuisine du Phare", icon: "🍲", unlock: { quest: "port-crab" },
       lines: [
         { speaker: "Capitaine Barbe-Grise", text: "Mille sabords, tu as délogé ce crabe ! Les marins vont venir fêter ça, et ils ont toujours faim." },
-        { speaker: "Capitaine Barbe-Grise", text: "Mon vieil ami Moustache m'a confié ses recettes. Viens m'aider en cuisine : c'est la même taverne que la sienne, avec le bruit des vagues en plus !" }
+        { speaker: "Capitaine Barbe-Grise", text: "Mon vieil ami Moustache m'a confié ses recettes. Viens m'aider au Restaurant du Phare, sur la place : c'est la même cuisine que la sienne, avec le bruit des vagues en plus !" }
       ]
     },
     {
@@ -1588,7 +1588,7 @@
       id: "collines-kitchen", villageId: "collines", title: "Le pain du meunier", icon: "🌾", unlock: { quest: "collines-mulots" },
       lines: [
         { speaker: "Gustave le meunier", text: "Les Mulots Tournevis ont laissé ma cuisine sens dessus dessous, et les voyageurs arrivent pour le dîner." },
-        { speaker: "Gustave le meunier", text: "Tu sais tenir une taverne, paraît-il ? Moustache m'a prêté sa carte. Mets ton tablier, on ouvre !" }
+        { speaker: "Gustave le meunier", text: "Tu sais tenir un restaurant, paraît-il ? Moustache m'a prêté sa carte. Mets ton tablier, on ouvre sur la place !" }
       ]
     },
     {
@@ -1613,10 +1613,31 @@
       ]
     },
     {
+      id: "epave-kitchen", villageId: "grand-thon", title: "La marmite du bord", icon: "🍲", unlock: { quest: "epave-mechanism" },
+      lines: [
+        { speaker: "Coquillette la cuisinière", text: "Le mécanisme tourne, et ma vieille cuisine a de nouveau de l'eau chaude ! Tout l'équipage arrive avec sa gamelle." },
+        { speaker: "Coquillette la cuisinière", text: "J'ouvre la Cantine du Grand Thon sur la place. À deux, on servira tout le monde !" }
+      ]
+    },
+    {
+      id: "foret-kitchen", villageId: "foret", title: "Les légumes de Père Sureau", icon: "🥕", unlock: { quest: "foret-bridge" },
+      lines: [
+        { speaker: "Père Sureau le jardinier", text: "Le pont est solide, les promeneurs reviennent ! Mes légumes sont prêts, mais je ne sais pas servir trois tables à la fois." },
+        { speaker: "Père Sureau le jardinier", text: "Viens m'aider à la Marmite des Racines, sur la place : tu cuisines, et moi je raconte mes carottes." }
+      ]
+    },
+    {
+      id: "montagnes-kitchen", villageId: "montagnes", title: "La soupe de Flocon", icon: "🥣", unlock: { quest: "montagnes-bridge" },
+      lines: [
+        { speaker: "Flocon", text: "Le passage est ouvert et les grimpeurs descendent, tout gelés ! Ma soupe ne suffira jamais." },
+        { speaker: "Flocon", text: "On ouvre la Table des Cimes sur la place ? Mets ton tablier, je m'occupe des écharpes !" }
+      ]
+    },
+    {
       id: "bibliotheque-kitchen", villageId: "bibliotheque", title: "Le thé des archives", icon: "🍲", unlock: { quest: "bibliotheque-secret" },
       lines: [
         { speaker: "Dame Sépia", text: "Tant de lecteurs viennent voir la salle secrète d'Ariane ! Il faut les nourrir, et je ne sais faire que le thé." },
-        { speaker: "Dame Sépia", text: "Moustache dit que tu es {un vrai chef|une vraie cheffe}. Je t'ouvre la cuisine de la Salle des Archives." }
+        { speaker: "Dame Sépia", text: "Moustache dit que tu es {un vrai chef|une vraie cheffe}. Je t'ouvre la cuisine du Café des Archives, sur la place." }
       ]
     },
     {
@@ -1869,7 +1890,7 @@
 
   // Morceaux du jukebox des tavernes : trackId est un morceau de src/sound/soundtracks/, qui fournit le titre.
   const jukebox = [
-    { trackId: "taverne", icon: "🎻", text: "La Taverne des Moustaches" },
+    { trackId: "taverne", icon: "🎻", text: "Le Restaurant des Moustaches" },
     { trackId: "cargaison", icon: "⛵", text: "La Cargaison de Pelotes" },
     { trackId: "livraison", icon: "📦", text: "La Livraison de croquettes" },
     { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },

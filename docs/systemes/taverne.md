@@ -1,21 +1,26 @@
-# La Taverne des Moustaches (prototype)
+# Le Restaurant des Moustaches (prototype)
 
-Mini-jeu autonome de gestion de taverne : [src/minijeux/taverne/](../../src/minijeux/taverne/). Le bouton « Aider <tavernier> en cuisine » l'ouvre en plein écran depuis quatre tavernes, chacune après un chapitre (depuis 0.61.0) :
+Mini-jeu autonome de gestion d'un restaurant : [src/minijeux/taverne/](../../src/minijeux/taverne/). Il s'appelait « La Taverne des Moustaches » ; le dossier, l'identifiant `taverne` et la clé de sauvegarde gardent l'ancien nom pour ne perdre aucune partie. C'est un lieu de la place et de la carte de chaque village, séparé de la taverne (histoires, quêtes, jukebox). Il ouvre après un chapitre :
 
-| Village | Taverne | Hôte | Chapitre à rendre |
+| Village | Restaurant | Hôte | Chapitre à rendre |
 |---|---|---|---|
-| Village des Chatons | Taverne des Pelotes | Tavernier Moustache | « La pelote porte-bonheur » |
-| Port des Moustaches | Taverne du Phare | Capitaine Barbe-Grise | « Le crabe de la cabine » (chapitre 2) |
-| Collines des Moulins | Taverne du Moulin | Gustave le meunier | chapitre 2 (les Mulots) |
-| Grande Bibliothèque | Salle des Archives | Dame Sépia | chapitre 3 (la salle secrète) |
+| Village des Chatons | Le Restaurant des Moustaches | Tavernier Moustache | « La pelote porte-bonheur » |
+| Port des Moustaches | Le Restaurant du Phare | Capitaine Barbe-Grise | « Le crabe de la cabine » |
+| Épave du Grand Thon | La Cantine du Grand Thon | Coquillette la cuisinière | « Le mécanisme noyé » |
+| Collines des Moulins | Le Restaurant du Moulin | Gustave le meunier | « Les souris bricoleuses » |
+| Forêt Interdite | La Marmite des Racines | Père Sureau le jardinier | « Le pont des anciens » |
+| Montagnes des Bâtisseurs | La Table des Cimes | Flocon | « Le passage des hauteurs » |
+| Grande Bibliothèque | Le Café des Archives | Dame Sépia | « Le secret d'Ariane » |
+
+Noms, hôtes, textes des cartes et chapitres : `villages` de l'entrée `taverne` dans [launcher.js](../../src/minijeux/launcher.js). Une conversation annonce chaque ouverture, sauf au Village des Chatons (`*-kitchen` dans `src/data.js`).
 
 La page s'ouvre directement sur la préparation du jour ; la partie se crée seule à la première visite. La partie est la même partout ; seul l'accueil du jour 1, dans la bulle de conseil, change (`hote=` dans l'adresse, texte provisoire). « Recommencer à zéro », en bas de la préparation, efface la partie après confirmation. La page se joue aussi seule dans un navigateur.
 
 ## Lien avec le jeu principal
 
-- **Une partie par profil.** Le lanceur passe le profil après le `#` de l'adresse (`index.html#profil=<id>&hote=<tavernier>`). La partie est gardée dans `localStorage`, clé `taverne-des-moustaches:<id>`. Ouverte seule, la page utilise la clé `taverne-des-moustaches`.
+- **Une partie par profil.** Le lanceur passe le profil après le `#` de l'adresse (`index.html#profil=<id>&hote=<hôte>`). La partie est gardée dans `localStorage`, clé `taverne-des-moustaches:<id>`. Ouverte seule, la page utilise la clé `taverne-des-moustaches`.
 - **Or pour le héros.** À chaque bilan, la page envoie au jeu `{ game: "taverne", type: "day-complete", day, served, eventWon }` par `postMessage`. Le jeu verse l'or, sauvegarde, puis répond `{ type: "reward", gold, hero }`. La page l'affiche dans le bilan. Les messages ne sont acceptés que de la même origine et de la fenêtre du mini-jeu.
-- **Montant** (`tavernReward` dans [launcher.js](../../src/minijeux/launcher.js)) : 5 pièces plus 1 par client servi, 20 au plus, et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de taverne du même jour calendaire, la moitié (arrondie au-dessus), comme les autres mini-jeux rejoués. Le compteur est `player.tavernRewards = { date, count }`.
+- **Montant** (`tavernReward` dans [launcher.js](../../src/minijeux/launcher.js)) : 5 pièces plus 1 par client servi, 20 au plus, et 5 de plus si l'événement du jour est réussi. Dès la deuxième journée de restaurant du même jour calendaire, la moitié (arrondie au-dessus), comme les autres mini-jeux rejoués. Le compteur est `player.tavernRewards = { date, count }`.
 - Une journée annulée en pause n'envoie rien.
 - Quitter pendant le service met la journée en pause et demande une confirmation : elle serait annulée.
 
@@ -23,10 +28,10 @@ La page s'ouvre directement sur la préparation du jour ; la partie se crée seu
 
 | Fichier | Rôle |
 |---|---|
-| `data.js` | Recettes, clients, employés, niveaux de taverne, matériel, événements, objectifs. L'équilibrage se fait ici. |
+| `data.js` | Recettes, clients, employés, niveaux du restaurant, matériel, événements, objectifs. L'équilibrage se fait ici. |
 | `rules.js` | Règles de gestion sans DOM : achats, bonus, commandes, paiement, bilan, objectifs, sauvegarde. |
 | `service.js` | Service en temps réel sans DOM : arrivées, patience, feux, comptoir, souris, caisse. |
-| `fx.js` | Chats et taverne dessinés en CSS, effets (plats qui volent, arrivée des clients, pièces qui rejoignent la caisse, nombres du bilan). Confettis pour une journée parfaite ou un événement réussi, avec [fx.js](../../src/minijeux/fx.js) des mini-jeux. |
+| `fx.js` | Chats et salle dessinés en CSS, effets (plats qui volent, arrivée des clients, pièces qui rejoignent la caisse, nombres du bilan). Confettis pour une journée parfaite ou un événement réussi, avec [fx.js](../../src/minijeux/fx.js) des mini-jeux. |
 | `ui.js` | Écrans, navigation et boucle d'animation. |
 
 Tests : `node --test tests/taverne.test.js` (dont une journée complète jouée par un robot).

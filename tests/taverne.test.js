@@ -286,11 +286,14 @@ test("a save survives a round trip and fills fields it did not have", function (
   assert.equal(rules.deserialize(""), null);
 });
 
-test("chaque taverne qui propose le mini-jeu a le portrait de son hôte", function () {
+test("chaque restaurant a le portrait de son hôte", function () {
   const { GAMES } = require("../src/minijeux/launcher.js");
-  const { villages } = require("../src/data.js");
-  Object.keys(GAMES.find(function (game) { return game.id === "taverne"; }).villages).forEach(function (id) {
+  const { villages, shops } = require("../src/data.js");
+  const places = GAMES.find(function (game) { return game.id === "taverne"; }).villages;
+  Object.keys(places).forEach(function (id) {
+    const host = places[id].merchant;
     const tavern = villages.find(function (village) { return village.id === id; }).tavern;
-    assert.equal("assets/visuel/game/pnj/" + data.HOST_PORTRAITS[tavern.keeper], tavern.portrait, tavern.keeper);
+    const portrait = tavern.keeper === host ? tavern.portrait : shops.find(function (shop) { return shop.merchant === host; }).portrait;
+    assert.equal("assets/visuel/game/pnj/" + data.HOST_PORTRAITS[host], portrait, host);
   });
 });

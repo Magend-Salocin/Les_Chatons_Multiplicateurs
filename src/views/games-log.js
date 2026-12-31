@@ -30,7 +30,7 @@
       const villages = ctx.villages.filter(function (village) {
         if (!ctx.rules.villageUnlocked(village, player)) return false;
         const shops = ctx.shops.filter(function (shop) { return village.shopIds.indexOf(shop.id) !== -1; });
-        return ctx.miniGames.gamesForTavern(village, player).indexOf(game) !== -1 ||
+        return ctx.miniGames.gamesForVillage(village, player).indexOf(game) !== -1 ||
           shops.some(function (shop) { return ctx.miniGames.gamesForShop(shop, player).indexOf(game) !== -1; });
       });
       return { icon: game.icon, name: game.name, where: villages.map(function (village) { return village.shortName; }), text: "Joue quand tu veux !" };

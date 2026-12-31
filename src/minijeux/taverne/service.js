@@ -1,4 +1,4 @@
-// La Taverne des Moustaches : le service en temps réel (clients, cuisine, comptoir, incidents), sans DOM.
+// Le Restaurant des Moustaches : le service en temps réel (clients, cuisine, comptoir, incidents), sans DOM.
 // L'interface appelle tick(dt) à chaque image et les actions au toucher ; le service lui signale ses
 // événements par onEvent(type, détail) pour les animations. L'état de la partie n'est modifié qu'au bilan.
 (function (root) {

@@ -1,4 +1,4 @@
-// La Taverne des Moustaches : dessins (chats, taverne) et effets visuels (plats qui volent, pièces, messages).
+// Le Restaurant des Moustaches : dessins (chats, restaurant) et effets visuels (plats qui volent, pièces, messages).
 (function (root) {
   "use strict";
 
@@ -35,7 +35,7 @@
     });
   }
 
-  // La salle vue de face : tables, décor et équipements selon le niveau de la taverne.
+  // La salle vue de face : tables, décor et équipements selon le niveau du restaurant.
   // chef : le chaton de l'enfant, ou le tavernier.
   function tavernScene(state, data, rules, chef) {
     const level = rules.tavernLevel(state);
@@ -50,7 +50,7 @@
     return '<div class="scene scene-level-' + level.level + '">' +
       '<div class="scene-wall">' +
       (level.level >= 2 ? '<div class="scene-garland">' + "▼".repeat(14) + "</div>" : "") +
-      '<div class="scene-sign">' + (level.level === 4 ? "⭐ " : "") + "Taverne des Moustaches" + (level.level === 4 ? " ⭐" : "") + "<small>" + level.name + "</small></div>" +
+      '<div class="scene-sign">' + (level.level === 4 ? "⭐ " : "") + "Restaurant des Moustaches" + (level.level === 4 ? " ⭐" : "") + "<small>" + level.name + "</small></div>" +
       '<div class="scene-window"><span>🌙</span></div>' +
       (level.level >= 3 ? '<div class="scene-window scene-window-2"><span>✨</span></div>' : "") +
       '<div class="scene-shelf">🍯🧀🐟' + (level.level >= 2 ? "🥖" : "") + (level.level >= 3 ? "🍓🧁" : "") + "</div>" +

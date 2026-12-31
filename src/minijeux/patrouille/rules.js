@@ -6,7 +6,7 @@
   const SAVE_KEY = "patrouille-du-chaton";
   const SAVE_VERSION = 1;
 
-  // Une route par village. host : tavernier qui propose la patrouille, d'où la page choisit la route.
+  // Une route par village. host : habitant qui propose la patrouille, d'où la page choisit la route.
   // tables : tables déjà apprises en arrivant au village, ou les deux premières à apprendre au Village des Chatons. power : force des chapardeurs.
   const ROUTES = [
     {

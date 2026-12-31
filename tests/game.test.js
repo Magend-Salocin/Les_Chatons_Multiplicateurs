@@ -609,9 +609,14 @@ test("the village shows its tabs, places and claimable reward badges", function 
 
   const tavernPage = renderVillage([], "village", "tavern");
   assert.match(tavernPage, /Le tableau des quêtes/);
-  assert.doesNotMatch(tavernPage, /data-game-id="taverne"/, "the tavern game waits for the first quest");
+  assert.doesNotMatch(tavernPage, /minigame-open/, "the tavern keeps the stories and the quests");
+  assert.doesNotMatch(renderVillage([]), /data-game-id="taverne"/, "the restaurant waits for the first quest");
   player.completedQuests.push("find-yarn");
-  assert.match(renderVillage([], "village", "tavern"), /data-action="minigame-open" data-game-id="taverne" data-village-id="chatons">[\s\S]*Aider Tavernier Moustache en cuisine/);
+  ["village", "carte"].forEach(function (view) {
+    assert.match(renderVillage([], view), /data-action="minigame-open"[^>]*data-game-id="taverne"/, "the restaurant is a place of the village: " + view);
+    assert.match(renderVillage([], view), /data-action="minigame-open"[^>]*data-game-id="patrouille"/, "so is the patrol: " + view);
+  });
+  assert.doesNotMatch(renderVillage([], "village", "tavern"), /minigame-open/);
   player.completedQuests.pop();
   assert.doesNotMatch(tavernPage, /data-quest-id="find-yarn"/, "story quests wait for their conversation");
   assert.match(tavernPage, /Écoute les conversations/);
@@ -2044,39 +2049,22 @@ test("the ally button and banner appear where the ally helps", function () {
   assert.match(room, /Brindille la forgeronne t'accompagne pour ce chapitre/);
 });
 
-test("the tavern game opens from the Village tavern after the first quest", function () {
+test("the restaurant opens on the square of every village, each after its own chapter", function () {
   const miniGames = require("../src/minijeux/launcher.js");
-  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
+  const restaurant = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
+  const people = data.shops.map(function (shop) { return shop.merchant; }).concat(data.villages.map(function (village) { return village.tavern.keeper; }));
   const player = rules.createPlayer(data.characters[0]);
-  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["patrouille"], "only the patrol is open on arrival");
-  player.completedQuests.push("find-yarn");
-  assert.deepEqual(miniGames.gamesForTavern(village("chatons"), player).map(function (game) { return game.id; }), ["taverne", "patrouille"]);
-  assert.deepEqual(miniGames.gamesForTavern(village("port"), player), []);
-  data.shops.forEach(function (shop) {
-    assert.ok(miniGames.gamesForShop(shop, player).every(function (game) { return game.id !== "taverne"; }), shop.id);
+  data.villages.forEach(function (village) {
+    const place = miniGames.villagePlace(restaurant, village);
+    const chapter = data.quests.find(function (quest) { return quest.id === place.quest; });
+    assert.equal(chapter.villageId || "chatons", village.id, village.id + " opens with one of its chapters");
+    assert.ok(people.includes(place.merchant), place.merchant);
+    assert.ok(!miniGames.gamesForVillage(village, player).includes(restaurant), village.id + " stays closed before its chapter");
+    player.completedQuests.push(place.quest);
+    assert.ok(miniGames.gamesForVillage(village, player).includes(restaurant), village.id);
+    assert.equal(miniGames.pageUrl(restaurant, place, "p 1"), "src/minijeux/taverne/index.html#profil=p%201&hote=" + encodeURIComponent(place.merchant), "same save, another host");
   });
-  const place = miniGames.tavernPlace(village("chatons"));
-  const tavernGame = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
-  assert.equal(miniGames.buttonLabel(tavernGame, place), "Aider Tavernier Moustache en cuisine");
-  assert.equal(miniGames.pageUrl(tavernGame, place, "p 1"), "src/minijeux/taverne/index.html#profil=p%201&hote=Tavernier%20Moustache", "one tavern save per profile, with its host");
-  assert.equal(miniGames.pageUrl(tavernGame, place), "src/minijeux/taverne/index.html");
-});
-
-test("the tavern game also opens in the Port, the Collines and the Bibliothèque, each after its chapter", function () {
-  const miniGames = require("../src/minijeux/launcher.js");
-  const village = function (id) { return data.villages.find(function (entry) { return entry.id === id; }); };
-  const player = rules.createPlayer(data.characters[0]);
-  const tavernGame = miniGames.GAMES.find(function (game) { return game.id === "taverne"; });
-  [["port", "port-crab", "Capitaine Barbe-Grise"], ["collines", "collines-mulots", "Gustave le meunier"], ["bibliotheque", "bibliotheque-secret", "Dame Sépia"]].forEach(function (entry) {
-    assert.deepEqual(miniGames.gamesForTavern(village(entry[0]), player), [], entry[0] + " stays closed before its chapter");
-    player.completedQuests.push(entry[1]);
-    assert.deepEqual(miniGames.gamesForTavern(village(entry[0]), player).map(function (game) { return game.id; }), ["taverne"]);
-    const url = miniGames.pageUrl(tavernGame, miniGames.tavernPlace(village(entry[0])), "p1");
-    assert.equal(url, "src/minijeux/taverne/index.html#profil=p1&hote=" + encodeURIComponent(entry[2]), "same save, another host");
-  });
-  ["grand-thon", "foret", "montagnes"].forEach(function (id) {
-    assert.ok(miniGames.gamesForTavern(village(id), player).every(function (game) { return game.id !== "taverne"; }), id);
-  });
+  data.shops.forEach(function (shop) { assert.ok(!miniGames.gamesForShop(shop, player).includes(restaurant), shop.id); });
 });
 
 test("mini-game places belong to their village and open with their chapter", function () {
