@@ -13,6 +13,7 @@
     cold: { word: "Trop froid !", tone: "loss", advice: "L'acier est trop froid. Tiens le soufflet pour le réchauffer." }
   };
   const BLOW_SOUNDS = { perfect: "mini-enclume-parfaite", good: "mini-enclume", weak: "mini-enclume-sourde", cold: "mini-enclume-sourde" };
+  const HAMMER_ICON = '<svg class="btn-icon" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#4a2e1b" stroke-width="2.500" stroke-linejoin="round"><path d="M13 13l4-3 12 16-4 3z" fill="#e8b26a"/><path d="M3 12L16 2l6 8L9 20z" fill="#c3ccd2"/></g></svg>';
   const BELLOWS_SECONDS = .45;
   const QUENCH_PAUSE_MS = 2200;
   const NEEDLE_SPEED = 85;
@@ -66,20 +67,23 @@
         <radialGradient id="glow"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
         <linearGradient id="shineBand"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       </defs>
-      <rect width="360" height="250" fill="#5d3d2c"/><g fill="#6b4834">${bricks}</g>
-      <rect y="196" width="360" height="54" fill="#8a5a38"/><path d="M0 196h360M0 222h360" stroke="#6b4226" stroke-width="3"/>
-      <g fill="none" stroke="#3b2415" stroke-width="4" stroke-linecap="round"><path d="M226 30h112" stroke="#8a5a38" stroke-width="9"/>
-        <path d="M244 34v26M282 34v20M320 34v30"/></g>
-      <g stroke="#3b2415" stroke-width="3" stroke-linejoin="round"><path d="M234 60h20v10h-20z" fill="#9aa5ad"/><circle cx="282" cy="66" r="12" fill="#c98b4a"/><path d="M312 64h16l-4 22h-8z" fill="#9aa5ad"/></g>
+      <rect width="360" height="250" fill="#e3bd86"/><g fill="#f3d9ae">${bricks}</g>
+      <path d="M0 0h360v12H0z" fill="#9b5e28" stroke="#4a2e1b" stroke-width="3"/>
+      <rect y="196" width="360" height="54" fill="#d99a5b"/><path d="M0 196h360M0 222h360M90 196v26M250 196v26M40 222v28M180 222v28M310 222v28" stroke="#9b5e28" stroke-width="3"/>
+      <g fill="none" stroke="#4a2e1b" stroke-width="4" stroke-linecap="round"><path d="M226 34h112" stroke-width="13"/><path d="M226 34h112" stroke="#e8b26a" stroke-width="7"/>
+        <path d="M244 36v24M282 36v18M320 36v28"/></g>
+      <g stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round"><path d="M234 60h20v10h-20z" fill="#aab4bc"/><circle cx="282" cy="66" r="12" fill="#e8b26a"/><path d="M312 64h16l-4 22h-8z" fill="#aab4bc"/></g>
       <circle class="fire-glow" id="fireGlow" cx="70" cy="150" r="120" fill="url(#glow)"/>
-      <g stroke="#3b2415" stroke-width="4" stroke-linejoin="round"><path d="M10 206V94q0-44 60-44t60 44v112z" fill="#8f8580"/><path d="M42 6h56v50H42z" fill="#7b716c"/><path d="M30 206v-62q0-34 40-34t40 34v62z" fill="#2b1a12"/></g>
+      <g stroke="#4a2e1b" stroke-width="4" stroke-linejoin="round"><path d="M10 206V94q0-44 60-44t60 44v112z" fill="#c9b8a6"/><path d="M42 6h56v50H42z" fill="#b5a290"/>
+        <path d="M42 30h56M70 6v24M12 90l24 8M10 126h22M10 164h20M128 90l-24 8M130 126h-22M130 164h-20M58 51l4 40M86 52l-4 39" fill="none" stroke="#8d7a69" stroke-width="3"/><path d="M30 206v-62q0-34 40-34t40 34v62z" fill="#5a2c1a"/></g>
       <g id="fire" class="fire"><path d="M70 122c26 26 32 44 28 78H42c-4-34 2-52 28-78z" fill="#f2692e"/><path d="M70 144c18 20 22 32 19 56H51c-3-24 1-36 19-56z" fill="#ffb038"/><path d="M70 168c10 10 12 18 10 32H60c-2-14 0-22 10-32z" fill="#fff0a8"/></g>
-      <g fill="#3b2415"><path d="M26 200h88v10H26z"/></g>
-      <g stroke="#3b2415" stroke-width="4" stroke-linejoin="round"><path d="M288 168h58l-6 52h-46z" fill="#a9683a"/><path d="M291 188h52M293 206h48" stroke="#5c5f66" stroke-width="5"/><ellipse cx="317" cy="168" rx="29" ry="8" fill="#5fb3dc"/></g>
-      <g stroke="#3b2415" stroke-width="4" stroke-linejoin="round"><path d="M128 158h142c-6 20-26 22-42 24l6 30h-72l6-30c-20-2-36-6-40-24z" fill="#59626b"/><path d="M128 158h142v8H132z" fill="#8a959e"/></g>
-      <g id="metal"><path id="metalGlow" fill="#ff8a2a"/><path id="metalShape" stroke="#3b2415" stroke-width="3.500" stroke-linejoin="round"/><g clip-path="url(#metalClip)"><rect id="metalShine" class="shine" x="-24" y="-40" width="48" height="80" fill="url(#shineBand)"/></g><path id="partMark" d="M0-44l9-14h-18z" fill="#ffd34d" stroke="#3b2415" stroke-width="2.500" stroke-linejoin="round"/></g>
+      <path d="M26 200h88v10H26z" fill="#4a2e1b"/>
+      <g stroke="#4a2e1b" stroke-width="4" stroke-linejoin="round"><path d="M288 168h58l-6 52h-46z" fill="#c98b4a"/><path d="M291 188h52M293 206h48" stroke="#6f7680" stroke-width="5"/><ellipse cx="317" cy="168" rx="29" ry="8" fill="#9fdcf7"/></g>
+      <g stroke="#4a2e1b" stroke-width="4" stroke-linejoin="round"><path d="M148 214v26q0 8 52 8t52-8v-26z" fill="#b97a45"/><ellipse cx="200" cy="214" rx="52" ry="10" fill="#fbdca6"/><path d="M170 228v14M200 230v14M230 228v14" stroke="#8a5a30" stroke-width="3"/></g>
+      <g stroke="#4a2e1b" stroke-width="4" stroke-linejoin="round"><path d="M128 158h142c-6 20-26 22-42 24l6 30h-72l6-30c-20-2-36-6-40-24z" fill="#6f7b86"/><path d="M128 158h142v8H132z" fill="#a3aeb7"/></g>
+      <g id="metal"><path id="metalGlow" fill="#ff8a2a"/><path id="metalShape" stroke="#4a2e1b" stroke-width="3.500" stroke-linejoin="round"/><g clip-path="url(#metalClip)"><rect id="metalShine" class="shine" x="-24" y="-40" width="48" height="80" fill="url(#shineBand)"/></g><path id="partMark" d="M0-44l9-14h-18z" fill="#ffd34d" stroke="#4a2e1b" stroke-width="2.500" stroke-linejoin="round"/></g>
       <clipPath id="metalClip"><path id="metalClipShape"/></clipPath>
-      <g id="hammer" class="hammer"><path d="M0-4l70-34" stroke="#3b2415" stroke-width="13" stroke-linecap="round"/><path d="M0-4l70-34" stroke="#b97a45" stroke-width="7" stroke-linecap="round"/><rect x="-18" y="-28" width="34" height="42" rx="6" fill="#aab4bc" stroke="#3b2415" stroke-width="4"/></g>
+      <g id="hammer" class="hammer"><path d="M0-4l70-34" stroke="#4a2e1b" stroke-width="13" stroke-linecap="round"/><path d="M0-4l70-34" stroke="#b97a45" stroke-width="7" stroke-linecap="round"/><rect x="-18" y="-28" width="34" height="42" rx="6" fill="#aab4bc" stroke="#4a2e1b" stroke-width="4"/></g>
     </svg>`;
   }
 
@@ -151,7 +155,7 @@
         return `<button type="button" class="part ${index === run.part ? "is-current" : ""}" data-action="part" data-part="${index}" aria-pressed="${index === run.part}" ${done ? "disabled" : ""}>${name}${done ? " ✓" : ""}<span class="meter"><span style="width:${run.parts[index]}%"></span></span></button>`;
       }).join("")}</div>
       <div class="track" aria-hidden="true"><span class="track-good"></span><span class="track-perfect"></span><i id="needle"></i></div>
-      <button type="button" class="btn btn-go btn-big" data-action="strike">Frapper !</button>
+      <button type="button" class="btn btn-go btn-big" data-action="strike">Frapper ! ${HAMMER_ICON}</button>
       ${gauge(rules.HOT, rules.MAX_TEMP, "Chaleur de l'acier")}
       ${bellows("Réchauffer (tenir)")}`;
     },
@@ -197,7 +201,7 @@
     const current = run.step === "result" ? rules.STEPS.length : rules.STEPS.indexOf(run.step);
     parts.steps.innerHTML = rules.STEPS.map(function (step, index) {
       const active = started && index === current;
-      return `<li class="${started && index < current ? "is-done" : active ? "is-current" : ""}" ${active ? 'aria-current="step"' : ""}>${STEP_NAMES[step]}</li>`;
+      return `<li class="${started && index < current ? "is-done" : active ? "is-current" : ""}" ${active ? 'aria-current="step"' : ""}>${STEP_NAMES[step]}${started && index < current ? '<span class="sr-only"> (fait)</span>' : ""}</li>`;
     }).join("");
   }
 
@@ -336,7 +340,7 @@
     const finished = rules.polish(run, amount);
     if (finished || Math.floor(before / 8) !== Math.floor(run.shine / 8)) {
       sound("mini-frotte");
-      fx.burst(at || metalPoint(), "#fff", { count: 5, spread: 26 });
+      fx.burst(at || metalPoint(), "#f8a928", { count: 5, spread: 26 });
     }
     if (finished) {
       enterStep();

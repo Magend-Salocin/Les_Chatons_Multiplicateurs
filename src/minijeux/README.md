@@ -57,6 +57,18 @@ Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
 
 Chaque fichier est chargé par [index.html](../../index.html).
 
+## Les Échoppes de la Guilde
+
+[echoppe.css](echoppe.css) donne aux pages autonomes l'habillage du jeu principal : auvent (`shop-awning`), enseigne (`shop-sign`), étapes (`steps`), bulle de l'hôte (`advice`), panneau de commandes (`controls`), boutons (`btn`, `btn-go`), étoiles et jauges. La forge l'utilise ; la taverne garde encore ses propres styles.
+
+Pour l'adopter : charger `echoppe.css` avant le `styles.css` de la page, mettre la classe `shop` sur `<main>` et régler deux couleurs.
+
+```css
+:root { --shop-accent: #d9411e; --shop-accent-dark: #c43816; }
+```
+
+`--shop-accent` colore l'auvent. `--shop-accent-dark` sert de fond aux textes blancs, avec un contraste d'au moins 4,5:1.
+
 ## Mini-jeu autonome
 
 Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `window.parent.postMessage({ game: <id>, ... })`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).

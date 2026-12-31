@@ -1,0 +1,69 @@
+/* Les Échoppes de la Guilde : habillage commun des mini-jeux autonomes (auvent, enseigne, étapes, hôte, commandes).
+   Chaque page règle --shop-accent (décor) et --shop-accent-dark (fond sous un texte clair, contraste de 4,5 au moins). */
+:root {
+  /* Mêmes couleurs que styles.css, que les pages autonomes ne chargent pas. */
+  --ink: #4a2e1b; --ink-soft: #7a5b41; --paper: #fffdf6; --cream: #fff4dc; --card-line: #efd6a8;
+  --wood-light: #fbdca6; --wood: #e8b26a; --wood-dark: #9b5e28;
+  --action-green: #2d8118; --action-green-edge: #1d5a0d; --action-blue: #2172c4; --orange: #f8a928;
+  --shop-accent: #d9411e; --shop-accent-dark: #c43816;
+  --stripe: 40px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: #efe3cb; color: var(--ink); font: 16px/1.35 "Nunito", "Trebuchet MS", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, p { margin: 0; }
+h1, h2, .btn { font-family: "Baloo 2", "Fredoka", "Nunito", "Trebuchet MS", system-ui, sans-serif; }
+h2 { font-size: 1.2rem; text-align: center; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.shop { display: grid; align-content: start; gap: 10px; max-width: 520px; min-height: 100dvh; margin: 0 auto; padding: 0 12px calc(16px + env(safe-area-inset-bottom)); overflow-x: clip; background: linear-gradient(180deg, var(--cream), var(--paper) 35%, var(--cream)); box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--wood); }
+
+/* Auvent : les festons sont découpés dans ::before, le contour suit la découpe grâce au filtre du parent. */
+.shop-awning { height: calc(44px + env(safe-area-inset-top)); margin: 0 -12px; filter: drop-shadow(0 3px 0 var(--ink)); }
+.shop-awning::before {
+  content: ""; display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--shop-accent) 0 var(--stripe), var(--paper) 0 calc(var(--stripe) * 2));
+  --scallops: linear-gradient(#000 0 0) top / 100% calc(100% - 19px) no-repeat, radial-gradient(circle at 50% 0, #000 19.5px, transparent 20px) 0 100% / var(--stripe) 20px repeat-x;
+  -webkit-mask: var(--scallops); mask: var(--scallops);
+}
+
+.shop-sign { position: relative; border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(180deg, var(--wood-light), var(--wood)); padding: 7px 12px; font-size: clamp(1.1rem, 5.4vw, 1.5rem); line-height: 1.1; text-align: center; box-shadow: 0 4px 0 var(--wood-dark), inset 0 2px 0 rgba(255, 255, 255, .55); }
+.shop-sign::before, .shop-sign::after { content: ""; position: absolute; bottom: 100%; width: 5px; height: 16px; background: var(--wood-dark); }
+.shop-sign::before { left: 18%; }
+.shop-sign::after { right: 18%; }
+
+/* Étapes : l'étape en cours est surélevée, une étape finie porte une coche. La couleur n'est jamais le seul repère. */
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.steps li { position: relative; border: 2px solid var(--ink); border-radius: 10px; background: var(--wood-light); padding: 6px 0; font-size: clamp(.66rem, 3vw, .85rem); font-weight: 800; text-align: center; }
+.steps .is-done { background: #dff2d3; }
+.steps .is-done::after { content: "✓"; position: absolute; top: -8px; right: -3px; width: 17px; height: 17px; border-radius: 50%; background: var(--action-green); color: #fff; font-size: .7rem; line-height: 17px; }
+.steps .is-current { background: var(--shop-accent-dark); color: #fff; box-shadow: 0 3px 0 var(--ink); transform: translateY(-3px); }
+
+.advice { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 14px; }
+.advice img { width: 60px; height: 60px; border: 3px solid var(--ink); border-radius: 50%; background: var(--wood-light); object-fit: cover; object-position: top; animation: host-float 2s ease-in-out infinite; }
+.advice p { position: relative; display: flex; align-items: center; min-height: 60px; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); padding: 6px 12px; font-weight: 700; }
+.advice p::before { content: ""; position: absolute; left: -10px; width: 14px; height: 14px; border: solid var(--ink); border-width: 0 0 3px 3px; background: var(--paper); transform: rotate(45deg); }
+@keyframes host-float { 50% { transform: translateY(-4px); } }
+
+.controls { display: grid; gap: 10px; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); padding: 12px; box-shadow: 0 4px 0 var(--wood-dark), inset 0 0 0 3px var(--cream); }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.btn { min-height: 52px; border: 3px solid var(--ink); border-radius: 16px; background: linear-gradient(180deg, #fffaf0, #fbe9c6); padding: 6px 12px; font-size: 1.05rem; font-weight: 800; box-shadow: 0 4px 0 var(--wood-dark); cursor: pointer; user-select: none; -webkit-touch-callout: none; transition: transform .08s; }
+.btn:active:not(:disabled) { transform: translateY(3px) scaleY(.95); box-shadow: 0 1px 0 var(--wood-dark); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--action-blue); outline-offset: 2px; }
+.btn-big { min-height: 60px; font-size: 1.3rem; }
+.btn-go { background: var(--action-green); color: #fff; box-shadow: 0 4px 0 var(--action-green-edge), inset 0 2px 0 rgba(255, 255, 255, .3); }
+.btn-icon { width: 1.4em; height: 1.4em; margin-left: 6px; vertical-align: -.35em; }
+.hint { color: var(--ink-soft); font-weight: 700; text-align: center; }
+
+.meter { display: block; height: 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card-line); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--action-green); }
+.meter-big { height: 20px; }
+
+.stars { display: flex; justify-content: center; gap: 6px; color: var(--card-line); font-size: 3rem; line-height: 1; -webkit-text-stroke: 2px var(--ink); }
+.stars .is-won { color: var(--orange); animation: star-pop .45s var(--delay) cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes star-pop { from { scale: 0; rotate: -60deg; } }
+
+.foot { border: 2px solid var(--card-line); border-radius: 10px; background: var(--cream); padding: 6px 10px; color: var(--ink-soft); font-size: .8rem; font-weight: 700; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

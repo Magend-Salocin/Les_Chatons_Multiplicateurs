@@ -18,6 +18,10 @@ Un coup refroidit l'acier de 40 °C. Sous 560 °C, le marteau ne fait presque ri
 
 Étoiles selon la moyenne : 3 dès 88, 2 dès 70, 1 sinon.
 
+## Habillage
+
+La page suit le thème « Les Échoppes de la Guilde » : auvent rouge brique, enseigne, atelier clair. Les éléments communs sont dans [echoppe.css](../../src/minijeux/echoppe.css), la scène et les jauges dans `forge/styles.css`. Une étape finie porte une coche et la zone parfaite du marteau une étoile : la couleur n'est jamais le seul repère.
+
 ## Sons
 
 Soufflet tant qu'on le tient, clochette à la bonne chaleur, enclume plus claire quand le coup est parfait, vapeur de la trempe, chiffon. Le bouton 🔊 coupe les effets ; le réglage est partagé avec le jeu.

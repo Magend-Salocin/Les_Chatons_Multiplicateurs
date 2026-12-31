@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.100.0 — 31 décembre 2026
+
+- Forge de Brindille : nouvel habillage « Les Échoppes de la Guilde ». Auvent rayé, enseigne en bois et atelier clair remplacent le fond sombre. Les règles et les commandes ne changent pas.
+- Forge de Brindille : une étape finie porte une coche et la zone parfaite du marteau une étoile, pour ne pas dépendre des couleurs.
+- Mini-jeux : les styles communs de ce thème sont dans `src/minijeux/echoppe.css`, prêts pour les autres pages autonomes.
+
 ## 0.98.0 — 31 décembre 2026
 
 - Livraison de croquettes : la tournée se joue en plein écran. Une carte de départ explique les commandes, puis la route, les compteurs et les touches tiennent ensemble sur l'écran, sans défilement. « Terminé » ramène à la liste des tournées.
