@@ -301,8 +301,8 @@
       </div>`;
   }
 
-  // Shared by the "Quêtes" tab and the kitten page.
-  function renderQuestLogContent(ctx, player) {
+  // The "Quêtes" tab shows the current quests only; the kitten page adds the finished ones.
+  function renderCurrentQuests(ctx, player, withDone) {
     const current = ctx.quests.filter(function (quest) {
       const status = questStatus(ctx, player, quest).id;
       return status === "active" || status === "ready";
@@ -339,14 +339,14 @@
           <button class="btn btn-orange btn-small" type="button" data-action="village-tavern">Aller à la taverne</button>
         </div>` : ""}
       </div>
-      ${renderDoneQuests(ctx, player, renderRow)}
+      ${withDone ? renderDoneQuests(ctx, player, renderRow) : ""}
     </div>`;
   }
 
   function renderQuestLog(ctx, player) {
     return `<section class="quest-log" aria-labelledby="quest-log-title">
       ${common.renderRibbon("Mes quêtes", { icon: "📜", id: "quest-log-title" })}
-      ${renderQuestLogContent(ctx, player)}
+      ${renderCurrentQuests(ctx, player, false)}
     </section>`;
   }
 
@@ -395,7 +395,7 @@
     conversationSeats: conversationSeats,
     unheardCount: unheardCount,
     renderQuestLog: renderQuestLog,
-    renderQuestLogContent: renderQuestLogContent,
+    renderKittenQuests: function (ctx, player) { return renderCurrentQuests(ctx, player, true); },
     renderQuestDetail: renderQuestDetail,
     renderErrand: function (ctx, challenge) {
       const quest = ctx.quests.find(function (entry) { return entry.id === challenge.questId; });

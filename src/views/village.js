@@ -110,6 +110,7 @@
         ${ctx.places.workshop ? renderPlaceCard({ kind: "workshop", villageArt: village.id, action: "village-workshop", icon: "🐭", detail: "🎨", title: escapeHtml(ctx.places.workshop.name), text: escapeHtml(ctx.places.workshop.cardText || "Mini-jeux des souris de Rouille-Poil.") }) : ""}
         ${ctx.places.quay ? renderPlaceCard({ kind: "quay", villageArt: village.id, action: "village-quay", icon: "⛵", detail: "🧶", title: escapeHtml(ctx.places.quay.name), text: escapeHtml(ctx.places.quay.cardText || "Charge les pelotes sur les bateaux avec Bigorneau.") }) : ""}
         ${ctx.places.post ? renderPlaceCard({ kind: "post", villageArt: village.id, action: "village-post", icon: "📦", detail: "🐟", title: escapeHtml(ctx.places.post.name), text: escapeHtml(ctx.places.post.cardText || "Livre les croquettes avec Pistache : attrape le colis au bon résultat.") }) : ""}
+        ${ctx.places.silo ? renderPlaceCard({ kind: "silo", villageArt: village.id, action: "village-silo", icon: "🥣", detail: "🐟", title: escapeHtml(ctx.places.silo.name), text: escapeHtml(ctx.places.silo.cardText) }) : ""}
         ${ctx.places.salon ? renderPlaceCard({ kind: "salon", villageArt: village.id, action: "village-salon", icon: "🕵️", detail: "🕯️", title: escapeHtml(ctx.places.salon.name), text: escapeHtml(ctx.places.salon.cardText) }) : ""}
         ${ctx.places.house ? renderPlaceCard({ kind: "house", villageArt: village.id, action: "village-house", icon: "🏡", detail: "🧶", title: escapeHtml(ctx.places.house.name), text: escapeHtml(ctx.places.house.cardText) }) : ""}
       </nav>`;
@@ -225,6 +226,14 @@
       ${views.delivery.renderPlace(ctx, player)}`;
   }
 
+  function renderSilo(ctx, player) {
+    const back = { action: "village-home", label: "Retour au village" };
+    const ribbon = common.renderRibbon(ctx.silo.name, { icon: "🥣", back: back, id: "village-title" });
+    const speech = common.renderSpeech(ctx.silo.portrait, ctx.silo.keeper, ctx.silo.greeting, "speech--merchant");
+    return `${renderScene("silo", ribbon, speech, sceneSlot(ctx, "silo"))}
+      ${views.croquettes.renderPlace(ctx, player)}`;
+  }
+
   function renderSalon(ctx, player) {
     const back = ctx.riddle ? { action: "riddle-close", label: "Retour aux énigmes" } : { action: "village-home", label: "Retour au village" };
     const ribbon = common.renderRibbon(ctx.salon.name, { icon: "🕵️", back: back, id: "village-title" });
@@ -250,6 +259,7 @@
     const firstPlace = { x: 24, y: 42 };
     const quaySpot = ctx.places.workshop ? secondPlace : firstPlace;
     const postSpot = ctx.places.workshop || ctx.places.quay ? secondPlace : firstPlace;
+    const siloSpot = ctx.places.workshop || ctx.places.quay || ctx.places.post ? secondPlace : firstPlace;
     const salonSpot = ctx.places.workshop || ctx.places.quay || ctx.places.post ? { x: 54, y: 52 } : firstPlace;
     const destinations = travelDestinations(ctx, ctx.currentPlayer());
     const places = [
@@ -260,6 +270,7 @@
       ctx.places.workshop ? { id: "workshop", action: "village-workshop", icon: "🐭", label: ctx.places.workshop.mapLabel || "L'Atelier", x: firstPlace.x, y: firstPlace.y } : null,
       ctx.places.quay ? { id: "quay", action: "village-quay", icon: "⛵", label: ctx.places.quay.mapLabel || "Le Quai", x: quaySpot.x, y: quaySpot.y } : null,
       ctx.places.post ? { id: "post", action: "village-post", icon: "📦", label: ctx.places.post.mapLabel || "Le Relais", x: postSpot.x, y: postSpot.y } : null,
+      ctx.places.silo ? { id: "silo", action: "village-silo", icon: "🥣", label: ctx.places.silo.mapLabel, x: siloSpot.x, y: siloSpot.y } : null,
       ctx.places.salon ? { id: "salon", action: "village-salon", icon: "🕵️", label: ctx.places.salon.mapLabel, x: salonSpot.x, y: salonSpot.y } : null,
       ctx.places.house ? { id: "house", action: "village-house", icon: "🏡", label: ctx.places.house.mapLabel, x: 80, y: 39 } : null,
       { id: "dungeon", action: "enter-dungeon", icon: ctx.dungeon.icon, label: ctx.dungeon.name, x: 54, y: 83 },
@@ -309,15 +320,16 @@
     if (location === "workshop" && ctx.places.workshop) return renderWorkshop(ctx, player);
     if (location === "quay" && ctx.places.quay) return renderQuay(ctx, player);
     if (location === "post" && ctx.places.post) return renderPost(ctx, player);
+    if (location === "silo" && ctx.places.silo) return renderSilo(ctx, player);
     if (location === "salon" && ctx.places.salon) return renderSalon(ctx, player);
     if (location === "house" && ctx.places.house) return renderHouse(ctx, player);
     return renderSquare(ctx, player, claimableCount);
   }
 
-  // The open mini-game places of the village; inside the village, ctx.workshop, ctx.quay, ctx.post, ctx.salon and ctx.housePlace are those places
+  // The open mini-game places of the village; inside the village, ctx.workshop, ctx.quay, ctx.post, ctx.silo, ctx.salon and ctx.housePlace are those places
   // (with their own name, keeper and levels) instead of the default ones.
   function withVillagePlaces(ctx, player) {
-    const defaults = { workshop: ctx.workshop, quay: ctx.quay, post: ctx.post, salon: ctx.salon, house: ctx.housePlace };
+    const defaults = { workshop: ctx.workshop, quay: ctx.quay, post: ctx.post, silo: ctx.silo, salon: ctx.salon, house: ctx.housePlace };
     const places = {};
     Object.keys(defaults).forEach(function (kind) { places[kind] = ctx.rules.villagePlace(ctx.village, kind, player, defaults); });
     return Object.assign({}, ctx, {
@@ -325,6 +337,7 @@
       workshop: places.workshop || ctx.workshop,
       quay: places.quay || ctx.quay,
       post: places.post || ctx.post,
+      silo: places.silo || ctx.silo,
       salon: places.salon || ctx.salon,
       housePlace: places.house || ctx.housePlace
     });

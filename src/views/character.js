@@ -67,7 +67,7 @@
   // The pages opened from the kitten page. quests: at the village only, where they are accepted and claimed.
   const CAT_PAGES = {
     bag: { title: "Mon sac", icon: "🎒", render: function (ctx, player) { return `<div class="panel-card bag-card">${renderBagContent(ctx, player)}</div>`; } },
-    quests: { title: "Mes quêtes", icon: "📜", render: function (ctx, player) { return views.quests.renderQuestLogContent(ctx, player); } },
+    quests: { title: "Mes quêtes", icon: "📜", render: function (ctx, player) { return views.quests.renderKittenQuests(ctx, player); } },
     cards: { title: "Mes cartes", icon: "🎴", render: function (ctx) { return views.cardsAlbum.renderDeck(ctx); } },
     games: { title: "Mes mini-jeux", icon: "🎲", render: function (ctx, player) { return views.gamesLog.render(ctx, player); } },
     notebook: { title: "Carnet du héros", icon: "📖", render: renderNotebook }

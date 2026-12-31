@@ -5,6 +5,7 @@
   "use strict";
 
   const TAVERN_KEY = "taverne-des-moustaches:";
+  const PATROL_KEY = "patrouille-du-chaton:";
   const FILE_NAME = "chatons-multiplicateurs-save.json";
   const MAX_FILE_SIZE = 1000000;
   const MAX_LIST_LENGTH = 1000;
@@ -13,13 +14,17 @@
   const ID_PATTERN = /^[A-Za-z0-9:_-]{1,80}$/;
   const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-  // The tavern mini-game keeps its own save beside the profile.
+  // The tavern and the patrol mini-games keep their own save beside the profile.
   function tavernKey(profileId) {
     return TAVERN_KEY + profileId;
   }
 
-  function buildSaveFile(profile, tavernSave) {
-    return JSON.stringify(tavernSave ? Object.assign({}, profile, { tavernSave: tavernSave }) : profile, null, 2);
+  function patrolKey(profileId) {
+    return PATROL_KEY + profileId;
+  }
+
+  function buildSaveFile(profile, tavernSave, patrolSave) {
+    return JSON.stringify(Object.assign({}, profile, tavernSave ? { tavernSave: tavernSave } : {}, patrolSave ? { patrolSave: patrolSave } : {}), null, 2);
   }
 
   function isId(value) {
@@ -89,7 +94,7 @@
     player.level = Math.max(1, asCount(saved.level, base.level));
     ["gold", "xp", "dungeonsCompleted"].forEach(function (key) { player[key] = asCount(saved[key], base[key]); });
     ["completedQuests", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
-    ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "cardWins", "cardCollection", "cardDeck", "riddleBest", "riddleHints"].forEach(function (key) {
+    ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "completedCroquettes", "croquettesBest", "cardWins", "cardCollection", "cardDeck", "riddleBest", "riddleHints"].forEach(function (key) {
       player[key] = counters(saved[key]);
     });
     player.houseLayout = idPairs(saved.houseLayout);
@@ -102,7 +107,7 @@
   }
 
   // Kept only when it is JSON; the characters that could write HTML are removed, as the page shows some of its texts.
-  function tavernSaveFrom(text) {
+  function pageSaveFrom(text) {
     if (typeof text !== "string") return null;
     try {
       const cleaned = JSON.stringify(JSON.parse(text), function (key, value) {
@@ -114,12 +119,13 @@
     }
   }
 
-  // Returns { profile, tavernSave }, or null when the text is not a save of this game. data: GameData.
+  // Returns { profile, tavernSave, patrolSave }, or null when the text is not a save of this game. data: GameData.
   function readSaveFile(text, rules, data) {
     let saved;
     try {
       saved = JSON.parse(text);
-      const tavernSave = tavernSaveFrom(saved.tavernSave);
+      const tavernSave = pageSaveFrom(saved.tavernSave);
+      const patrolSave = pageSaveFrom(saved.patrolSave);
       saved = rules.normalizeSavedGame(saved, data.characters, data.items);
       const character = saved && data.characters.find(function (entry) { return entry.id === saved.player.id; });
       if (!character || !isId(saved.profileId)) return null;
@@ -128,13 +134,13 @@
       profile.player = restorePlayer(rules, data, profile.player, saved.player);
       if (data.villages.some(function (village) { return village.id === saved.villageId; })) profile.villageId = saved.villageId;
       profile.log = saved.log.filter(function (line) { return typeof line === "string"; }).slice(-MAX_LOG_LENGTH);
-      return { profile: profile, tavernSave: tavernSave };
+      return { profile: profile, tavernSave: tavernSave, patrolSave: patrolSave };
     } catch (error) {
       return null;
     }
   }
 
-  const api = { FILE_NAME: FILE_NAME, MAX_FILE_SIZE: MAX_FILE_SIZE, tavernKey: tavernKey, buildSaveFile: buildSaveFile, readSaveFile: readSaveFile };
+  const api = { FILE_NAME: FILE_NAME, MAX_FILE_SIZE: MAX_FILE_SIZE, tavernKey: tavernKey, patrolKey: patrolKey, buildSaveFile: buildSaveFile, readSaveFile: readSaveFile };
   root.GameSaveFile = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

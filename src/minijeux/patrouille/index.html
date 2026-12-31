@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f7f86">
+<title>La Patrouille du Chaton — Les Chatons Multiplicateurs</title>
+<link rel="stylesheet" href="../fx.css">
+<link rel="stylesheet" href="../echoppe.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shop patrol">
+  <div class="shop-awning" aria-hidden="true"></div>
+  <header><h1 class="shop-sign">La Patrouille du Chaton</h1><button type="button" class="sound" id="sound" hidden></button></header>
+  <div class="advice"><img id="host" src="../../../assets/visuel/game/pnj/pnj-pere-hublot.webp" alt="" width="72" height="72"><p id="advice" role="status"></p></div>
+  <div class="hud" id="hud"></div>
+  <div class="scene" id="scene"></div>
+  <section class="controls" id="controls" aria-label="Commandes"></section>
+  <section class="controls" id="gear" aria-labelledby="gear-title"></section>
+</main>
+<noscript>La Patrouille du Chaton a besoin de JavaScript pour fonctionner.</noscript>
+<!-- Sons partagés avec le jeu : effets seulement, la musique est jouée par le jeu. -->
+<script src="../../sound/core.js"></script>
+<script src="../../sound/sequencer.js"></script>
+<script src="../../sound/effects/combat.js"></script>
+<script src="../../sound/effects/minijeux.js"></script>
+<script src="../../sound/index.js"></script>
+<script src="../fx.js"></script>
+<script src="../page.js"></script>
+<script src="rules.js"></script>
+<script src="drawings.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

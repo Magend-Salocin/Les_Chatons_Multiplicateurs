@@ -181,6 +181,9 @@
       completedMosaics: {},
       completedCargo: {},
       completedDeliveries: {},
+      // Pluie de Croquettes: levels won, and best score of each level.
+      completedCroquettes: {},
+      croquettesBest: {},
       tavernRewards: { date: "", count: 0 },
       cardWins: {},
       // Cards won or bought, and copies in the deck (empty: starter deck). See src/minijeux/cartes/collection.js.
@@ -280,8 +283,8 @@
 
   // --- Lieux de mini-jeux (src/minijeux/README.md) ---
   // village.places: { kind, unlockQuest, levelIds, and any field of the default place (name, keeper, portrait, greeting) }.
-  // kind: "workshop" (Mosaïques), "quay" (Cargaison), "post" (Livraison), "salon" (Énigmes) or "house" (Maison); one place of each kind per village at most.
-  // defaults: the base place of each kind (GameData.workshop, quay, post, salon, house).
+  // kind: "workshop" (Mosaïques), "quay" (Cargaison), "post" (Livraison), "silo" (Croquettes), "salon" (Énigmes) or "house" (Maison); one place of each kind per village at most.
+  // defaults: the base place of each kind (GameData.workshop, quay, post, silo, salon, house).
   function villagePlace(village, kind, player, defaults) {
     const place = ((village && village.places) || []).find(function (entry) { return entry.kind === kind; });
     if (!place) return null;
@@ -679,6 +682,8 @@
     if (!normalized.completedMosaics || typeof normalized.completedMosaics !== "object") normalized.completedMosaics = {};
     if (!normalized.completedCargo || typeof normalized.completedCargo !== "object") normalized.completedCargo = {};
     if (!normalized.completedDeliveries || typeof normalized.completedDeliveries !== "object") normalized.completedDeliveries = {};
+    if (!normalized.completedCroquettes || typeof normalized.completedCroquettes !== "object") normalized.completedCroquettes = {};
+    if (!normalized.croquettesBest || typeof normalized.croquettesBest !== "object") normalized.croquettesBest = {};
     if (!normalized.cardWins || typeof normalized.cardWins !== "object") normalized.cardWins = {};
     if (!normalized.cardCollection || typeof normalized.cardCollection !== "object") normalized.cardCollection = {};
     if (!normalized.cardDeck || typeof normalized.cardDeck !== "object") normalized.cardDeck = {};

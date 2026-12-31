@@ -1,0 +1,59 @@
+/* La Patrouille du Chaton : la route, les compteurs et l'équipement. L'habillage commun (auvent, enseigne, boutons) est dans ../echoppe.css. */
+:root { --shop-accent: #3a9aa2; --shop-accent-dark: #2a737a; }
+
+.patrol header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.patrol h1 { grid-column: 2; }
+.sound { grid-column: 3; width: 44px; height: 44px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 0; font-size: 1.2rem; cursor: pointer; }
+.sound:focus-visible { outline: 3px solid var(--action-blue); outline-offset: 2px; }
+.is-embedded .patrol header { display: none; }
+.is-embedded .advice { grid-template-columns: 60px minmax(0, 1fr) 44px; }
+
+.hud { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; font-weight: 800; }
+.hud-level { grid-row: span 2; border: 3px solid var(--ink); border-radius: 12px; background: var(--shop-accent-dark); padding: 4px 9px; color: #fff; text-align: center; line-height: 1.1; }
+.hud-level small { display: block; font-size: .7rem; }
+.hud .meter { height: 18px; }
+.hud-life span { background: #d8433c; transition: width .15s; }
+.hud-xp { grid-column: 2; }
+.hud .hud-xp { height: 9px; }
+.hud-xp span { background: var(--orange); }
+.hud-number { min-width: 4.6em; font-variant-numeric: tabular-nums; text-align: right; }
+
+.scene { position: relative; overflow: hidden; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--wood-dark); touch-action: manipulation; }
+.scene svg { display: block; width: 100%; }
+.is-playing .scene { cursor: pointer; }
+.is-beaten { opacity: 0; transform-box: fill-box; transform-origin: center; animation: beaten .6s ease-out; }
+@keyframes beaten { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(110px, -90px) rotate(300deg) scale(.6); } }
+
+/* La route parcourue, avec le chef au bout. */
+.road { position: relative; height: 12px; margin: 0 14px 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card-line); }
+.road span { display: block; height: 100%; border-radius: 5px; background: var(--shop-accent); }
+.road::after { content: "🐗"; position: absolute; top: 50%; right: -16px; font-size: 1.3rem; line-height: 1; transform: translateY(-50%); }
+
+.play { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.btn[aria-disabled="true"] { opacity: .6; }
+.btn-charge { position: relative; overflow: hidden; min-height: 76px; }
+.btn-charge i { position: absolute; inset: auto 0 0; height: 9px; background: #ffd34d; transform-origin: left; }
+
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.level { min-height: 56px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 4px; font-weight: 800; box-shadow: 0 3px 0 var(--wood-dark); cursor: pointer; }
+.level small { display: block; color: var(--ink-soft); }
+.level[aria-pressed="true"] { background: #ffe3a0; box-shadow: 0 3px 0 var(--ink), inset 0 0 0 2px var(--shop-accent-dark); }
+.level:disabled { opacity: .55; cursor: default; }
+.level:focus-visible { outline: 3px solid var(--action-blue); outline-offset: 2px; }
+
+.gear-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gear-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.gear-list svg { width: 44px; height: 44px; }
+.gear-list small { display: block; color: var(--ink-soft); font-weight: 700; }
+.gear-list .btn { min-width: 84px; min-height: 48px; }
+.pips { display: inline-flex; gap: 3px; margin-left: 6px; }
+.pips i { width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.pips .is-on { background: var(--orange); }
+
+.sum { font-size: 2rem; font-weight: 900; text-align: center; }
+.sum.is-right { border-radius: 14px; background: #d9f2cf; color: #24531b; }
+.sum.is-wrong { border-radius: 14px; background: #ffe1d2; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gains { display: grid; gap: 4px; margin: 0; padding: 0; font-weight: 700; list-style: none; text-align: center; }
+.gains b { font-size: 1.3rem; }
+[hidden] { display: none !important; }

@@ -52,6 +52,10 @@
       levelGame(ctx, player, { icon: "🐭", name: "Les mosaïques", kind: "workshop", field: "completedMosaics", levels: ctx.mosaicRules.LEVELS, one: "mosaïque terminée", many: "mosaïques terminées" }),
       levelGame(ctx, player, { icon: "⛵", name: "Les cargaisons", kind: "quay", field: "completedCargo", levels: ctx.cargoRules.LEVELS, one: "chargement réussi", many: "chargements réussis" }),
       levelGame(ctx, player, { icon: "📦", name: "Les livraisons", kind: "post", field: "completedDeliveries", levels: ctx.deliveryRules.LEVELS, one: "tournée réussie", many: "tournées réussies" }),
+      levelGame(ctx, player, {
+        icon: "🥣", name: "La Pluie de Croquettes", kind: "silo", field: "completedCroquettes",
+        levels: ctx.croquettesRules.LEVELS.filter(function (level) { return level.goal !== "endless"; }), one: "niveau réussi", many: "niveaux réussis"
+      }),
       {
         icon: "🕵️", name: "Le Salon des Énigmes", where: openPlaces(ctx, player, "salon"),
         done: solved, total: ctx.riddleRules.LEVELS.length, text: plural(solved, "énigme résolue", "énigmes résolues")

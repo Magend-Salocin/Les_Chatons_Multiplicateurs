@@ -1,0 +1,45 @@
+/* Pluie de Croquettes : la gamelle, ses compteurs et ses touches. La page plein écran, son bandeau et la pause viennent de livraison/styles.css. */
+
+.croq-stage { user-select: none; -webkit-user-select: none; }
+.croq-goal { display: grid; gap: 2px; margin: 0; border: 2px solid #f0b27a; border-radius: 14px; background: #fff3d8; padding: 8px 12px; text-align: center; }
+.croq-goal small, .croq-box small { color: var(--ink-soft); font-size: .68rem; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; }
+.croq-goal b { font: 800 1.25rem/1.2 var(--font-title); }
+
+/* La gamelle garde ses proportions (10 × 20) : elle prend la hauteur libre, puis laisse la place aux compteurs. */
+.croq-field { container-type: size; display: flex; width: 100%; max-width: 640px; min-height: 0; flex: 1; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; }
+.croq-bowl {
+  position: relative; flex: none; width: min(50cqh - 5px, 100cqw - 136px); aspect-ratio: 1 / 2; margin: 4px; overflow: hidden; border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(180deg, #4a3040, #33222f); box-shadow: 0 0 0 4px #8a5a33; cursor: pointer; touch-action: none;
+}
+.croq-bowl canvas[data-croq-board] { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.croq-bowl.is-danger { box-shadow: 0 0 0 4px var(--red); }
+.croq-side { display: grid; flex: 1; max-width: 104px; min-width: 56px; align-self: stretch; align-content: start; gap: 8px; }
+.croq-box { display: grid; min-width: 0; gap: 2px; margin: 0; border: 2px solid #f1e0c0; border-radius: 12px; background: #fff; padding: 5px 2px; color: var(--ink); font: inherit; text-align: center; }
+.croq-box b { overflow: hidden; font: 800 1.05rem/1.2 var(--font-title); white-space: nowrap; }
+.croq-box canvas { display: block; width: 100%; height: 52px; }
+.croq-next canvas { height: 132px; }
+.croq-hold { border-color: #f0b27a; background: #fff3d8; cursor: pointer; touch-action: manipulation; }
+
+.croq-controls { display: flex; width: 100%; max-width: 344px; justify-content: center; gap: 6px; margin: 18px auto 4px; }
+.croq-controls .paw-key { min-width: 0; max-width: 64px; flex: 1; touch-action: none; }
+
+/* Téléphone couché : les touches passent à droite. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .croq-stage.delivery-stage { display: grid; grid-template-columns: 130px minmax(0, 1fr) 150px; grid-template-rows: minmax(0, 1fr); }
+  .croq-stage .delivery-bar { grid-row: 1; grid-template-columns: 1fr; align-content: start; }
+  .croq-stage .delivery-bar .mosaic-heading { grid-row: auto; }
+  .croq-field { height: 100%; }
+  .croq-next canvas { height: 96px; }
+  .croq-controls { display: grid; grid-template-columns: 64px 64px; align-content: center; gap: 26px 10px; margin: 16px 0 0; }
+}
+
+/* La Réserve de Croquettes (Village des Chatons) et le Grenier du Moulin (Collines) : scène et carte du lieu. */
+.scene--silo { background: linear-gradient(180deg, #ffe9c4 0%, #f7d59b 60%, #b98552 60%, #966038 100%); }
+.scene--silo .scene-decor i:nth-child(1) { top: 60px; right: 18px; font-size: 2.6rem; font-style: normal; }
+.scene--silo .scene-decor i:nth-child(1):before { content: "🥣"; }
+.scene--silo .scene-decor i:nth-child(2) { right: 0; bottom: 40%; left: 0; height: 10px; background: #8a5a33; }
+.scene--silo .scene-decor i:nth-child(3) { bottom: 14%; left: 8%; font-size: 1.8rem; font-style: normal; }
+.scene--silo .scene-decor i:nth-child(3):before { content: "🐟🍪"; }
+.place-card--silo { border-color: #f0d3a0; background: linear-gradient(135deg, #fffaf0, #fdebc8); box-shadow: 0 4px 0 #e2c088; }
+.place-card--silo .chevron-button { background: #f8dcaa; color: #7f4c12; }
+.place-art--silo { background: linear-gradient(180deg, #ffe3ae 0 58%, #b98552 58%); }

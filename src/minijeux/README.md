@@ -7,10 +7,12 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [mosaique/](mosaique/) | La Grande Dépixelisation | intégré | Atelier des Mosaïques (Village des Chatons), Atelier des Hublots (Épave), Atelier des Vitraux (Bibliothèque) | par table, voir [règles](../../docs/systemes/mosaiques.md) |
 | [cargaison/](cargaison/) | La Cargaison de Pelotes | intégré | Quai de chargement (Port des Moustaches), Monte-charge des bâtisseurs (Montagnes) | par table, voir [règles](../../docs/systemes/chargement.md) |
 | [livraison/](livraison/) | La Livraison de croquettes | intégré | Relais des Coursiers (Collines des Moulins), Relais des Sentiers (Forêt) | par table, voir [règles](../../docs/systemes/livraison.md) |
+| [croquettes/](croquettes/) | La Pluie de Croquettes, jeu classique de pièces qui tombent | intégré | Réserve de Croquettes (Village des Chatons), Grenier du Moulin (Collines des Moulins) | niveau par niveau, voir [règles](../../docs/systemes/croquettes.md) |
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [enigmes/](enigmes/) | Le Salon des Énigmes, voir [étude et catalogue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
 | [maison/](maison/) | La Maison du Chaton, meublée avec les pelotes d'or des énigmes | intégré | Maison du Chaton (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/maison.md) |
 | [perroquet/](perroquet/) | Le Perroquet messager, dont les cordes se paient en pelotes d'or | intégré | Maison du Chaton (Bibliothèque) | maison terminée, voir [règles](../../docs/systemes/perroquet.md) |
+| [patrouille/](patrouille/) | La Patrouille du Chaton, voir [règles](../../docs/systemes/patrouille.md) | autonome | tavernes de l'Épave, de la Forêt et des Montagnes | chapitre 2 de l'Épave, chapitre 1 de la Forêt, chapitre 2 des Montagnes |
 | [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
 | [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
@@ -24,10 +26,10 @@ Chaque village décrit ses lieux de mini-jeux intégrés dans `places` (`src/dat
 places: [{ kind: "quay", levelIds: ["barque", "canot"], unlockQuest: "port-crab", name: "…", keeper: "…", portrait: "…", greeting: "…", cardText: "…", mapLabel: "…" }]
 ```
 
-- `kind` : `workshop` (Mosaïques), `quay` (Cargaison), `post` (Livraison), `salon` (Énigmes) ou `house` (Maison, sans niveaux) ; un lieu de chaque sorte par village au plus.
-- `levelIds` : niveaux proposés, dans l'ordre (tous les niveaux s'il est absent). Les niveaux sont définis dans le `rules.js` du mini-jeu ; leur progression (`completedMosaics`, `completedCargo`, `completedDeliveries`, `riddleBest`) est commune à tous les lieux.
+- `kind` : `workshop` (Mosaïques), `quay` (Cargaison), `post` (Livraison), `silo` (Croquettes), `salon` (Énigmes) ou `house` (Maison, sans niveaux) ; un lieu de chaque sorte par village au plus.
+- `levelIds` : niveaux proposés, dans l'ordre (tous les niveaux s'il est absent). Les niveaux sont définis dans le `rules.js` du mini-jeu ; leur progression (`completedMosaics`, `completedCargo`, `completedDeliveries`, `completedCroquettes`, `riddleBest`) est commune à tous les lieux.
 - `unlockQuest` : chapitre à rendre pour que le lieu apparaisse sur la place et sur la carte.
-- Les autres champs remplacent ceux du lieu par défaut (`workshop`, `quay`, `post`, `salon`, `house` dans `src/data.js`).
+- Les autres champs remplacent ceux du lieu par défaut (`workshop`, `quay`, `post`, `silo`, `salon`, `house` dans `src/data.js`).
 
 Règles : `GameRules.villagePlace(village, kind, player, defaults)` et `GameRules.placeLevels(place, levels)` dans [src/game.js](../game.js).
 
@@ -43,7 +45,7 @@ Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste d
 
 ## Petits sons
 
-[effects/minijeux.js](../sound/effects/minijeux.js) regroupe les sons courts des gestes (`mini-…`) : boutons, déplacements, cartes, pelotes posées, turbo, enclume, soufflet. Ils suivent l'interrupteur des effets du jeu et restent plus doux que les effets de victoire ou de défaite. Les boutons simples des mini-jeux intégrés sont dans `MINI_GAME_TAPS` de [src/app.js](../app.js). Les pages autonomes (forge, taverne) chargent elles-mêmes les fichiers de sons et ont leur bouton 🔊.
+[effects/minijeux.js](../sound/effects/minijeux.js) regroupe les sons courts des gestes (`mini-…`) : boutons, déplacements, cartes, pelotes posées, turbo, enclume, soufflet. Ils suivent l'interrupteur des effets du jeu et restent plus doux que les effets de victoire ou de défaite. Les boutons simples des mini-jeux intégrés sont dans `MINI_GAME_TAPS` de [src/app.js](../app.js). Les pages autonomes (forge, taverne, patrouille) chargent elles-mêmes les fichiers de sons et ont leur bouton 🔊.
 
 ## Effets visuels
 
@@ -53,16 +55,16 @@ Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste d
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
 
-- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`, `window.GameRiddles`, `window.GameHouse`, `window.GameParrot`).
-- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`, `GameViews.riddles`, `GameViews.house`, `GameViews.parrot`).
+- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`, `window.GameRiddles`, `window.GameHouse`, `window.GameParrot`, `window.GameCroquettes`).
+- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`, `GameViews.riddles`, `GameViews.house`, `GameViews.parrot`, `GameViews.croquettes`).
 - `styles.css` : styles propres. Les classes communes aux deux jeux (liste des niveaux, résultat, animations) sont dans [commun.css](commun.css).
-- La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js).
+- La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js), sauf pour la Pluie de Croquettes : la sienne est dans [croquettes/play.js](croquettes/play.js), et `app.js` ne garde que l'ouverture des niveaux et la récompense.
 
 Chaque fichier est chargé par [index.html](../../index.html).
 
 ## Les Échoppes de la Guilde
 
-[echoppe.css](echoppe.css) donne aux pages autonomes l'habillage du jeu principal : auvent (`shop-awning`), enseigne (`shop-sign`), étapes (`steps`), bulle de l'hôte (`advice`), panneau de commandes (`controls`), boutons (`btn`, `btn-go`), étoiles et jauges. La forge et la taverne l'utilisent.
+[echoppe.css](echoppe.css) donne aux pages autonomes l'habillage du jeu principal : auvent (`shop-awning`), enseigne (`shop-sign`), étapes (`steps`), bulle de l'hôte (`advice`), panneau de commandes (`controls`), boutons (`btn`, `btn-go`), étoiles et jauges. La forge, la taverne et la patrouille l'utilisent.
 
 Pour l'adopter : charger `echoppe.css` avant le `styles.css` de la page, mettre la classe `shop` sur `<main>` et régler deux couleurs.
 

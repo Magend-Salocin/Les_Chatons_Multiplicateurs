@@ -19,6 +19,12 @@
       shopIds: [], label: "Aider {merchant} en cuisine", perProfile: true,
       // Une seule partie par profil : la même taverne progresse dans chaque village, seul l'hôte change.
       villages: { chatons: "find-yarn", port: "port-crab", collines: "collines-mulots", bibliotheque: "bibliotheque-secret" }
+    },
+    {
+      id: "patrouille", name: "La Patrouille du Chaton", icon: "🛡️", page: "src/minijeux/patrouille/index.html", music: "combat",
+      shopIds: [], label: "Patrouiller pour {merchant}", perProfile: true,
+      // L'équipement est commun aux trois routes ; l'hôte choisit la route (ROUTES dans patrouille/rules.js).
+      villages: { "grand-thon": "epave-mechanism", foret: "foret-path", montagnes: "montagnes-bridge" }
     }
   ];
 

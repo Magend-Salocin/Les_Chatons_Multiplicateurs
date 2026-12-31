@@ -1,0 +1,64 @@
+# La Patrouille du Chaton
+
+Mini-jeu autonome : le chaton lancier avance seul, fonce dans les chapardeurs et finit devant un chef. Le code fait foi : règles dans [rules.js](../../src/minijeux/patrouille/rules.js), dessins SVG dans [drawings.js](../../src/minijeux/patrouille/drawings.js), écrans et boucle dans [game.js](../../src/minijeux/patrouille/game.js).
+
+## Où y jouer
+
+Le bouton « Patrouiller pour <tavernier> » est dans la taverne. L'hôte, passé dans l'adresse (`hote=`), choisit la route.
+
+| Village | Hôte | Chapitre à rendre | Tables | Chef |
+|---|---|---|---|---|
+| Épave du Grand Thon | Père Hublot | 2, « Le mécanisme noyé » | 6 et 7 | Groin-de-Sel |
+| Forêt Interdite | Sylve la gardienne | 1, « Le chemin des racines » | 7 et 8 | Groin-de-Mousse |
+| Montagnes des Bâtisseurs | Maître Rocaille | 2, « Le passage des hauteurs » | 8 et 9 | Groin-de-Roc |
+
+Ouverte seule dans un navigateur, la page joue la route de l'Épave. Les noms des chefs et les textes des hôtes sont provisoires.
+
+## Une patrouille
+
+1. **Avancer** : le chaton marche seul. À chaque choc, il frappe d'abord, puis le chapardeur rend le coup et chacun recule. Un chapardeur battu ne rend pas le coup.
+2. **Charger** : le bouton, ou un appui sur la route, lance le chaton pendant 0,9 s. Le choc suivant fait deux fois plus de dégâts et en coûte 60 % de moins. Il faut ensuite attendre 3,4 s, moins avec de meilleures bottes.
+3. **Monter de niveau** : +6 de vie maximale, +2 de force et un quart de la vie rendue. Les niveaux repartent de 1 à chaque patrouille.
+4. **Boire du lait** : deux fois par patrouille. La route s'arrête pour une multiplication.
+5. **Halte** : juste avant le chef, une multiplication est toujours posée.
+
+| Calcul | Bonne réponse | Erreur |
+|---|---|---|
+| Lait | 45 % de la vie | 20 % |
+| Halte | 70 % de la vie | 35 % |
+
+Une patrouille gagnée dure 30 à 55 secondes, sans compter les calculs.
+
+## Équipement
+
+Il s'achète en croquettes, gardées même après une défaite. Il est commun aux trois routes et change le dessin du chaton. Cinq niveaux par objet : 15, 30, 50, 75 et 110 croquettes.
+
+| Objet | Par niveau |
+|---|---|
+| Lance | +3 de force |
+| Casque | +14 de vie |
+| Bouclier | −1 dégât reçu par choc |
+| Bottes | −0,25 s entre deux charges |
+
+## Difficultés
+
+Balade, Aventure et Exploit : une victoire ouvre la suivante sur la même route. Les chefs donnent une prime de 15, 30 ou 50 croquettes.
+
+Niveau d'équipement (des quatre objets) auquel un robot de test gagne presque toujours. Il charge sans viser et répond juste 4 fois sur 5 :
+
+| Route | Balade | Aventure | Exploit |
+|---|---|---|---|
+| Épave | 0 | 1 | 2 |
+| Forêt | 1 | 2 | 3 |
+| Montagnes | 2 | 3 | 4 |
+
+L'écart entre deux niveaux est net : avec un niveau de moins, le robot perd presque toujours. À vérifier avec des enfants.
+
+## Lien avec le jeu principal
+
+- La partie est gardée par profil dans `localStorage`, clé `patrouille-du-chaton:<id>`, et suit le chaton dans la sauvegarde exportée (`patrolSave`).
+- Les croquettes ne servent qu'à ce mini-jeu : il ne rapporte pas d'or, pour ne pas changer l'[économie](economie.md).
+- Quitter en pleine route met en pause et demande une confirmation : les croquettes ramassées seraient perdues.
+- La musique est celle des combats (`combat`).
+
+Tests : `node --test tests/patrouille.test.js`.

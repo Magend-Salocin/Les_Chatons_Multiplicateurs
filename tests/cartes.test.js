@@ -172,21 +172,29 @@ test("l'écran des cartes montre les caractéristiques, le paquet et la vente", 
   });
   const player = newPlayer();
   const shop = data.shops.find(function (entry) { return entry.id === "yarnshop"; });
-  const deck = { filter: "all", confirmReset: false };
+  const deck = { view: "deck", filter: null, selectedId: null, confirmReset: false };
   let screen = "renderDeck";
   const show = function () {
     return context.window.GameViews.cardsAlbum[screen]({
       cardsMenu: { shop: shop }, cardsDeck: deck, shops: data.shops, state: { area: "village", villageLocation: "shop", villageShopId: shop.id }, cardsRules: cards, cardsCollection: collection, currentPlayer: function () { return player; } });
   };
   const count = function (pattern) { return (show().match(pattern) || []).length; };
-  assert.equal(count(/<article/g), 12);
+  assert.equal(count(/data-action="cards-select"/g), 12);
+  assert.doesNotMatch(show(), /data-action="cards-add"/, "la fiche attend une carte choisie");
   assert.match(show(), /24\/24/);
   assert.match(show(), /data-action="cards-open" data-shop-id="yarnshop"/);
-  deck.filter = "team:artisans";
-  assert.equal(count(/<article/g), 2);
+  deck.view = "links";
+  assert.equal(count(/data-action="cards-select"/g), 0, "un groupe d'abord");
   assert.match(show(), /Village des Chatons, 5 chats différents dans le paquet/);
+  deck.filter = "team:artisans";
+  assert.equal(count(/data-action="cards-select"/g), 2);
+  Object.assign(deck, { view: "deck", filter: null, selectedId: "milo" });
+  assert.match(show(), /data-action="cards-add" data-card-id="milo"[^>]*disabled/);
   collection.removeCard(player, "milo");
   assert.match(show(), /Ajoute 1 carte\./);
+  collection.removeCard(player, "milo");
+  assert.equal(count(/data-action="cards-select"/g), 11, "une carte retirée quitte le paquet");
+  assert.match(show(), /data-action="cards-add" data-card-id="milo" aria-label="Ajouter Milo tricoteur" >/, "sa fiche reste pour la remettre");
   assert.doesNotMatch(show(), /data-action="cards-open"/, "pas de partie avec un paquet incomplet");
   screen = "renderSale";
   player.gold = 25;

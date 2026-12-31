@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, salon, house: housePlace, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits, leftFacingPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, silo, salon, house: housePlace, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits, leftFacingPortraits } = window.GameData;
   const rules = window.GameRules;
   const saveFile = window.GameSaveFile;
   const mosaicRules = window.GameMosaic;
@@ -13,6 +13,7 @@
   const riddleMoves = window.GameRiddleMoves;
   const houseRules = window.GameHouse;
   const parrotRules = window.GameParrot;
+  const croquettesRules = window.GameCroquettes;
   const cardsFx = window.GameCardsFx;
   const miniFx = window.GameFx;
   const miniGames = window.GameMiniGames;
@@ -32,7 +33,7 @@
   // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
   // Music of the village places that host a mini-game.
-  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison", salon: "enigmes", house: "enigmes" };
+  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison", silo: "croquettes", salon: "enigmes", house: "enigmes" };
   const setup = { character: characters[0], gender: "chaton", view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -82,8 +83,8 @@
   let cardsMenu = null;
   // Page opened from the kitten page (bag, quests, cards, games, notebook), or null for its tiles.
   let catPage = null;
-  // Deck shown on the kitten page.
-  let cardsDeck = { filter: "all", confirmReset: false };
+  // Deck shown on the kitten page. view: deck, all or links; filter: family, village or team, or null.
+  let cardsDeck = newDeckPage();
   // Riddle open at the Salon des Énigmes: not saved, leaving the salon drops it. Its hints and its best result are saved.
   let riddle = null;
   // List shown at the salon: "todo" or "solved".
@@ -94,6 +95,8 @@
   // Parcel carried by the parrot of the attic: { levelId, phase ("plan", "fly" or "result"), run, notice, first }. Not saved.
   let parrot = null;
   let parrotFrame = null;
+  // Pluie de Croquettes: the game in progress is kept by src/minijeux/croquettes/play.js and not saved.
+  const croquettes = window.GameCroquettesPlay.create({ app: app, render: render, playEffect: playEffect, onEnd: endCroquettes });
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -374,8 +377,8 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    const placeKind = ["workshop", "quay", "post", "salon", "house"].indexOf(profile.villageLocation) !== -1 ? profile.villageLocation : null;
-    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post", "salon", "house"].indexOf(profile.villageLocation) === -1 ||
+    const placeKind = ["workshop", "quay", "post", "silo", "salon", "house"].indexOf(profile.villageLocation) !== -1 ? profile.villageLocation : null;
+    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post", "silo", "salon", "house"].indexOf(profile.villageLocation) === -1 ||
         placeKind && !rules.villagePlace(villageById(profile.villageId), placeKind, profile.player, PLACE_DEFAULTS) ||
         profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom) {
       profile.villageLocation = "square";
@@ -459,6 +462,7 @@
       if (current && !window.confirm("« " + current.player.name + " » est déjà sur cet appareil (niveau " + current.player.level + "). Remplacer sa progression par celle du fichier (niveau " + profile.player.level + ") ?")) return render();
       writeProfiles(readProfiles().filter(function (entry) { return entry && entry.profileId !== profile.profileId; }).concat(profile));
       if (imported.tavernSave) window.localStorage.setItem(saveFile.tavernKey(profile.profileId), imported.tavernSave);
+      if (imported.patrolSave) window.localStorage.setItem(saveFile.patrolKey(profile.profileId), imported.patrolSave);
       render();
       window.scrollTo(0, 0);
       notify(profile.player.name + " est de retour ! Touche « Jouer » pour continuer.", { icon: "🐾", tone: "success" });
@@ -503,6 +507,7 @@
     riddleTab = "todo";
     house = { roomId: FIRST_ROOM, selectedId: null };
     closeParrot();
+    croquettes.close();
   }
 
   function initialView() {
@@ -521,7 +526,7 @@
     return villageById(state.villageId) || villages[0];
   }
 
-  const PLACE_DEFAULTS = { workshop: workshop, quay: quay, post: post, salon: salon, house: housePlace };
+  const PLACE_DEFAULTS = { workshop: workshop, quay: quay, post: post, silo: silo, salon: salon, house: housePlace };
 
   // The open mini-game place of this kind in the current village, or null.
   function currentPlace(kind) {
@@ -650,6 +655,9 @@
       houseRules: houseRules,
       parrot: parrot,
       parrotRules: parrotRules,
+      silo: silo,
+      croquettes: croquettes.current(),
+      croquettesRules: croquettesRules,
       miniGames: miniGames,
       quests: quests,
       enemies: enemies,
@@ -775,8 +783,9 @@
     rememberKeypadScroll();
     app.innerHTML = agreeWithPlayer(views.game(createViewContext()));
     restoreKeypadScroll();
-    // The road is a canvas: a new page starts blank until it is drawn.
+    // The road and the bowl are canvases: a new page starts blank until it is drawn.
     drawDelivery();
+    croquettes.draw();
     keypadFeedback = null;
     playCurrentMusic();
     if (state && state.combatAnimation) {
@@ -1506,12 +1515,13 @@
     "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
     "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
-    "cards-menu": "mini-carte", "cards-menu-close": "mini-appui", "cards-filter": "mini-appui", "cards-add": "mini-carte", "cards-remove": "mini-carte", "cards-complete": "mini-carte", "cards-reset": "mini-appui",
+    "cards-menu": "mini-carte", "cards-menu-close": "mini-appui", "cards-filter": "mini-appui", "cards-view": "mini-appui", "cards-select": "mini-carte", "cards-add": "mini-carte", "cards-remove": "mini-carte", "cards-complete": "mini-carte", "cards-reset": "mini-appui",
     "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
     "riddle-fill": "mini-pose", "riddle-trace": "mini-appui", "riddle-back": "mini-appui", "riddle-again": "mini-appui",
     "riddle-pick": "mini-appui", "riddle-ball": "mini-pose", "riddle-weigh": "mini-depart", "riddle-know": "mini-appui",
     "house-room": "mini-appui", "house-select": "mini-appui",
     "parrot-open": "mini-appui", "parrot-close": "mini-appui", "parrot-launch": "mini-depart",
+    "croquettes-open": "mini-appui", "croquettes-close": "mini-appui", "croquettes-start": "mini-depart", "croquettes-toggle": "mini-depart",
     "minigame-open": "mini-appui"
   };
 
@@ -1868,6 +1878,40 @@
     announce("Le temps est écoulé ! Tu peux réessayer.");
   }
 
+  function openCroquettes(levelId) {
+    const level = croquettesRules.levelById(levelId);
+    const inSilo = state && state.area === "village" && state.villageLocation === "silo" && !state.challenge && !state.winner;
+    if (!inSilo || !placeOffers("silo", croquettesRules.LEVELS, level)) return;
+    const levels = rules.placeLevels(currentPlace("silo"), croquettesRules.LEVELS);
+    if (!croquettesRules.levelUnlocked(level, currentPlayer(), levels)) return;
+    croquettes.open(level);
+    window.scrollTo(0, 0);
+  }
+
+  // The best score counts even when the level is lost; only a level won, or an endless game, gives gold.
+  function endCroquettes(game) {
+    const player = currentPlayer();
+    const level = game.run.level;
+    game.record = game.run.score > (player.croquettesBest[level.id] || 0);
+    if (game.record) player.croquettesBest[level.id] = game.run.score;
+    if (game.phase === "lost") {
+      playEffect("defaite");
+      announce("La gamelle déborde ! Tu peux réessayer.");
+      return;
+    }
+    const timesCompleted = player.completedCroquettes[level.id] || 0;
+    game.reward = croquettesRules.croquettesReward(level, game.run, timesCompleted);
+    player.gold += game.reward.gold;
+    logMessage(player.name + " joue à « " + level.name + " » : " + game.run.lines + " lignes de croquettes et +" + game.reward.gold + " pièces.");
+    if (level.goal !== "endless") {
+      player.completedCroquettes[level.id] = timesCompleted + 1;
+      progressQuests(player, "croquettes-complete");
+    }
+    playEffect("victoire");
+    notify(level.name + " : +" + game.reward.gold + " pièces.", { icon: level.icon, tone: "success" });
+    miniFx.confetti();
+  }
+
   // A swipe on the road changes lane; a short tap does nothing.
   const DELIVERY_SWIPE_PX = 22;
   let deliverySwipeX = null;
@@ -2100,9 +2144,13 @@
     catPage = page;
     questDetailId = null;
     selectedItemId = null;
-    cardsDeck = { filter: "all", confirmReset: false };
+    cardsDeck = newDeckPage();
     render();
     window.scrollTo(0, 0);
+  }
+
+  function newDeckPage() {
+    return { view: "deck", filter: null, selectedId: null, confirmReset: false };
   }
 
   function editingDeck() {
@@ -2117,12 +2165,23 @@
 
   function filterCards(filter) {
     if (!editingDeck()) return;
-    cardsDeck.filter = filter;
-    const selector = '[data-action="cards-filter"][data-filter="' + filter + '"]';
-    renderCardsPage(selector);
-    // The row of teams scrolls sideways: the chosen one stays in view.
-    const button = app.querySelector(selector);
-    if (button) button.scrollIntoView({ block: "nearest", inline: "center" });
+    // Touched again, a filter is removed.
+    cardsDeck.filter = cardsDeck.filter === filter ? null : filter;
+    renderCardsPage('[data-action="cards-filter"][data-filter="' + filter + '"]');
+    if (cardsDeck.view === "links") window.scrollTo(0, 0);
+  }
+
+  function showDeckView(view) {
+    if (!editingDeck()) return;
+    cardsDeck = Object.assign(newDeckPage(), { view: view });
+    renderCardsPage('[data-action="cards-view"][data-tab="' + view + '"]');
+    window.scrollTo(0, 0);
+  }
+
+  function selectDeckCard(cardId) {
+    if (!editingDeck()) return;
+    cardsDeck.selectedId = cardsDeck.selectedId === cardId ? null : cardId;
+    renderCardsPage('[data-action="cards-select"][data-card-id="' + cardId + '"]');
   }
 
   function changeDeck(change, action, cardId) {
@@ -2498,7 +2557,8 @@
   function exportSave() {
     if (!state) return;
     const tavernSave = window.localStorage.getItem(saveFile.tavernKey(state.profileId));
-    const blob = new Blob([saveFile.buildSaveFile(state, tavernSave)], { type: "application/json" });
+    const patrolSave = window.localStorage.getItem(saveFile.patrolKey(state.profileId));
+    const blob = new Blob([saveFile.buildSaveFile(state, tavernSave, patrolSave)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -2717,6 +2777,25 @@
         deliveryAction("move", Number(actionButton.dataset.dx));
       } else if (action === "delivery-turbo") {
         deliveryAction("turbo");
+      } else if (action === "village-silo") {
+        if (state.area === "village" && currentPlace("silo") && !state.challenge && !state.winner) {
+          state.villageLocation = "silo";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "croquettes-open") {
+        openCroquettes(actionButton.dataset.levelId);
+      } else if (action === "croquettes-close") {
+        croquettes.close();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "croquettes-start") {
+        croquettes.start();
+      } else if (action === "croquettes-toggle") {
+        croquettes.toggle();
+      } else if (action === "croquettes-move") {
+        croquettes.click(event, actionButton.dataset.move);
       } else if (action === "village-salon") {
         if (state.area === "village" && currentPlace("salon") && !state.challenge && !state.winner) {
           state.villageLocation = "salon";
@@ -2852,6 +2931,10 @@
         window.scrollTo(0, 0);
       } else if (action === "cards-filter") {
         filterCards(actionButton.dataset.filter);
+      } else if (action === "cards-view") {
+        showDeckView(actionButton.dataset.tab);
+      } else if (action === "cards-select") {
+        selectDeckCard(actionButton.dataset.cardId);
       } else if (action === "cards-add") {
         changeDeck(cardsCollection.addCard, action, actionButton.dataset.cardId);
       } else if (action === "cards-remove") {

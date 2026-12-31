@@ -563,7 +563,9 @@
     {
       id: "chatons", name: "Village des Chatons", shortName: "Village", icon: "🏠", travelIcon: "🏡", dungeonId: "arbre",
       shopIds: ["fishmonger", "yarnshop", "clawsmith"], classroom: true,
-      places: [{ kind: "workshop", levelIds: ["coussin", "pelote", "poisson", "tasse", "chapeau", "clochette", "fromage", "blason", "carte", "roi"] }],
+      places: [{ kind: "workshop", levelIds: ["coussin", "pelote", "poisson", "tasse", "chapeau", "clochette", "fromage", "blason", "carte", "roi"] }, {
+        kind: "silo", levelIds: ["gamelle", "gouter", "brulees", "duo", "farceuses", "grand-bol", "fournee", "banquet", "sans-fond"]
+      }],
       marketText: "Poissons, pelotes et équipement.", welcome: "Bonjour !",
       tavern: {
         name: "La Taverne des Pelotes", keeper: "Tavernier Moustache", icon: "🍵",
@@ -602,7 +604,12 @@
     {
       id: "collines", name: "Collines des Moulins", shortName: "Collines", icon: "🌾", travelIcon: "🛤️", travelText: "La route des Collines t'attend.", dungeonId: "collines-moulin",
       shopIds: ["bakery", "mill-forge"], classroom: false,
-      places: [{ kind: "post", levelIds: ["moulin", "boulangerie", "lavoir", "verger", "ferme", "pont", "colline", "grand-moulin"] }],
+      places: [{ kind: "post", levelIds: ["moulin", "boulangerie", "lavoir", "verger", "ferme", "pont", "colline", "grand-moulin"] }, {
+        kind: "silo", levelIds: ["farine", "four", "trio", "grenier", "ailes", "cheminee", "quatuor", "grand-silo", "silo-sans-fond"], name: "Le Grenier du Moulin", mapLabel: "Le Grenier",
+        keeper: "Gustave le meunier", portrait: "assets/visuel/game/pnj/pnj-gustave.webp",
+        cardText: "La Pluie de Croquettes, plus rapide, avec Gustave.",
+        greeting: "Le moulin tourne trop vite et les croquettes dégringolent de partout ! Range-les en lignes bien pleines avant que mon grenier déborde."
+      }],
       unlock: { dungeon: "grand-thon", hint: "Rapporte les documents du Grand Thon pour trouver la route des Collines.", label: "Plans du Grand Thon" },
       marketText: "Galettes du meunier et outils des inventeurs.", welcome: "Les ailes des moulins grincent au vent !",
       tavern: {
@@ -829,6 +836,16 @@
     greeting: "Tout le monde a faim dans les Collines ! Lis la commande, trouve le colis avec le bon résultat et attrape-le au vol."
   };
 
+  // La Pluie de Croquettes, in the Village and the Collines: the levels themselves are in src/minijeux/croquettes/rules.js.
+  const silo = {
+    name: "La Réserve de Croquettes",
+    mapLabel: "La Réserve",
+    keeper: "Mamie Mitaine",
+    portrait: "assets/visuel/game/pnj/pnj-mamie-mitaine.webp",
+    cardText: "Range les croquettes qui tombent avec Mamie Mitaine.",
+    greeting: "Oh là là, le sac de croquettes a craqué ! Aide-moi à les ranger dans la gamelle : dès qu'une ligne est pleine, les chatons la dévorent."
+  };
+
   // Le Salon des Énigmes, in the Grande Bibliothèque: the riddles themselves are in src/minijeux/enigmes/rules.js.
   const salon = {
     name: "Le Salon des Énigmes",
@@ -921,6 +938,7 @@
     { id: "daily-fights", type: "daily", name: "Petit chasseur", description: "Gagne trois combats dans les donjons.", icon: "⚔️", trigger: "defeat-any", target: 3, reward: 20 },
     { id: "daily-perfect", type: "daily", name: "Sans faute", description: "Réussis une épreuve de table avec 5 bonnes réponses sur 5.", icon: "⭐", trigger: "table-perfect", target: 1, reward: 20 },
     { id: "daily-mosaic", type: "daily", name: "Mosaïque du jour", description: "Termine une mosaïque à l'Atelier des Mosaïques.", icon: "🐭", trigger: "mosaic-complete", target: 1, reward: 15 },
+    { id: "daily-croquettes", type: "daily", name: "Croquettes du jour", description: "Réussis un niveau de la Pluie de Croquettes, à la Réserve de Croquettes.", icon: "🥣", trigger: "croquettes-complete", target: 1, reward: 15 },
     { id: "daily-crab", type: "daily", villageId: "port", name: "Pinces en vue", description: "Bats un crabe pinceur dans la crique.", icon: "🦀", trigger: "defeat-crab", target: 1, reward: 15 },
     { id: "daily-cargo", type: "daily", villageId: "port", name: "Cargaison du jour", description: "Remplis la cale d'un bateau au Quai de chargement du port.", icon: "⛵", trigger: "cargo-complete", target: 1, reward: 15 },
     { id: "daily-pearl", type: "daily", villageId: "port", name: "Perle du jour", description: "Trouve la perle de la Grotte aux Perles.", icon: "🦪", trigger: "find-pearl", target: 1, reward: 15 },
@@ -1857,6 +1875,7 @@
     { trackId: "cartes", icon: "🗺️", text: "La partie de cartes" },
     { trackId: "forge", icon: "🔥", text: "La Forge de Brindille" },
     { trackId: "enigmes", icon: "🕵️", text: "Le Salon des Énigmes" },
+    { trackId: "croquettes", icon: "🥣", text: "La Pluie de Croquettes" },
     { trackId: "village", icon: "⛲", text: "Les villages" },
     { trackId: "boutique", icon: "🧺", text: "Le marché et les boutiques" },
     { trackId: "atelier", icon: "🐭", text: "L'Atelier des Mosaïques" },
@@ -1864,6 +1883,6 @@
     { trackId: "combat", icon: "⚔️", text: "Les combats" }
   ];
 
-  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits, leftFacingPortraits: leftFacingPortraits };
+  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, silo: silo, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits, leftFacingPortraits: leftFacingPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

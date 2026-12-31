@@ -189,6 +189,21 @@ async function main() {
   })`);
   await shot("livraison-3-route");
 
+  console.log("Croquettes");
+  await openGameAt({ villageId: "chatons", villageLocation: "silo" });
+  await shot("croquettes-1-liste", true);
+  await click('[data-action="croquettes-open"][data-level-id="gamelle"]');
+  await click('[data-action="croquettes-start"]');
+  await evaluate(`new Promise(function (resolve) {
+    let moves = 0;
+    const timer = setInterval(function () {
+      const key = ["ArrowLeft", "ArrowLeft", "ArrowLeft", " ", "ArrowUp", "ArrowRight", "ArrowRight", "ArrowRight", " ", "c", " "][moves % 11];
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: key, bubbles: true }));
+      if (++moves > 30) { clearInterval(timer); resolve(); }
+    }, 80);
+  })`);
+  await shot("croquettes-2-gamelle");
+
   console.log("Énigmes");
   await openGameAt({ villageId: "bibliotheque", villageLocation: "salon" });
   // Forty riddles solved, so that the later ones are open.
@@ -347,6 +362,24 @@ async function main() {
     await wait(1500);
     await shot("forge-5-resultat-" + suffix, true);
   }
+
+  console.log("Patrouille");
+  // A well equipped kitten reaches the halt before the boss without any help.
+  await open("src/minijeux/patrouille/index.html", PHONE);
+  await evaluate(`localStorage.setItem("patrouille-du-chaton", JSON.stringify({ version: 1, croquettes: 60, gear: { lance: 3, casque: 3, bouclier: 3, bottes: 2 }, wins: {} }))`);
+  await open("src/minijeux/patrouille/index.html", PHONE);
+  await shot("patrouille-1-preparation", true);
+  await click('[data-action="start"]');
+  await wait(3000);
+  await shot("patrouille-2-route");
+  await evaluate(`new Promise(function (resolve) {
+    const timer = setInterval(function () {
+      if (!document.querySelector('[data-action="answer"]')) return;
+      clearInterval(timer);
+      resolve();
+    }, 50);
+  })`);
+  await shot("patrouille-3-halte");
 
   console.log("Taverne");
   await open("src/minijeux/taverne/index.html", PHONE);

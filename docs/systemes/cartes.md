@@ -42,7 +42,9 @@ Des chats différents du même village ou de la même équipe, réunis sur un li
 
 ## Cartes et paquet
 
-Le paquet se construit sur la page du chaton, tuile « Mes cartes ». Ouverte depuis une boutique, elle propose aussi de lancer la partie. La boutique garde « Jouer aux cartes » et « Cartes à vendre » ; si le paquet est incomplet, le premier bouton devient « Compléter mon paquet » et mène à la page du chaton.
+Le paquet se construit sur la page du chaton, tuile « Mes cartes ». On touche une petite carte, sa fiche s'ouvre en bas de l'écran, et on l'ajoute ou la retire depuis la fiche. Sous chaque carte, un point par exemplaire possédé, plein s'il est dans le paquet. Trois vues : « Mon paquet », « Toutes » (la collection) et « Équipes » (les villages et équipes, pour préparer les chaînes). Une carte retirée garde sa fiche ouverte pour pouvoir la remettre.
+
+Ouverte depuis une boutique, la page propose aussi de lancer la partie. La boutique garde « Jouer aux cartes » et « Cartes à vendre » ; si le paquet est incomplet, le premier bouton devient « Compléter mon paquet » et mène à la page du chaton.
 
 102 cartes : 12 de départ et 6 par commerçant. Fiches, effets, villages et équipes : [cartes-catalogue.md](cartes-catalogue.md).
 
