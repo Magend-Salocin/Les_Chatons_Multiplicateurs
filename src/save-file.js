@@ -88,7 +88,7 @@
     player.hp = Math.min(player.maxHp, Math.max(1, asCount(saved.hp, player.maxHp)));
     player.level = Math.max(1, asCount(saved.level, base.level));
     ["gold", "xp", "dungeonsCompleted"].forEach(function (key) { player[key] = asCount(saved[key], base[key]); });
-    ["completedQuests", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
+    ["completedQuests", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
     ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "cardWins", "riddleBest", "riddleHints"].forEach(function (key) {
       player[key] = counters(saved[key]);
     });

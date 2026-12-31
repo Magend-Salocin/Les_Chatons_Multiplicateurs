@@ -191,6 +191,9 @@
       houseItems: [],
       houseLayout: {},
       houseGuests: [],
+      // Perroquet messager: routes bought and parcels delivered.
+      parrotRoutes: [],
+      parrotDone: [],
       dailyQuests: null
     };
   }
@@ -655,7 +658,7 @@
   function normalizePlayer(player, characters, items) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};

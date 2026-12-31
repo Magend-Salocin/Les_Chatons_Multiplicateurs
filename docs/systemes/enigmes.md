@@ -1,6 +1,6 @@
 # Le Salon des Énigmes
 
-Mini-jeu de logique, sans calcul, tenu par Madame Page à la Grande Bibliothèque. Le code fait foi : règles dans [src/minijeux/enigmes/rules.js](../../src/minijeux/enigmes/rules.js), écran dans [src/minijeux/enigmes/view.js](../../src/minijeux/enigmes/view.js). La suite prévue (50 énigmes, perroquet) est dans [l'étude Layton](../../src/minijeux/enigmes-etude-layton.md).
+Mini-jeu de logique, sans calcul, tenu par Madame Page à la Grande Bibliothèque. Le code fait foi : règles dans [src/minijeux/enigmes/rules.js](../../src/minijeux/enigmes/rules.js), écran dans [src/minijeux/enigmes/view.js](../../src/minijeux/enigmes/view.js). La suite prévue (50 énigmes) est dans [l'étude Layton](../../src/minijeux/enigmes-etude-layton.md).
 
 ## Déblocage
 
@@ -22,7 +22,7 @@ La liste est rangée en deux onglets, « À résoudre » et « Résolues » (par
 - Chaque erreur retire un quart du gain, arrondi. Une énigme résolue rapporte au moins 5 pelotes. Les énigmes de malice (`noPenalty`) ne perdent rien.
 - Seul le meilleur résultat de chaque énigme compte. Rejouer ajoute la différence, sans jamais rien retirer.
 - Le rang suit la part du total possible : Curieux, Apprenti enquêteur (25 %), Fin limier (55 %), Détective moustachu (85 %).
-- Les pelotes d'or ne s'échangent pas contre des pièces d'or. Elles achètent les meubles de la [Maison du Chaton](maison.md). Total possible : 500, et 560 avec les bonus.
+- Les pelotes d'or ne s'échangent pas contre des pièces d'or. Elles achètent les meubles de la [Maison du Chaton](maison.md), puis les livraisons du [Perroquet messager](perroquet.md). Total possible : 500, et 560 avec les bonus.
 
 ## Pièces-indices
 
@@ -34,6 +34,7 @@ Chaque énigme a trois indices à une pièce, ouverts dans l'ordre. Un indice ac
 | Objets du salon : 5 au départ, 3 de plus après 5 énigmes, 2 de plus après 10 | 3, puis 2, puis 2 |
 | Première réussite d'une énigme | 1 chacune |
 | Invité content à la Maison du Chaton | 1 chacun |
+| Première réussite d'une livraison du Perroquet messager | 1 chacune |
 
 ## Sauvegarde
 
@@ -43,7 +44,7 @@ Chaque énigme a trois indices à une pièce, ouverts dans l'ordre. Un indice ac
 | `riddleHints` | Nombre d'indices achetés par énigme |
 | `salonSearched` | Objets du salon déjà fouillés |
 
-Le nombre de pièces-indices n'est pas stocké : il se calcule à partir des objets fouillés, des énigmes résolues, des invités contents et des indices achetés. Une énigme en cours n'est pas sauvegardée. Les anciennes sauvegardes reçoivent des champs vides.
+Le nombre de pièces-indices n'est pas stocké : il se calcule à partir des objets fouillés, des énigmes résolues, des invités contents, des livraisons réussies et des indices achetés. Une énigme en cours n'est pas sauvegardée. Les anciennes sauvegardes reçoivent des champs vides.
 
 ## Ajouter une énigme
 

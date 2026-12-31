@@ -1,0 +1,28 @@
+/* Perroquet messager : le ciel, ses clous et ses cordes. Les positions viennent de view.js, en pourcentage du ciel. */
+
+.parrot-sky {
+  position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 100 / 120; overflow: hidden; border: 4px solid var(--wood-dark); border-radius: 16px;
+  background: linear-gradient(180deg, #a9dcf5 0%, #dff3fb 70%, #cfe9b8 70%, #a5d684 100%); touch-action: manipulation;
+}
+.parrot-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.parrot-path { fill: none; stroke: #2f6f94; stroke-width: .9; stroke-dasharray: .1 2.4; stroke-linecap: round; }
+.parrot-rope { stroke: #b06f14; stroke-width: 2; stroke-linecap: round; }
+.parrot-rope-hold { stroke: transparent; stroke-width: 9; cursor: pointer; }
+
+.parrot-sky > span, .parrot-goal, .parrot-peg { position: absolute; transform: translate(-50%, -50%); }
+/* Zone tactile de 44 px autour d'un clou plus petit. */
+.parrot-peg { display: grid; width: 44px; height: 44px; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; }
+.parrot-peg::before { width: 18px; height: 18px; border: 3px solid var(--wood-dark); border-radius: 50%; background: #ffd97a; content: ""; }
+.parrot-peg.is-reachable::before { box-shadow: 0 0 0 5px rgba(45, 129, 24, .35); }
+.parrot-peg.is-picked::before { background: var(--action-green); box-shadow: 0 0 0 5px rgba(255, 253, 246, .9); }
+.parrot-perch { width: 18%; height: 6px; margin-top: 5%; border-radius: 4px; background: var(--wood-dark); }
+.parrot-thing { font-size: clamp(1.6rem, 9vw, 2.4rem); line-height: 1; pointer-events: none; }
+.parrot-thing.is-picked { opacity: 0; }
+.parrot-goal { width: 17%; aspect-ratio: 1; border: 3px solid var(--action-green); border-radius: 50%; background: #fffdf6; object-fit: contain; pointer-events: none; }
+.parrot-bird { font-size: clamp(1.5rem, 8vw, 2.2rem); line-height: 1; pointer-events: none; }
+/* L'emoji regarde à gauche. */
+.parrot-bird.is-right { transform: translate(-50%, -50%) scaleX(-1); }
+
+.parrot-thanks { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px; }
+.parrot-thanks img { width: 84px; height: 100px; object-fit: contain; }
+.parrot-thanks strong { display: block; }

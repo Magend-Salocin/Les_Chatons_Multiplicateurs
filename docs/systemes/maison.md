@@ -13,7 +13,7 @@ Comme le salon : chapitre 2 de la Bibliothèque, « Le livre incomplet », rendu
 3. Chaque invité a deux ou trois envies, cochées au fur et à mesure. Quand toutes sont remplies en même temps, il est content.
 4. Les trois invités d'une pièce contents, la pièce suivante s'ouvre avec ses meubles.
 
-Un invité content le reste, même si la pièce change ensuite. La maison terminée, un perroquet s'installe au grenier (décor seulement).
+Un invité content le reste, même si la pièce change ensuite. La maison terminée, Papaye s'installe au grenier et ouvre le [Perroquet messager](perroquet.md).
 
 ## Pièces
 
@@ -52,7 +52,7 @@ Chaque invité content donne une pièce-indice. Madame Page, Rouille-Poil, Gusta
 | `houseLayout` | Place de chaque meuble posé (`{ sofa: "salon:2" }`), cases de 0 à 11, ligne par ligne |
 | `houseGuests` | Invités contents |
 
-Les pelotes restantes se calculent : total des énigmes moins le prix des meubles achetés. Une place impossible dans la sauvegarde remet le meuble dans la réserve.
+Les pelotes restantes se calculent : total des énigmes moins le prix des meubles et des [livraisons](perroquet.md) achetés. Une place impossible dans la sauvegarde remet le meuble dans la réserve.
 
 ## Vérification automatique
 

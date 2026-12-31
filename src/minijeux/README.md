@@ -10,6 +10,7 @@ Un dossier par mini-jeu, avec son code, ses styles et ses images. Deux sortes de
 | [cartes/](cartes/) | Le royaume des territoires | intégré | chez chaque commerçant, qui devient l'adversaire, voir [règles](../../docs/systemes/cartes.md) | quête « Sauveur du village » rendue (Roi des Souris battu) |
 | [enigmes/](enigmes/) | Le Salon des Énigmes, voir [suite prévue](enigmes-etude-layton.md) | intégré | Salon des Énigmes (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/enigmes.md) |
 | [maison/](maison/) | La Maison du Chaton, meublée avec les pelotes d'or des énigmes | intégré | Maison du Chaton (Bibliothèque) | chapitre 2 de la Bibliothèque, voir [règles](../../docs/systemes/maison.md) |
+| [perroquet/](perroquet/) | Le Perroquet messager, dont les cordes se paient en pelotes d'or | intégré | Maison du Chaton (Bibliothèque) | maison terminée, voir [règles](../../docs/systemes/perroquet.md) |
 | [forge/](forge/) | La Forge de Brindille, voir [règles](../../docs/systemes/forge.md) | autonome | Armurerie des Griffes (Brindille), Chantier des Bâtisseurs (Papi Rabot) | même quête |
 | [taverne/](taverne/) | La Taverne des Moustaches (prototype), voir [règles](../../docs/systemes/taverne.md) | autonome, avec sa propre sauvegarde | tavernes du Village des Chatons, du Port, des Collines et de la Bibliothèque (une seule partie par profil, l'hôte change) | un chapitre par village : « La pelote porte-bonheur », « Le crabe de la cabine », chapitre 2 des Collines, chapitre 3 de la Bibliothèque |
 
@@ -52,8 +53,8 @@ Un nouveau morceau s'ajoute dans [index.html](../../index.html), dans la liste d
 
 Dessiné dans l'écran du jeu, avec accès à la sauvegarde (or, quêtes) :
 
-- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`, `window.GameRiddles`, `window.GameHouse`).
-- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`, `GameViews.riddles`, `GameViews.house`).
+- `rules.js` : règles pures, partagées avec les tests (`window.GameMosaic`, `window.GameCargo`, `window.GameDelivery`, `window.GameCards`, `window.GameRiddles`, `window.GameHouse`, `window.GameParrot`).
+- `view.js` : gabarits HTML (`GameViews.mosaic`, `GameViews.cargo`, `GameViews.delivery`, `GameViews.cards`, `GameViews.riddles`, `GameViews.house`, `GameViews.parrot`).
 - `styles.css` : styles propres. Les classes communes aux deux jeux (liste des niveaux, résultat, animations) sont dans [commun.css](commun.css).
 - La boucle de jeu (minuteries, touches, récompense) reste pour l'instant dans [src/app.js](../app.js).
 

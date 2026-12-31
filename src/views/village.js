@@ -224,9 +224,10 @@
   }
 
   function renderHouse(ctx, player) {
-    const ribbon = common.renderRibbon(ctx.housePlace.name, { icon: "🏡", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
-    const speech = common.renderSpeech(ctx.housePlace.portrait, ctx.housePlace.keeper, ctx.housePlace.greeting, "speech--merchant");
-    return `${renderScene("house", ribbon, speech, sceneSlot(ctx, "house"))}
+    const back = ctx.parrot ? { action: "parrot-close", label: "Retour à la maison" } : { action: "village-home", label: "Retour au village" };
+    const ribbon = common.renderRibbon(ctx.housePlace.name, { icon: ctx.parrot ? "🦜" : "🏡", back: back, id: "village-title" });
+    const speech = ctx.parrot ? "" : common.renderSpeech(ctx.housePlace.portrait, ctx.housePlace.keeper, ctx.housePlace.greeting, "speech--merchant");
+    return `${ctx.parrot ? `<div class="mosaic-ribbon">${ribbon}</div>` : renderScene("house", ribbon, speech, sceneSlot(ctx, "house"))}
       ${views.house.renderHouse(ctx, player)}`;
   }
 

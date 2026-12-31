@@ -206,13 +206,15 @@ Un moteur sert à plusieurs énigmes : une fois en place, ajouter une énigme re
 
 Règles dans [docs/systemes/maison.md](../../docs/systemes/maison.md). Boucle : énigmes → pelotes d'or → meubles → invités → pièces-indices et énigmes bonus → énigmes.
 
-Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les pelotes gagnées dans les lots suivants (140 au lot 2, 430 ensuite) demandent de nouveaux meubles ou le perroquet.
+Écarts avec le projet de départ : les 24 meubles coûtent 300 pelotes au lieu de 750, pour que la maison soit finissable avec les 19 premières énigmes. Une pièce s'ouvre après trois invités contents, et non quatre. Les 140 pelotes du lot 2 paient les livraisons du perroquet (130). Les 430 des lots suivants demanderont de nouveaux meubles ou de nouvelles livraisons.
 
-### Le Perroquet messager
+### Le Perroquet messager (fait)
 
-Une livraison par niveau : le chaton tend de une à quatre cordes sur l'écran, puis lâche le perroquet, qui rebondit dessus jusqu'au destinataire. On recommence autant qu'on veut. Dix niveaux suffisent. Chaque livraison réussie révèle un objet du salon où une pièce est cachée. Le mécanisme est inspiré du genre ; personnages, dessins et niveaux doivent être originaux.
+Règles dans [docs/systemes/perroquet.md](../../docs/systemes/perroquet.md).
 
-Aujourd'hui, finir la maison installe un perroquet au grenier. Il servira d'entrée à ce jeu.
+Projet de départ : une livraison par niveau, où le chaton tend de une à quatre cordes sur l'écran, puis lâche le perroquet, qui rebondit dessus jusqu'au destinataire. On recommence autant qu'on veut. Dix niveaux suffisent. Chaque livraison réussie révèle un objet du salon où une pièce est cachée. Le mécanisme est inspiré du genre ; personnages, dessins et niveaux doivent être originaux.
+
+Écarts : les cordes se tendent entre des clous, plus faciles à toucher qu'un tracé libre, et chaque livraison donne directement sa pièce-indice.
 
 ## 5. À décider
 

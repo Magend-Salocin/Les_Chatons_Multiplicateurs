@@ -11,6 +11,7 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | Livraison | `livraison-1-liste`, `livraison-2-depart`, `livraison-3-route` |
 | Énigmes | `enigmes-1-salon`, `enigmes-2-traversee`, `enigmes-3-portrait`, `enigmes-4-menteur`, `enigmes-5-miroir`, `enigmes-6-jouets`, `enigmes-7-pont` |
 | Maison | `maison-1-salon`, `maison-2-poser` |
+| Perroquet | `perroquet-1-livraisons`, `perroquet-2-cordes` |
 | Accès depuis la boutique | `boutique-boutons-minijeux` |
 | Jeu de cartes | `cartes-1-debut`, `cartes-2-carte-choisie`, `cartes-3-calcul`, `cartes-4-tour-du-commercant` |
 | Forge | `forge-1-accueil-*` à `forge-5-resultat-*` |

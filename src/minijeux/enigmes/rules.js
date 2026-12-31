@@ -431,13 +431,13 @@
     return OBJECTS.filter(function (object) { return solved >= (object.after || 0); });
   }
 
-  // Coins are not stored: one at the start, those found in the room, one per solved riddle and one per happy guest
-  // of the Maison du Chaton, minus the hints bought.
+  // Coins are not stored: one at the start, those found in the room, one per solved riddle, one per happy guest
+  // of the Maison du Chaton and one per parcel of the Perroquet messager, minus the hints bought.
   function coins(player) {
     const searched = player.salonSearched || [];
     const found = OBJECTS.filter(function (object) { return object.coin && searched.indexOf(object.id) !== -1; }).length;
     const spent = LEVELS.reduce(function (sum, level) { return sum + hintsBought(player, level); }, 0);
-    return Math.max(0, START_COINS + found + solvedLevels(player).length + (player.houseGuests || []).length - spent);
+    return Math.max(0, START_COINS + found + solvedLevels(player).length + (player.houseGuests || []).length + (player.parrotDone || []).length - spent);
   }
 
   function canBuyHint(player, level) {

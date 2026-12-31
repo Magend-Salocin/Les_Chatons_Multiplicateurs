@@ -10,6 +10,7 @@
   const cardsRules = window.GameCards;
   const riddleRules = window.GameRiddles;
   const houseRules = window.GameHouse;
+  const parrotRules = window.GameParrot;
   const cardsFx = window.GameCardsFx;
   const miniFx = window.GameFx;
   const miniGames = window.GameMiniGames;
@@ -81,6 +82,9 @@
   // Room shown at the Maison du Chaton and furniture picked up; the furniture itself is saved with the player.
   const FIRST_ROOM = houseRules.ROOMS[0].id;
   let house = { roomId: FIRST_ROOM, selectedId: null };
+  // Parcel carried by the parrot of the attic: { levelId, phase ("plan", "fly" or "result"), run, notice, first }. Not saved.
+  let parrot = null;
+  let parrotFrame = null;
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -458,6 +462,7 @@
     riddle = null;
     riddleTab = "todo";
     house = { roomId: FIRST_ROOM, selectedId: null };
+    closeParrot();
   }
 
   function initialView() {
@@ -598,6 +603,8 @@
       housePlace: housePlace,
       house: house,
       houseRules: houseRules,
+      parrot: parrot,
+      parrotRules: parrotRules,
       miniGames: miniGames,
       quests: quests,
       enemies: enemies,
@@ -1454,6 +1461,7 @@
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
     "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-undo": "mini-appui", "riddle-put": "mini-pose", "riddle-take": "mini-appui", "riddle-tab": "mini-appui",
     "house-room": "mini-appui", "house-select": "mini-appui",
+    "parrot-open": "mini-appui", "parrot-close": "mini-appui", "parrot-launch": "mini-depart",
     "minigame-open": "mini-appui"
   };
 
@@ -2160,7 +2168,121 @@
     miniFx.confetti();
     const next = houseRules.ROOMS[houseRules.ROOMS.indexOf(doneRoom) + 1];
     if (next) notify("Nouvelle pièce ouverte : " + next.name + " !", { icon: next.icon, tone: "quest" });
-    else notify("La maison est complète ! Un perroquet s'installe au grenier.", { icon: "🦜", tone: "quest" });
+    else notify("La maison est complète ! Papaye le perroquet s'installe au grenier.", { icon: "🦜", tone: "quest" });
+  }
+
+  // Perroquet messager: stretch the ropes, then watch the flight. Only at the finished house.
+  function parrotLevel(levelId) {
+    return inHouse() && houseRules.houseDone(currentPlayer()) ? parrotRules.levelById(levelId) : null;
+  }
+
+  function closeParrot() {
+    if (parrotFrame) window.cancelAnimationFrame(parrotFrame);
+    parrotFrame = null;
+    parrot = null;
+  }
+
+  function openParrot(levelId) {
+    const level = parrotLevel(levelId);
+    if (!level || !parrotRules.routeOpen(currentPlayer(), level)) return;
+    closeParrot();
+    parrot = { levelId: level.id, phase: "plan", run: parrotRules.createRun(), notice: null, first: false };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function buyParrotRoute(levelId) {
+    const player = currentPlayer();
+    const level = parrotLevel(levelId);
+    if (!level || !parrotRules.openRoute(player, level, houseRules.yarnLeft(player, riddleRules.totalYarn(player)))) return;
+    playEffect("mini-etoile");
+    renderHouse('[data-action="parrot-open"][data-level-id="' + level.id + '"]');
+    announce("Livraison ouverte : " + level.name + ".");
+  }
+
+  // change: function (level, run) that prepares the flight and returns a notice, or null.
+  function planParrot(change, focusSelector) {
+    const level = parrot && parrotLevel(parrot.levelId);
+    if (!level || parrot.phase !== "plan") return;
+    parrot.notice = change(level, parrot.run);
+    renderHouse(focusSelector);
+    if (parrot.notice) announce(parrot.notice);
+  }
+
+  function touchParrotPeg(peg) {
+    planParrot(function (level, run) {
+      const result = parrotRules.touchPeg(level, run, peg);
+      const notice = views.parrot.PEG_TEXTS[result] || null;
+      playEffect(notice ? "mini-rate" : result === "tied" ? "mini-pose" : "mini-appui");
+      return notice;
+    }, '[data-peg="' + peg + '"]');
+  }
+
+  function cutParrotRope(rope) {
+    planParrot(function (level, run) {
+      if (parrotRules.cutRope(run, rope)) playEffect("mini-appui");
+      return null;
+    });
+  }
+
+  function helpParrot() {
+    planParrot(function (level, run) {
+      if (parrotRules.help(level, run)) playEffect("mini-etoile");
+      return null;
+    }, '[data-action="parrot-launch"]');
+  }
+
+  // The flight is already known: each frame only shows where the parrot is. Without animations, the result comes at once.
+  function launchParrot() {
+    const level = parrot && parrotLevel(parrot.levelId);
+    if (!level || parrot.phase !== "plan") return;
+    const flight = parrotRules.launch(level, parrot.run);
+    if (miniFx.reducedMotion()) {
+      landParrot(level, flight);
+      return;
+    }
+    parrot.phase = "fly";
+    parrot.notice = null;
+    render();
+    app.querySelector("[data-parrot-sky]").scrollIntoView({ block: "nearest" });
+    const start = performance.now();
+    let shown = 0;
+    const showFrame = function (now) {
+      const index = Math.max(shown, Math.min(flight.path.length - 1, Math.floor((now - start) / 1000 * parrotRules.PATH_RATE)));
+      const passed = function (entry) { return entry.at > shown && entry.at <= index; };
+      const sky = app.querySelector("[data-parrot-sky]");
+      if (sky) views.parrot.patchSky(sky, parrotRules, flight, index);
+      if (flight.bounces.some(passed)) playEffect("mini-pose");
+      if (flight.picked.some(passed)) playEffect("mini-etoile");
+      shown = index;
+      if (index < flight.path.length - 1) parrotFrame = window.requestAnimationFrame(showFrame);
+      else landParrot(level, flight);
+    };
+    parrotFrame = window.requestAnimationFrame(showFrame);
+  }
+
+  function landParrot(level, flight) {
+    parrotFrame = null;
+    if (flight.end !== "delivered") {
+      parrot.phase = "plan";
+      parrot.notice = views.parrot.FLIGHT_TEXTS[flight.end];
+      playEffect("mini-rate");
+      renderHouse('[data-action="parrot-launch"]');
+      announce(parrot.notice);
+      return;
+    }
+    const player = currentPlayer();
+    parrot.phase = "result";
+    parrot.first = !parrotRules.delivered(player, level);
+    if (parrot.first) {
+      player.parrotDone.push(level.id);
+      logMessage("Papaye livre un colis pour " + player.name + " : « " + level.name + " ».");
+    }
+    playEffect("victoire");
+    render();
+    window.scrollTo(0, 0);
+    announce("Colis livré ! " + level.thanks);
+    miniFx.confetti();
   }
 
   const CARGO_KEYS = {
@@ -2474,6 +2596,22 @@
         storeFurniture();
       } else if (action === "house-buy") {
         buyFurniture(actionButton.dataset.itemId);
+      } else if (action === "parrot-open") {
+        openParrot(actionButton.dataset.levelId);
+      } else if (action === "parrot-buy") {
+        buyParrotRoute(actionButton.dataset.levelId);
+      } else if (action === "parrot-close") {
+        closeParrot();
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "parrot-peg") {
+        touchParrotPeg(Number(actionButton.dataset.peg));
+      } else if (action === "parrot-cut") {
+        cutParrotRope(actionButton.dataset.rope.split("-").map(Number));
+      } else if (action === "parrot-help") {
+        helpParrot();
+      } else if (action === "parrot-launch") {
+        launchParrot();
       } else if (action === "cards-open") {
         openCards(actionButton.dataset.shopId);
       } else if (action === "cards-close") {

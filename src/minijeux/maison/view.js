@@ -62,7 +62,7 @@
     return `<section class="panel-card mosaic-card" aria-labelledby="house-title">
       <h2 class="panel-tab" id="house-title"><span aria-hidden="true">🏡</span> La Maison du Chaton</h2>
       ${renderRoomTabs(ctx, player, room)}
-      ${ctx.houseRules.houseDone(player) ? '<p class="mosaic-feedback is-correct">La maison est complète ! Un perroquet s\'est installé sur le perchoir du grenier.</p>' : ""}
+      ${ctx.houseRules.houseDone(player) ? '<p class="mosaic-feedback is-correct">La maison est complète ! Papaye le perroquet s\'est installé au grenier. Ses livraisons sont juste au-dessus.</p>' : ""}
       <div class="house-grid house-grid--${room.id}" role="group" aria-label="${escapeHtml(room.name)}">${cells}</div>
       ${renderInstruction(ctx, player)}
       ${renderReserve(ctx, player)}
@@ -95,6 +95,7 @@
   function renderShop(ctx, player, room) {
     const rules = ctx.houseRules;
     const total = ctx.riddleRules.totalYarn(player);
+    const left = ctx.parrotRules.yarnLeft(player, rules.yarnLeft(player, total));
     const rows = rules.FURNITURE.filter(function (item) { return item.room === room.id; }).map(function (item) {
       const owned = rules.owns(player, item.id);
       return `<li><button type="button" class="house-offer ${owned ? "is-owned" : ""}" data-action="house-buy" data-item-id="${item.id}" ${rules.canBuy(player, item.id, total) ? "" : "disabled"}>
@@ -103,7 +104,7 @@
     }).join("");
     return `<section class="panel-card mosaic-card" aria-labelledby="house-shop-title">
       <h2 class="panel-tab" id="house-shop-title"><span aria-hidden="true">🪚</span> Les meubles de Papi Rabot</h2>
-      <p class="riddle-total"><b>🧶 ${views.riddles.yarnText(rules.yarnLeft(player, total))}</b><span>à dépenser</span></p>
+      <p class="riddle-total"><b>🧶 ${views.riddles.yarnText(left)}</b><span>à dépenser</span></p>
       <ul class="house-shop">${rows}</ul>
       <p class="hint">Les pelotes d'or se gagnent au Salon des Énigmes.</p>
     </section>`;
@@ -112,8 +113,10 @@
   views.house = {
     capital: capital,
     renderHouse: function (ctx, player) {
+      if (ctx.parrot) return views.parrot.renderFlight(ctx, player);
       const room = ctx.houseRules.roomById(ctx.house.roomId);
-      return renderRoom(ctx, player, room) + renderGuests(ctx, player, room) + renderShop(ctx, player, room);
+      const routes = ctx.houseRules.houseDone(player) ? views.parrot.renderRoutes(ctx, player) : "";
+      return routes + renderRoom(ctx, player, room) + renderGuests(ctx, player, room) + renderShop(ctx, player, room);
     }
   };
 })(window);

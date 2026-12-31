@@ -9,6 +9,7 @@ const data = require("../src/data.js");
 const rules = require("../src/game.js");
 const riddles = require("../src/minijeux/enigmes/rules.js");
 const house = require("../src/minijeux/maison/rules.js");
+const parrot = require("../src/minijeux/perroquet/rules.js");
 const saveFile = require("../src/save-file.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -145,12 +146,12 @@ test("a damaged layout never breaks the house", function () {
 test("the house is drawn for every room, empty, in progress and finished", function () {
   const gameViews = {};
   const context = { window: { GameViews: gameViews } };
-  ["views/common.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js"].forEach(function (file) {
+  ["views/common.js", "minijeux/enigmes/view.js", "minijeux/maison/view.js", "minijeux/perroquet/view.js"].forEach(function (file) {
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, "src", file), "utf8"), context);
   });
   const player = kitten();
   const render = function (roomId, selectedId) {
-    const html = gameViews.house.renderHouse({ house: { roomId: roomId, selectedId: selectedId }, houseRules: house, riddleRules: riddles }, player);
+    const html = gameViews.house.renderHouse({ house: { roomId: roomId, selectedId: selectedId }, houseRules: house, riddleRules: riddles, parrot: null, parrotRules: parrot }, player);
     assert.doesNotMatch(html, /undefined|NaN|null/);
     return html;
   };
@@ -162,5 +163,5 @@ test("the house is drawn for every room, empty, in progress and finished", funct
   assert.match(render("salon", "sofa"), /20 pelotes d'or/);
   player.houseGuests = house.GUESTS.map(function (guest) { return guest.id; });
   house.ROOMS.forEach(function (room) { render(room.id, null); });
-  assert.match(render("grenier", null), /🦜/);
+  assert.match(render("grenier", null), /Le Perroquet messager/);
 });

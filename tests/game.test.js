@@ -950,7 +950,7 @@ function fullProfile() {
     unlockedTables: [2, 3, 4, 5], heardConversations: ["welcome"], heardStories: ["clawsmith:machine"], dungeonsCompleted: 2, completedDungeons: { arbre: 2 },
     completedMosaics: { coussin: 1 }, completedCargo: { barque: 2 }, completedDeliveries: { ferme: 1 }, tavernRewards: { date: "2026-12-30", count: 1 },
     cardWins: { clawsmith: 3 }, riddleBest: { traversee: 23 }, riddleHints: { taquin: 2 }, salonSearched: ["books", "candle"],
-    houseItems: ["sofa"], houseLayout: { sofa: "salon:0" }, houseGuests: ["mitaine"], dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
+    houseItems: ["sofa"], houseLayout: { sofa: "salon:0" }, houseGuests: ["mitaine"], parrotRoutes: ["gustave"], parrotDone: ["mitaine"], dailyQuests: { date: "2026-12-30", ids: [data.quests.find(function (quest) { return quest.type === "daily"; }).id], claimed: [] }
   });
   return profile;
 }
