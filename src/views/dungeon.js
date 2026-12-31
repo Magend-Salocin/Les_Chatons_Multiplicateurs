@@ -8,7 +8,7 @@
   const DEFAULT_ROOM_IMAGE = "assets/visuel/game/donjon/Salle_ (1).webp";
   // Room backgrounds by dungeon. The doors must sit at the same place as in the default image.
   const ROOM_IMAGES = { "grand-thon": "assets/visuel/game/donjon/salle-epave.webp" };
-  const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "quest", "boss", "victory"];
+  const SPRITE_KINDS = ["start", "quiz", "mouse", "yarn", "quest", "boss", "victory", "clearing", "bridge", "magpie"];
   const doorDirections = {
     north: { x: 0, y: -1, arrow: "↑", label: "haut" },
     east: { x: 1, y: 0, arrow: "→", label: "droite" },

@@ -91,21 +91,21 @@ Référence : `assets/visuel/game/donjon/Salle_ (1).webp`, dont il faut garder l
 
 Un objet par image, détouré, 192 px de côté au plus, rangé dans le dossier indiqué. Référence : `assets/visuel/game/donjon/donjon-items-atlas.webp`. Quand toutes les images d'un groupe sont faites, les assembler dans l'atlas du groupe (grille de 192 px, comme `donjon-items-atlas.webp`) et étendre `SPRITE_KINDS` de `src/views/dungeon.js`, qui ne gère que l'Arbre à Chat.
 
-Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp`. `clearing` et `bridge` sont déjà générés et détourés dans `donjon/jardin/` : ne pas les refaire. Il manque `magpie` pour assembler et brancher l'atlas.
+Jardin des Croquettes, atlas `donjon/jardin-items-atlas.webp`. Assemblé et branché : `clearing`, `bridge` et `magpie` occupent les trois premières cases.
 
-- [ ] `donjon/jardin/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin (image prête, à brancher)
-- [ ] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin (image prête, à brancher)
-- [ ] `donjon/jardin/magpie.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [x] `donjon/jardin/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [x] `donjon/jardin/bridge.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
+- [x] `donjon/jardin/magpie.webp` | 5.2 | donjon-items-atlas.webp | atlas du Jardin
 
-Crique des Moustaches (donjon `crique`), atlas `donjon/crique-items-atlas.webp`.
+Crique des Moustaches (donjon `crique`), atlas `donjon/crique-items-atlas.webp`. Les images « prête » sont déjà générées et détourées dans `donjon/crique/` : ne pas les refaire. Il manque `clearing`, `boss` et `victory` pour assembler et brancher l'atlas.
 
-- [ ] `donjon/crique/start.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/quiz.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/fight-crab.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/treasure.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/passage.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/quest.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
-- [ ] `donjon/crique/fight-seagull.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
+- [ ] `donjon/crique/start.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/quiz.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/fight-crab.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/treasure.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/passage.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/quest.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
+- [ ] `donjon/crique/fight-seagull.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique (image prête, à brancher)
 - [ ] `donjon/crique/clearing.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/boss.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique
 - [ ] `donjon/crique/victory.webp` | 5.2 | donjon-items-atlas.webp | atlas de la Crique

@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.114.0 — 31 décembre 2026
+
+- Arbre à Chat : les trois salles du Jardin des Croquettes ont leurs dessins, un buisson au chapeau d'explorateur, un pont de ficelle et un nid de pie, à la place des emojis.
+- Crique des Moustaches : sept objets de décor sur dix sont prêts. Ils s'afficheront quand la série sera complète.
+
 ## 0.113.0 — 31 décembre 2026
 
 - Nouveau mini-jeu, la Patrouille du Chaton : le chaton lancier avance seul, charge les chapardeurs, monte de niveau et affronte un chef. Le lait et la halte se gagnent avec une multiplication.

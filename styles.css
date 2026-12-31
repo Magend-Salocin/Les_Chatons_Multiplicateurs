@@ -1135,6 +1135,9 @@ button.chevron-button { width: 44px; height: 44px; }
 .room-frame-object.decor-quest { --object-size: 26%; }
 .room-frame-object.decor-boss { --object-size: 30%; }
 .room-frame-object.decor-victory { --object-size: 40%; }
+.room-frame-object.decor-clearing { --object-size: 26%; }
+.room-frame-object.decor-bridge { --object-size: 30%; }
+.room-frame-object.decor-magpie { --object-size: 26%; }
 .decor-start { background-position: 0 0; }
 .decor-quiz { background-position: 66.6667% 0; }
 .decor-mouse { background-position: 33.3333% 66.6667%; }
@@ -1142,6 +1145,11 @@ button.chevron-button { width: 44px; height: 44px; }
 .decor-quest { background-position: 0 66.6667%; }
 .decor-boss { background-position: 66.6667% 66.6667%; }
 .decor-victory { background-position: 100% 33.3333%; }
+/* Jardin des Croquettes : ces objets ont leur propre atlas. */
+.decor-clearing, .decor-bridge, .decor-magpie { background-image: url("assets/visuel/game/donjon/jardin-items-atlas.webp"); }
+.decor-clearing { background-position: 0 0; }
+.decor-bridge { background-position: 33.3333% 0; }
+.decor-magpie { background-position: 66.6667% 0; }
 .room-exits { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .room-exit {
   position: absolute;
