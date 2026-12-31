@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, salon, house: housePlace, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, salon, house: housePlace, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits, leftFacingPortraits } = window.GameData;
   const rules = window.GameRules;
   const saveFile = window.GameSaveFile;
   const mosaicRules = window.GameMosaic;
@@ -205,7 +205,7 @@
     const firstTime = isLast && player.heardConversations.indexOf(conversation.id) === -1;
     if (firstTime) player.heardConversations.push(conversation.id);
     render();
-    const button = app.querySelector(".conversation-view .btn-green") || app.querySelector('[data-action="close-conversation"]');
+    const button = app.querySelector(".conversation-view .btn-green") || app.querySelector('.conversation-view [data-action="close-conversation"]');
     button.focus({ preventScroll: true });
     if (window.GameSound) window.GameSound.speak(agreeWithPlayer(line.text), "cat");
     const quest = firstTime && quests.find(function (entry) { return entry.id === conversation.questId; });
@@ -649,6 +649,7 @@
       badges: badges,
       notebook: notebook,
       villagerPortraits: villagerPortraits,
+      leftFacingPortraits: leftFacingPortraits,
       rules: rules,
       common: views.common,
       skill: currentSkill(),

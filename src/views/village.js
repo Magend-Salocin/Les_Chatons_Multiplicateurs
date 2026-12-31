@@ -164,9 +164,10 @@
   }
 
   function renderTavern(ctx) {
-    const ribbon = common.renderRibbon(ctx.tavern.name, { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
     // A conversation takes the whole page: its characters on stage, then its buttons, without the tabs and the mini-games.
     const conversation = ctx.tavernTab === "talk" && ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
+    const back = conversation ? { action: "close-conversation", label: "Autres conversations" } : { action: "village-home", label: "Retour au village" };
+    const ribbon = common.renderRibbon(ctx.tavern.name, { icon: "🍺", back: back, id: "village-title" });
     if (conversation) {
       return `${renderScene("tavern", ribbon, views.quests.renderConversationStage(ctx, conversation), sceneSlot(ctx, "tavern"))}
         ${views.quests.renderConversation(ctx, conversation)}`;

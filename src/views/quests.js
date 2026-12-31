@@ -215,43 +215,72 @@
     return seats;
   }
 
-  // The scene of the tavern while a conversation is heard: the speaker's bubble above the two characters.
+  // The scene of the tavern while a conversation is heard: the speaker's bubble above the two characters, face to face.
+  // A small "…" shows that the other one is about to answer.
   function renderConversationStage(ctx, conversation) {
     const player = ctx.currentPlayer();
     const portraits = speakerPortraits(ctx);
     const line = conversation.lines[ctx.conversationLine];
+    const nextLine = conversation.lines[ctx.conversationLine + 1];
     const seats = conversationSeats(conversation.lines, ctx.conversationLine);
-    const isLast = ctx.conversationLine === conversation.lines.length - 1;
     // The longest line, invisible, keeps the same height for every bubble.
     const longest = conversation.lines.reduce(function (best, entry) { return entry.text.length > best.text.length ? entry : best; });
     const renderBubble = function (entry, attributes) {
       return `<p class="stage-bubble ${attributes}><strong>${escapeHtml(entry.speaker)}</strong><span>${escapeHtml(entry.text)}</span></p>`;
     };
-    return `<div class="stage"${isLast ? "" : ' data-action="conversation-next"'}>
+    return `<div class="stage"${nextLine ? ' data-action="conversation-next"' : ""}>
       <div class="stage-bubbles">
         ${renderBubble(longest, 'stage-bubble--sizer" aria-hidden="true"')}
         ${renderBubble(line, `stage-bubble--${seats[0] === line.speaker ? "left" : "right"}"`)}
       </div>
-      <div class="stage-characters">${seats.map(function (name) {
+      <div class="stage-characters">${seats.map(function (name, seat) {
         const portrait = name ? portraits[name] : player.jobImage || player.image;
-        return `<img class="stage-character ${name === line.speaker ? "is-speaking" : ""}" src="${escapeHtml(portrait)}" alt="">`;
+        const looksLeft = ctx.leftFacingPortraits.indexOf(portrait) !== -1;
+        const shouldLookLeft = seat === 1;
+        const speaking = name === line.speaker;
+        const answersNext = nextLine && !speaking && nextLine.speaker === name;
+        return `<div class="stage-seat">
+          <img class="stage-character ${speaking ? "is-speaking" : ""} ${looksLeft !== shouldLookLeft ? "is-mirrored" : ""}" src="${escapeHtml(portrait)}" alt="">
+          ${answersNext ? '<span class="stage-thinking" aria-hidden="true"><i></i><i></i><i></i></span>' : ""}
+        </div>`;
       }).join("")}</div>
     </div>`;
   }
 
+  function renderFace(portrait, className) {
+    return `<span class="conversation-face ${className || ""}" aria-hidden="true"><img src="${escapeHtml(portrait)}" alt=""></span>`;
+  }
+
+  // Under the stage: the thread of the talk (one face per line), then a button that shows who speaks next.
   function renderConversation(ctx, conversation) {
     const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
-    const count = conversation.lines.length;
-    const isLast = ctx.conversationLine === count - 1;
-    const previous = ctx.conversationLine ? '<button class="btn btn-cream" type="button" data-action="conversation-previous" aria-label="Réplique précédente">◀</button>' : "";
-    const next = isLast ? "" : '<button class="btn btn-green" type="button" data-action="conversation-next">Suite ▶</button>';
-    const ending = isLast && quest ? `<p class="conversation-quest">📜 Quête au tableau : « ${escapeHtml(quest.name)} »</p>
-        <button class="btn btn-green" type="button" data-action="show-tavern-quests">Voir le tableau des quêtes</button>` : "";
+    const portraits = speakerPortraits(ctx);
+    const lines = conversation.lines;
+    const current = ctx.conversationLine;
+    const nextLine = lines[current + 1];
+    const thread = lines.map(function (line, index) {
+      return renderFace(portraits[line.speaker], index === current ? "is-current" : index > current ? "is-coming" : "");
+    }).join("");
+    // One big button: the next speaker, then the revealed quest once the talk is over.
+    const renderMainButton = function (action, picture, label, title) {
+      return `<button class="btn btn-green conversation-next" type="button" data-action="${action}">
+          ${picture}
+          <span class="conversation-next-copy"><small>${label}</small>${escapeHtml(title)}</span>
+          <span aria-hidden="true">▶</span>
+        </button>`;
+    };
+    const main = nextLine
+      ? renderMainButton("conversation-next", renderFace(portraits[nextLine.speaker]), nextLine.speaker === lines[current].speaker ? "Encore un mot de" : "La parole est à", nextLine.speaker)
+      : quest ? renderMainButton("show-tavern-quests", `<span class="conversation-next-icon" aria-hidden="true">${quest.icon}</span>`, "Quête au tableau", quest.name)
+      : '<p class="conversation-end">🐾 Fin de la discussion</p>';
     return `<section class="panel-card conversation-view" aria-labelledby="conversation-title">
       <h2 class="panel-tab" id="conversation-title"><span aria-hidden="true">${conversation.icon}</span> ${escapeHtml(conversation.title)}</h2>
-      ${count > 1 ? `<div class="conversation-controls">${previous}<span class="conversation-progress">${ctx.conversationLine + 1} / ${count}</span>${next}</div>` : ""}
-      ${ending}
-      <button class="btn btn-cream" type="button" data-action="close-conversation">← Autres conversations</button>
+      ${lines.length > 1 ? `<div class="conversation-thread" role="img" aria-label="Réplique ${current + 1} sur ${lines.length}">${thread}</div>` : ""}
+      <div class="conversation-controls">
+        <button class="btn btn-cream" type="button" data-action="conversation-previous" aria-label="Réécouter la réplique précédente" ${current ? "" : "disabled"}>↩</button>
+        ${main}
+      </div>
+      ${nextLine ? "" : '<button class="btn btn-cream" type="button" data-action="close-conversation">← Autres conversations</button>'}
     </section>`;
   }
 

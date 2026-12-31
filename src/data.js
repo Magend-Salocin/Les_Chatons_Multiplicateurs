@@ -1726,6 +1726,15 @@
     "Sylve la gardienne": "assets/visuel/game/pnj/pnj-sylve.webp"
   };
 
+  // Portraits drawn looking to the left of the image; all the others look to the right.
+  // The tavern stage mirrors them so that two characters always face each other.
+  const leftFacingPortraits = [
+    "pnj/pnj-tavernier", "pnj/pnj-professeure", "pnj/merchant-fishmonger", "pnj/pnj-madame-page", "pnj/pnj-bigorneau", "pnj/pnj-biscotte",
+    "pnj/pnj-capitaine", "pnj/pnj-pere-hublot", "pnj/pnj-gustave", "pnj/pnj-sylve", "pnj/pnj-pere-sureau", "ennemis/boss",
+    "atlas-metiers/planche-01-haut-droite-mage", "atlas-metiers/planche-01-bas-droite-guerrier-a-la-hache",
+    "atlas-metiers/planche-02-haut-droite-clerc", "atlas-metiers/planche-02-bas-droite-chevalier"
+  ].map(function (name) { return "assets/visuel/game/" + name + ".webp"; });
+
   // Carnet du héros: each entry appears once its condition is met.
   // when: { quest } claimed, { table } won, { dungeon } completed, { met } a conversation with that speaker heard.
   const notebook = [
@@ -1855,6 +1864,6 @@
     { trackId: "combat", icon: "⚔️", text: "Les combats" }
   ];
 
-  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits };
+  root.GameData = { allies: allies, skills: skills, characters: characters, rooms: rooms, dungeons: dungeons, items: items, shops: shops, villages: villages, classroom: classroom, lessons: lessons, workshop: workshop, quay: quay, post: post, salon: salon, house: house, jukebox: jukebox, quests: quests, conversations: conversations, enemies: enemies, badges: badges, notebook: notebook, villagerPortraits: villagerPortraits, leftFacingPortraits: leftFacingPortraits };
   if (typeof module !== "undefined" && module.exports) module.exports = root.GameData;
 })(typeof globalThis !== "undefined" ? globalThis : this);

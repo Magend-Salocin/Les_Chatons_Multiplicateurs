@@ -7,6 +7,11 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.111.0 — 31 décembre 2026
+
+- Taverne : pendant une conversation, les deux personnages se font face, et trois petits points annoncent celui qui va répondre.
+- Taverne : un fil de visages montre l'avancée de la discussion, et le bouton indique qui prend la parole, puis mène à la quête.
+
 ## 0.110.0 — 31 décembre 2026
 
 - Jeu de cartes : 102 cartes au lieu de 12, soit 12 de départ et 6 par commerçant. Dix effets, dont piocher, voler une croquette, doubler son influence et renforcer ses voisins.

@@ -534,7 +534,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId, conversationLine) {
     player.activeQuests = activeQuests;
     return gameViews.village({
-      villagerPortraits: data.villagerPortraits, conversations: data.conversations,
+      villagerPortraits: data.villagerPortraits, leftFacingPortraits: data.leftFacingPortraits, conversations: data.conversations,
       notebook: data.notebook,
       tavernTab: tavernTab || "quests",
       conversationId: conversationId || null,
@@ -614,12 +614,15 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.doesNotMatch(talkPage, /data-conversation-id="garden"/, "locked conversations stay hidden");
   const firstLine = renderVillage([], "village", "tavern", "talk", "welcome");
   assert.match(firstLine, /stage-bubble--left"><strong>Tavernier Moustache<\/strong><span>Oh !/);
-  assert.match(firstLine, /stage-character is-speaking" src="[^"]*pnj-tavernier\.webp"[^>]*><img class="stage-character " src="[^"]*pnj-mamie-mitaine\.webp"/);
-  assert.match(firstLine, /data-action="conversation-next">Suite/);
-  assert.doesNotMatch(firstLine, /conversation-quest|data-action="tavern-tab"/, "the quest waits for the last line");
+  assert.match(firstLine, /stage-character is-speaking is-mirrored" src="[^"]*pnj-tavernier\.webp"/, "Moustache, drawn looking left, turns to Mitaine");
+  assert.match(firstLine, /stage-character  is-mirrored" src="[^"]*pnj-mamie-mitaine\.webp"[^>]*>\s*<span class="stage-thinking"/, "Mitaine turns to Moustache and is about to answer");
+  assert.match(firstLine, /La parole est à<\/small>Mamie Mitaine/);
+  assert.match(renderVillage([], "village", "tavern", "talk", "welcome", 2), /Encore un mot de<\/small>Tavernier Moustache/);
+  data.leftFacingPortraits.forEach(function (file) { assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file); });
+  assert.doesNotMatch(firstLine, /show-tavern-quests|data-action="tavern-tab"/, "the quest waits for the last line");
   assert.match(renderVillage([], "village", "tavern", "talk", "welcome", 1), /stage-bubble--right"><strong>Mamie Mitaine/);
   const lastLine = renderVillage([], "village", "tavern", "talk", "welcome", 3);
-  assert.match(lastLine, /conversation-quest/);
+  assert.match(lastLine, /data-action="show-tavern-quests">[\s\S]*Quête au tableau<\/small>La pelote porte-bonheur/);
   assert.doesNotMatch(lastLine, /data-action="conversation-next"/);
   data.conversations.forEach(function (conversation) {
     conversation.lines.forEach(function (line, index) {
