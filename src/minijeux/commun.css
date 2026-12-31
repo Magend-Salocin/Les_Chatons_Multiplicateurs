@@ -34,5 +34,8 @@
   position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; gap: 8px;
   padding: calc(8px + env(safe-area-inset-top)) 8px 8px; background: rgba(48, 30, 18, .88);
 }
-.minigame-close { align-self: flex-start; }
+.minigame-overlay > .ribbon-bar { flex: none; width: 100%; max-width: 560px; margin: 6px auto 0; }
+.minigame-overlay .ribbon { font-size: clamp(1rem, 4.8vw, 1.45rem); }
+.minigame-leave { display: grid; gap: 12px; text-align: center; }
+.minigame-leave .button-row { justify-content: center; }
 .minigame-frame { flex: 1; width: 100%; border: 0; border-radius: 16px; background: #fff; }

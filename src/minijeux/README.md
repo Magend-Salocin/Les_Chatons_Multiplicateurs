@@ -61,7 +61,16 @@ Chaque fichier est chargé par [index.html](../../index.html).
 
 ## Mini-jeu autonome
 
-Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `window.parent.postMessage({ game: <id>, ... })`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
+Une page à part (`index.html`, `styles.css`, `game.js`) que [launcher.js](launcher.js) ouvre en plein écran par-dessus le jeu, dans une iframe. La page ne lit ni n'écrit la sauvegarde du jeu. Elle peut garder sa propre partie par profil (`perProfile`, identifiant après le `#`) et signaler un résultat au jeu par `GameMiniGamePage.tell`. Le jeu le reçoit par `GameMiniGames.onResult` et peut répondre (exemple : l'or de la Taverne des Moustaches, voir [règles](../../docs/systemes/taverne.md)).
+
+La page s'ouvre directement sur ce qu'il y a à faire, sans écran titre : le lieu et son hôte servent déjà d'accueil. Le parcours est le même pour tous : invitation dans le lieu, préparation, partie, bilan. Le bouton qui lance la partie est vert.
+
+Le lanceur affiche le bandeau du jeu (nom et flèche de retour). [page.js](page.js) (`window.GameMiniGamePage`), à charger avant le code de la page, fait le lien avec lui :
+
+- `guardLeave(<id>, <texte>)` : quitter demande une confirmation et affiche ce texte ; un texte vide lève la question. À appeler au début et à la fin d'une partie qui serait perdue.
+- `close(<id>)` : ferme la page (bouton « Terminé » du bilan, affiché si `embedded` est vrai).
+- `tell(<id>, <message>)` : envoie un résultat au jeu.
+- Le lanceur envoie `{ type: "pause" }` quand il affiche la confirmation.
 
 Pour en ajouter un :
 

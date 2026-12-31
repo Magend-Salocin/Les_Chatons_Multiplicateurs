@@ -1,5 +1,5 @@
 // La Taverne des Moustaches : écrans, navigation et boucle du service.
-// Écrans : accueil, gestion (préparation et ses sous-écrans), service, bilan.
+// Écrans : gestion (préparation et ses sous-écrans), service, bilan. La page s'ouvre sur la préparation du jour.
 (function () {
   "use strict";
   const D = window.TaverneData;
@@ -15,9 +15,10 @@
   // Hôte de la taverne du village d'où la page est ouverte (le Tavernier Moustache par défaut).
   const hostMatch = /hote=([^&]+)/.exec(window.location.hash);
   const host = hostMatch ? decodeURIComponent(hostMatch[1]) : "";
-  const embedded = window.parent !== window;
-  let state = loadGame();
-  let screen = "title";      // title | hub | panel | service | report
+  const page = window.GameMiniGamePage;
+  const LEAVE_WARNING = "La journée en cours sera annulée. Tes pièces et tes ingrédients ne bougent pas.";
+  let state = loadGame() || R.newGame();
+  let screen = "hub";        // hub | panel | service | report
   let panel = null;          // menu | pantry | staff | upgrades | objectives | help
   let service = null;
   let report = null;
@@ -99,7 +100,7 @@
 
   function topBar(title, back) {
     return '<header class="topbar">' +
-      (back ? '<button class="btn btn-small btn-ghost" data-action="' + back + '">← Retour</button>' : '<span class="brand">🐾</span>') +
+      (back ? '<button class="btn btn-small btn-ghost" data-action="' + back + '">← Préparation</button>' : '<span class="brand">🐾</span>') +
       "<h1>" + title + "</h1>" + soundButton() + "</header>";
   }
 
@@ -113,29 +114,14 @@
       '<p class="muted">Récompense : ' + rewardText + "</p></div></div>";
   }
 
-  // ---------- Accueil ----------
-
-  // Texte provisoire pour les hôtes des autres villages.
-  function titleGreeting() {
-    if (!host || host === "Tavernier Moustache") return "Bienvenue, chef ! Ma taverne a besoin de toi.";
-    return "Bienvenue, chef ! " + esc(host) + " te prête sa cuisine : on y sert les plats de la Taverne des Moustaches.";
-  }
-
-  function renderTitle() {
-    return '<div class="title-screen">' +
-      '<div class="title-sign"><span class="title-small">Les Chatons Multiplicateurs</span><h1>La Taverne<br>des Moustaches</h1></div>' +
-      '<div class="title-cat">' + FX.moustache("happy", 110) + '<div class="bubble">' + titleGreeting() + '</div></div>' +
-      FX.tavernScene(state || R.newGame(), D, R) +
-      '<div class="title-actions">' +
-      (state ? '<button class="btn btn-big btn-primary" data-action="continue">▶ Continuer · Jour ' + state.day + "</button>" : "") +
-      '<button class="btn btn-big ' + (state ? "btn-ghost" : "btn-primary") + '" data-action="new-game">✨ Nouvelle partie</button>' +
-      '<button class="btn btn-ghost" data-action="help-from-title">❓ Comment jouer</button>' +
-      "</div>" +
-      '<p class="title-foot">Prototype jouable · La partie est sauvegardée automatiquement sur cet appareil.</p>' +
-      "</div>";
-  }
-
   // ---------- Gestion (phase de préparation) ----------
+
+  // Accueil de l'hôte, le premier jour seulement. Texte provisoire pour les hôtes des autres villages.
+  function greeting() {
+    if (state.day > 1) return "";
+    if (!host || host === "Tavernier Moustache") return "Bienvenue, chef ! Ma taverne a besoin de toi. ";
+    return "Bienvenue, chef ! " + host + " te prête sa cuisine. ";
+  }
 
   // Conseil du Tavernier Moustache selon la situation du jour.
   function moustacheAdvice() {
@@ -166,7 +152,7 @@
     const menu = state.menu.map(function (id) { const recipe = R.recipe(id); return '<span class="menu-pill">' + recipe.icon + " " + esc(recipe.name) + "</span>"; }).join("");
     return topBar("Jour " + state.day + " · Préparation") + hud() +
       FX.tavernScene(state, D, R) +
-      '<div class="advice">' + FX.moustache("neutral", 44) + '<p class="bubble">' + esc(moustacheAdvice()) + "</p></div>" +
+      '<div class="advice">' + FX.moustache("neutral", 44) + '<p class="bubble">' + esc(greeting() + moustacheAdvice()) + "</p></div>" +
       eventCard(event) +
       '<div class="card"><h3>📜 Menu du jour</h3><div class="menu-pills">' + menu + "</div></div>" +
       '<nav class="hub-nav">' +
@@ -177,7 +163,7 @@
       "</nav>" +
       '<div class="card"><h3>🎯 Objectifs <button class="link" data-action="panel" data-id="objectives">tout voir</button></h3><ul class="objectives">' + (objectives || "<li>Tous les objectifs sont réussis. Bravo, chef !</li>") + "</ul></div>" +
       '<button class="btn btn-big btn-primary open-btn" data-action="open">☀️ Ouvrir la taverne · ' + R.customerCount(state, event) + " clients attendus</button>" +
-      '<div class="hub-foot"><button class="link" data-action="panel" data-id="help">Comment jouer</button> · <button class="link" data-action="title">Écran d\'accueil</button></div>';
+      '<div class="hub-foot"><button class="link" data-action="panel" data-id="help">Comment jouer</button> · <button class="link" data-action="new-game">Recommencer à zéro</button></div>';
   }
 
   // ---------- Sous-écrans de gestion ----------
@@ -299,7 +285,7 @@
   }
 
   function renderHelpPanel() {
-    return topBar("Comment jouer", state ? "hub" : "title") +
+    return topBar("Comment jouer", "hub") +
       '<div class="card help"><ol>' +
       "<li><b>Prépare</b> ta journée : choisis le menu, achète des ingrédients, recrute et améliore ta taverne.</li>" +
       "<li><b>Ouvre</b> la taverne : les clients s'installent aux tables.</li>" +
@@ -310,7 +296,7 @@
       "<li>Surveille la <b>jauge de patience</b> : plus tu sers vite, plus le pourboire et la réputation sont grands.</li>" +
       "<li>Une souris dans la cuisine ? Touche-la vite avant qu'elle vole un ingrédient. Touche les tables sales pour les nettoyer.</li>" +
       "</ol></div>" +
-      '<button class="btn btn-big btn-primary" data-action="' + (state ? "hub" : "new-game") + '">' + (state ? "C'est parti !" : "Commencer une partie") + "</button>";
+      '<button class="btn btn-big btn-primary" data-action="hub">C\'est parti !</button>';
   }
 
   const PANELS = { menu: renderMenuPanel, pantry: renderPantryPanel, staff: renderStaffPanel, upgrades: renderUpgradesPanel, objectives: renderObjectivesPanel, help: renderHelpPanel };
@@ -358,7 +344,8 @@
       (objectives ? '<div class="card"><h3>Objectifs réussis</h3><ul class="objectives">' + objectives + "</ul></div>" : "") +
       '<div class="report-actions">' +
       '<button class="btn btn-big btn-gold" data-action="report-upgrades">🔨 Améliorer la taverne</button>' +
-      '<button class="btn btn-big btn-primary" data-action="after-report">Préparer le jour ' + state.day + " →</button></div>";
+      '<button class="btn btn-big btn-primary" data-action="after-report">Préparer le jour ' + state.day + " →</button>" +
+      (page.embedded ? '<button class="btn btn-ghost" data-action="finish">Terminé</button>' : "") + "</div>";
   }
 
   // ---------- Service ----------
@@ -534,6 +521,7 @@
   function startService() {
     service = S.createService(state);
     service.onEvent = onServiceEvent;
+    page.guardLeave("taverne", LEAVE_WARNING);
     screen = "service";
     render();
     let last = performance.now();
@@ -554,6 +542,7 @@
 
   function endService() {
     stopLoop();
+    page.guardLeave("taverne", "");
     report = R.settleDay(state, service.result());
     report.objectives.forEach(announceObjective);
     service = null;
@@ -567,16 +556,16 @@
       sound("victoire");
       window.GameFx.confetti();
     }
-    if (embedded) {
-      window.parent.postMessage({ game: "taverne", type: "day-complete", day: report.day, served: report.served, eventWon: report.eventWon }, window.location.origin);
-    }
+    page.tell("taverne", { type: "day-complete", day: report.day, served: report.served, eventWon: report.eventWon });
   }
 
-  // Réponse du jeu : l'or gagné par le héros, ajouté au bilan affiché.
+  // Messages du jeu : pause quand l'enfant demande à quitter, ou l'or gagné par le héros, ajouté au bilan affiché.
   window.addEventListener("message", function (event) {
     if (event.source !== window.parent || event.origin !== window.location.origin) return;
     const message = event.data;
-    if (!message || message.game !== "taverne" || message.type !== "reward" || !report) return;
+    if (!message || message.game !== "taverne") return;
+    if (message.type === "pause") pauseService();
+    if (message.type !== "reward" || !report) return;
     report.heroGold = { gold: message.gold, hero: message.hero };
     FX.toast("🎒 " + message.hero + " gagne " + message.gold + " pièces d'or pour son aventure !", "gold");
     // Le bilan s'affiche déjà : seule la ligne d'or s'ajoute, sans couper les nombres qui montent.
@@ -584,8 +573,13 @@
     if (screen === "report" && numbers) numbers.insertAdjacentHTML("afterend", heroGoldLine(report.heroGold));
   });
 
+  function pauseService() {
+    if (service && !service.finished && !modal) ACTIONS.pause();
+  }
+
   function abandonDay() {
     stopLoop();
+    page.guardLeave("taverne", "");
     service = null;
     modal = null;
     screen = "hub";
@@ -626,7 +620,7 @@
         '<button class="btn btn-ghost" data-action="abandon">Annuler la journée</button>' +
         '<p class="muted small">Annuler rend les ingrédients utilisés et ne fait pas passer de jour.</p></div>';
     } else if (modal.kind === "new-game") {
-      html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>Nouvelle partie ?</h2><p>La taverne actuelle (jour ' + state.day + ") sera effacée.</p>" +
+      html = '<div class="modal-box" role="dialog" aria-modal="true"><h2>Recommencer à zéro ?</h2><p>La taverne actuelle (jour ' + state.day + ") sera effacée.</p>" +
         '<button class="btn btn-big btn-primary" data-action="confirm-new-game">Oui, recommencer</button>' +
         '<button class="btn btn-ghost" data-action="close-modal">Non, garder ma taverne</button></div>';
     }
@@ -639,8 +633,7 @@
 
   function render() {
     document.body.dataset.screen = screen;
-    if (screen === "title") app.innerHTML = renderTitle();
-    else if (screen === "hub") app.innerHTML = renderHub();
+    if (screen === "hub") app.innerHTML = renderHub();
     else if (screen === "panel") app.innerHTML = PANELS[panel]();
     else if (screen === "report") app.innerHTML = renderReport();
     else if (screen === "service") { app.innerHTML = renderServiceShell(); updateService(); }
@@ -663,12 +656,10 @@
   }
 
   const ACTIONS = {
-    "continue": function () { go("hub"); },
-    "new-game": function () { if (state) { modal = { kind: "new-game" }; renderModal(); } else startNewGame(); },
+    "new-game": function () { modal = { kind: "new-game" }; renderModal(); },
     "confirm-new-game": startNewGame,
     "close-modal": function () { modal = null; renderModal(); },
-    "title": function () { go("title"); },
-    "help-from-title": function () { go("panel", "help"); },
+    "finish": function () { page.close("taverne"); },
     "hub": function () { report = null; go("hub"); },
     "panel": function (id) { go("panel", id); },
     "toggle-menu": function (id) { apply(R.toggleMenu(state, id)); },
@@ -733,7 +724,7 @@
   };
 
   // Boutons sans son propre : un petit son de bois. Les achats et la cuisine ont les leurs.
-  const TAP_ACTIONS = ["continue", "new-game", "confirm-new-game", "close-modal", "title", "help-from-title", "hub", "panel", "report-upgrades", "after-report", "open", "dish", "pause", "resume", "abandon"];
+  const TAP_ACTIONS = ["new-game", "confirm-new-game", "close-modal", "finish", "hub", "panel", "report-upgrades", "after-report", "open", "dish", "pause", "resume", "abandon"];
 
   function handleClick(event) {
     const target = event.target.closest("[data-action]");
@@ -748,7 +739,7 @@
 
   // Mettre l'onglet en arrière-plan met le service en pause.
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && service && !service.finished && !modal) ACTIONS.pause();
+    if (document.hidden) pauseService();
   });
 
   render();

@@ -14,7 +14,7 @@ Pour les refaire après une modification : `node tools/capture_minijeux.js` (Chr
 | Accès depuis la boutique | `boutique-boutons-minijeux` |
 | Jeu de cartes | `cartes-1-debut`, `cartes-2-carte-choisie`, `cartes-3-calcul`, `cartes-4-tour-du-commercant` |
 | Forge | `forge-1-accueil-*` à `forge-5-resultat-*` |
-| Taverne | `taverne-1-accueil`, `taverne-2-preparation`, `taverne-3-service` |
+| Taverne | `taverne-1-preparation`, `taverne-2-service` |
 
 ## Ce qui ressort des captures
 
@@ -35,4 +35,4 @@ Forge :
 - La trempe tire une table de 2 à 5 au hasard : la page ne connaît pas les tables apprises par l'enfant.
 - Chez Papi Rabot, c'est aussi Brindille qui guide l'enfant.
 
-Taverne : l'écran d'accueil et la préparation utilisent encore des emojis pour les plats et le mobilier.
+Taverne : la préparation utilise encore des emojis pour les plats et le mobilier.

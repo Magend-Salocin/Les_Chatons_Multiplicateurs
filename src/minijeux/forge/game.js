@@ -3,6 +3,8 @@
   "use strict";
   const rules = window.GameForge;
   const fx = window.GameFx;
+  const page = window.GameMiniGamePage;
+  const LEAVE_WARNING = "L'objet n'est pas terminé : il faudra recommencer à le forger.";
 
   const STEP_NAMES = { heat: "Chauffer", hammer: "Marteler", quench: "Tremper", temper: "Adoucir", polish: "Polir" };
   const PART_NAMES = ["Gauche", "Milieu", "Droite"];
@@ -177,7 +179,8 @@
       return `<h2>${run.object.name}</h2>
         <p class="stars" role="img" aria-label="${result.stars} étoiles sur 3">${[1, 2, 3].map(function (star) { return `<span class="${star <= result.stars ? "is-won" : ""}" style="--delay:${star * .22}s">★</span>`; }).join("")}</p>
         <ul class="scores">${rows}</ul>
-        <button type="button" class="btn btn-go btn-big" data-action="again">Forger un autre objet</button>`;
+        <button type="button" class="btn btn-go btn-big" data-action="again">Forger un autre objet</button>
+        ${page.embedded ? '<button type="button" class="btn" data-action="finish">Terminé</button>' : ""}`;
     }
   };
 
@@ -215,6 +218,7 @@
 
   function enterStep() {
     held = false;
+    page.guardLeave("forge", run.step === "result" ? "" : LEAVE_WARNING);
     render();
     advise(run.step === "result" ? resultAdvice() : ADVICE[run.step]);
     const first = parts.controls.querySelector("button:not([disabled])");
@@ -321,6 +325,7 @@
       }, QUENCH_PAUSE_MS);
     },
     polish: function () { rub(POLISH_BY_TAP); },
+    finish: function () { page.close("forge"); },
     again: function () {
       sound("mini-depart");
       fx.clear();
@@ -426,6 +431,11 @@
 
   parts.scene.innerHTML = sceneSvg();
   setupSoundButton();
+  // Dans le jeu, le bandeau porte déjà le nom : le bouton du son rejoint la bulle.
+  if (page.embedded) {
+    document.body.classList.add("is-embedded");
+    document.querySelector(".advice").appendChild(document.getElementById("sound"));
+  }
   newRun();
   render();
   advise("Bienvenue à la forge ! On m'a commandé un bel objet. Tu m'aides ?");

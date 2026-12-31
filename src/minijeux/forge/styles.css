@@ -12,6 +12,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 .sound { grid-column: 3; width: 44px; height: 44px; border: 0; border-radius: 14px; background: rgba(255, 246, 230, .85); font-size: 1.2rem; cursor: pointer; }
 .sound:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+.is-embedded .forge header { display: none; }
+.is-embedded .advice { grid-template-columns: 60px minmax(0, 1fr) 44px; }
 
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .steps li { border-radius: 10px; background: rgba(255, 246, 230, .22); padding: 5px 1px; color: #ffe9cc; font-size: clamp(.66rem, 3vw, .85rem); font-weight: 800; text-align: center; }

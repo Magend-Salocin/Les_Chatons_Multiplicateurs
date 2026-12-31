@@ -297,14 +297,12 @@ async function main() {
 
   console.log("Taverne");
   await open("src/minijeux/taverne/index.html", PHONE);
-  await shot("taverne-1-accueil", true);
-  await click('[data-action="new-game"]');
-  await shot("taverne-2-preparation", true);
+  await shot("taverne-1-preparation", true);
   await click('[data-action="open"]');
   await wait(5000);
   await evaluate(`document.querySelectorAll('[data-action="table"]').forEach(function (table) { table.click(); })`);
   await wait(300);
-  await shot("taverne-3-service", true);
+  await shot("taverne-2-service", true);
 
   cdp.close();
   browser.child.kill();

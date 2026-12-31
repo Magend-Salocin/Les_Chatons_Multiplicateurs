@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.100.0 — 31 décembre 2026
+
+- Taverne des Moustaches : plus d'écran d'accueil, le jeu s'ouvre sur la préparation du jour. « Recommencer à zéro » est en bas de la préparation.
+- Taverne et forge : même bandeau et même flèche de retour que les autres lieux, et un bouton « Terminé » au bilan.
+- Taverne et forge : quitter en pleine partie demande une confirmation. À la taverne, le service se met en pause.
+
 ## 0.99.0 — 31 décembre 2026
 
 - Le Salon des Énigmes ouvre à la Grande Bibliothèque : 19 énigmes de logique sans calcul avec Madame Page, des pièces-indices à trouver et des pelotes d'or à gagner.
