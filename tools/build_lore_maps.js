@@ -446,6 +446,8 @@ const SCENES = {
         { icon: "book", x: 190, y: 450, name: v.tavern.name, detail: v.tavern.keeper },
         { icon: "market", x: 490, y: 450, name: "Comptoirs des Archives", detail: shops.join(", "), detailMax: 24 },
         { icon: "window", x: 340, y: 500, name: v.places[0].name, detail: "Vitraux à reconstituer" },
+        { icon: "house", x: 340, y: 620, name: data.salon.name, detail: data.salon.keeper, arg: C.red },
+        { icon: "house", x: 340, y: 390, name: data.house.name, detail: data.house.keeper, arg: C.forest },
         { icon: "star", x: 190, y: 620, name: "Salle secrète d'Ariane", detail: "Plans et symboles", arg: C.violet },
         { icon: "book", x: 490, y: 620, name: "Livre des Multiplications", detail: "Ses dernières pages" }
       ],

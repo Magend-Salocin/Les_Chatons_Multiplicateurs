@@ -189,6 +189,32 @@ async function main() {
   })`);
   await shot("livraison-3-route");
 
+  console.log("Énigmes");
+  await openGameAt({ villageId: "bibliotheque", villageLocation: "salon" });
+  await shot("enigmes-1-salon", true);
+  for (const [name, levelId] of [["enigmes-2-traversee", "traversee"], ["enigmes-3-portrait", "taquin"], ["enigmes-4-menteur", "menteur"], ["enigmes-5-miroir", "miroir"]]) {
+    await click('[data-action="riddle-open"][data-level-id="' + levelId + '"]');
+    await wait(300);
+    await shot(name, true);
+    await click('[data-action="riddle-close"]');
+  }
+
+  console.log("Maison");
+  await openGameAt({ villageId: "bibliotheque", villageLocation: "house" });
+  // A kitten with the yarn of the first riddles, and a first room half furnished.
+  await evaluate(`(function () {
+    const profiles = JSON.parse(localStorage.getItem("chatons-multiplicateurs-profiles-v1"));
+    Object.assign(profiles[0].player, {
+      riddleBest: { traversee: 30, menteur: 20, intrus: 10, ronde: 10 }, houseItems: ["sofa", "yarn", "shelf", "plant"],
+      houseLayout: { sofa: "salon:2", yarn: "salon:6", plant: "salon:11" }, houseGuests: ["mitaine"]
+    });
+    localStorage.setItem("chatons-multiplicateurs-profiles-v1", JSON.stringify(profiles));
+  })()`);
+  await open("index.html", PHONE);
+  await shot("maison-1-salon", true);
+  await click('[data-action="house-select"][data-item-id="shelf"]');
+  await shot("maison-2-poser", true);
+
   console.log("Mini-jeux de la boutique et jeu de cartes");
   await openGameAt({ villageId: "chatons", villageLocation: "shop", villageShopId: "clawsmith" });
   await click('[data-action="shop-tab"][data-tab="games"]');

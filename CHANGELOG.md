@@ -7,6 +7,12 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.99.0 — 31 décembre 2026
+
+- Le Salon des Énigmes ouvre à la Grande Bibliothèque : 19 énigmes de logique sans calcul avec Madame Page, des pièces-indices à trouver et des pelotes d'or à gagner.
+- La Maison du Chaton : les pelotes d'or achètent 24 meubles chez Papi Rabot. Bien placés dans les quatre pièces, ils rendent heureux douze invités, qui offrent des pièces-indices et quatre énigmes bonus.
+- Une valse pour ces deux lieux, à réécouter au jukebox.
+
 ## 0.98.0 — 31 décembre 2026
 
 - Livraison de croquettes : la tournée se joue en plein écran. Une carte de départ explique les commandes, puis la route, les compteurs et les touches tiennent ensemble sur l'écran, sans défilement. « Terminé » ramène à la liste des tournées.

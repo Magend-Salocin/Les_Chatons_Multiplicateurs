@@ -1,13 +1,15 @@
 (function () {
   "use strict";
 
-  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
+  const { allies, skills, characters, rooms, dungeons, items, shops, villages, classroom, lessons, workshop, quay, post, salon, house: housePlace, jukebox, quests, conversations, enemies, badges, notebook, villagerPortraits } = window.GameData;
   const rules = window.GameRules;
   const saveFile = window.GameSaveFile;
   const mosaicRules = window.GameMosaic;
   const cargoRules = window.GameCargo;
   const deliveryRules = window.GameDelivery;
   const cardsRules = window.GameCards;
+  const riddleRules = window.GameRiddles;
+  const houseRules = window.GameHouse;
   const cardsFx = window.GameCardsFx;
   const miniFx = window.GameFx;
   const miniGames = window.GameMiniGames;
@@ -27,7 +29,7 @@
   // Matches the mice transition in styles.css (.mosaic-mouse).
   const MOSAIC_TURN_MS = 280;
   // Music of the village places that host a mini-game.
-  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison" };
+  const PLACE_MUSIC = { workshop: "atelier", quay: "cargaison", post: "livraison", salon: "enigmes", house: "enigmes" };
   const setup = { character: characters[0], gender: "chaton", view: "setup" };
   let state = null;
   let knockoutNotice = false;
@@ -72,6 +74,13 @@
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
+  // Riddle open at the Salon des Énigmes: not saved, leaving the salon drops it. Its hints and its best result are saved.
+  let riddle = null;
+  // List shown at the salon: "todo" or "solved".
+  let riddleTab = "todo";
+  // Room shown at the Maison du Chaton and furniture picked up; the furniture itself is saved with the player.
+  const FIRST_ROOM = houseRules.ROOMS[0].id;
+  let house = { roomId: FIRST_ROOM, selectedId: null };
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -323,8 +332,8 @@
       profile.villageId = "chatons";
       profile.villageLocation = "square";
     }
-    const placeKind = ["workshop", "quay", "post"].indexOf(profile.villageLocation) !== -1 ? profile.villageLocation : null;
-    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post"].indexOf(profile.villageLocation) === -1 ||
+    const placeKind = ["workshop", "quay", "post", "salon", "house"].indexOf(profile.villageLocation) !== -1 ? profile.villageLocation : null;
+    if (["square", "market", "shop", "tavern", "classroom", "workshop", "quay", "post", "salon", "house"].indexOf(profile.villageLocation) === -1 ||
         placeKind && !rules.villagePlace(villageById(profile.villageId), placeKind, profile.player, PLACE_DEFAULTS) ||
         profile.villageLocation === "classroom" && !villageById(profile.villageId).classroom) {
       profile.villageLocation = "square";
@@ -446,6 +455,9 @@
     closeCargo();
     closeDelivery();
     closeCards();
+    riddle = null;
+    riddleTab = "todo";
+    house = { roomId: FIRST_ROOM, selectedId: null };
   }
 
   function initialView() {
@@ -464,7 +476,7 @@
     return villageById(state.villageId) || villages[0];
   }
 
-  const PLACE_DEFAULTS = { workshop: workshop, quay: quay, post: post };
+  const PLACE_DEFAULTS = { workshop: workshop, quay: quay, post: post, salon: salon, house: housePlace };
 
   // The open mini-game place of this kind in the current village, or null.
   function currentPlace(kind) {
@@ -579,6 +591,13 @@
       deliveryRules: deliveryRules,
       cards: cards,
       cardsRules: cardsRules,
+      salon: salon,
+      riddle: riddle,
+      riddleTab: riddleTab,
+      riddleRules: riddleRules,
+      housePlace: housePlace,
+      house: house,
+      houseRules: houseRules,
       miniGames: miniGames,
       quests: quests,
       enemies: enemies,
@@ -1433,6 +1452,8 @@
     "cargo-open": "mini-appui", "cargo-close": "mini-appui", "cargo-toggle": "mini-depart",
     "delivery-open": "mini-appui", "delivery-close": "mini-appui", "delivery-start": "mini-depart", "delivery-toggle": "mini-depart",
     "cards-open": "mini-carte", "cards-close": "mini-appui", "cards-card": "mini-carte", "cards-place": "mini-appui", "cards-move": "mini-appui",
+    "riddle-open": "mini-appui", "riddle-close": "mini-appui", "riddle-board": "mini-appui", "riddle-restart": "mini-appui", "riddle-tab": "mini-appui",
+    "house-room": "mini-appui", "house-select": "mini-appui",
     "minigame-open": "mini-appui"
   };
 
@@ -1997,6 +2018,151 @@
     notify("Partie gagnée contre " + cards.shop.merchant + " ! +" + cards.reward + " pièces.", { icon: "🗺️", tone: "success" });
   }
 
+  // Salon des Énigmes: the room, the hints and the riddle in progress.
+  function inSalon() {
+    return state && state.area === "village" && state.villageLocation === "salon" && !state.challenge && !state.winner;
+  }
+
+  function openRiddle(levelId) {
+    const level = riddleRules.levelById(levelId);
+    if (!inSalon() || !placeOffers("salon", riddleRules.LEVELS, level)) return;
+    if (riddleRules.openLevels(currentPlayer(), rules.placeLevels(currentPlace("salon"), riddleRules.LEVELS)).indexOf(level) === -1) return;
+    riddle = { levelId: level.id, phase: "play", run: riddleRules.createRun(level), notice: null, reward: null };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function searchSalon(objectId) {
+    const object = riddleRules.OBJECTS.find(function (entry) { return entry.id === objectId; });
+    const searched = currentPlayer().salonSearched;
+    if (!inSalon() || !object || searched.indexOf(object.id) !== -1) return;
+    searched.push(object.id);
+    playEffect(object.coin ? "mini-etoile" : "mini-rate");
+    render();
+    if (object.coin) notify("Tu as trouvé une pièce-indice !", { icon: "💡", tone: "success" });
+    else notify("Rien ici… Continue à chercher !", { icon: object.icon });
+  }
+
+  function buyRiddleHint() {
+    const player = currentPlayer();
+    const level = riddle && riddleRules.levelById(riddle.levelId);
+    if (!level || riddle.phase !== "play" || !riddleRules.canBuyHint(player, level)) return;
+    const bought = riddleRules.hintsBought(player, level);
+    player.riddleHints[level.id] = bought + 1;
+    playEffect("mini-etoile");
+    render();
+    announce("Indice " + (bought + 1) + " : " + level.hints[bought]);
+  }
+
+  // move: function (level, run) that plays one move and returns false when it is not allowed.
+  // focusSelector: button to focus again after the render, for keyboard players.
+  function playRiddle(move, focusSelector) {
+    const level = riddle && riddleRules.levelById(riddle.levelId);
+    if (!level || riddle.phase !== "play") return;
+    const mistakes = riddle.run.mistakes;
+    if (!move(level, riddle.run)) return;
+    riddle.notice = null;
+    if (riddle.run.solved) {
+      finishRiddle(level);
+      return;
+    }
+    if (riddle.run.mistakes > mistakes) {
+      riddle.notice = riddle.run.danger ? riddle.run.danger.text : level.wrong || "Ce n'est pas ça. Relis bien la question !";
+      playEffect("mini-rate");
+    }
+    render();
+    if (riddle.notice) announce(riddle.notice);
+    const target = focusSelector && app.querySelector(focusSelector);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  // The best result of each riddle counts: solving it again only adds the difference.
+  function finishRiddle(level) {
+    const player = currentPlayer();
+    const best = riddleRules.bestYarn(player, level);
+    const yarn = riddleRules.currentYarn(level, riddle.run);
+    riddle.reward = { yarn: yarn, best: Math.max(best, yarn), gained: Math.max(0, yarn - best), first: best === 0 };
+    riddle.phase = "result";
+    player.riddleBest[level.id] = riddle.reward.best;
+    if (riddle.reward.gained) logMessage(player.name + " résout « " + level.name + " » : +" + views.riddles.yarnText(riddle.reward.gained) + ".");
+    playEffect("victoire");
+    render();
+    window.scrollTo(0, 0);
+    announce("Énigme résolue ! " + level.success);
+    miniFx.confetti();
+  }
+
+  // Maison du Chaton: pick a furniture, put it down, and see whether a guest is happy.
+  function inHouse() {
+    return state && state.area === "village" && state.villageLocation === "house" && Boolean(currentPlace("house")) && !state.challenge && !state.winner;
+  }
+
+  function renderHouse(focusSelector) {
+    render();
+    const target = focusSelector && app.querySelector(focusSelector);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function showHouseRoom(roomId) {
+    if (!inHouse() || !houseRules.roomOpen(currentPlayer(), roomId)) return;
+    house.roomId = roomId;
+    renderHouse('[data-room-id="' + roomId + '"]');
+  }
+
+  function selectFurniture(itemId) {
+    if (!inHouse() || !houseRules.owns(currentPlayer(), itemId)) return;
+    house.selectedId = house.selectedId === itemId ? null : itemId;
+    renderHouse('[data-action="house-select"][data-item-id="' + itemId + '"]');
+  }
+
+  function buyFurniture(itemId) {
+    const player = currentPlayer();
+    if (!inHouse() || !houseRules.buy(player, itemId, riddleRules.totalYarn(player))) return;
+    const item = houseRules.itemById(itemId);
+    house.selectedId = itemId;
+    playEffect("mini-etoile");
+    renderHouse();
+    // The shop is under the room: go back up to put the furniture down.
+    app.querySelector(".house-rooms").scrollIntoView({ block: "center" });
+    announce("Tu as maintenant " + item.name + ". Touche une case libre.");
+  }
+
+  function storeFurniture() {
+    if (!inHouse() || !houseRules.store(currentPlayer(), house.selectedId)) return;
+    house.selectedId = null;
+    playEffect("mini-pose");
+    renderHouse();
+  }
+
+  function placeFurniture(cell) {
+    const player = currentPlayer();
+    if (!inHouse() || !house.selectedId || !houseRules.place(player, house.selectedId, house.roomId, cell)) return;
+    const itemId = house.selectedId;
+    house.selectedId = null;
+    playEffect("mini-pose");
+    // A guest may be waiting in another room: the clock that leaves the bedroom pleases Docteur Ronron from anywhere.
+    const roomsToDo = houseRules.ROOMS.filter(function (room) { return !houseRules.roomDone(player, room.id); });
+    const happy = houseRules.welcomeGuests(player);
+    renderHouse('[data-action="house-select"][data-item-id="' + itemId + '"]');
+    if (happy.length) celebrateGuests(happy, roomsToDo.find(function (room) { return houseRules.roomDone(player, room.id); }));
+  }
+
+  // doneRoom: room whose last guest has just become happy, if any.
+  function celebrateGuests(guests, doneRoom) {
+    const player = currentPlayer();
+    playEffect(doneRoom ? "victoire" : "couleur-finie");
+    guests.forEach(function (guest) {
+      const bonus = riddleRules.LEVELS.some(function (level) { return level.bonusGuest === guest.id; });
+      logMessage(guest.name + " aime la maison de " + player.name + ".");
+      notify(guest.name + " est aux anges ! +1 pièce-indice" + (bonus ? " et une énigme bonus au Salon." : "."), { icon: "💛", tone: "success" });
+    });
+    if (!doneRoom) return;
+    miniFx.confetti();
+    const next = houseRules.ROOMS[houseRules.ROOMS.indexOf(doneRoom) + 1];
+    if (next) notify("Nouvelle pièce ouverte : " + next.name + " !", { icon: next.icon, tone: "quest" });
+    else notify("La maison est complète ! Un perroquet s'installe au grenier.", { icon: "🦜", tone: "quest" });
+  }
+
   const CARGO_KEYS = {
     ArrowLeft: function () { cargoAction("move", -1); },
     ArrowRight: function () { cargoAction("move", 1); },
@@ -2239,6 +2405,62 @@
         deliveryAction("move", Number(actionButton.dataset.dx));
       } else if (action === "delivery-turbo") {
         deliveryAction("turbo");
+      } else if (action === "village-salon") {
+        if (state.area === "village" && currentPlace("salon") && !state.challenge && !state.winner) {
+          state.villageLocation = "salon";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "riddle-open") {
+        openRiddle(actionButton.dataset.levelId);
+      } else if (action === "riddle-close") {
+        riddle = null;
+        render();
+        window.scrollTo(0, 0);
+      } else if (action === "riddle-search") {
+        searchSalon(actionButton.dataset.objectId);
+      } else if (action === "riddle-hint") {
+        buyRiddleHint();
+      } else if (action === "riddle-board") {
+        const passengerId = actionButton.dataset.passengerId;
+        playRiddle(function (level, run) { return riddleRules.boardPassenger(run, passengerId); }, '[data-passenger-id="' + passengerId + '"]');
+      } else if (action === "riddle-cross") {
+        playEffect("mini-glisse");
+        playRiddle(riddleRules.crossRiver, '[data-action="riddle-cross"], [data-action="riddle-restart"]');
+      } else if (action === "riddle-restart") {
+        playRiddle(riddleRules.restartCrossing, '[data-action="riddle-cross"]');
+      } else if (action === "riddle-slide") {
+        const position = Number(actionButton.dataset.position);
+        const hole = riddle && riddle.run.tiles.indexOf(riddleRules.EMPTY_TILE);
+        playRiddle(function (level, run) {
+          const moved = riddleRules.slideTile(run, position);
+          if (moved) playEffect("mini-glisse");
+          return moved;
+        }, '[data-position="' + hole + '"]');
+      } else if (action === "riddle-answer") {
+        const optionId = actionButton.dataset.optionId;
+        playRiddle(function (level, run) { return riddleRules.chooseOption(level, run, optionId); });
+      } else if (action === "riddle-tab") {
+        riddleTab = actionButton.dataset.tab;
+        render();
+      } else if (action === "village-house") {
+        if (state.area === "village" && currentPlace("house") && !state.challenge && !state.winner) {
+          state.villageLocation = "house";
+          resetInterface("village");
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (action === "house-room") {
+        showHouseRoom(actionButton.dataset.roomId);
+      } else if (action === "house-select") {
+        selectFurniture(actionButton.dataset.itemId);
+      } else if (action === "house-cell") {
+        placeFurniture(Number(actionButton.dataset.cell));
+      } else if (action === "house-store") {
+        storeFurniture();
+      } else if (action === "house-buy") {
+        buyFurniture(actionButton.dataset.itemId);
       } else if (action === "cards-open") {
         openCards(actionButton.dataset.shopId);
       } else if (action === "cards-close") {

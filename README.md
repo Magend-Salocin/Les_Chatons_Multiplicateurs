@@ -19,7 +19,7 @@ Le jeu est un prototype jouable du début à la fin de l'histoire. Il reste à l
 - **Explorer** : sept villages et sept donjons, qui s'ouvrent au fil de l'histoire.
 - **Calculer** : en combat, dans les salles, pour négocier chez les marchands et dans les mini-jeux. Les réponses se tapent sur un clavier de pattes de chat.
 - **Progresser** : quêtes, niveaux, badges, équipement et une compétence par métier de chaton.
-- **Changer de rythme** : six mini-jeux (mosaïques, cargaison, livraison, cartes, forge et taverne).
+- **Changer de rythme** : huit mini-jeux (mosaïques, cargaison, livraison, cartes, énigmes, maison, forge et taverne).
 
 Le chronomètre est facultatif et désactivé par défaut. Musique et sons se coupent dans les paramètres.
 

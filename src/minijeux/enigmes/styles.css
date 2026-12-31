@@ -1,0 +1,62 @@
+/* Salon des Énigmes : la pièce à fouiller et les énigmes. La scène du salon reste dans styles.css. */
+
+.riddle-objects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.riddle-object {
+  min-height: 56px; border: 2px solid var(--card-line); border-radius: 14px; background: #fffaf0;
+  font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.riddle-object.is-searched { opacity: .45; cursor: default; }
+.riddle-coins { font-weight: 800; text-align: center; }
+.riddle-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-weight: 700; }
+.riddle-value { text-align: right; }
+.riddle-moves { text-align: center; }
+
+.riddle-hints { display: grid; gap: 8px; border-top: 2px dashed var(--card-line); padding-top: 10px; }
+.riddle-hints ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.riddle-hints li { border-radius: 12px; background: var(--cream); padding: 8px 12px; line-height: 1.4; }
+
+/* La traversée : deux rives et la rivière. */
+.riddle-river { display: grid; grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; }
+.riddle-bank {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 236px;
+  border: 2px solid #a9cf8c; border-radius: 14px; background: #eef8e2; padding: 8px 4px;
+}
+.riddle-cat { font-size: 1.8rem; line-height: 1.2; }
+.riddle-passenger {
+  width: 64px; min-height: 48px; border: 2px solid var(--card-line); border-radius: 12px; background: #fffdf6;
+  font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.riddle-passenger:disabled { cursor: default; }
+.riddle-passenger.is-aboard { border-color: var(--action-green); background: #dff3cf; box-shadow: 0 0 0 3px rgba(45,129,24,.3); }
+.riddle-water {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-around;
+  border-radius: 14px; background: linear-gradient(180deg, #9fdcf7, #4fb1de); font-size: 1.6rem;
+}
+
+/* Le portrait glissant. */
+.riddle-tiles { display: grid; grid-template-columns: repeat(3, min(92px, 28%)); justify-content: center; gap: 4px; }
+.riddle-tile {
+  position: relative; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--wood-dark); border-radius: 10px;
+  background: none; padding: 0; cursor: pointer;
+}
+.riddle-tile.is-empty { border-style: dashed; opacity: .4; }
+.riddle-tile[aria-disabled="true"] { cursor: default; }
+.riddle-tile b { position: absolute; top: 3px; left: 3px; border-radius: 8px; background: rgba(43,33,24,.8); padding: 0 7px; color: #fff; font-size: .9rem; }
+.riddle-pixels { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; height: 100%; }
+.riddle-preview { grid-template-columns: repeat(6, 16px); grid-auto-rows: 16px; width: max-content; height: auto; margin: 8px auto 0; border: 2px solid var(--wood-dark); }
+
+/* Questions à choix : phrases des témoins, suite de signes, horloge. */
+.riddle-clues { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.riddle-clues li { display: flex; align-items: center; gap: 10px; border-radius: 14px; background: var(--cream); padding: 8px 12px; }
+.riddle-clues li > span { font-size: 2rem; }
+.riddle-clues strong { display: block; }
+.riddle-sequence { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.riddle-sequence li {
+  display: grid; width: 42px; height: 48px; place-items: center; border: 2px solid var(--card-line); border-radius: 12px;
+  background: #fffaf0; font: 800 1.4rem/1 var(--font-title);
+}
+.riddle-sequence .is-missing { border-style: dashed; border-color: var(--wood-dark); }
+.riddle-clock { width: 150px; margin: 0 auto; fill: #fffdf6; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.riddle-clock-hand { stroke-width: 4; }
+.riddle-clock-hand.is-hour { stroke: var(--red-dark); stroke-width: 6; }
+.riddle-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }

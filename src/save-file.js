@@ -47,6 +47,15 @@
     return result;
   }
 
+  // { id: id }, for the furniture of the house.
+  function idPairs(source) {
+    const result = {};
+    Object.keys(source && typeof source === "object" ? source : {}).slice(0, MAX_LIST_LENGTH).forEach(function (id) {
+      if (isId(id) && id !== "__proto__" && isId(source[id])) result[id] = source[id];
+    });
+    return result;
+  }
+
   function activeQuests(list, quests) {
     const seen = [];
     return list.filter(function (entry) {
@@ -79,10 +88,11 @@
     player.hp = Math.min(player.maxHp, Math.max(1, asCount(saved.hp, player.maxHp)));
     player.level = Math.max(1, asCount(saved.level, base.level));
     ["gold", "xp", "dungeonsCompleted"].forEach(function (key) { player[key] = asCount(saved[key], base[key]); });
-    ["completedQuests", "badges", "heardConversations", "heardStories"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
-    ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "cardWins"].forEach(function (key) {
+    ["completedQuests", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
+    ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "cardWins", "riddleBest", "riddleHints"].forEach(function (key) {
       player[key] = counters(saved[key]);
     });
+    player.houseLayout = idPairs(saved.houseLayout);
     player.unlockedTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (table) { return saved.unlockedTables.indexOf(table) !== -1; });
     player.activeQuests = activeQuests(saved.activeQuests, data.quests);
     player.equipped = equippedItems(rules, saved.equipped, player.inventory, data.items);

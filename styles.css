@@ -1621,6 +1621,27 @@ button.chevron-button { width: 44px; height: 44px; }
 .place-card--quay .chevron-button { background: #cfe8f6; color: #1f6c96; }
 .place-art--quay { background: linear-gradient(180deg, #bfe8fa 0 50%, #4fb1de 50% 72%, #b98552 72%); }
 
+/* Salon des Énigmes (Grande Bibliothèque) : la scène et la carte du lieu. Le mini-jeu est dans src/minijeux/enigmes. */
+.scene--salon { background: linear-gradient(180deg, #7b4a5a 0%, #96606c 62%, #8a5a33 62%, #6d4424 100%); }
+.scene--salon .scene-decor i:nth-child(1) { top: 60px; right: 18px; font-size: 3rem; font-style: normal; }
+.scene--salon .scene-decor i:nth-child(1):before { content: "🖼️"; }
+.scene--salon .scene-decor i:nth-child(2) { right: 0; bottom: 38%; left: 0; height: 10px; background: #5a3419; }
+.scene--salon .scene-decor i:nth-child(3) { bottom: 40%; left: 8%; font-size: 2rem; font-style: normal; }
+.scene--salon .scene-decor i:nth-child(3):before { content: "🕯️📚"; }
+.place-card--salon { border-color: #e2c6d0; background: linear-gradient(135deg, #fffafc, #f8e6ec); box-shadow: 0 4px 0 #d3aebb; }
+.place-card--salon .chevron-button { background: #f0d0da; color: #7b3a50; }
+.place-art--salon { background: linear-gradient(180deg, #e9c3cf 0 60%, #a9734a 60%); }
+
+/* Maison du Chaton (Grande Bibliothèque) : la scène et la carte du lieu. Le mini-jeu est dans src/minijeux/maison. */
+.scene--house { background: linear-gradient(180deg, #bfe6f4 0%, #e7f5ea 55%, #9fd08a 55%, #7cb867 100%); }
+.scene--house .scene-decor i:nth-child(1) { top: 62px; right: 16px; font-size: 4rem; font-style: normal; }
+.scene--house .scene-decor i:nth-child(1):before { content: "🏡"; }
+.scene--house .scene-decor i:nth-child(2) { bottom: 14%; right: 12%; font-size: 1.6rem; font-style: normal; }
+.scene--house .scene-decor i:nth-child(2):before { content: "🌷🌷"; }
+.place-card--house { border-color: #cfe3bd; background: linear-gradient(135deg, #fcfff9, #eaf6df); box-shadow: 0 4px 0 #b5cf9f; }
+.place-card--house .chevron-button { background: #d8ecc8; color: #3f6b22; }
+.place-art--house { background: linear-gradient(180deg, #c9ecf8 0 55%, #9fd08a 55%); }
+
 /* Compétences de métier */
 .skill-button { white-space: normal; }
 .skill-note { margin: 6px 0; padding: 6px 10px; border-radius: 10px; background: rgba(255,244,214,.9); border: 2px solid #e0b860; font-weight: 800; font-size: .9rem; text-align: center; }
