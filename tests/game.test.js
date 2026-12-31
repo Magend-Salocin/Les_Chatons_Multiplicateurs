@@ -18,7 +18,7 @@ const riddles = require("../src/minijeux/enigmes/rules.js");
 const riddleMoves = require("../src/minijeux/enigmes/moves.js");
 const house = require("../src/minijeux/maison/rules.js");
 // Scripts needed to render the village, in the order of index.html.
-const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/quests.js", "views/shop.js",
+const VILLAGE_VIEW_FILES = ["views/common.js", "views/character.js", "views/games-log.js", "views/quests.js", "views/shop.js",
   "minijeux/mosaique/view.js", "minijeux/cargaison/view.js", "minijeux/livraison/view.js", "minijeux/cartes/view.js", "minijeux/cartes/album.js", "views/village.js"];
 const arbreRooms = rules.dungeonRooms(data.rooms, "arbre");
 const criqueRooms = rules.dungeonRooms(data.rooms, "crique");
@@ -524,6 +524,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
     name: "Chaton 1", image: "chat.png", jobImage: "chat.png", jobName: "Épéiste",
     hp: 100, maxHp: 100, gold: 50, xp: 0, level: 1, inventory: {}, badges: [],
     activeQuests: [], completedQuests: [], heardConversations: [], unlockedTables: [], completedDungeons: {},
+    cardWins: {}, cardCollection: {}, cardDeck: {}, completedMosaics: {}, completedCargo: {}, completedDeliveries: {}, parrotDone: [],
     dailyQuests: { date: "2026-12-15", ids: ["daily-mouse", "daily-quiz", "daily-yarn"], claimed: [] }
   };
   let village = data.villages[0];
@@ -531,6 +532,7 @@ test("the village shows its tabs, places and claimable reward badges", function 
   let liveMosaic = null;
   let liveCargo = null;
   let shopCooldown = false;
+  let catPage = null;
   function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId, conversationLine) {
     player.activeQuests = activeQuests;
     return gameViews.village({
@@ -556,6 +558,10 @@ test("the village shows its tabs, places and claimable reward badges", function 
       cargo: liveCargo,
       cargoRules: cargo,
       miniGames: require("../src/minijeux/launcher.js"),
+      cardsRules: require("../src/minijeux/cartes/rules.js"), cardsCollection: require("../src/minijeux/cartes/collection.js"),
+      deliveryRules: require("../src/minijeux/livraison/rules.js"), riddleRules: require("../src/minijeux/enigmes/rules.js"),
+      houseRules: require("../src/minijeux/maison/rules.js"), parrotRules: require("../src/minijeux/perroquet/rules.js"),
+      cardsDeck: { filter: "all", confirmReset: false }, catPage: catPage, skill: data.skills.epeiste,
       rules: rules,
       badges: data.badges,
       mobileView: mobileView || "village",
@@ -635,7 +641,30 @@ test("the village shows its tabs, places and claimable reward badges", function 
   assert.match(renderVillage([], "village", "tavern"), /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);
   assert.match(renderVillage([], "carte"), /data-action="enter-dungeon" style="[^"]*"\s+aria-label/);
-  assert.match(renderVillage([], "cat"), /Mon Chaton/);
+  const kittenPage = renderVillage(ready, "cat");
+  assert.match(kittenPage, /Mon Chaton/);
+  ["bag", "quests", "games", "notebook"].forEach(function (id) { assert.match(kittenPage, new RegExp('data-action="cat-page" data-page="' + id + '" >'), id + " opens from the kitten page"); });
+  assert.match(kittenPage, /data-page="cards" disabled/, "the cards wait for the Mouse King");
+  assert.match(kittenPage, /1 récompense à prendre !/);
+  assert.match(kittenPage, /cat-skill[\s\S]*Estoc<\/strong>Le prochain coup fait des dégâts doublés\./, "the sheet tells the skill of the job");
+  catPage = "games";
+  assert.match(renderVillage([], "cat"), /game-log-row is-locked[\s\S]*Le royaume des territoires/);
+  const heroQuests = player.completedQuests;
+  player.completedQuests = ["find-yarn", "mouse-king"];
+  player.completedMosaics = { coussin: 2 };
+  player.cardWins = { clawsmith: 1 };
+  const gamesPage = renderVillage([], "cat");
+  assert.match(gamesPage, /Les mosaïques<\/strong>\s*<small>1 mosaïque terminée/);
+  assert.match(gamesPage, /1 commerçant battu aux cartes/);
+  assert.match(gamesPage, /La Forge de Brindille<\/strong>/);
+  assert.doesNotMatch(gamesPage, /📍 [^<]*Port/, "a village not reached yet stays secret");
+  catPage = "cards";
+  assert.match(renderVillage([], "cat"), /24\/24[\s\S]*data-action="cards-remove"/, "the deck is built on the kitten page");
+  catPage = "quests";
+  assert.match(renderVillage(ready, "cat"), /data-action="cat-home"[\s\S]*data-action="claim-quest" data-quest-id="find-yarn"/);
+  catPage = null;
+  player.completedQuests = heroQuests;
+  player.completedMosaics = {};
   assert.match(renderVillage([], "carte"), /data-action="village-workshop"/);
   const workshopPage = renderVillage([], "village", "workshop");
   assert.match(workshopPage, /Milo le tricoteur/);
@@ -658,8 +687,9 @@ test("the village shows its tabs, places and claimable reward badges", function 
   player.completedMosaics = { coussin: 1 };
   assert.match(renderVillage([], "village", "workshop"), /portrait de Tavernier Moustache/);
   player.unlockedTables = [];
-  delete player.completedMosaics;
+  player.completedMosaics = {};
   assert.doesNotMatch(villagePage, /Équipe/);
+  catPage = "bag";
   assert.match(renderVillage([], "items"), /Aucun autre équipement/);
   const shopPage = renderVillage([], "village", "shop");
   assert.match(shopPage, /data-action="select-shop-item" data-item-id="potion"/);
@@ -892,7 +922,7 @@ test("equipment, items and badges share the same tiles and card on the kitten pa
   function page(tab, selected) {
     return gameViews.character.renderCat({
       state: { area: "village" }, items: data.items, quests: data.quests, badges: data.badges, notebook: data.notebook, conversations: data.conversations,
-      rules: rules, bagTab: tab, selectedItemId: selected, isEquipped: rules.isEquipped
+      rules: rules, catPage: "bag", bagTab: tab, selectedItemId: selected, isEquipped: rules.isEquipped
     }, player);
   }
   const detail = function (html) { return /<article class="item-detail[\s\S]*?<\/article>/.exec(html)[0]; };
@@ -952,7 +982,9 @@ test("the quest log folds the finished quests under the current ones", function 
   const page = gameViews.quests.renderQuestLog(ctx, player);
   const folded = page.indexOf("<details");
   assert.ok(folded !== -1 && page.indexOf('data-quest-id="first-hideouts"') < folded && page.indexOf('data-quest-id="find-yarn"') > folded);
-  assert.match(page, /Quêtes terminées <small>1</);
+  const total = data.conversations.filter(function (entry) { return entry.questId && (entry.villageId || "chatons") === "chatons"; }).length;
+  assert.match(page, new RegExp("Village des Chatons <small>1 / " + total + "<"), "finished quests are counted by village");
+  assert.doesNotMatch(page, /Port des Moustaches/, "a village not reached yet stays secret");
   assert.ok(page.includes(ctx.dungeon.icon + "</span> Partir au donjon"), "the button shows the dungeon of the village");
   const finished = gameViews.quests.renderQuestDetail(ctx, data.quests.find(function (quest) { return quest.id === "find-yarn"; }));
   assert.match(finished, /Récompense reçue/);

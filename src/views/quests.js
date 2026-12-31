@@ -284,10 +284,28 @@
     </section>`;
   }
 
-  function renderQuestLog(ctx, player) {
-    const followed = ctx.quests.filter(function (quest) {
+  // Finished quests, one folded part per village already reached: "Port · 3 / 7". Daily quests are not kept.
+  function renderDoneQuests(ctx, player, renderRow) {
+    const parts = ctx.villages.map(function (village) {
+      if (!ctx.rules.villageUnlocked(village, player)) return "";
+      const quests = ctx.quests.filter(function (quest) { return quest.type !== "daily" && questVillageId(ctx, quest) === village.id; });
+      const done = quests.filter(function (quest) { return questStatus(ctx, player, quest).id === "done"; });
+      return `<details class="notebook-section quest-log-done">
+          <summary><span aria-hidden="true">${village.icon}</span> ${escapeHtml(village.name)} <small>${done.length === quests.length ? "🏆 " : ""}${done.length} / ${quests.length}</small></summary>
+          ${done.length ? `<div class="quest-list">${done.map(renderRow).join("")}</div>` : '<p class="hint">Aucune quête terminée ici pour le moment.</p>'}
+        </details>`;
+    }).join("");
+    return `<div class="panel-card">
+        <h2 class="panel-tab"><span aria-hidden="true">🏆</span> Quêtes terminées</h2>
+        <div>${parts}</div>
+      </div>`;
+  }
+
+  // Shared by the "Quêtes" tab and the kitten page.
+  function renderQuestLogContent(ctx, player) {
+    const current = ctx.quests.filter(function (quest) {
       const status = questStatus(ctx, player, quest).id;
-      return status === "active" || status === "ready" || (status === "done" && quest.type === "story");
+      return status === "active" || status === "ready";
     });
     const available = ctx.rules.tavernQuests(player, ctx.quests, ctx.conversations).filter(function (quest) {
       return questStatus(ctx, player, quest).id === "new" && (quest.type === "daily" || questVillageId(ctx, quest) === ctx.village.id);
@@ -308,28 +326,27 @@
           : `<button class="chevron-button" type="button" data-action="quest-detail" data-quest-id="${quest.id}" aria-label="Voir la quête ${escapeHtml(quest.name)}">›</button>`}</div>
       </article>`;
     };
-    // Finished quests are kept folded, so the current ones stay at the top of a short page.
-    const isDone = function (quest) { return questStatus(ctx, player, quest).id === "done"; };
-    const rows = followed.filter(function (quest) { return !isDone(quest); }).map(renderRow).join("");
-    const done = followed.filter(isDone);
-    const doneRows = done.length ? `<details class="notebook-section quest-log-done">
-          <summary>Quêtes terminées <small>${done.length}</small></summary>
-          <div class="quest-list">${done.map(renderRow).join("")}</div>
-        </details>` : "";
+    const rows = current.map(renderRow).join("");
     const locked = ctx.state.challenge || ctx.state.winner ? "disabled" : "";
     const dungeonButton = `<button class="btn btn-orange btn-large quest-log-dungeon" type="button" data-action="enter-dungeon" ${locked}>${dungeonButtonLabel(ctx)}</button>`;
-    return `<section class="quest-log" aria-labelledby="quest-log-title">
-      ${common.renderRibbon("Quêtes", { id: "quest-log-title" })}
+    return `<div class="quest-log">
       ${dungeonButton}
       <div class="panel-card">
-        <h2 class="panel-tab">Mes quêtes</h2>
+        <h2 class="panel-tab"><span aria-hidden="true">🐾</span> En cours</h2>
         ${rows ? `<div class="quest-list">${rows}</div>` : '<p class="empty-state">Aucune quête en cours pour le moment.</p>'}
         ${available ? `<div class="quest-log-more">
           <p>${available === 1 ? "1 nouvelle quête t'attend" : available + " nouvelles quêtes t'attendent"} à la taverne.</p>
           <button class="btn btn-orange btn-small" type="button" data-action="village-tavern">Aller à la taverne</button>
         </div>` : ""}
-        ${doneRows}
       </div>
+      ${renderDoneQuests(ctx, player, renderRow)}
+    </div>`;
+  }
+
+  function renderQuestLog(ctx, player) {
+    return `<section class="quest-log" aria-labelledby="quest-log-title">
+      ${common.renderRibbon("Mes quêtes", { icon: "📜", id: "quest-log-title" })}
+      ${renderQuestLogContent(ctx, player)}
     </section>`;
   }
 
@@ -378,6 +395,7 @@
     conversationSeats: conversationSeats,
     unheardCount: unheardCount,
     renderQuestLog: renderQuestLog,
+    renderQuestLogContent: renderQuestLogContent,
     renderQuestDetail: renderQuestDetail,
     renderErrand: function (ctx, challenge) {
       const quest = ctx.quests.find(function (entry) { return entry.id === challenge.questId; });

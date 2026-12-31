@@ -12,13 +12,15 @@ ________________________________________
 > | Porte-bonheur | `crit` (bonus au dé de critique, plafond 6), `goldBonus` (or des combats en plus) | Collier magique : +1 critique |
 >
 > - Un objet acheté est porté tout de suite, à la place de celui du même emplacement ; l'ancien reste dans le Sac.
-> - La page « Mon Chaton » range le Sac en trois onglets, « Équipement », « Objets » et « Badges », sur le même principe : on touche une tuile, sa fiche dit ce que c'est et propose l'action. La fiche reste visible au-dessus de la navigation.
+> - La page « Mon Chaton » montre le portrait, puis une tuile par page : « Mon sac », « Mes quêtes » (au village seulement), « Mes cartes » (une fois le Roi des Souris battu), « Mes mini-jeux » et « Carnet du héros ». Chaque tuile résume son contenu ; une pastille signale une récompense à prendre ou un paquet de cartes incomplet. La flèche ramène aux tuiles.
+> - « Mes mini-jeux » liste tous les jeux, les jeux ouverts d'abord : ce que le chaton y a fait, le total et les villages où y jouer. Un jeu fermé garde son lieu secret. La liste se calcule depuis la sauvegarde ([games-log.js](../../src/views/games-log.js)). La Forge et la Taverne n'ont pas de compteur : la première n'enregistre rien, la seconde a sa propre sauvegarde.
+> - « Mon sac » a trois onglets, « Équipement », « Objets » et « Badges », sur le même principe : on touche une tuile, sa fiche dit ce que c'est et propose l'action. La fiche reste visible au-dessus de la navigation.
 > - « Équipement » montre les trois emplacements et le total de leurs bonus, puis les équipements restés dans le sac. Un objet porté n'apparaît que dans son emplacement. « Retirer » le remet dans le sac, « Équiper » le met à la place de celui que la fiche annonce.
 > - « Badges » montre tous les badges du jeu, gagnés ou à gagner, avec leur effet. Un badge de table dit quelle épreuve réussir ; un badge d'histoire reste « Badge mystère » tant qu'il n'est pas gagné.
 > - Sauvegardes d'avant 0.58.0 : tous les objets possédés étaient portés, sauf ceux retirés. Chaque emplacement garde le plus cher des objets qui étaient portés (par exemple la Coquille solide plutôt que le Bouclier en carton) ; les autres restent dans le Sac.
 > - Les règles sont dans `src/game.js` (`equipItem`, `toggleEquipment`, `equipmentBonuses`, migration dans `normalizeSavedGame`).
 
-> Ce document décrit Sylphie comme personnage conceptuel/PNJ. Elle n'est pas l'un des chatons jouables du prototype HTML. Les 8 chatons jouables ont des métiers/costumes provisoires à titre décoratif ; ils n'ont pas de compétences individuelles.
+> Ce document décrit Sylphie comme personnage conceptuel/PNJ. Elle n'est pas l'un des chatons jouables du prototype HTML. Les 8 chatons jouables ont chacun un métier et une compétence, décrits dans [metiers.md](metiers.md).
 
 Sylphie "L’Écho des Cartes" Vaelthar
 (Sylphie : Évoque le vent et le mystère. Vaelthar : Un nom ancien, suggérant une lignée liée aux secrets et aux voyages.)

@@ -7,6 +7,13 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.112.0 — 31 décembre 2026
+
+- Onglet Chaton : une tuile par page, avec le sac, les quêtes, les cartes, les mini-jeux et le carnet du héros. La fiche présente la compétence du métier.
+- Jeu de cartes : le paquet se construit dans l'onglet Chaton, « Mes cartes ». Les boutiques gardent la partie et les cartes à vendre.
+- Mes mini-jeux : une nouvelle page montre ce qui a été réussi dans chaque jeu et les villages où y jouer.
+- Mes quêtes : les quêtes terminées sont rangées par village, quêtes secondaires comprises.
+
 ## 0.111.0 — 31 décembre 2026
 
 - Taverne : pendant une conversation, les deux personnages se font face, et trois petits points annoncent celui qui va répondre.

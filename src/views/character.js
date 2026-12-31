@@ -61,14 +61,55 @@
         ${entries}
       </details>`;
     }).join("");
-    return `<div class="panel-card notebook" aria-labelledby="notebook-title">
-      <h2 class="section-title" id="notebook-title">Carnet du héros</h2>
-      ${sections}
-    </div>`;
+    return `<div class="panel-card notebook">${sections}</div>`;
   }
 
-  // The cat page: sheet, then the bag (heals are used from there), then the notebook.
-  function renderCat(ctx, player) {
+  // The pages opened from the kitten page. quests: at the village only, where they are accepted and claimed.
+  const CAT_PAGES = {
+    bag: { title: "Mon sac", icon: "🎒", render: function (ctx, player) { return `<div class="panel-card bag-card">${renderBagContent(ctx, player)}</div>`; } },
+    quests: { title: "Mes quêtes", icon: "📜", render: function (ctx, player) { return views.quests.renderQuestLogContent(ctx, player); } },
+    cards: { title: "Mes cartes", icon: "🎴", render: function (ctx) { return views.cardsAlbum.renderDeck(ctx); } },
+    games: { title: "Mes mini-jeux", icon: "🎲", render: function (ctx, player) { return views.gamesLog.render(ctx, player); } },
+    notebook: { title: "Carnet du héros", icon: "📖", render: renderNotebook }
+  };
+
+  // What each page holds, said in a few words on its tile. badge: something to do there.
+  function catTiles(ctx, player) {
+    const itemCount = Object.keys(player.inventory).reduce(function (sum, id) { return sum + player.inventory[id]; }, 0);
+    const claimable = ctx.rules.countClaimableQuests(player.activeQuests);
+    const active = player.activeQuests.length;
+    const cardsOpen = ctx.cardsRules.unlocked(player);
+    const missingCards = ctx.cardsCollection.DECK_SIZE - ctx.cardsCollection.deckSize(player);
+    const games = views.gamesLog.openCount(ctx, player);
+    const pages = ctx.rules.notebookSections(player, ctx.notebook, ctx.conversations).reduce(function (sum, section) { return sum + section.entries.length; }, 0);
+    const count = function (number, word) { return number + " " + word + (number > 1 ? "s" : ""); };
+    return [
+      { id: "bag", text: count(itemCount, "objet") + ", " + count(player.badges.length, "badge") },
+      ctx.state.area === "village" ? { id: "quests", text: claimable ? count(claimable, "récompense") + " à prendre !" : active ? active + " en cours" : "Aucune en cours", badge: claimable } : null,
+      cardsOpen
+        ? { id: "cards", text: missingCards ? "Il manque " + count(missingCards, "carte") : "Paquet prêt à jouer", badge: missingCards ? "!" : 0 }
+        : { id: "cards", text: "Bats le Roi des Souris", locked: true },
+      { id: "games", text: games ? count(games, "jeu").replace("jeus", "jeux") + " à explorer" : "À découvrir" },
+      { id: "notebook", text: count(pages, "page") + (pages > 1 ? " écrites" : " écrite") }
+    ].filter(Boolean);
+  }
+
+  function renderCatTile(tile) {
+    const page = CAT_PAGES[tile.id];
+    return `<button class="cat-tile cat-tile--${tile.id}" type="button" data-action="cat-page" data-page="${tile.id}" ${tile.locked ? "disabled" : ""}>
+      <span class="cat-tile-icon" aria-hidden="true">${tile.locked ? "🔒" : page.icon}</span>
+      <strong>${page.title}</strong><small>${escapeHtml(tile.text)}</small>
+      ${tile.badge ? `<i class="count-badge" aria-hidden="true">${tile.badge}</i>` : ""}
+    </button>`;
+  }
+
+  // The skill of the kitten's job (docs/systemes/metiers.md).
+  function renderSkill(skill) {
+    if (!skill) return "";
+    return `<p class="cat-skill"><span aria-hidden="true">${skill.icon}</span><span><strong>${escapeHtml(skill.name)}</strong>${escapeHtml(skill.description)} <small>Une fois par donjon.</small></span></p>`;
+  }
+
+  function renderCatHome(ctx, player) {
     const room = ctx.state.area === "dungeon" ? ctx.roomById(player.roomId) : null;
     return `<section class="cat-view" aria-labelledby="cat-title">
       ${common.renderRibbon("{Mon Chaton|Ma Chatonne}", { id: "cat-title" })}
@@ -82,6 +123,7 @@
         <small>${escapeHtml(player.jobName || "Aventurier")}</small>
         ${renderXpBar(player)}
       </div>
+      <nav class="cat-tiles" aria-label="Les affaires {du chaton|de la chatonne}">${catTiles(ctx, player).map(renderCatTile).join("")}</nav>
       <div class="panel-card cat-sheet">
         <ul class="cat-sheet-stats">
           <li><span aria-hidden="true">❤️</span>${player.hp} / ${player.maxHp} PV</li>
@@ -89,10 +131,19 @@
           <li><span aria-hidden="true">📍</span>${escapeHtml(room ? room.name : "Village")}</li>
           <li><span aria-hidden="true">🏅</span>${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</li>
         </ul>
-        <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")} Son costume est décoratif : pas de pouvoir spécial pour le moment.</p>
+        <p class="cat-sheet-note">${escapeHtml(player.jobDescription || "{Un chaton prêt|Une chatonne prête} à explorer.")}</p>
+        ${renderSkill(ctx.skill)}
       </div>
-      <div class="panel-card bag-card"><h2 class="section-title" id="bag-title">Mon Sac</h2>${renderBagContent(ctx, player)}</div>
-      ${renderNotebook(ctx, player)}
+    </section>`;
+  }
+
+  // The kitten page: its portrait and one tile per page, or the page opened from a tile.
+  function renderCat(ctx, player) {
+    const page = CAT_PAGES[ctx.catPage];
+    if (!page || (ctx.catPage === "quests" && ctx.state.area !== "village")) return renderCatHome(ctx, player);
+    return `<section class="cat-view" aria-labelledby="cat-title">
+      ${common.renderRibbon(page.title, { icon: page.icon, id: "cat-title", back: { action: "cat-home", label: "{Retour à mon chaton|Retour à ma chatonne}" } })}
+      ${page.render(ctx, player)}
     </section>`;
   }
 

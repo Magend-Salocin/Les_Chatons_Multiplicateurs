@@ -1071,7 +1071,7 @@
 
   const api = {
     MIN_YARN: MIN_YARN, OBJECTS: OBJECTS, LEVELS: LEVELS,
-    levelById: levelById, hintsBought: hintsBought, visibleObjects: visibleObjects, coins: coins, openLevels: openLevels, nextOpening: nextOpening, canBuyHint: canBuyHint,
+    levelById: levelById, solvedLevels: solvedLevels, hintsBought: hintsBought, visibleObjects: visibleObjects, coins: coins, openLevels: openLevels, nextOpening: nextOpening, canBuyHint: canBuyHint,
     bestYarn: bestYarn, totalYarn: totalYarn, maxYarn: maxYarn, rank: rank,
     createRun: createRun, currentYarn: currentYarn,
     passengersOn: passengersOn, boardPassenger: boardPassenger, canCross: canCross, crossRiver: crossRiver, undoCrossing: undoCrossing, restartCrossing: restartCrossing,

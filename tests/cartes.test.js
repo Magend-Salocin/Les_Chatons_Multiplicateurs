@@ -172,21 +172,23 @@ test("l'écran des cartes montre les caractéristiques, le paquet et la vente", 
   });
   const player = newPlayer();
   const shop = data.shops.find(function (entry) { return entry.id === "yarnshop"; });
-  const menu = { shop: shop, tab: "deck", filter: "all", confirmReset: false };
+  const deck = { filter: "all", confirmReset: false };
+  let screen = "renderDeck";
   const show = function () {
-    return context.window.GameViews.cardsAlbum.render({ cardsMenu: menu, cardsRules: cards, cardsCollection: collection, currentPlayer: function () { return player; } });
+    return context.window.GameViews.cardsAlbum[screen]({
+      cardsMenu: { shop: shop }, cardsDeck: deck, shops: data.shops, state: { area: "village", villageLocation: "shop", villageShopId: shop.id }, cardsRules: cards, cardsCollection: collection, currentPlayer: function () { return player; } });
   };
   const count = function (pattern) { return (show().match(pattern) || []).length; };
   assert.equal(count(/<article/g), 12);
   assert.match(show(), /24\/24/);
   assert.match(show(), /data-action="cards-open" data-shop-id="yarnshop"/);
-  menu.filter = "team:artisans";
+  deck.filter = "team:artisans";
   assert.equal(count(/<article/g), 2);
   assert.match(show(), /Village des Chatons, 5 chats différents dans le paquet/);
   collection.removeCard(player, "milo");
   assert.match(show(), /Ajoute 1 carte\./);
   assert.doesNotMatch(show(), /data-action="cards-open"/, "pas de partie avec un paquet incomplet");
-  menu.tab = "sale";
+  screen = "renderSale";
   player.gold = 25;
   assert.equal(count(/<article/g), 6);
   assert.equal(count(/data-action="cards-buy"[^>]*disabled/g), 6);

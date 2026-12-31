@@ -863,6 +863,35 @@ button.chevron-button { width: 44px; height: 44px; }
 }
 .level-badge small { font-size: .8rem; }
 .name-plate { display: grid; justify-items: center; gap: 6px; margin-top: -24px; border: 3px solid var(--card-line); border-radius: 20px; background: #fffdf6; padding: 10px 16px; box-shadow: 0 4px 0 var(--card-shadow); position: relative; }
+/* Page du chaton : une grande tuile par page. Un nombre impair laisse la dernière prendre toute la largeur. */
+.cat-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cat-tile { --tile: #fff4dc; position: relative; display: grid; justify-items: center; gap: 2px; border: 3px solid var(--card-line); border-radius: 22px; background: linear-gradient(180deg, #fffdf6 30%, var(--tile)); padding: 10px 8px 12px; color: var(--ink); text-align: center; box-shadow: 0 4px 0 var(--card-shadow); cursor: pointer; transition: transform .1s; }
+.cat-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cat-tile:active:not(:disabled) { transform: translateY(3px); }
+.cat-tile:disabled { cursor: not-allowed; opacity: .6; }
+.cat-tile-icon { font-size: 2.3rem; line-height: 1.15; }
+.cat-tile strong { font: 800 1.1rem/1.15 var(--font-title); }
+.cat-tile small { color: var(--ink-soft); font-size: .82rem; font-weight: 700; }
+.cat-tile .count-badge { position: absolute; top: -6px; right: -4px; }
+.cat-tile--bag { --tile: #ffe3bd; }
+.cat-tile--quests { --tile: #fdeeb0; }
+.cat-tile--cards { --tile: #d9ecfb; }
+.cat-tile--games { --tile: #dcf2cf; }
+.cat-tile--notebook { --tile: #eadffa; }
+
+/* Mes mini-jeux : ce qui a été fait dans chaque jeu, et où y jouer. */
+.game-log { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.game-log-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 2px solid #f1e0c0; border-radius: 18px; background: #fff; padding: 10px 12px; }
+.game-log-row > div { display: grid; gap: 3px; }
+.game-log-row strong { font: 800 1.05rem/1.15 var(--font-title); }
+.game-log-row small { color: var(--ink-soft); font-size: .82rem; font-weight: 700; }
+.game-log-row b { font: 800 1.1rem/1 var(--font-title); }
+.game-log-row.is-complete { border-color: #bfe3a8; background: #f3fbec; }
+.game-log-row.is-locked { border-style: dashed; background: none; }
+.game-log-icon { font-size: 2rem; text-align: center; }
+.game-log-bar { display: block; height: 8px; overflow: hidden; border-radius: 99px; background: #efe5d3; }
+.game-log-bar i { display: block; height: 100%; border-radius: 99px; background: var(--green); }
+
 .name-plate strong { font: 800 1.4rem/1 var(--font-title); }
 .name-plate small { color: var(--ink-soft); font-weight: 800; }
 .xp-bar { position: relative; width: 100%; height: 22px; overflow: hidden; border: 2px solid #d8c19a; border-radius: 99px; background: #efe5d3; }
@@ -1199,6 +1228,10 @@ button.chevron-button { width: 44px; height: 44px; }
 
 .cat-sheet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cat-sheet-stats li { display: flex; align-items: center; gap: 6px; border-radius: 14px; background: #fff7e6; padding: 8px 10px; font: 800 1rem/1.1 var(--font-title); }
+.cat-skill { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 10px; border-radius: 14px; background: #f1fae9; padding: 10px 12px; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+.cat-skill > span:first-child { font-size: 1.8rem; text-align: center; }
+.cat-skill strong { display: block; font: 800 1.05rem/1.2 var(--font-title); }
+.cat-skill small { color: var(--ink-soft); }
 .cat-sheet-note { color: var(--ink-soft); font-size: .82rem; font-weight: 700; line-height: 1.4; }
 
 /* ---------- Barre d'onglets ---------- */
@@ -1639,7 +1672,6 @@ button.chevron-button { width: 44px; height: 44px; }
 .errand-speech strong { display: block; font-size: .8rem; }
 .errand-retry { margin: 0 0 10px; font-weight: 800; color: #a0522d; }
 
-.notebook { margin-top: 14px; }
 .notebook-section { border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0; }
 .quest-log-done .quest-list { margin-top: 10px; }
 .notebook-section summary { padding: 8px 0; cursor: pointer; font-weight: 800; list-style-position: inside; }

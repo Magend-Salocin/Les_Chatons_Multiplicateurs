@@ -153,7 +153,6 @@
 .cards-chains { display: flex; flex-wrap: wrap; gap: 4px 10px; font-weight: 800; }
 
 /* Écran des cartes : paquet du chaton et vente. */
-.cards-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cards-deck-bar { position: sticky; z-index: 4; top: calc(46px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid var(--card-line); border-radius: 14px; background: #fff6d8; padding: 6px 10px; box-shadow: 0 4px 8px rgba(74,46,27,.15); }
 .cards-deck-bar b { font: 800 1.3rem/1 var(--font-title); }
 .cards-filters { display: flex; flex-wrap: wrap; gap: 6px; }

@@ -128,8 +128,8 @@
       return `<div class="mosaic-ribbon">${gameRibbon}</div>${views.cards.renderMatch(ctx)}`;
     }
     if (ctx.cardsMenu) {
-      const cardsRibbon = common.renderRibbon("Mes cartes", { icon: "🎴", back: { action: "cards-menu-close", label: "Retour à la boutique" }, id: "village-title" });
-      return `<div class="mosaic-ribbon">${cardsRibbon}</div>${views.cardsAlbum.render(ctx)}`;
+      const cardsRibbon = common.renderRibbon("Cartes à vendre", { icon: "🎴", back: { action: "cards-menu-close", label: "Retour à la boutique" }, id: "village-title" });
+      return `<div class="mosaic-ribbon">${cardsRibbon}</div>${views.cardsAlbum.renderSale(ctx)}`;
     }
     const ribbon = common.renderRibbon(shop.name, { icon: shop.icon, back: { action: "village-market", label: "Retour au marché" }, id: "village-title" });
     const speech = common.renderSpeech(shop.portrait, shop.merchant, views.shop.merchantLine(ctx, shop), "speech--merchant");
@@ -333,7 +333,7 @@
   views.village = function (baseCtx, player) {
     const ctx = withVillagePlaces(baseCtx, player);
     const claimableCount = ctx.rules.countClaimableQuests(player.activeQuests);
-    const activeTab = ctx.questDetailId ? "quests" : ctx.mobileView;
+    const activeTab = ctx.questDetailId && ctx.mobileView !== "cat" ? "quests" : ctx.mobileView;
     const tabs = [
       { id: "village", label: "Village", icon: "🏠" },
       { id: "carte", label: "Carte", icon: "🗺️" },

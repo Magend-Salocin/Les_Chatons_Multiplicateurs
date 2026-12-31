@@ -281,7 +281,7 @@
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="cards-close">Retour à la boutique</button>
         <button class="btn btn-green" type="button" data-action="cards-open" data-shop-id="${cards.shop.id}">Rejouer</button>
-        ${match.winner === 0 ? `<button class="btn btn-cream" type="button" data-action="cards-menu" data-tab="sale">🎴 Cartes à vendre</button>` : ""}
+        ${match.winner === 0 ? `<button class="btn btn-cream" type="button" data-action="cards-menu">🎴 Cartes à vendre</button>` : ""}
       </div>
     </div>`;
   }
@@ -317,21 +317,18 @@
     </section>`;
   }
 
-  // Boutons dans la boutique : jouer, construire son paquet, acheter des cartes.
+  // Boutons dans la boutique : jouer et acheter des cartes. Le paquet se construit sur la page du chaton ; incomplet, il y renvoie.
   function renderInvite(ctx, shop) {
     if (!ctx.cardsRules || !ctx.cardsRules.unlocked(ctx.currentPlayer())) return "";
     const collection = ctx.cardsCollection;
     const player = ctx.currentPlayer();
     const ready = collection.isReady(player);
     const busy = Boolean(ctx.state.challenge);
-    return common.renderChoiceRow({
-      attributes: `data-action="cards-open" data-shop-id="${shop.id}"`, icon: "🗺️", title: "Jouer aux cartes",
-      text: ready ? "Prends plus de lieux du royaume que " + shop.merchant + "." : "Complète d'abord ton paquet de cartes.", disabled: busy || !ready
-    }) + common.renderChoiceRow({
-      attributes: `data-action="cards-menu" data-tab="deck"`, icon: "🎴", title: "Mon paquet de cartes",
-      text: collection.deckSize(player) + " cartes sur " + collection.DECK_SIZE + ". Choisis tes chats.", disabled: busy
-    }) + common.renderChoiceRow({
-      attributes: `data-action="cards-menu" data-tab="sale"`, icon: "🛍️", title: "Cartes à vendre",
+    const play = ready
+      ? { attributes: `data-action="cards-open" data-shop-id="${shop.id}"`, icon: "🗺️", title: "Jouer aux cartes", text: "Prends plus de lieux du royaume que " + shop.merchant + ".", disabled: busy }
+      : { attributes: 'data-action="cat-page" data-page="cards"', icon: "🎴", title: "Compléter mon paquet", text: collection.deckSize(player) + " cartes sur " + collection.DECK_SIZE + " : il en faut " + collection.DECK_SIZE + " pour jouer.", disabled: busy };
+    return common.renderChoiceRow(play) + common.renderChoiceRow({
+      attributes: 'data-action="cards-menu"', icon: "🛍️", title: "Cartes à vendre",
       text: collection.saleOpen(player, shop.id) ? "Six cartes de " + shop.merchant + "." : "Gagne une partie pour ouvrir la vente.", disabled: busy
     });
   }

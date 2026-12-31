@@ -78,8 +78,12 @@
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
-  // Screen of the cards: { shop, tab: deck or sale, filter, confirmReset }, or null.
+  // Cards sold by a merchant: { shop }, or null.
   let cardsMenu = null;
+  // Page opened from the kitten page (bag, quests, cards, games, notebook), or null for its tiles.
+  let catPage = null;
+  // Deck shown on the kitten page.
+  let cardsDeck = { filter: "all", confirmReset: false };
   // Riddle open at the Salon des Énigmes: not saved, leaving the salon drops it. Its hints and its best result are saved.
   let riddle = null;
   // List shown at the salon: "todo" or "solved".
@@ -478,6 +482,7 @@
 
   function resetInterface(view) {
     mobileView = view;
+    catPage = null;
     mobileMenuOpen = false;
     questDetailId = null;
     questReward = null;
@@ -633,6 +638,8 @@
       cardsRules: cardsRules,
       cardsCollection: cardsCollection,
       cardsMenu: cardsMenu,
+      cardsDeck: cardsDeck,
+      catPage: catPage,
       salon: salon,
       riddle: riddle,
       riddleTab: riddleTab,
@@ -1895,6 +1902,8 @@
     if (!inShop() || !shop || state.villageShopId !== shop.id || !cardsRules.unlocked(currentPlayer()) || !cardsCollection.isReady(currentPlayer())) return;
     closeCards();
     cardsMenu = null;
+    // The match can start from the deck page.
+    mobileView = "village";
     const match = cardsRules.createMatch(Math.random, {
       decks: [cardsCollection.deckList(currentPlayer()), cardsCollection.merchantDeck(shop.id)], level: cardsCollection.merchantLevel(shop.id)
     });
@@ -2074,52 +2083,68 @@
     notify("Partie gagnée contre " + cards.shop.merchant + " ! +" + cards.reward + " pièces.", { icon: "🗺️", tone: "success" });
   }
 
-  // Screen of the cards: build the deck, buy the merchant's cards.
-  function openCardsMenu(tab) {
+  // Cards sold by the merchant of the shop.
+  function openCardsMenu() {
     const shop = shops.find(function (entry) { return entry.id === state.villageShopId; });
     if (!inShop() || !shop || !cardsRules.unlocked(currentPlayer())) return;
     closeCards();
-    cardsMenu = { shop: shop, tab: tab === "sale" ? "sale" : "deck", filter: "all", confirmReset: false };
+    cardsMenu = { shop: shop };
     render();
     window.scrollTo(0, 0);
   }
 
-  function renderCardsMenu(focusSelector) {
+  // The kitten page, on its tiles (null) or on one of its pages.
+  function openCatPage(page) {
+    if (page === "cards" && !cardsRules.unlocked(currentPlayer())) return;
+    mobileView = "cat";
+    catPage = page;
+    questDetailId = null;
+    selectedItemId = null;
+    cardsDeck = { filter: "all", confirmReset: false };
     render();
-    const target = focusSelector && app.querySelector(focusSelector);
+    window.scrollTo(0, 0);
+  }
+
+  function editingDeck() {
+    return mobileView === "cat" && catPage === "cards";
+  }
+
+  function renderCardsPage(focusSelector) {
+    render();
+    const target = app.querySelector(focusSelector);
     if (target) target.focus({ preventScroll: true });
   }
 
   function filterCards(filter) {
-    if (!cardsMenu) return;
-    cardsMenu.filter = filter;
+    if (!editingDeck()) return;
+    cardsDeck.filter = filter;
     const selector = '[data-action="cards-filter"][data-filter="' + filter + '"]';
-    renderCardsMenu(selector);
+    renderCardsPage(selector);
     // The row of teams scrolls sideways: the chosen one stays in view.
     const button = app.querySelector(selector);
     if (button) button.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   function changeDeck(change, action, cardId) {
-    if (!cardsMenu || !inShop() || !change(currentPlayer(), cardId)) return;
-    cardsMenu.confirmReset = false;
-    renderCardsMenu('[data-action="' + action + '"][data-card-id="' + cardId + '"]');
+    if (!editingDeck() || !change(currentPlayer(), cardId)) return;
+    cardsDeck.confirmReset = false;
+    renderCardsPage('[data-action="' + action + '"][data-card-id="' + cardId + '"]');
   }
 
   function completeCardsDeck() {
-    if (!cardsMenu || !inShop()) return;
+    if (!editingDeck()) return;
     cardsCollection.completeDeck(currentPlayer());
-    cardsMenu.confirmReset = false;
+    cardsDeck.confirmReset = false;
     render();
     announce("Ton paquet est prêt.");
   }
 
   // The first tap asks to confirm: the deck built by the kitten would be lost.
   function resetCardsDeck() {
-    if (!cardsMenu || !inShop()) return;
-    if (cardsMenu.confirmReset) cardsCollection.resetDeck(currentPlayer());
-    cardsMenu.confirmReset = !cardsMenu.confirmReset;
-    renderCardsMenu('[data-action="cards-reset"]');
+    if (!editingDeck()) return;
+    if (cardsDeck.confirmReset) cardsCollection.resetDeck(currentPlayer());
+    cardsDeck.confirmReset = !cardsDeck.confirmReset;
+    renderCardsPage('[data-action="cards-reset"]');
   }
 
   function buyCard(cardId) {
@@ -2128,8 +2153,8 @@
     if (!cardsMenu || !inShop() || !card || card.seller !== cardsMenu.shop.id || !cardsCollection.buy(player, cardId)) return;
     playEffect("mini-etoile");
     logMessage(player.name + " achète la carte " + card.name + ".");
-    renderCardsMenu('[data-action="cards-buy"][data-card-id="' + cardId + '"]');
-    notify(card.name + " rejoint ta collection. Ajoute-la à ton paquet !", { icon: "🎴", tone: "success" });
+    renderCardsPage('[data-action="cards-buy"][data-card-id="' + cardId + '"]');
+    notify(card.name + " rejoint ta collection. Ajoute-la à ton paquet, dans « Mes cartes » !", { icon: "🎴", tone: "success" });
   }
 
   // Salon des Énigmes: the room, the hints and the riddle in progress.
@@ -2540,6 +2565,7 @@
         render();
       } else if (action === "mobile-view") {
         mobileView = actionButton.dataset.view;
+        catPage = null;
         questDetailId = null;
         if (state && state.area === "village" && mobileView === "village") {
           state.villageLocation = "square";
@@ -2592,6 +2618,10 @@
       } else if (action === "close-quest-reward") {
         questReward = null;
         render();
+      } else if (action === "cat-page") {
+        openCatPage(actionButton.dataset.page);
+      } else if (action === "cat-home") {
+        openCatPage(null);
       } else if (action === "bag-tab") {
         bagTab = actionButton.dataset.tab;
         selectedItemId = null;
@@ -2815,7 +2845,7 @@
         render();
         window.scrollTo(0, 0);
       } else if (action === "cards-menu") {
-        openCardsMenu(actionButton.dataset.tab);
+        openCardsMenu();
       } else if (action === "cards-menu-close") {
         cardsMenu = null;
         render();

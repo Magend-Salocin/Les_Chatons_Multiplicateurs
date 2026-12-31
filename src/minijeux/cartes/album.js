@@ -1,4 +1,4 @@
-// Le royaume des territoires : écran des cartes, avec le paquet à construire et les cartes vendues par le commerçant.
+// Le royaume des territoires : le paquet à construire (page du chaton) et les cartes vendues par un commerçant (sa boutique).
 (function (root) {
   "use strict";
 
@@ -33,7 +33,7 @@
   }
 
   function renderFilter(ctx, filter, label, title) {
-    const active = ctx.cardsMenu.filter === filter;
+    const active = ctx.cardsDeck.filter === filter;
     return `<button class="cards-filter ${active ? "is-active" : ""}" type="button" data-action="cards-filter" data-filter="${filter}" aria-pressed="${active}"${title ? ` aria-label="${escapeHtml(title)}"` : ""}>${label}</button>`;
   }
 
@@ -62,21 +62,29 @@
     </div>`;
   }
 
+  function renderAlbum(label, content) {
+    return `<section class="panel-card cards-card cards-album" aria-label="${label}">${content}</section>`;
+  }
+
   function renderDeck(ctx) {
     const collection = ctx.cardsCollection;
     const player = ctx.currentPlayer();
     const size = collection.deckSize(player);
     const missing = collection.DECK_SIZE - size;
     const ownedCards = collection.ownedCards(player).sort(function (a, b) { return a.cost - b.cost || a.name.localeCompare(b.name, "fr"); });
-    const shown = ownedCards.filter(function (def) { return matchesFilter(ctx, def, ctx.cardsMenu.filter); });
+    const shown = ownedCards.filter(function (def) { return matchesFilter(ctx, def, ctx.cardsDeck.filter); });
     const families = Object.keys(ctx.cardsRules.FAMILIES).map(function (sign) {
       return renderFilter(ctx, "family:" + sign, sign, ctx.cardsRules.FAMILIES[sign].name);
     }).join("");
-    return `<div class="cards-deck-bar">
-        <p role="status"><b>${size}/${collection.DECK_SIZE}</b> <span>${missing ? "Ajoute " + missing + " carte" + (missing > 1 ? "s" : "") + "." : "Prêt ! Retire une carte pour la remplacer."}</span></p>
+    // The shop the kitten comes from, if any: the match can start from here.
+    const shop = ctx.state.area === "village" && ctx.state.villageLocation === "shop" && !ctx.cards && ctx.shops.find(function (entry) { return entry.id === ctx.state.villageShopId; });
+    const playButton = shop ? `<button class="btn btn-green btn-small" type="button" data-action="cards-open" data-shop-id="${shop.id}">Jouer contre ${escapeHtml(shop.merchant.split(" ")[0])}</button>` : "";
+    return renderAlbum("Mon paquet de cartes", `<p class="hint">Collection : ${ownedCards.length} cartes sur ${ctx.cardsRules.CARDS.length}. Les commerçants t'en vendent d'autres une fois battus.</p>
+      <div class="cards-deck-bar">
+        <p role="status"><b>${size}/${collection.DECK_SIZE}</b> <span>${missing ? "Ajoute " + missing + " carte" + (missing > 1 ? "s" : "") + "." : "Prêt ! Va défier un commerçant."}</span></p>
         ${missing
           ? `<button class="btn btn-cream btn-small" type="button" data-action="cards-complete">✨ Compléter</button>`
-          : `<button class="btn btn-green btn-small" type="button" data-action="cards-open" data-shop-id="${ctx.cardsMenu.shop.id}">Jouer</button>`}
+          : playButton}
       </div>
       <p>🔗 Réunis sur un lieu des chats différents du même village ou de la même équipe : ils forment une chaîne, et chacun rapporte +1 influence.</p>
       <div class="cards-filters" role="group" aria-label="Choisir les cartes à voir">
@@ -87,7 +95,7 @@
         return renderFullCard(ctx, def, renderCopies(ctx, def), collection.copies(player, def.id) ? "is-in-deck" : "");
       }).join("")}</div>
       ${shown.length ? "" : `<p class="hint">Aucune carte ici pour le moment.</p>`}
-      ${collection.isStarterDeck(player) ? "" : `<button class="btn btn-cream btn-small" type="button" data-action="cards-reset">${ctx.cardsMenu.confirmReset ? "Oui, reprendre le paquet de départ" : "Reprendre le paquet de départ"}</button>`}`;
+      ${collection.isStarterDeck(player) ? "" : `<button class="btn btn-cream btn-small" type="button" data-action="cards-reset">${ctx.cardsDeck.confirmReset ? "Oui, reprendre le paquet de départ" : "Reprendre le paquet de départ"}</button>`}`);
   }
 
   function renderBuyButton(ctx, def) {
@@ -110,24 +118,10 @@
     const intro = collection.saleOpen(player, shop.id)
       ? `Tu as <b>${player.gold}</b> pièces. Deux exemplaires au plus de chaque carte.`
       : `🔒 Gagne une partie contre ${escapeHtml(shop.merchant)} pour ouvrir la vente. La carte « ${escapeHtml(cards[0].name)} » sera ton cadeau !`;
-    return `<p>${intro}</p>
-      <div class="cards-grid">${cards.map(function (def) { return renderFullCard(ctx, def, renderBuyButton(ctx, def)); }).join("")}</div>`;
+    return renderAlbum("Cartes à vendre", `<p>${intro}</p>
+      <div class="cards-grid">${cards.map(function (def) { return renderFullCard(ctx, def, renderBuyButton(ctx, def)); }).join("")}</div>
+      <button class="btn btn-cream" type="button" data-action="cat-page" data-page="cards">🎴 Voir mon paquet</button>`);
   }
 
-  function renderTab(ctx, id, label) {
-    const active = ctx.cardsMenu.tab === id;
-    return `<button class="btn ${active ? "btn-blue" : "btn-cream"} btn-small" type="button" data-action="cards-menu" data-tab="${id}" aria-pressed="${active}">${label}</button>`;
-  }
-
-  function render(ctx) {
-    const collection = ctx.cardsCollection;
-    const found = collection.ownedCards(ctx.currentPlayer()).length;
-    return `<section class="panel-card cards-card cards-album" aria-label="Mes cartes">
-      <div class="cards-tabs">${renderTab(ctx, "deck", "🎴 Mon paquet")}${renderTab(ctx, "sale", "🛍️ Cartes à vendre")}</div>
-      <p class="hint">Collection : ${found} cartes sur ${ctx.cardsRules.CARDS.length}</p>
-      ${ctx.cardsMenu.tab === "sale" ? renderSale(ctx) : renderDeck(ctx)}
-    </section>`;
-  }
-
-  views.cardsAlbum = { render: render, renderFullCard: renderFullCard };
+  views.cardsAlbum = { renderDeck: renderDeck, renderSale: renderSale, renderFullCard: renderFullCard };
 })(window);
