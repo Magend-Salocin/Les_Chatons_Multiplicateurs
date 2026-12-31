@@ -530,13 +530,14 @@ test("the village shows its tabs, places and claimable reward badges", function 
   let liveMosaic = null;
   let liveCargo = null;
   let shopCooldown = false;
-  function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId) {
+  function renderVillage(activeQuests, mobileView, villageLocation, tavernTab, conversationId, conversationLine) {
     player.activeQuests = activeQuests;
     return gameViews.village({
-      conversations: data.conversations,
+      villagerPortraits: data.villagerPortraits, conversations: data.conversations,
       notebook: data.notebook,
       tavernTab: tavernTab || "quests",
       conversationId: conversationId || null,
+      conversationLine: conversationLine || 0,
       state: { area: "village", villageId: village.id, villageLocation: villageLocation || "square", villageShopId: villageShopItemId ? "yarnshop" : village.shopIds[0], player: player, log: [] },
       shops: data.shops,
       villages: data.villages,
@@ -610,7 +611,22 @@ test("the village shows its tabs, places and claimable reward badges", function 
   const talkPage = renderVillage([], "village", "tavern", "talk");
   assert.match(talkPage, /data-action="open-conversation" data-conversation-id="welcome"/);
   assert.doesNotMatch(talkPage, /data-conversation-id="garden"/, "locked conversations stay hidden");
-  assert.match(renderVillage([], "village", "tavern", "talk", "welcome"), /Tavernier Moustache.*Couloir des Pelotes/);
+  const firstLine = renderVillage([], "village", "tavern", "talk", "welcome");
+  assert.match(firstLine, /stage-bubble--left"><strong>Tavernier Moustache<\/strong><span>Oh !/);
+  assert.match(firstLine, /stage-character is-speaking" src="[^"]*pnj-tavernier\.webp"[^>]*><img class="stage-character " src="[^"]*pnj-mamie-mitaine\.webp"/);
+  assert.match(firstLine, /data-action="conversation-next">Suite/);
+  assert.doesNotMatch(firstLine, /conversation-quest|data-action="tavern-tab"/, "the quest waits for the last line");
+  assert.match(renderVillage([], "village", "tavern", "talk", "welcome", 1), /stage-bubble--right"><strong>Mamie Mitaine/);
+  const lastLine = renderVillage([], "village", "tavern", "talk", "welcome", 3);
+  assert.match(lastLine, /conversation-quest/);
+  assert.doesNotMatch(lastLine, /data-action="conversation-next"/);
+  data.conversations.forEach(function (conversation) {
+    conversation.lines.forEach(function (line, index) {
+      const seats = gameViews.quests.conversationSeats(conversation.lines, index);
+      assert.ok(seats.includes(line.speaker) && seats[0] !== seats[1], conversation.id + ", line " + index);
+      if (index) assert.ok(seats.includes(conversation.lines[index - 1].speaker), conversation.id + ": the previous speaker stays");
+    });
+  });
   player.heardConversations = ["welcome"];
   assert.match(renderVillage([], "village", "tavern"), /data-action="quest-detail" data-quest-id="find-yarn"/);
   assert.match(renderVillage(ready, "quests"), /data-action="claim-quest" data-quest-id="find-yarn"/);

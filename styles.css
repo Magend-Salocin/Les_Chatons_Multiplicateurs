@@ -361,6 +361,16 @@ button.chevron-button { width: 44px; height: 44px; }
 .scene-decor { position: absolute; inset: 0; pointer-events: none; }
 .scene-decor i { position: absolute; display: block; }
 .scene > .speech { position: relative; }
+/* Discussion avec un marchand : il reste à l'écran avec sa bulle pendant que les questions défilent dessous. */
+.scene--talk { position: sticky; z-index: 5; top: calc(46px + env(safe-area-inset-top)); min-height: 0; box-shadow: 0 4px 10px rgba(74,46,27,.2); }
+.scene--talk .speech { min-height: 160px; }
+.scene--talk .speech-character { max-height: 150px; }
+/* Écran bas (téléphone couché) : la bannière glisse sous l'en-tête, seuls le marchand et sa bulle restent. */
+@media (max-height: 559px) {
+  .scene--talk { top: calc(-24px + env(safe-area-inset-top)); }
+  .scene--talk .speech { min-height: 100px; }
+  .scene--talk .speech-character { max-height: 90px; }
+}
 /* La bannière reste au premier plan : un chaton qui saute passe derrière elle, jamais à travers. */
 .scene > .ribbon-bar { position: relative; z-index: 2; }
 /* Les découpes de l'atlas ont un fond blanc : le mode « produit » le fond sur les décors clairs. */
@@ -706,12 +716,23 @@ button.chevron-button { width: 44px; height: 44px; }
 .conversation-row-copy { display: grid; gap: 3px; }
 .conversation-row-copy strong { font: 800 1.08rem/1.15 var(--font-title); }
 .conversation-row-copy small { color: var(--ink-soft); font-size: .8rem; font-weight: 700; }
-.conversation-lines { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.conversation-line { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 8px; }
-.conversation-line img, .conversation-avatar { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fff7df, #fde8b8); object-fit: contain; font-size: 1.4rem; }
-.conversation-line p { border-radius: 4px 16px 16px 16px; background: #fff; padding: 8px 12px; font-size: .95rem; font-weight: 700; line-height: 1.4; box-shadow: 0 2px 0 var(--card-shadow); }
-.conversation-line strong { display: block; margin-bottom: 2px; color: #b0571a; font: 800 .85rem/1.1 var(--font-title); }
-.conversation-line--keeper p { background: #fff3d2; }
+/* Conversation jouée sur scène : la bulle de celui qui parle, au-dessus des deux personnages. */
+.stage { position: relative; display: grid; gap: 14px; margin-top: 12px; cursor: pointer; }
+.stage:not([data-action]) { cursor: default; }
+.stage-bubbles { display: grid; }
+.stage-bubble { position: relative; display: grid; grid-area: 1 / 1; gap: 3px; align-self: end; border: 3px solid #f1dcb4; border-radius: 22px; background: #fffdf6; padding: 10px 14px; font-size: .95rem; font-weight: 700; line-height: 1.35; box-shadow: 0 4px 0 rgba(155,94,40,.22); animation: stage-bubble-in .25s ease-out; }
+.stage-bubble strong { color: #b0571a; font: 800 1.05rem/1.1 var(--font-title); }
+.stage-bubble--sizer { visibility: hidden; }
+.stage-bubble::after { position: absolute; top: 100%; left: 22%; border-top: 14px solid #fffdf6; border-right: 10px solid transparent; border-left: 10px solid transparent; content: ""; }
+.stage-bubble--right::after { right: 22%; left: auto; }
+.stage-characters { display: flex; justify-content: space-between; padding: 0 4%; }
+.stage-character { width: 40%; height: 150px; object-fit: contain; object-position: center bottom; transform-origin: 50% 100%; filter: brightness(.72) saturate(.8); scale: .86; }
+.stage-character.is-speaking { filter: none; scale: 1; animation: character-poke .75s ease-out; }
+@keyframes stage-bubble-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-height: 700px) { .stage-character { height: 110px; } }
+.conversation-controls { display: flex; align-items: center; gap: 10px; }
+.conversation-controls .btn-green { flex: 1; }
+.conversation-progress { color: var(--ink-soft); font-weight: 800; }
 .conversation-quest { border-radius: 14px; background: #e6f6db; padding: 10px 12px; color: #2e6b18; font-weight: 800; text-align: center; }
 .quest-kind { color: var(--ink-soft); font-size: .82rem; font-weight: 800; }
 .quest-log-dungeon { justify-self: center; width: min(100%, 420px); }

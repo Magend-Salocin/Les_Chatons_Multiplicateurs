@@ -49,6 +49,7 @@
   // Track picked on the tavern jukebox: it plays until the kitten leaves the tavern.
   let jukeboxTrackId = null;
   let conversationId = null;
+  let conversationLine = 0;
   let catChatter = 0;
   let catTalk = false;
   // Moment de la dernière caresse (salle + longueur du journal) : la réplique tient jusqu'au prochain événement.
@@ -186,13 +187,33 @@
     const conversation = conversations.find(function (entry) { return entry.id === id; });
     if (!conversation || (conversation.villageId || "chatons") !== state.villageId || !rules.conversationUnlocked(conversation, player)) return;
     conversationId = id;
-    if (player.heardConversations.indexOf(id) === -1) {
-      player.heardConversations.push(id);
-      const quest = quests.find(function (entry) { return entry.id === conversation.questId; });
-      if (quest) logMessage("Nouvelle quête au tableau de la taverne : « " + quest.name + " ».");
-    }
-    render();
+    showConversationLine(0);
     window.scrollTo(0, 0);
+  }
+
+  // One line at a time, said by its character on stage. The conversation is heard, and its quest announced, at the last line.
+  function showConversationLine(index) {
+    const player = currentPlayer();
+    const conversation = conversations.find(function (entry) { return entry.id === conversationId; });
+    if (!conversation || !conversation.lines[index]) return;
+    conversationLine = index;
+    const line = conversation.lines[index];
+    const isLast = index === conversation.lines.length - 1;
+    const firstTime = isLast && player.heardConversations.indexOf(conversation.id) === -1;
+    if (firstTime) player.heardConversations.push(conversation.id);
+    render();
+    const button = app.querySelector(".conversation-view .btn-green") || app.querySelector('[data-action="close-conversation"]');
+    button.focus({ preventScroll: true });
+    if (window.GameSound) window.GameSound.speak(agreeWithPlayer(line.text), "cat");
+    const quest = firstTime && quests.find(function (entry) { return entry.id === conversation.questId; });
+    if (quest) {
+      const message = "Nouvelle quête au tableau de la taverne : « " + quest.name + " ».";
+      logMessage(message);
+      persist();
+      notify(message, { icon: quest.icon, tone: "quest" });
+    }
+    // After the notification, which is read aloud too: the announcer keeps only the last message.
+    announce(line.speaker + " : " + line.text + (quest ? " Nouvelle quête : " + quest.name + "." : ""));
   }
 
   function expireTimedChallenge() {
@@ -239,16 +260,25 @@
       player.heardStories.push(key);
       persist();
     }
-    render();
+    renderKeepingInPlace('[data-action="shop-topic"][data-topic="' + topicId + '"]');
     showMerchantAnswer();
   }
 
-  // The answer appears in the merchant's bubble, above the questions: it is brought into view and read aloud.
+  // The touched button stays under the finger, even when the content above it changes height.
+  function renderKeepingInPlace(selector) {
+    const top = app.querySelector(selector).getBoundingClientRect().top;
+    render();
+    const button = app.querySelector(selector);
+    window.scrollBy(0, button.getBoundingClientRect().top - top);
+    button.focus({ preventScroll: true });
+  }
+
+  // The answer appears in the merchant's bubble, which stays on screen while the questions scroll (.scene--talk).
+  // The answer is read aloud too.
   function showMerchantAnswer() {
     const bubble = app.querySelector(".speech--merchant .speech-bubble");
     if (!bubble) return;
     miniFx.pop(bubble);
-    if (bubble.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: miniFx.reducedMotion() ? "auto" : "smooth" });
     announce(bubble.textContent);
   }
 
@@ -634,6 +664,7 @@
       jukebox: jukeboxTracks(),
       jukeboxTrackId: jukeboxTrackId,
       conversationId: conversationId,
+      conversationLine: conversationLine,
       catChatter: catChatter,
       catTalk: catTalk,
       catPoked: Boolean(state) && catPokedAt === catMomentKey(),
@@ -2465,6 +2496,10 @@
         render();
       } else if (action === "open-conversation") {
         if (state.area === "village" && state.villageLocation === "tavern") openConversation(actionButton.dataset.conversationId);
+      } else if (action === "conversation-next") {
+        showConversationLine(conversationLine + 1);
+      } else if (action === "conversation-previous") {
+        showConversationLine(conversationLine - 1);
       } else if (action === "close-conversation") {
         conversationId = null;
         render();

@@ -9,7 +9,7 @@
 .is-embedded .forge header { display: none; }
 .is-embedded .advice { grid-template-columns: 60px minmax(0, 1fr) 44px; }
 
-.scene { overflow: hidden; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--wood-dark); touch-action: none; user-select: none; }
+.scene { overflow: hidden; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--wood-dark); touch-action: none; }
 .scene svg { display: block; width: 100%; }
 .scene #metal { transition: transform .45s cubic-bezier(.4, 0, .3, 1.2); }
 .hammer { transform: translate(var(--x, 200px), 104px); transition: transform .15s; }

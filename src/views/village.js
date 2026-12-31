@@ -42,10 +42,10 @@
     return (ctx.village.id === "chatons" ? "village" : ctx.village.id) + "-" + place;
   }
 
-  function renderScene(kind, ribbon, speech, artSlot) {
+  function renderScene(kind, ribbon, speech, artSlot, className) {
     const image = SCENE_IMAGES[artSlot];
     const illustrated = image ? ` scene--illustrated" style="--scene-image:url('${SCENE_IMAGE_DIR + image}')` : "";
-    return `<section class="scene scene--${kind}${illustrated}" data-art-slot="${artSlot}">
+    return `<section class="scene scene--${kind}${className ? " " + className : ""}${illustrated}" data-art-slot="${artSlot}">
       <div class="scene-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       ${ribbon}
       ${speech}
@@ -129,7 +129,7 @@
     }
     const ribbon = common.renderRibbon(shop.name, { icon: shop.icon, back: { action: "village-market", label: "Retour au marché" }, id: "village-title" });
     const speech = common.renderSpeech(shop.portrait, shop.merchant, views.shop.merchantLine(ctx, shop), "speech--merchant");
-    return `${renderScene("market", ribbon, speech, "village-shop-" + shop.id)}
+    return `${renderScene("market", ribbon, speech, "village-shop-" + shop.id, ctx.shopTab === "talk" ? "scene--talk" : "")}
       ${views.shop.renderVillageShop(ctx, shop)}`;
   }
 
@@ -156,12 +156,17 @@
   function renderTavernContent(ctx, activeTab) {
     if (activeTab === "jukebox") return renderJukebox(ctx);
     if (activeTab !== "talk") return views.quests.renderTavernBoard(ctx);
-    const conversation = ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
-    return conversation ? views.quests.renderConversation(ctx, conversation) : views.quests.renderConversationList(ctx);
+    return views.quests.renderConversationList(ctx);
   }
 
   function renderTavern(ctx) {
     const ribbon = common.renderRibbon(ctx.tavern.name, { icon: "🍺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
+    // A conversation takes the whole page: its characters on stage, then its buttons, without the tabs and the mini-games.
+    const conversation = ctx.tavernTab === "talk" && ctx.conversations.find(function (entry) { return entry.id === ctx.conversationId; });
+    if (conversation) {
+      return `${renderScene("tavern", ribbon, views.quests.renderConversationStage(ctx, conversation), sceneSlot(ctx, "tavern"))}
+        ${views.quests.renderConversation(ctx, conversation)}`;
+    }
     const speech = common.renderSpeech(ctx.tavern.portrait, ctx.tavern.keeper, ctx.tavern.greeting, "speech--merchant");
     const player = ctx.currentPlayer();
     const unheard = views.quests.unheardCount(ctx, player);

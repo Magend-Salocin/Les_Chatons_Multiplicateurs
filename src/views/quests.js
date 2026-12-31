@@ -188,8 +188,7 @@
     </section>`;
   }
 
-  function renderConversation(ctx, conversation) {
-    const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
+  function speakerPortraits(ctx) {
     const portraits = Object.assign({}, ctx.villagerPortraits);
     ctx.villages.forEach(function (village) { portraits[village.tavern.keeper] = village.tavern.portrait; });
     portraits[ctx.classroom.teacher] = ctx.classroom.portrait;
@@ -200,19 +199,58 @@
       });
     });
     ctx.shops.forEach(function (shop) { portraits[shop.merchant] = shop.portrait; });
-    const lines = conversation.lines.map(function (line) {
-      const keeper = line.speaker === ctx.tavern.keeper;
-      const portrait = portraits[line.speaker];
-      return `<li class="conversation-line ${keeper ? "conversation-line--keeper" : ""}">
-        ${portrait ? `<img src="${escapeHtml(portrait)}" alt="">` : '<span class="conversation-avatar" aria-hidden="true">🐱</span>'}
-        <p><strong>${escapeHtml(line.speaker)}</strong>${escapeHtml(line.text)}</p>
-      </li>`;
-    }).join("");
+    return portraits;
+  }
+
+  // The two characters on stage at a given line, left then right. A newcomer takes the place of the one
+  // who did not just speak. An empty name is the kitten, who listens when a single villager speaks.
+  function conversationSeats(lines, lineIndex) {
+    const first = lines[0].speaker;
+    const partner = lines.find(function (line) { return line.speaker !== first; });
+    const seats = [first, partner ? partner.speaker : ""];
+    for (let index = 1; index <= lineIndex; index += 1) {
+      const speaker = lines[index].speaker;
+      if (seats.indexOf(speaker) === -1) seats[seats[0] === lines[index - 1].speaker ? 1 : 0] = speaker;
+    }
+    return seats;
+  }
+
+  // The scene of the tavern while a conversation is heard: the speaker's bubble above the two characters.
+  function renderConversationStage(ctx, conversation) {
+    const player = ctx.currentPlayer();
+    const portraits = speakerPortraits(ctx);
+    const line = conversation.lines[ctx.conversationLine];
+    const seats = conversationSeats(conversation.lines, ctx.conversationLine);
+    const isLast = ctx.conversationLine === conversation.lines.length - 1;
+    // The longest line, invisible, keeps the same height for every bubble.
+    const longest = conversation.lines.reduce(function (best, entry) { return entry.text.length > best.text.length ? entry : best; });
+    const renderBubble = function (entry, attributes) {
+      return `<p class="stage-bubble ${attributes}><strong>${escapeHtml(entry.speaker)}</strong><span>${escapeHtml(entry.text)}</span></p>`;
+    };
+    return `<div class="stage"${isLast ? "" : ' data-action="conversation-next"'}>
+      <div class="stage-bubbles">
+        ${renderBubble(longest, 'stage-bubble--sizer" aria-hidden="true"')}
+        ${renderBubble(line, `stage-bubble--${seats[0] === line.speaker ? "left" : "right"}"`)}
+      </div>
+      <div class="stage-characters">${seats.map(function (name) {
+        const portrait = name ? portraits[name] : player.jobImage || player.image;
+        return `<img class="stage-character ${name === line.speaker ? "is-speaking" : ""}" src="${escapeHtml(portrait)}" alt="">`;
+      }).join("")}</div>
+    </div>`;
+  }
+
+  function renderConversation(ctx, conversation) {
+    const quest = ctx.quests.find(function (entry) { return entry.id === conversation.questId; });
+    const count = conversation.lines.length;
+    const isLast = ctx.conversationLine === count - 1;
+    const previous = ctx.conversationLine ? '<button class="btn btn-cream" type="button" data-action="conversation-previous" aria-label="Réplique précédente">◀</button>' : "";
+    const next = isLast ? "" : '<button class="btn btn-green" type="button" data-action="conversation-next">Suite ▶</button>';
+    const ending = isLast && quest ? `<p class="conversation-quest">📜 Quête au tableau : « ${escapeHtml(quest.name)} »</p>
+        <button class="btn btn-green" type="button" data-action="show-tavern-quests">Voir le tableau des quêtes</button>` : "";
     return `<section class="panel-card conversation-view" aria-labelledby="conversation-title">
       <h2 class="panel-tab" id="conversation-title"><span aria-hidden="true">${conversation.icon}</span> ${escapeHtml(conversation.title)}</h2>
-      <ol class="conversation-lines">${lines}</ol>
-      ${quest ? `<p class="conversation-quest">📜 Nouvelle quête au tableau : « ${escapeHtml(quest.name)} »</p>
-        <button class="btn btn-green" type="button" data-action="show-tavern-quests">Voir le tableau des quêtes</button>` : ""}
+      ${count > 1 ? `<div class="conversation-controls">${previous}<span class="conversation-progress">${ctx.conversationLine + 1} / ${count}</span>${next}</div>` : ""}
+      ${ending}
       <button class="btn btn-cream" type="button" data-action="close-conversation">← Autres conversations</button>
     </section>`;
   }
@@ -307,6 +345,8 @@
     renderTavernBoard: renderTavernBoard,
     renderConversationList: renderConversationList,
     renderConversation: renderConversation,
+    renderConversationStage: renderConversationStage,
+    conversationSeats: conversationSeats,
     unheardCount: unheardCount,
     renderQuestLog: renderQuestLog,
     renderQuestDetail: renderQuestDetail,

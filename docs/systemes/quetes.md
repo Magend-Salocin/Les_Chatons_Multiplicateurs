@@ -9,6 +9,8 @@ ________________________________________
 
 La taverne a deux onglets : « Quêtes » (le tableau) et « Écouter » (les conversations, voir le [lore](../lore/README.md)). Chaque village a sa taverne : on y entend ses propres conversations et on y trouve les quêtes qu'elles révèlent. Les quêtes du jour s'affichent dans toutes les tavernes.
 
+**Conversations.** Elles se jouent sur scène, une réplique à la fois : la bulle est au-dessus de deux personnages, et celui qui parle est mis en avant. On avance en touchant la scène ou « Suite », et on peut revenir en arrière. Un nouveau venu prend la place de celui qui ne vient pas de parler. Si un seul habitant parle, le chaton l'écoute en face. La conversation compte comme écoutée, et sa quête est annoncée par une notification, à la dernière réplique ; quittée avant, elle reste nouvelle.
+
 **Quêtes d'histoire.** Une chaîne de chapitres par village. Chaque chapitre apparaît au tableau après avoir écouté la conversation qui l'introduit. Réclamer sa récompense débloque la conversation du chapitre suivant. Une quête d'histoire ne se fait qu'une fois. Si son objectif est déjà atteint au moment de l'accepter, elle est tout de suite prête à être réclamée.
 
 | Chapitre | Quête | Objectif | Récompense |
