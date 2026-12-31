@@ -9,7 +9,7 @@
     const player = profile.player;
     const where = profile.area === "dungeon" || profile.dungeonInProgress ? "Exploration du donjon en cours" : "Au village";
     return `<li class="profile-card">
-      <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
+      <img src="${escapeHtml(common.heroPortrait(player))}" alt="">
       <span class="profile-copy">
         <strong>${escapeHtml(player.name)}</strong>
         <small>Niveau ${player.level || 1} · ${player.gold} pièces · ${player.badges.length} badge${player.badges.length > 1 ? "s" : ""}</small>
@@ -37,11 +37,11 @@
       <form id="setup-form">
         <div class="player-config">
           <div class="selected-character">
-            <span class="selected-character-art"><img src="${selected.jobImage}" alt="Costume de ${escapeHtml(selected.jobName)}" data-job-image loading="lazy"></span>
+            <span class="selected-character-art"><img src="${escapeHtml(common.jobPortrait(selected))}" alt="Costume de ${escapeHtml(selected.jobName)}" data-job-image loading="lazy"></span>
             <div class="selected-character-copy">
               <strong data-job-name>${escapeHtml(selected.jobName)}</strong>
               <span data-job-description>${escapeHtml(selected.jobDescription)}</span>
-              <small>Costume provisoire · pas de pouvoir spécial</small>
+              <small>Tu pourras changer sa tenue dans « Ma garde-robe ».</small>
             </div>
           </div>
           <div class="form-row">
@@ -88,7 +88,7 @@
           <div class="scene-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="setup-brand">${common.catLogo}<h1 id="welcome-title">Les Chatons <strong>Multiplicateurs</strong></h1></div>
           <div class="setup-cats" aria-hidden="true">
-            ${ctx.characters.slice(0, 3).map(function (character) { return `<img src="${character.jobImage}" alt="" fetchpriority="high">`; }).join("")}
+            ${ctx.characters.slice(0, 3).map(function (character) { return `<img src="${escapeHtml(common.jobPortrait(character))}" alt="" fetchpriority="high">`; }).join("")}
           </div>
         </div>
         <p class="setup-pitch">Les souris ont dérobé les pelotes du royaume ! Explore le village, pars dans le donjon, réponds aux défis et affronte le Roi des Souris.</p>

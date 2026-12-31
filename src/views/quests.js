@@ -234,7 +234,7 @@
         ${renderBubble(line, `stage-bubble--${seats[0] === line.speaker ? "left" : "right"}"`)}
       </div>
       <div class="stage-characters">${seats.map(function (name, seat) {
-        const portrait = name ? portraits[name] : player.jobImage || player.image;
+        const portrait = name ? portraits[name] : common.heroPortrait(player);
         const looksLeft = ctx.leftFacingPortraits.indexOf(portrait) !== -1;
         const shouldLookLeft = seat === 1;
         const speaking = name === line.speaker;

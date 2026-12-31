@@ -18,7 +18,7 @@
     " ": "drop", c: "hold", Shift: "hold", p: "pause", Escape: "pause"
   };
 
-  // options: { app, render, playEffect, onEnd(session) }. onEnd is called once the level is won or lost, before the render.
+  // options: { app, render, playEffect, kittenLook(), react(animation, duration), onEnd(session) }. react moves the kitten next to the bowl. onEnd is called once the level is won or lost, before the render.
   function create(options) {
     const rules = root.GameCroquettes;
     const board = root.GameCroquettesBoard;
@@ -29,6 +29,7 @@
     let frame = null;
     let repeat = null;
     let touch = null;
+    let kittenFrames = null;
 
     function stopRepeat() {
       root.clearTimeout(repeat);
@@ -49,6 +50,8 @@
 
     function open(level) {
       close();
+      const look = options.kittenLook();
+      kittenFrames = look ? root.KittenSprites.runFrames(look, "droite", 8, { mood: "happy" }) : null;
       session = { levelId: level.id, phase: "start", run: rules.createRun(level), running: false, reward: null, record: false };
       options.render();
     }
@@ -85,10 +88,17 @@
       const canvas = app.querySelector("[data-croq-board]");
       if (!canvas || !session) return;
       const run = session.run;
-      board.drawBoard(canvas, run, rules, root.GameFx.reducedMotion());
+      board.drawBoard(canvas, run, rules, root.GameFx.reducedMotion(), kittenFrames);
       board.drawShapes(app.querySelector("[data-croq-held]"), run.held ? [run.held] : [], 1, rules, run.holdUsed);
       board.drawShapes(app.querySelector("[data-croq-next]"), run.queue, run.queue.length, rules, false);
       view.patchCounters(app, rules, run);
+    }
+
+    // One croquette per line flies from the bowl to the kitten.
+    function feedKitten(count) {
+      const from = root.GameFx.centerOfElement(app.querySelector("[data-croq-bowl]"));
+      const to = root.GameFx.centerOfElement(app.querySelector("[data-hero]"));
+      for (let index = 0; index < count; index += 1) root.GameFx.fly(["🐟", "🍪"][index % 2], from, to, { duration: 500, delay: index * 90, lift: 40 });
     }
 
     function applyLines(event) {
@@ -96,6 +106,8 @@
       options.playEffect("couleur-finie");
       if (count > 1) options.playEffect("mini-chaine", 0.2);
       view.showToast(app, view.LINES_NAMES[count] + " +" + event.points);
+      options.react(count === 4 ? "cheer" : "eat", 1400);
+      feedKitten(count);
       if (count === 4) root.GameFx.shake(app.querySelector("[data-croq-bowl]"));
     }
 
@@ -105,11 +117,13 @@
         if (event.type === "lines") applyLines(event);
         if (event.type === "mice") {
           options.playEffect("mini-couic");
+          options.react("hurt", 700);
           view.showToast(app, "Les souris poussent !");
         }
       });
       const danger = rules.inDanger(session.run);
       if (danger && !session.warned) options.playEffect("mini-alerte", 0.1);
+      if (danger !== Boolean(session.warned)) options.react(danger ? "sad" : "idle");
       session.warned = danger;
       if (session.run.finished || session.run.lost) end();
     }

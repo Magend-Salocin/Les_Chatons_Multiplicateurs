@@ -18,6 +18,7 @@
 .croq-box b { overflow: hidden; font: 800 1.05rem/1.2 var(--font-title); white-space: nowrap; }
 .croq-box canvas { display: block; width: 100%; height: 52px; }
 .croq-next canvas { height: 132px; }
+.croq-hero { width: 100%; height: auto; max-height: 124px; }
 .croq-hold { border-color: #f0b27a; background: #fff3d8; cursor: pointer; touch-action: manipulation; }
 
 .croq-controls { display: flex; width: 100%; max-width: 344px; justify-content: center; gap: 6px; margin: 18px auto 4px; }

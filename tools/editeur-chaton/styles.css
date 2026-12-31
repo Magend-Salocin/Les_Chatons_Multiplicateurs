@@ -26,7 +26,7 @@ header p { margin: 4px 0 0; color: var(--ink-soft); }
 .stage { position: sticky; top: 20px; align-self: start; }
 .pictures { display: flex; gap: 12px; padding: 16px; border: 2px solid var(--line); border-radius: 20px; background: var(--paper); }
 figure { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; }
-figure svg, figure img { display: block; width: 100%; height: min(56vh, 540px); object-fit: contain; }
+figure svg, figure img { display: block; width: 100%; height: min(46vh, 460px); object-fit: contain; }
 figcaption { margin-top: 8px; color: var(--ink-soft); font-size: .9rem; }
 .actions, .presets, .tabs, .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions { margin-top: 12px; }

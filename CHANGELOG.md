@@ -7,6 +7,14 @@ Chaque commit publie une nouvelle version mineure (0.2.0, 0.3.0…). Pour chaque
 
 Un test automatisé vérifie que la version de la page À propos correspond à la dernière version de ce fichier.
 
+## 0.115.0 — 31 décembre 2026
+
+- Nouvelle page « Ma garde-robe » dans l'onglet Chaton : pelage, visage, costume, chapeau, objet et bouclier se changent, et le chaton se tourne dans quatre sens. Certaines pièces s'essaient puis s'achètent avec l'or du jeu ; celles du métier sont offertes.
+- Le chaton personnalisé apparaît au village, dans les quêtes, les cartes, les donjons et les combats, où il marche, attaque et réagit. Une ancienne sauvegarde garde l'image de son métier jusqu'au premier changement de tenue.
+- Mini-jeux : le chaton de l'enfant joue dans la Patrouille, la Livraison, l'énigme des coussins, la Taverne, la Pluie de Croquettes et les Mosaïques.
+- Taverne : les clients et les employés sont redessinés d'après leurs portraits, avec des expressions pour attendre, se réjouir, manger et se fâcher.
+- La tenue et les pièces achetées suivent la sauvegarde exportée.
+
 ## 0.114.0 — 31 décembre 2026
 
 - Arbre à Chat : les trois salles du Jardin des Croquettes ont leurs dessins, un buisson au chapeau d'explorateur, un pont de ficelle et un nid de pie, à la place des emojis.

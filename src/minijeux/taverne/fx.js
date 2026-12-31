@@ -8,26 +8,36 @@
     });
   }
 
-  // Chat dessiné en CSS. mood : neutral, happy, angry, eating. size : largeur de la tête en pixels.
-  function cat(fur, accessory, mood, size, withMoustache) {
-    return '<span class="cat mood-' + (mood || "neutral") + '" style="--fur:' + fur + ';--size:' + (size || 56) + 'px" aria-hidden="true">' +
-      '<span class="cat-body"></span>' +
-      '<span class="cat-ear cat-ear-left"></span><span class="cat-ear cat-ear-right"></span>' +
-      '<span class="cat-head"><span class="cat-eye cat-eye-left"></span><span class="cat-eye cat-eye-right"></span>' +
-      '<span class="cat-cheek cat-cheek-left"></span><span class="cat-cheek cat-cheek-right"></span>' +
-      '<span class="cat-nose"></span><span class="cat-mouth"></span>' +
-      (withMoustache ? '<span class="cat-moustache"></span>' : "") + "</span>" +
-      (accessory ? '<span class="cat-accessory">' + accessory + "</span>" : "") +
-      "</span>";
+  // Attitudes d'un personnage : options de dessin (KittenDrawing.draw).
+  const ATTITUDES = {
+    neutral: { animation: "idle" }, happy: { animation: "idle", mood: "happy" }, cheer: { animation: "cheer" }, eating: { animation: "eat" },
+    angry: { animation: "angry" }, sad: { animation: "sad" }, cooking: { animation: "cook" }
+  };
+
+  function catUrl(character, attitude) {
+    return root.KittenSprites.imageUrl(character.look, Object.assign({ crop: "bust", shadow: false, prop: character.prop }, ATTITUDES[attitude]));
   }
 
-  // Le Tavernier Moustache, hôte de la taverne.
-  function moustache(mood, size) {
-    return cat("#e9b98a", "🎩", mood, size, true);
+  // character : { look, prop }. size : hauteur en pixels.
+  function cat(character, attitude, size) {
+    return '<img class="cat" src="' + catUrl(character, attitude) + '" alt="" style="--size:' + size + 'px">';
+  }
+
+  // Images préparées avant d'être montrées, et gardées en mémoire : un personnage change d'humeur sans clignoter.
+  const preloaded = new Map();
+  function preload(character, attitudes) {
+    attitudes.forEach(function (attitude) {
+      const url = catUrl(character, attitude);
+      if (preloaded.has(url)) return;
+      const image = new Image();
+      image.src = url;
+      preloaded.set(url, image);
+    });
   }
 
   // La salle vue de face : tables, décor et équipements selon le niveau de la taverne.
-  function tavernScene(state, data, rules) {
+  // chef : le chaton de l'enfant, ou le tavernier.
+  function tavernScene(state, data, rules, chef) {
     const level = rules.tavernLevel(state);
     const has = function (id) { return rules.hasEquipment(state, id); };
     let tables = "";
@@ -35,7 +45,7 @@
       tables += '<span class="scene-table"><span class="scene-dish">' + (i % 2 ? "🍲" : "🍘") + "</span></span>";
     }
     const staff = data.STAFF.filter(function (member) { return state.staff[member.id]; })
-      .map(function (member) { return '<span class="scene-staff" title="' + member.name + '">' + cat(member.fur, member.accessory, "happy", 34) + "</span>"; })
+      .map(function (member) { return '<span class="scene-staff" title="' + member.name + '">' + cat(member, "happy", 48) + "</span>"; })
       .join("");
     return '<div class="scene scene-level-' + level.level + '">' +
       '<div class="scene-wall">' +
@@ -48,7 +58,7 @@
       (has("clochette") ? '<div class="scene-bell">🔔</div>' : "") +
       "</div>" +
       '<div class="scene-floor">' +
-      '<div class="scene-counter">' + moustache("happy", 40) + (has("fourneau") || level.burners > 1 ? '<span class="scene-fire">🔥🔥</span>' : '<span class="scene-fire">🔥</span>') + (has("marmite") ? "🫕" : "🍲") + "</div>" +
+      '<div class="scene-counter">' + cat(chef, "cooking", 76) + (has("fourneau") || level.burners > 1 ? '<span class="scene-fire">🔥🔥</span>' : '<span class="scene-fire">🔥</span>') + (has("marmite") ? "🫕" : "🍲") + "</div>" +
       '<div class="scene-tables">' + tables + "</div>" +
       "</div>" +
       '<div class="scene-extras">' + staff + (has("piano") ? '<span class="scene-item">🎹</span>' : "") + (has("garde-manger") ? '<span class="scene-item">🧺</span>' : "") + (level.level >= 3 ? '<span class="scene-item">🪴</span>' : "") + "</div>" +
@@ -173,7 +183,7 @@
   }
 
   root.TaverneFx = {
-    escapeHtml: escapeHtml, cat: cat, moustache: moustache, tavernScene: tavernScene,
+    escapeHtml: escapeHtml, cat: cat, preload: preload, tavernScene: tavernScene,
     floatText: floatText, fly: fly, walkIn: walkIn, coins: coins, countUp: countUp, pop: pop, shake: shake, toast: toast
   };
 })(typeof window !== "undefined" ? window : globalThis);

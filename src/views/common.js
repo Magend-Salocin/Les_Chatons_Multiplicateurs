@@ -65,6 +65,38 @@
     </div>`;
   }
 
+  // Portrait du héros : le chaton personnalisé (src/chaton), ou l'image de son métier. options : voir KittenDrawing.draw.
+  function heroPortrait(player, options) {
+    return root.KittenSprites ? root.KittenSprites.portrait(player, options) : player.jobImage || player.image;
+  }
+
+  // Le héros qui vit la partie d'un mini-jeu ; reactHero le fait changer d'attitude sans redessiner la page.
+  function renderHero(player, animation, className) {
+    return `<img class="mini-hero ${className || ""}" data-hero data-rest="${animation}" src="${escapeHtml(heroPortrait(player, { animation: animation }))}" alt="">`;
+  }
+
+  // Avec une durée, le héros reprend ensuite son attitude ; sans durée, il la garde.
+  function reactHero(page, player, animation, duration) {
+    const image = page.querySelector("[data-hero]");
+    if (!image || !player.look) return;
+    const show = function (name) { image.src = heroPortrait(player, { animation: name }); };
+    if (!duration) {
+      image.dataset.rest = animation;
+      if (!image.reaction) show(animation);
+      return;
+    }
+    root.clearTimeout(image.reaction);
+    show(animation);
+    image.reaction = root.setTimeout(function () {
+      image.reaction = null;
+      show(image.dataset.rest);
+    }, duration);
+  }
+
+  function jobPortrait(character) {
+    return root.KittenSprites ? root.KittenSprites.portrait({ look: root.KittenCatalog.jobLook(character.jobId) }) : character.jobImage;
+  }
+
   function renderSpeech(portrait, bubbleTitle, bubbleText, modifier) {
     return `<div class="speech${modifier ? " " + modifier : ""}">
       <img class="speech-character" src="${escapeHtml(portrait)}" alt="" fetchpriority="high">
@@ -307,6 +339,10 @@
     catLogo: catLogo,
     renderGameHeader: renderGameHeader,
     renderRibbon: renderRibbon,
+    heroPortrait: heroPortrait,
+    jobPortrait: jobPortrait,
+    renderHero: renderHero,
+    reactHero: reactHero,
     renderSpeech: renderSpeech,
     renderBottomNav: renderBottomNav,
     renderTabs: renderTabs,

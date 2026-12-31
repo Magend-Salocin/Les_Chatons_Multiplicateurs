@@ -108,3 +108,9 @@ button.mosaic-slot { cursor: pointer; }
 .mosaic-reserve-mouse { border-color: rgba(74,46,27,.35); box-shadow: 0 3px 0 rgba(74,46,27,.3), inset 0 2px 0 rgba(255,255,255,.45); transition: transform .1s; }
 .mosaic-reserve-mouse:not(:disabled):active { transform: scale(.9); }
 .mosaic-card .dot { display: inline-block; width: 16px; height: 16px; flex: none; border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
+
+/* Le chaton suit le travail des souris. */
+.mosaic-coach { display: flex; align-items: center; gap: 10px; }
+.mosaic-coach .mini-hero { width: 76px; height: 94px; margin: 0; flex: none; }
+.mosaic-coach .mosaic-feedback { flex: 1; margin: 0; background: #fff3d8; }
+.mosaic-coach .mosaic-feedback.is-wrong { background: #fdebd6; }

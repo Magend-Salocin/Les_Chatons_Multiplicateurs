@@ -66,6 +66,7 @@
 
   // The pages opened from the kitten page. quests: at the village only, where they are accepted and claimed.
   const CAT_PAGES = {
+    wardrobe: { title: "Ma garde-robe", icon: "👕", render: function (ctx, player) { return views.wardrobe.render(ctx, player); } },
     bag: { title: "Mon sac", icon: "🎒", render: function (ctx, player) { return `<div class="panel-card bag-card">${renderBagContent(ctx, player)}</div>`; } },
     quests: { title: "Mes quêtes", icon: "📜", render: function (ctx, player) { return views.quests.renderKittenQuests(ctx, player); } },
     cards: { title: "Mes cartes", icon: "🎴", render: function (ctx) { return views.cardsAlbum.renderDeck(ctx); } },
@@ -84,6 +85,7 @@
     const pages = ctx.rules.notebookSections(player, ctx.notebook, ctx.conversations).reduce(function (sum, section) { return sum + section.entries.length; }, 0);
     const count = function (number, word) { return number + " " + word + (number > 1 ? "s" : ""); };
     return [
+      { id: "wardrobe", text: player.look ? "Habille ton chaton" : "Nouveau style à essayer" },
       { id: "bag", text: count(itemCount, "objet") + ", " + count(player.badges.length, "badge") },
       ctx.state.area === "village" ? { id: "quests", text: claimable ? count(claimable, "récompense") + " à prendre !" : active ? active + " en cours" : "Aucune en cours", badge: claimable } : null,
       cardsOpen
@@ -115,7 +117,7 @@
       ${common.renderRibbon("{Mon Chaton|Ma Chatonne}", { id: "cat-title" })}
       <div class="cat-hero">
         <div class="sunburst" aria-hidden="true"></div>
-        <img class="cat-hero-img" src="${escapeHtml(player.jobImage || player.image)}" alt="${escapeHtml(player.name)}, ${escapeHtml(player.jobName || "aventurier")}">
+        <img class="cat-hero-img" src="${escapeHtml(common.heroPortrait(player, { animation: "idle" }))}" alt="${escapeHtml(player.name)}, ${escapeHtml(player.jobName || "aventurier")}">
         <span class="level-badge"><small>Niveau</small>${player.level || 1}</span>
       </div>
       <div class="name-plate">

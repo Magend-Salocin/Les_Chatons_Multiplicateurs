@@ -155,6 +155,9 @@
       jobName: character.jobName,
       jobImage: character.jobImage,
       jobDescription: character.jobDescription,
+      // Look of the kitten (src/chaton/catalog.js), null for the picture of its job, and pieces bought as "field:choice".
+      look: null,
+      wardrobe: [],
       skillUsed: false,
       allyUsed: false,
       hp: 100,
@@ -664,12 +667,13 @@
   function normalizePlayer(player, characters, items) {
     const normalized = Object.assign({}, player);
     delete normalized.turnsLost;
-    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) {
+    ["activeQuests", "completedQuests", "visitedRooms", "defeatedRooms", "unlockedTables", "badges", "heardConversations", "heardStories", "wardrobe", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) {
       if (!Array.isArray(normalized[key])) normalized[key] = [];
     });
     if (!normalized.inventory || typeof normalized.inventory !== "object") normalized.inventory = {};
     migrateEquipment(normalized, items || []);
     delete normalized.unequipped;
+    if (!normalized.look || typeof normalized.look !== "object") normalized.look = null;
     normalized.gender = normalizeGender(normalized.gender);
     normalized.badges = normalized.badges.map(badgeIdFromSave).filter(function (id, index, list) { return list.indexOf(id) === index; });
     if (!Number.isInteger(normalized.dungeonsCompleted)) normalized.dungeonsCompleted = 0;

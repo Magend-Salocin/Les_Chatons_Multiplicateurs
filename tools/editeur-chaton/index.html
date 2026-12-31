@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Éditeur de chaton (essai) — Les Chatons Multiplicateurs</title>
+<title>Éditeur de chaton — Les Chatons Multiplicateurs</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main class="editor">
   <header>
     <h1>Éditeur de chaton</h1>
-    <p>Page d'essai, séparée du jeu.</p>
+    <p>Page de travail : toutes les pièces du jeu, sans prix. Les dessins viennent de src/chaton.</p>
   </header>
   <section class="stage" aria-label="Aperçu">
     <div class="pictures">
       <figure><div id="preview"></div><figcaption>Dessin SVG</figcaption></figure>
-      <figure id="reference" hidden><img id="reference-image" alt=""><figcaption>Image actuelle du jeu</figcaption></figure>
+      <figure id="reference" hidden><img id="reference-image" alt=""><figcaption>Image d'origine</figcaption></figure>
     </div>
+    <div class="actions" id="views" role="group" aria-label="Orientation"></div>
+    <div class="actions" id="motions" role="group" aria-label="Mouvement"></div>
     <div class="actions">
       <button type="button" id="random">Au hasard</button>
       <button type="button" id="undo">Annuler</button>
@@ -26,15 +28,20 @@
     <p id="status" role="status"></p>
   </section>
   <section class="options" aria-label="Options">
-    <h2>Partir d'un modèle</h2>
+    <h2>Partir d'un métier</h2>
     <div class="presets" id="presets"></div>
-    <nav class="tabs" id="tabs" aria-label="Parties du chaton"></nav>
+    <nav class="tabs" id="tabs" aria-label="Pièces"></nav>
     <div id="fields"></div>
   </section>
 </main>
 <noscript>L'éditeur a besoin de JavaScript pour fonctionner.</noscript>
-<script src="catalog.js"></script>
-<script src="drawings.js"></script>
+<script src="../../src/chaton/catalog.js"></script>
+<script src="../../src/chaton/base.js"></script>
+<script src="../../src/chaton/fur.js"></script>
+<script src="../../src/chaton/face.js"></script>
+<script src="../../src/chaton/clothes.js"></script>
+<script src="../../src/chaton/gear.js"></script>
+<script src="../../src/chaton/drawings.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

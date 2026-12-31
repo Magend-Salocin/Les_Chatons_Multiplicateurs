@@ -91,7 +91,7 @@
   function renderSquare(ctx, player, claimableCount) {
     const village = ctx.village;
     const ribbon = common.renderRibbon(village.name, { icon: village.icon, align: "start", id: "village-title" });
-    const speech = common.renderSpeech(player.jobImage || player.image, village.welcome, "Où veux-tu aller ?");
+    const speech = common.renderSpeech(common.heroPortrait(player), village.welcome, "Où veux-tu aller ?");
     return `${renderScene("village", ribbon, speech, sceneSlot(ctx, "square"))}
       <nav class="place-list" aria-label="Lieux du village">
         ${village.shopIds.length ? renderPlaceCard({ kind: "market", villageArt: village.id, action: "village-market", icon: "🧺", detail: "🐟", title: "Le marché", text: village.marketText }) : ""}
@@ -118,7 +118,7 @@
 
   function renderMarket(ctx, player) {
     const ribbon = common.renderRibbon("Le Marché", { icon: "🧺", back: { action: "village-home", label: "Retour au village" }, id: "village-title" });
-    const speech = common.renderSpeech(player.jobImage || player.image, "Les étals sont ouverts !", "Quelle boutique veux-tu visiter ?");
+    const speech = common.renderSpeech(common.heroPortrait(player), "Les étals sont ouverts !", "Quelle boutique veux-tu visiter ?");
     return `${renderScene("market", ribbon, speech, sceneSlot(ctx, "market"))}
       ${views.shop.renderVillageShopPicker(ctx)}`;
   }

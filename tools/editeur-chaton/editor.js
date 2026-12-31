@@ -6,11 +6,22 @@
   const drawing = window.KittenDrawing;
   const STORAGE_KEY = "chatons-editeur-essai";
   const PNG_SCALE = 2;
+  const IMAGES = "../../assets/visuel/game/atlas-metiers/planche-";
+  const JOBS = [
+    { id: "epeiste", name: "Épéiste", image: "01-haut-gauche-epeiste" }, { id: "mage", name: "Mage", image: "01-haut-droite-mage" },
+    { id: "archer", name: "Archer", image: "01-bas-gauche-archer" }, { id: "guerrier", name: "Guerrier", image: "01-bas-droite-guerrier-a-la-hache" },
+    { id: "alchimiste", name: "Alchimiste", image: "02-haut-gauche-alchimiste" }, { id: "clerc", name: "Clerc", image: "02-haut-droite-clerc" },
+    { id: "voleur", name: "Voleur", image: "02-bas-gauche-voleur-eclaireur" }, { id: "chevalier", name: "Chevalier", image: "02-bas-droite-chevalier" }
+  ];
+  const VIEW_NAMES = { droite: "Droite", face: "Face", gauche: "Gauche", dos: "Dos" };
+  const MOTION_NAMES = { idle: "Repos", walk: "Course", attack: "Attaque", hurt: "Coup reçu", cheer: "Joie", eat: "Manger", cook: "Cuisiner", angry: "Fâché", sad: "Triste" };
   const byId = function (id) { return document.getElementById(id); };
 
   const history = [];
-  let look = readSavedLook() || catalog.normalize(catalog.PRESETS[0].look);
-  let tabId = catalog.TABS[0].id;
+  let look = readSavedLook() || catalog.jobLook(JOBS[0].id);
+  let fieldId = catalog.FIELDS[0].id;
+  let view = "droite";
+  let motion = null;
   let presetId = matchingPresetId();
 
   function readSavedLook() {
@@ -32,37 +43,43 @@
 
   function matchingPresetId() {
     const current = JSON.stringify(look);
-    const preset = catalog.PRESETS.find(function (candidate) { return JSON.stringify(catalog.normalize(candidate.look)) === current; });
+    const preset = JOBS.find(function (candidate) { return JSON.stringify(catalog.jobLook(candidate.id)) === current; });
     return preset ? preset.id : null;
   }
 
   function renderPreview() {
-    byId("preview").innerHTML = drawing.draw(look, { paper: true, label: "Aperçu du chaton" });
+    byId("preview").innerHTML = drawing.draw(look, { paper: true, view: view, animation: motion, label: "Aperçu du chaton" });
     // La référence reste affichée pendant les retouches d'un modèle, pour comparer.
-    const preset = catalog.PRESETS.find(function (candidate) { return candidate.id === presetId; });
+    const preset = JOBS.find(function (candidate) { return candidate.id === presetId; });
     byId("reference").hidden = !preset;
     if (preset) {
-      byId("reference-image").src = preset.image;
-      byId("reference-image").alt = "Image actuelle : " + preset.name;
+      byId("reference-image").src = IMAGES + preset.image + ".webp";
+      byId("reference-image").alt = "Image d'origine : " + preset.name;
     }
+    const renderButtons = function (id, names, active) {
+      byId(id).innerHTML = Object.keys(names).map(function (key) { return `<button type="button" data-value="${key}" aria-pressed="${key === active}">${names[key]}</button>`; }).join("");
+    };
+    renderButtons("views", VIEW_NAMES, view);
+    renderButtons("motions", MOTION_NAMES, motion);
     byId("undo").disabled = history.length === 0;
   }
 
   function renderChoice(field, choice) {
     const picture = choice.color
       ? `<span class="swatch" style="background:${choice.color}"></span>`
-      : drawing.draw(Object.assign({}, look, { [field.id]: choice.id }), { crop: field.crop });
+      : drawing.draw(Object.assign({}, look, { [field.id]: choice.id }), { crop: field.crop, view: view });
     return `<button type="button" class="choice ${choice.color ? "choice--color" : ""}" data-field="${field.id}" data-choice="${choice.id}" aria-pressed="${look[field.id] === choice.id}">${picture}${choice.name}</button>`;
   }
 
   function renderOptions() {
-    byId("presets").innerHTML = catalog.PRESETS.map(function (preset) {
+    byId("presets").innerHTML = JOBS.map(function (preset) {
       return `<button type="button" data-preset="${preset.id}" aria-pressed="${matchingPresetId() === preset.id}">${preset.name}</button>`;
     }).join("");
-    byId("tabs").innerHTML = catalog.TABS.map(function (tab) {
-      return `<button type="button" data-tab="${tab.id}" aria-pressed="${tab.id === tabId}">${tab.name}</button>`;
+    const mainFields = catalog.FIELDS.filter(function (field) { return field.icon; });
+    byId("tabs").innerHTML = mainFields.map(function (field) {
+      return `<button type="button" data-tab="${field.id}" aria-pressed="${field.id === fieldId}">${field.icon} ${field.name}</button>`;
     }).join("");
-    byId("fields").innerHTML = catalog.FIELDS.filter(function (field) { return field.tab === tabId; }).map(function (field) {
+    byId("fields").innerHTML = catalog.FIELDS.filter(function (field) { return field.id === fieldId || field.colorOf === fieldId; }).map(function (field) {
       return `<div class="field" role="group" aria-label="${field.name}"><h3>${field.name}</h3><div class="choices">${field.choices.map(function (choice) { return renderChoice(field, choice); }).join("")}</div></div>`;
     }).join("");
   }
@@ -100,7 +117,7 @@
   }
 
   function svgBlob() {
-    return new Blob([drawing.draw(look, { paper: true, label: "Chaton" })], { type: "image/svg+xml" });
+    return new Blob([drawing.draw(look, { paper: true, view: view, animation: motion, label: "Chaton" })], { type: "image/svg+xml" });
   }
 
   function exportPng() {
@@ -130,17 +147,26 @@
     if (!button) return;
     const data = button.dataset;
     if (data.tab) {
-      tabId = data.tab;
+      fieldId = data.tab;
       renderOptions();
       keepFocus(`[data-tab="${data.tab}"]`);
     } else if (data.preset) {
-      const preset = catalog.PRESETS.find(function (candidate) { return candidate.id === data.preset; });
-      changeLook(preset.look, preset.id);
+      changeLook(catalog.jobLook(data.preset), data.preset);
       keepFocus(`[data-preset="${data.preset}"]`);
     } else if (data.field) {
       if (look[data.field] !== data.choice) changeLook(Object.assign({}, look, { [data.field]: data.choice }), presetId);
       keepFocus(`[data-field="${data.field}"][data-choice="${data.choice}"]`);
     }
+  });
+  byId("views").addEventListener("click", function (event) {
+    view = event.target.dataset.value || view;
+    render();
+  });
+  byId("motions").addEventListener("click", function (event) {
+    const wanted = event.target.dataset.value;
+    if (!wanted) return;
+    motion = wanted === motion ? null : wanted;
+    renderPreview();
   });
   byId("random").addEventListener("click", function () { changeLook(catalog.randomLook(Math.random), null); });
   byId("undo").addEventListener("click", undo);

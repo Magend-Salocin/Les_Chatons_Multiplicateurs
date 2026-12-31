@@ -63,11 +63,12 @@
     return `<h1 class="mosaic-heading">${level.icon} ${escapeHtml(level.name)}</h1>`;
   }
 
-  function renderStart(level) {
+  function renderStart(player, level) {
     const extra = level.goal === "burnt" ? "<p>Des croquettes brûlées attendent au fond. Complète leurs lignes pour les faire disparaître.</p>"
       : level.mice ? `<p>Attention : toutes les ${level.mice} pièces, les souris poussent une ligne de croquettes brûlées par en dessous !</p>`
         : level.goal === "endless" ? "<p>La chute accélère toutes les 10 lignes. Jusqu'où iras-tu ?</p>" : "";
-    return `<p class="croq-goal"><small>Objectif</small><b>${escapeHtml(goalText(level))}</b></p>
+    return `${common.renderHero(player, "idle")}
+      <p class="croq-goal"><small>Objectif</small><b>${escapeHtml(goalText(level))}</b></p>
       ${extra}
       <ul class="delivery-help">
         <li><b>Déplacer</b> glisse le doigt sur la gamelle, ou les flèches ←&nbsp;→</li>
@@ -89,7 +90,7 @@
     return common.renderPawButton(`data-action="croquettes-move" data-move="${move}" aria-label="${label}" ${running ? "" : "disabled"}`, icon, "paw-key--game");
   }
 
-  function renderPlay(ctx, session, level) {
+  function renderPlay(ctx, player, session, level) {
     const rules = ctx.croquettesRules;
     const run = session.run;
     const running = session.running;
@@ -102,6 +103,7 @@
         <div class="croq-side">
           <button class="croq-box croq-hold" type="button" data-action="croquettes-move" data-move="hold" ${running ? "" : "disabled"} aria-label="Réserve : garder cette pièce pour plus tard"><small>Réserve</small><canvas data-croq-held></canvas></button>
           <p class="croq-box"><small>${goalLabel(level)}</small><b data-croq-progress>${progressText(rules, run)}</b></p>
+          ${common.renderHero(player, rules.inDanger(run) ? "sad" : "idle", "croq-hero")}
         </div>
         <div class="croq-bowl" data-croq-bowl>
           <canvas data-croq-board role="img" aria-label="La gamelle : les croquettes tombent du haut."></canvas>
@@ -138,7 +140,8 @@
     if (level.goal !== "endless") lines.push("Niveau réussi : " + plural(reward.base, "pièce", "pièces"));
     if (reward.bonus) lines.push("Grand festin, 4 lignes d'un coup : +" + reward.bonus);
     if (reward.replay) lines.push("Niveau déjà réussi une fois : gain divisé par deux");
-    return `<p class="mosaic-feedback is-correct mosaic-appear">${level.goal === "endless" ? "La gamelle est pleine à ras bord. Belle partie !" : "Bravo ! Les chatons ont le ventre bien rond."}</p>
+    return `${common.renderHero(player, "cheer")}
+      <p class="mosaic-feedback is-correct mosaic-appear">${level.goal === "endless" ? "La gamelle est pleine à ras bord. Belle partie !" : "Bravo ! Les chatons ont le ventre bien rond."}</p>
       <ul class="mosaic-reward mosaic-appear">${lines.map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul>
       <p class="mosaic-total mosaic-appear">${common.coin()} <b>+${reward.gold}</b> pièces d'or</p>
       ${next ? `<button class="btn btn-green btn-large" type="button" data-action="croquettes-open" data-level-id="${next.id}">Niveau suivant</button>` : ""}
@@ -148,8 +151,9 @@
       </div>`;
   }
 
-  function renderLost(ctx, session, level) {
-    return `<p class="mosaic-feedback is-wrong mosaic-appear">La gamelle déborde ! ${goalLabel(level)} : ${progressText(ctx.croquettesRules, session.run)}. Évite de laisser des trous sous les croquettes, et réessaie.</p>
+  function renderLost(ctx, player, session, level) {
+    return `${common.renderHero(player, "sad")}
+      <p class="mosaic-feedback is-wrong mosaic-appear">La gamelle déborde ! ${goalLabel(level)} : ${progressText(ctx.croquettesRules, session.run)}. Évite de laisser des trous sous les croquettes, et réessaie.</p>
       <ul class="mosaic-reward mosaic-appear">${scoreLines(session.run, session.record).map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul>
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="croquettes-close">Autres niveaux</button>
@@ -161,10 +165,10 @@
   function renderStage(ctx, player) {
     const session = ctx.croquettes;
     const level = ctx.croquettesRules.levelById(session.levelId);
-    if (session.phase === "play") return `<main class="delivery-stage croq-stage" aria-label="Partie en cours">${renderPlay(ctx, session, level)}</main>`;
+    if (session.phase === "play") return `<main class="delivery-stage croq-stage" aria-label="Partie en cours">${renderPlay(ctx, player, session, level)}</main>`;
     const body = session.phase === "result" ? renderResult(ctx, player, session, level)
-      : session.phase === "lost" ? renderLost(ctx, session, level)
-        : renderStart(level);
+      : session.phase === "lost" ? renderLost(ctx, player, session, level)
+        : renderStart(player, level);
     return `<main class="delivery-stage delivery-stage--card"><section class="panel-card mosaic-card">${renderHeading(level)}${body}</section></main>`;
   }
 

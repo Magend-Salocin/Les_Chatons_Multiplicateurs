@@ -28,10 +28,12 @@
   ];
 
   // patience et tip : multiplicateurs (1 = normal). likes : recettes commandées plus souvent.
+  // look : tenue du client (src/chaton/catalog.js), proche de son portrait illustré. prop : objet qu'il tient (PROPS dans src/chaton/gear.js).
   // group : commande toujours 2 ou 3 portions. minDay : premier jour de visite.
   const CUSTOMERS = [
     {
-      id: "mina", name: "Mina", title: "la poissonnière", fur: "#f2a65a", accessory: "🐟", personality: "Gourmande de poisson",
+      id: "mina", name: "Mina", title: "la poissonnière", personality: "Gourmande de poisson",
+      look: { fur: "roux", pattern: "tigre", eyeColor: "vert", costume: "salopette", costumeColor: "bleu", hat: "bandana", hatColor: "rouge", held: "poisson" },
       patience: 1, tip: 1, likes: ["poisson", "tarte", "brochettes"],
       lines: {
         order: ["J'espère que tu as du bon poisson aujourd'hui !", "Le poisson, ça me connaît. Épate-moi !"],
@@ -40,7 +42,8 @@
       }
     },
     {
-      id: "milo", name: "Milo", title: "le tricoteur", fur: "#b9b9cc", accessory: "🧶", personality: "Calme et rêveur",
+      id: "milo", name: "Milo", title: "le tricoteur", personality: "Calme et rêveur",
+      look: { fur: "gris", pattern: "tigre", costume: "gilet", costumeColor: "brun", neck: "echarpe", neckColor: "rouge", shield: "pelote", shieldColor: "bleu" },
       patience: 1.3, tip: 0.9, likes: ["soupe", "the", "veloute"],
       lines: {
         order: ["Une soupe chaude, et je pourrai tricoter toute la nuit !", "Je ne suis pas pressé... enfin, pas trop."],
@@ -49,7 +52,8 @@
       }
     },
     {
-      id: "brindille", name: "Brindille", title: "la forgeronne", fur: "#8a5a3c", accessory: "🔨", personality: "Pressée et affamée",
+      id: "brindille", name: "Brindille", title: "la forgeronne", personality: "Pressée et affamée",
+      look: { fur: "roux", pattern: "tigre", costume: "salopette", costumeColor: "brun", neck: "foulard", neckColor: "rouge" },
       patience: 0.75, tip: 1.3, likes: ["croquettes", "gateau", "ragout"],
       lines: {
         order: ["Il me faut quelque chose de consistant. La forge m'attend !", "Vite, vite, mon feu va s'éteindre !"],
@@ -58,7 +62,8 @@
       }
     },
     {
-      id: "barbe-grise", name: "Capitaine Barbe-Grise", title: "", fur: "#d9d4cc", accessory: "🏴‍☠️", personality: "Bon vivant",
+      id: "barbe-grise", name: "Capitaine Barbe-Grise", title: "", personality: "Bon vivant",
+      look: { fur: "gris", glasses: "moustache", costume: "pourpoint", costumeColor: "bleu", hat: "pirate", hatColor: "bleu", shoes: "bottes" },
       patience: 1.1, tip: 1.2, likes: ["croquettes", "poisson", "ragout"],
       lines: {
         order: ["Une bonne taverne se reconnaît à ses croquettes !", "Moussaillon ! De quoi nourrir un vieux loup de mer !"],
@@ -67,7 +72,8 @@
       }
     },
     {
-      id: "bernique", name: "Bernique", title: "la marchande", fur: "#f6d7b0", accessory: "🐚", personality: "Fine négociatrice",
+      id: "bernique", name: "Bernique", title: "la marchande", personality: "Fine négociatrice",
+      look: { fur: "blanc", pattern: "taches", eyeColor: "vert", costume: "tunique", costumeColor: "or", neck: "foulard", neckColor: "rouge" }, prop: "cuillere",
       patience: 1, tip: 0.8, likes: ["soupe", "veloute", "the"],
       lines: {
         order: ["La soupe qui porte mon nom, s'il te plaît !", "Je connais le prix de chaque coquillage. Et de chaque soupe !"],
@@ -76,7 +82,8 @@
       }
     },
     {
-      id: "bigorneau", name: "Matelot Bigorneau", title: "le jeune marin", fur: "#fafafa", accessory: "⚓", personality: "Plein d'énergie",
+      id: "bigorneau", name: "Matelot Bigorneau", title: "le jeune marin", personality: "Plein d'énergie",
+      look: { fur: "chocolat", pattern: "tigre", costume: "mariniere", costumeColor: "bleu", cape: "sac", capeColor: "brun", neck: "foulard", neckColor: "rouge", hat: "bonnet", hatColor: "rouge" },
       patience: 0.85, tip: 1, likes: ["croquettes", "gateau", "pudding"],
       lines: {
         order: ["Ohé ! J'ai une faim de baleine !", "Le capitaine dit que c'est la meilleure taverne du village !"],
@@ -85,7 +92,8 @@
       }
     },
     {
-      id: "grisou", name: "Vieux Grisou", title: "le voyageur", fur: "#7d7d7d", accessory: "🎒", personality: "Sage et patient",
+      id: "grisou", name: "Vieux Grisou", title: "le voyageur", personality: "Sage et patient",
+      look: { fur: "nuit", eyes: "doux", glasses: "moustache", costume: "tunique", costumeColor: "ardoise", cape: "sac", capeColor: "brun", hat: "mousquetaire", hatColor: "brun" },
       patience: 1.5, tip: 1.1, likes: ["the", "ragout", "tarte"], minDay: 2,
       lines: {
         order: ["J'ai goûté les plats de cent villages. Voyons le tien.", "Une bonne table après une longue route, voilà le bonheur."],
@@ -94,7 +102,8 @@
       }
     },
     {
-      id: "touristes", name: "Pistache et Caramel", title: "les touristes", fur: "#c7a46b", accessory: "📷", personality: "Curieux de tout",
+      id: "touristes", name: "Pistache et Caramel", title: "les touristes", personality: "Curieux de tout",
+      look: { fur: "chocolat", pattern: "tigre", eyeColor: "vert", costume: "tunique", costumeColor: "vert", neck: "foulard", neckColor: "or", hat: "paille", shoes: "bottes" },
       patience: 1, tip: 1.4, likes: [], group: true, minDay: 2,
       lines: {
         order: ["On vient de loin pour goûter la cuisine du village !", "Une photo du plat d'abord, puis on mange !"],
@@ -103,7 +112,8 @@
       }
     },
     {
-      id: "biscotte", name: "Biscotte", title: "la boulangère", fur: "#f4e1c1", accessory: "🥖", personality: "Exigeante en desserts",
+      id: "biscotte", name: "Biscotte", title: "la boulangère", personality: "Exigeante en desserts",
+      look: { fur: "miel", pattern: "tigre", eyeColor: "noisette", costume: "robe", costumeColor: "rouge", hat: "toque" },
       patience: 1, tip: 1.1, likes: ["gateau", "pudding", "tarte"],
       lines: {
         order: ["Je fais du pain toute la journée. Ce soir, je veux un dessert !", "Montre-moi ce que tu sais faire, chef !"],
@@ -112,7 +122,8 @@
       }
     },
     {
-      id: "mitaine", name: "Mamie Mitaine", title: "la doyenne", fur: "#e8e8e8", accessory: "👓", personality: "Douce et bavarde",
+      id: "mitaine", name: "Mamie Mitaine", title: "la doyenne", personality: "Douce et bavarde",
+      look: { fur: "blanc", tail: "panache", glasses: "lunettes", costume: "robe", costumeColor: "violet", neck: "echarpe", neckColor: "rouge" },
       patience: 1.4, tip: 1, likes: ["the", "soupe", "veloute"], minDay: 3,
       lines: {
         order: ["De mon temps, on prenait le temps de bien manger.", "Un petit quelque chose de doux pour une vieille chatte ?"],
@@ -122,9 +133,13 @@
     }
   ];
 
+  // Aux fourneaux quand le chaton de l'enfant n'a pas encore été personnalisé.
+  const TAVERN_KEEPER = { look: { fur: "roux", pattern: "tigre", glasses: "moustache", costume: "gilet", costumeColor: "brun" }, prop: "cuillere" };
+
   // Cliente de la Visite royale : elle ne vient que ce jour-là.
   const ROYAL_CUSTOMER = {
-    id: "hermine", name: "Dame Hermine", title: "l'envoyée royale", fur: "#ffffff", accessory: "👑", personality: "Très exigeante",
+    id: "hermine", name: "Dame Hermine", title: "l'envoyée royale", personality: "Très exigeante",
+      look: { fur: "blanc", tail: "panache", eyes: "doux", eyeColor: "bleu", costume: "etoilee", costumeColor: "violet", cape: "royale", capeColor: "rouge", hat: "couronne" },
     patience: 0.9, tip: 2, likes: ["gateau", "pudding", "ragout"], royal: true,
     lines: {
       order: ["La cour a entendu parler de ta taverne. Voyons si c'est mérité.", "Je goûterai votre meilleur plat, je vous prie."],
@@ -136,22 +151,26 @@
   // levels[n].bonus : bonus du niveau n+1 (0.15 = 15 %). Salaire du jour : WAGE_PER_LEVEL pièces par niveau.
   const STAFF = [
     {
-      id: "minette", name: "Minette", job: "Cuisinière", fur: "#f7c6d0", accessory: "🥄", hireCost: 40,
+      id: "minette", name: "Minette", job: "Cuisinière", hireCost: 40,
+      look: { fur: "guimauve", costume: "salopette", costumeColor: "rose", hat: "toque" }, prop: "cuillere",
       skill: "Prépare les plats plus vite.",
       levels: [{ bonus: 0.15, label: "Plats 15 % plus rapides" }, { bonus: 0.3, label: "Plats 30 % plus rapides" }, { bonus: 0.45, label: "Plats 45 % plus rapides" }]
     },
     {
-      id: "felix", name: "Félix", job: "Serveur", fur: "#3b3b46", accessory: "🎀", hireCost: 50,
+      id: "felix", name: "Félix", job: "Serveur", hireCost: 50,
+      look: { fur: "nuit", eyeColor: "vert", costume: "gilet", costumeColor: "noir", neck: "noeud", neckColor: "rouge" },
       skill: "Nettoie les tables tout seul et calme les clients.",
       levels: [{ bonus: 0.15, label: "Patience +15 %, tables nettoyées" }, { bonus: 0.3, label: "Patience +30 %, tables nettoyées" }, { bonus: 0.45, label: "Patience +45 %, tables nettoyées" }]
     },
     {
-      id: "plume", name: "Plume", job: "Barmaid", fur: "#fff3e0", accessory: "🫖", hireCost: 70,
+      id: "plume", name: "Plume", job: "Barmaid", hireCost: 70,
+      look: { fur: "creme", eyeColor: "bleu", costume: "tunique", costumeColor: "turquoise", hat: "fleurs" },
       skill: "Rend les clients plus heureux : plus de pourboires.",
       levels: [{ bonus: 0.2, label: "Pourboires +20 %" }, { bonus: 0.4, label: "Pourboires +40 %" }, { bonus: 0.6, label: "Pourboires +60 %" }]
     },
     {
-      id: "gaston", name: "Gaston", job: "Gestionnaire", fur: "#c08040", accessory: "📒", hireCost: 90,
+      id: "gaston", name: "Gaston", job: "Gestionnaire", hireCost: 90,
+      look: { fur: "miel", pattern: "tigre", glasses: "monocle", costume: "pourpoint", costumeColor: "vert" },
       skill: "Négocie les ingrédients et les salaires.",
       levels: [{ bonus: 0.1, label: "Dépenses −10 %" }, { bonus: 0.2, label: "Dépenses −20 %" }, { bonus: 0.3, label: "Dépenses −30 %" }]
     }
@@ -251,7 +270,7 @@
 
   const data = {
     INGREDIENTS, INGREDIENT_UNIT_PRICE, RECIPES, CUSTOMERS, ROYAL_CUSTOMER, STAFF, WAGE_PER_LEVEL, TRAINING, TAVERN_LEVELS,
-    EQUIPMENT, INGREDIENT_PACKS, EVENTS, OBJECTIVES, HOST_PORTRAITS
+    EQUIPMENT, INGREDIENT_PACKS, EVENTS, OBJECTIVES, HOST_PORTRAITS, TAVERN_KEEPER
   };
   root.TaverneData = data;
   if (typeof module !== "undefined" && module.exports) module.exports = data;

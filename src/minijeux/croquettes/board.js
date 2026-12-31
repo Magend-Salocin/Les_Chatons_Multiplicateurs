@@ -142,8 +142,18 @@
     pen.stroke();
   }
 
-  // The cat runs along the full rows: what is behind it has been eaten.
-  function drawEatenRows(pen, cell, run, rules, still) {
+  // The child's kitten, as tall as the rows it eats and a little more.
+  function drawOwnCat(pen, cell, rows, rules, x, frames) {
+    const top = Math.min.apply(null, rows) - rules.HIDDEN_ROWS;
+    const bottom = Math.max.apply(null, rows) - rules.HIDDEN_ROWS + 1;
+    const height = (bottom - top + 1.4) * cell;
+    const width = height * frames[0].width / frames[0].height;
+    pen.drawImage(frames[Math.floor(x * 1.5) % frames.length], x * cell - width / 2, bottom * cell - height * 0.97, width, height);
+  }
+
+  // The cat runs along the full rows: what is behind it has been eaten. kittenFrames: see drawBoard.
+  function drawEatenRows(pen, cell, run, rules, still, kittenFrames) {
+    const own = kittenFrames && kittenFrames.every(function (frame) { return frame.isReady; });
     const done = 1 - Math.max(0, run.clearing.left) / rules.CLEAR_TIME;
     const cat = done * (rules.COLS + 1);
     run.clearing.rows.forEach(function (row) {
@@ -156,17 +166,18 @@
         pen.drawImage(sprite(id, Math.ceil(cell)), x * cell, y, cell, cell);
       });
       pen.globalAlpha = 1;
-      if (still) return;
+      if (still || own) return;
       pen.fillStyle = "#000";
       pen.font = cell * 1.15 + "px serif";
       pen.textAlign = "center";
       pen.textBaseline = "middle";
       pen.fillText("🐱", (cat - 0.5) * cell, y + cell * 0.55);
     });
+    if (own && !still) drawOwnCat(pen, cell, run.clearing.rows, rules, Math.max(0, cat - 0.5), kittenFrames);
   }
 
-  // still: the device asks for fewer animations.
-  function drawBoard(canvas, run, rules, still) {
+  // still: the device asks for fewer animations. kittenFrames: a stride of the child's kitten (KittenSprites.runFrames), or null.
+  function drawBoard(canvas, run, rules, still, kittenFrames) {
     const pen = preparePen(canvas);
     if (!pen) return;
     const cell = canvas.width / rules.COLS;
@@ -179,7 +190,7 @@
         if (id) pen.drawImage(sprite(id, size), x * cell, (y - rules.HIDDEN_ROWS) * cell, cell, cell);
       });
     });
-    if (run.clearing) drawEatenRows(pen, cell, run, rules, still);
+    if (run.clearing) drawEatenRows(pen, cell, run, rules, still, kittenFrames);
     if (!run.piece) return;
     pen.strokeStyle = CROQUETTES[run.piece.shape].fill;
     pen.lineWidth = Math.max(1.5, cell * 0.08);

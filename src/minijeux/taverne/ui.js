@@ -15,6 +15,12 @@
   // Hôte de la taverne du village d'où la page est ouverte (le Tavernier Moustache par défaut).
   const hostMatch = /hote=([^&]+)/.exec(window.location.hash);
   const host = hostMatch ? decodeURIComponent(hostMatch[1]) : "";
+  // Le chaton de l'enfant tient la cuisine ; jamais personnalisé, il laisse la place au tavernier.
+  const kittenMatch = /chaton=([^&]+)/.exec(window.location.hash);
+  const heroLook = kittenMatch ? window.KittenCatalog.decode(decodeURIComponent(kittenMatch[1])) : null;
+  const chef = heroLook ? { look: heroLook, prop: "cuillere" } : D.TAVERN_KEEPER;
+  const MINETTE = D.STAFF.find(function (member) { return member.id === "minette"; });
+  const REACTION_MS = 1500;
   const page = window.GameMiniGamePage;
   const LEAVE_WARNING = "La journée en cours sera annulée. Tes pièces et tes ingrédients ne bougent pas.";
   let state = loadGame() || R.newGame();
@@ -24,6 +30,7 @@
   let report = null;
   let modal = null;          // { kind, ... } : nouvelle partie, calcul, pause
   let frameId = null;
+  let chefReaction = null;   // { attitude, until } : joie ou déception passagère du chef.
 
   // ---------- Sauvegarde ----------
 
@@ -156,7 +163,7 @@
     }).join("");
     const menu = state.menu.map(function (id) { const recipe = R.recipe(id); return '<span class="menu-pill">' + recipe.icon + " " + esc(recipe.name) + "</span>"; }).join("");
     return topBar("Jour " + state.day + " · Préparation") + hud() +
-      FX.tavernScene(state, D, R) +
+      FX.tavernScene(state, D, R, chef) +
       '<div class="advice">' + hostPortrait() + '<p>' + esc(greeting() + moustacheAdvice()) + "</p></div>" +
       eventCard(event) +
       '<div class="card"><h3>📜 Menu du jour</h3><div class="menu-pills">' + menu + "</div></div>" +
@@ -247,7 +254,7 @@
           body += '<p class="muted small">Niveau maximum atteint. Quelle équipe !</p>';
         }
       }
-      return '<li class="card staff-card' + (hired ? " hired" : "") + '">' + FX.cat(member.fur, member.accessory, hired ? "happy" : "neutral", 54) +
+      return '<li class="card staff-card' + (hired ? " hired" : "") + '">' + FX.cat(member, hired ? "happy" : "neutral", 96) +
         '<div><h3>' + member.name + ' <span class="tag">' + member.job + "</span></h3><p>" + esc(member.skill) + "</p>" + body + "</div></li>";
     }).join("");
     return topBar("Employés", "hub") + hud() +
@@ -273,7 +280,7 @@
       return '<li class="recipe-row"><span class="recipe-icon">' + item.icon + '</span><span class="recipe-info"><b>' + esc(item.name) + "</b><span class=\"muted small\">" + esc(item.description) + '</span></span><span class="recipe-action">' + action + "</span></li>";
     }).join("");
     return topBar("Améliorations", screen === "panel" && report ? "after-report" : "hub") + hud() +
-      FX.tavernScene(state, D, R) + levelCard +
+      FX.tavernScene(state, D, R, chef) + levelCard +
       '<div class="card"><h3>🧰 Matériel</h3><ul class="recipe-list">' + equipment + "</ul></div>" +
       (report ? '<button class="btn btn-big btn-go" data-action="after-report">Préparer le jour ' + state.day + " →</button>" : "");
   }
@@ -326,7 +333,9 @@
     const xp = r.staffXp.map(function (entry) { return "<li><span>" + esc(entry.name) + "</span><b>+" + entry.xp + " XP</b></li>"; }).join("");
     const objectives = r.objectives.map(function (objective) { return "<li>🎯 " + esc(objective.text) + " · +" + objective.reward + " 🪙</li>"; }).join("");
     const comment = r.perfect ? "Journée parfaite ! Aucun client n'est reparti fâché." : r.left > r.served ? "Journée difficile... Prépare plus d'ingrédients et cuisine en avance !" : "Belle journée, chef !";
+    const mood = r.perfect || r.eventWon ? "cheer" : r.left > r.served ? "sad" : "happy";
     return topBar("Bilan du jour " + r.day) +
+      (heroLook ? '<div class="report-hero">' + FX.cat({ look: heroLook }, mood, 130) + "</div>" : "") +
       '<div class="advice">' + hostPortrait() + '<p>' + comment + "</p></div>" +
       '<div class="card"><ul class="report" id="report-numbers">' +
       row("😺 Clients servis", r.served) +
@@ -361,7 +370,6 @@
       return '<button class="recipe-btn" data-action="cook" data-id="' + id + '"><span class="recipe-btn-icon">' + recipe.icon + "</span>" +
         '<span class="recipe-btn-name">' + esc(recipe.name) + '</span><span class="recipe-btn-cost">' + ingredientIcons(recipe) + '</span><span class="recipe-btn-todo" data-todo="' + id + '"></span></button>';
     }).join("");
-    const chef = R.staffLevel(state, "minette") ? FX.cat("#f7c6d0", "🥄", "happy", 40) : FX.moustache("happy", 40);
     return '<div class="service">' +
       '<div class="service-hud"><span class="hud-chip">🪙 <b id="sv-coins"></b></span><span class="hud-chip">👥 <b id="sv-queue"></b></span>' +
       D.INGREDIENTS.map(function (ingredient) { return '<span class="hud-chip" title="' + ingredient.name + '">' + ingredient.icon + ' <b id="sv-ing-' + ingredient.id + '"></b></span>'; }).join("") +
@@ -372,7 +380,7 @@
       service.tables.map(function (table) { return '<button class="table-card" data-action="table" data-id="' + table.index + '" id="sv-table-' + table.index + '"></button>'; }).join("") +
       "</div></section>" +
       '<section class="pass" aria-label="Comptoir"><span class="pass-label">Comptoir</span><div class="pass-dishes" id="sv-counter"></div></section>' +
-      '<section class="kitchen" aria-label="Cuisine"><div class="kitchen-top"><span class="chef" id="sv-chef">' + chef + '</span><div class="burners" id="sv-burners"></div><div class="mouse-zone" id="sv-mouse"></div></div>' +
+      '<section class="kitchen" aria-label="Cuisine"><div class="kitchen-top"><span class="chef" id="sv-chef"></span><div class="burners" id="sv-burners"></div><div class="mouse-zone" id="sv-mouse"></div></div>' +
       '<div class="recipe-grid">' + recipes + "</div></section>" +
       "</div>";
   }
@@ -399,7 +407,7 @@
     const recipe = R.recipe(order.recipeId);
     const ratio = customer.remaining / customer.patience;
     const canServe = customer.phase === "waiting" && service.selected === order.recipeId;
-    let mood = customer.phase === "leaving" ? customer.mood : customer.phase === "eating" ? "eating" : ratio < 0.25 ? "angry" : "neutral";
+    let mood = customer.phase === "leaving" ? (customer.mood === "happy" ? "cheer" : "angry") : customer.phase === "eating" ? "eating" : ratio < 0.25 ? "angry" : "neutral";
     if (customer.phase === "waiting" && canServe) mood = "happy";
     let bubble;
     if (customer.phase === "ordering") bubble = '<span class="bubble bubble-alert">❗ Commande</span>';
@@ -408,7 +416,7 @@
     else bubble = '<span class="bubble bubble-' + customer.mood + '">' + esc(customer.line) + "</span>";
     const showBar = customer.phase === "ordering" || customer.phase === "waiting";
     return '<span class="table-inner phase-' + customer.phase + (canServe ? " can-serve" : "") + '">' + bubble +
-      '<span class="table-cat">' + FX.cat(def.fur, def.accessory, mood, 44) + "</span>" +
+      '<span class="table-cat">' + FX.cat(def, mood, 60) + "</span>" +
       '<span class="table-name">' + (customer.regular ? "⭐ " : "") + esc(def.name) + "</span>" +
       (customer.phase === "waiting" && customer.line ? '<span class="table-line">« ' + esc(customer.line) + " »</span>" : "") +
       (showBar ? '<span class="bar patience patience-' + patienceLevel(ratio) + '"><span data-patience="' + table.index + '"></span></span>' : "") +
@@ -445,6 +453,13 @@
     return service.queue > 0 ? "Les clients arrivent..." : "Les derniers clients finissent leur repas.";
   }
 
+  // Le chef cuisine quand un feu est allumé et réagit à ce qui se passe en salle ; Minette l'aide si elle est recrutée.
+  function chefHtml() {
+    const cooking = service.burners.some(Boolean);
+    const attitude = chefReaction && performance.now() < chefReaction.until ? chefReaction.attitude : cooking ? "cooking" : "neutral";
+    return FX.cat(chef, attitude, 84) + (R.staffLevel(state, "minette") ? FX.cat(MINETTE, cooking ? "cooking" : "happy", 62) : "");
+  }
+
   function updateService() {
     byId("sv-coins").textContent = state.coins + service.earnings();
     byId("sv-queue").textContent = service.queue + " à venir";
@@ -470,7 +485,7 @@
       const bar = burners.querySelector('[data-burner="' + index + '"]');
       if (bar && burner) bar.style.width = (burner.elapsed / burner.total * 100) + "%";
     });
-    byId("sv-chef").classList.toggle("is-cooking", service.burners.some(Boolean));
+    patch(byId("sv-chef"), chefHtml());
 
     const dishes = Object.keys(service.counter).map(function (id) {
       const recipe = R.recipe(id);
@@ -499,9 +514,13 @@
     mouse: "taverne-souris", "mouse-stole": "taverne-fache", "mouse-caught": "souris-envoyee"
   };
 
+  const CHEF_REACTIONS = { paid: "cheer", "mouse-caught": "cheer", left: "sad", wrong: "sad", "mouse-stole": "sad" };
+
   function onServiceEvent(type, detail) {
+    if (CHEF_REACTIONS[type]) chefReaction = { attitude: CHEF_REACTIONS[type], until: performance.now() + REACTION_MS };
     if (SERVICE_SOUNDS[type]) sound(SERVICE_SOUNDS[type]);
     const table = detail.table !== undefined ? byId("sv-table-" + detail.table) : null;
+    if (type === "arrive") FX.preload(service.tables[detail.table].customer.def, ["happy", "cheer", "eating", "angry"]);
     if (type === "arrive") requestAnimationFrame(function () { FX.walkIn(table && table.querySelector(".table-cat")); });
     if (type === "order") requestAnimationFrame(function () { FX.pop(table && table.querySelector(".table-inner")); });
     if (type === "served") FX.fly(byId("sv-counter"), table, R.recipe(detail.recipeId).icon.repeat(detail.quantity));
@@ -525,6 +544,9 @@
   function startService() {
     service = S.createService(state);
     service.onEvent = onServiceEvent;
+    chefReaction = null;
+    FX.preload(chef, ["neutral", "cooking", "cheer", "sad"]);
+    FX.preload(MINETTE, ["happy", "cooking"]);
     page.guardLeave("taverne", LEAVE_WARNING);
     screen = "service";
     render();

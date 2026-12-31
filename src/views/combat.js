@@ -3,6 +3,8 @@
 
   const views = root.GameViews = root.GameViews || {};
   const escapeHtml = views.common.escapeHtml;
+  // Movement of the kitten for each moment of the combat.
+  const COMBAT_POSES = { impact: { animation: "attack" }, counter: { animation: "hurt" }, healing: { animation: "cheer" } };
 
   function hpBar(modifier, name, hp, maxHp) {
     return `<div class="hp-bar hp-bar--${modifier}" role="img" aria-label="${escapeHtml(name)} : ${hp} points de vie sur ${maxHp}">
@@ -75,7 +77,7 @@
       ${enemyLine ? `<p class="combat-taunt"><strong>${escapeHtml(enemy.name)}</strong> « ${escapeHtml(enemyLine)} »</p>` : ""}
       <div class="versus" aria-hidden="true">
         <figure class="combat-figure ${playerAnimation}">
-          <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
+          <img src="${escapeHtml(views.common.heroPortrait(player, COMBAT_POSES[ctx.combatAnimation]))}" alt="">
           <figcaption>${escapeHtml(player.name)}</figcaption>
           ${ctx.combatAnimation === "healing" ? combatEffect : ""}
         </figure>

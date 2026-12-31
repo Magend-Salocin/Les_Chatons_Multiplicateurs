@@ -62,7 +62,21 @@
     return `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.400" fill="#ff8f8a" stroke="none" opacity=".65"/>`;
   }
 
-  function heroSvg(gear) {
+  // Taille du chaton de l'enfant (src/chaton) ramenée à celle des personnages de la route.
+  const KITTEN_SCALE = 0.155;
+
+  // Le chaton de l'enfant porte l'équipement de la patrouille ; son chapeau reste visible, le casque ne coiffe qu'une tête nue.
+  function ownHeroSvg(gear, look) {
+    const outfit = Object.assign({}, look, { held: "lance" });
+    if (gear.bouclier) outfit.shield = "ecu";
+    if (gear.casque && look.hat === "aucun") outfit.hat = "casque";
+    if (gear.bottes) outfit.shoes = "bottes";
+    const tints = { held: TIERS[gear.lance], shield: gear.bouclier ? TIERS[gear.bouclier] : null, hat: gear.casque ? TIERS[gear.casque] : null, shoes: gear.bottes ? TIERS[gear.bottes] : null };
+    return `<g><ellipse cy="1" rx="25" ry="5" fill="#2d1a2e" opacity=".28"/><g transform="scale(${KITTEN_SCALE}) translate(-200 -566)">${root.KittenDrawing.draw(outfit, { fragment: true, shadow: false, tints: tints, heldAngle: 74 })}</g></g>`;
+  }
+
+  function heroSvg(gear, look) {
+    if (look) return ownHeroSvg(gear, look);
     const helmet = gear.casque ? `<path d="M3-76q-1-17-21-15 8 5 9 17z" fill="#d9411e"/><path d="M-19-57q1-22 22-22t23 22q-22-8-45 0z" fill="${TIERS[gear.casque]}"/><path d="M-19-57q22-8 45 0" fill="none" stroke-width="4.500"/><path d="M-11-66q3-7 10-8" fill="none" stroke="#fff" stroke-width="2.500" opacity=".8"/><circle cx="4" cy="-68" r="3" fill="#d9411e" stroke-width="2"/>` : "";
     const shield = gear.bouclier ? `<path d="M-9-37q12 5 24 0v13q0 12-12 17-12-5-12-17z" fill="${TIERS[gear.bouclier]}"/><path d="M-5-32q8 3 16 0v8q0 8-8 12-8-4-8-12z" fill="#3d86c6" stroke-width="1.500"/><circle cx="3" cy="-21" r="3.200" fill="#ffd34d" stroke="none"/><path d="M-1-26v.1M3-28v.1M7-26v.1" stroke="#ffd34d" stroke-width="3.200"/>` : "";
     const cuffs = gear.bottes ? `<path d="M-12-13H1M2-13h13" stroke="#fff4dc" stroke-width="3.500"/>` : "";
@@ -238,5 +252,5 @@
     return `<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="${INK}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round" fill="none">${shapes[id]}</g></svg>`;
   }
 
-  root.GamePatrolDrawings = { WIDTH: WIDTH, GROUND: GROUND, heroSvg: heroSvg, foeSvg: foeSvg, foeHeight: foeHeight, sceneSvg: sceneSvg, volumeDefs: volumeDefs, gearIcon: gearIcon };
+  root.GamePatrolDrawings = { WIDTH: WIDTH, GROUND: GROUND, heroSvg: heroSvg, KITTEN_SCALE: KITTEN_SCALE, foeSvg: foeSvg, foeHeight: foeHeight, sceneSvg: sceneSvg, volumeDefs: volumeDefs, gearIcon: gearIcon };
 })(window);

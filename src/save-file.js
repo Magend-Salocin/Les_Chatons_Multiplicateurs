@@ -93,11 +93,12 @@
     player.hp = Math.min(player.maxHp, Math.max(1, asCount(saved.hp, player.maxHp)));
     player.level = Math.max(1, asCount(saved.level, base.level));
     ["gold", "xp", "dungeonsCompleted"].forEach(function (key) { player[key] = asCount(saved[key], base[key]); });
-    ["completedQuests", "badges", "heardConversations", "heardStories", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
+    ["completedQuests", "badges", "heardConversations", "heardStories", "wardrobe", "salonSearched", "houseItems", "houseGuests", "parrotRoutes", "parrotDone"].forEach(function (key) { player[key] = uniqueIds(saved[key]); });
     ["inventory", "completedDungeons", "completedMosaics", "completedCargo", "completedDeliveries", "completedCroquettes", "croquettesBest", "cardWins", "cardCollection", "cardDeck", "riddleBest", "riddleHints"].forEach(function (key) {
       player[key] = counters(saved[key]);
     });
     player.houseLayout = idPairs(saved.houseLayout);
+    player.look = saved.look ? idPairs(saved.look) : null;
     player.unlockedTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (table) { return saved.unlockedTables.indexOf(table) !== -1; });
     player.activeQuests = activeQuests(saved.activeQuests, data.quests);
     player.equipped = equippedItems(rules, saved.equipped, player.inventory, data.items);

@@ -69,131 +69,11 @@ body[data-screen="service"] .shop { max-width: 1040px; grid-template-rows: auto 
 }
 .advice p { margin: 0; }
 
-/* ---------- Chats dessinés ---------- */
-.cat {
-  --size: 56px;
-  --line: max(2px, calc(var(--size) * .05));
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: calc(var(--size) * 1.1);
-  height: calc(var(--size) * 1.2);
-  vertical-align: bottom;
-}
-.cat > span { position: absolute; }
-.cat-head {
-  left: calc(var(--size) * .05);
-  top: calc(var(--size) * .16);
-  width: var(--size);
-  height: calc(var(--size) * .84);
-  background: var(--fur);
-  border: var(--line) solid var(--ink);
-  border-radius: 50% 50% 46% 46%;
-  z-index: 2;
-}
-.cat-head > span { position: absolute; }
-.cat-ear {
-  top: calc(var(--size) * .1);
-  width: calc(var(--size) * .36);
-  height: calc(var(--size) * .36);
-  background: var(--fur);
-  border: var(--line) solid var(--ink);
-  border-radius: 4px;
-  transform: rotate(45deg) skew(8deg, 8deg);
-  z-index: 1;
-}
-.cat-ear::after {
-  content: "";
-  position: absolute;
-  inset: 22%;
-  background: var(--pink);
-  border-radius: 3px;
-}
-.cat-ear-left { left: calc(var(--size) * .1); }
-.cat-ear-right { right: calc(var(--size) * .03); }
-.cat-eye {
-  top: 36%;
-  width: 13%;
-  height: 18%;
-  background: var(--ink);
-  border-radius: 50%;
-}
-.cat-eye::after { content: ""; position: absolute; top: 18%; left: 20%; width: 35%; height: 35%; background: #fff; border-radius: 50%; }
-.cat-eye-left { left: 25%; }
-.cat-eye-right { right: 25%; }
-.cat-cheek { top: 58%; width: 16%; height: 9%; background: var(--pink-dark); opacity: .45; border-radius: 50%; }
-.cat-cheek-left { left: 10%; }
-.cat-cheek-right { right: 10%; }
-.cat-nose {
-  top: 55%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-left: calc(var(--size) * .055) solid transparent;
-  border-right: calc(var(--size) * .055) solid transparent;
-  border-top: calc(var(--size) * .055) solid var(--pink-dark);
-  transform: translateX(-50%);
-}
-.cat-mouth {
-  top: 62%;
-  left: 50%;
-  width: 18%;
-  height: 9%;
-  border: var(--line) solid var(--ink);
-  border-top: 0;
-  border-radius: 0 0 50% 50%;
-  transform: translateX(-50%);
-}
-.cat-moustache {
-  top: 59%;
-  left: 50%;
-  width: 70%;
-  height: 14%;
-  transform: translateX(-50%);
-}
-.cat-moustache::before, .cat-moustache::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 46%;
-  height: 100%;
-  border-bottom: calc(var(--line) * 1.6) solid #6b3e22;
-  border-radius: 0 0 60% 60%;
-}
-.cat-moustache::before { left: 0; transform: rotate(-12deg); }
-.cat-moustache::after { right: 0; transform: rotate(12deg); }
-.cat-body {
-  left: calc(var(--size) * .2);
-  bottom: 0;
-  width: calc(var(--size) * .7);
-  height: calc(var(--size) * .4);
-  background: var(--fur);
-  border: var(--line) solid var(--ink);
-  border-radius: 45% 45% 18% 18%;
-  z-index: 1;
-}
-.cat-accessory { right: calc(var(--size) * -.12); bottom: calc(var(--size) * -.04); font-size: calc(var(--size) * .4); z-index: 3; line-height: 1; }
-.mood-happy .cat-eye { height: 9%; background: none; border: var(--line) solid var(--ink); border-color: var(--ink) transparent transparent transparent; border-radius: 50% 50% 0 0; top: 40%; }
-.mood-happy .cat-eye::after, .mood-eating .cat-eye::after { display: none; }
-.mood-happy .cat-mouth { height: 13%; width: 22%; }
-.mood-eating .cat-eye { height: 0; border-bottom: var(--line) solid var(--ink); border-radius: 0; top: 44%; }
-.mood-eating { animation: chew .5s ease-in-out infinite; }
-.mood-angry .cat-eye::before {
-  content: "";
-  position: absolute;
-  top: -55%;
-  left: -30%;
-  width: 160%;
-  height: var(--line);
-  background: var(--ink);
-}
-.mood-angry .cat-eye-left::before { transform: rotate(22deg); }
-.mood-angry .cat-eye-right::before { transform: rotate(-22deg); }
-.mood-angry .cat-mouth { border-top: var(--line) solid var(--ink); border-bottom: 0; border-radius: 50% 50% 0 0; top: 66%; }
-.mood-angry .cat-head { background: color-mix(in srgb, var(--fur) 80%, #ff6b5a); }
+/* ---------- Personnages (dessins de src/chaton) ---------- */
+.cat { display: inline-block; flex: none; width: auto; height: var(--size); vertical-align: bottom; }
+.report-hero { text-align: center; }
 
 @keyframes bob { 50% { transform: translateY(-6px); } }
-@keyframes chew { 50% { transform: translateY(2px) rotate(-3deg); } }
 
 /* ---------- Scène de la taverne ---------- */
 .scene {
@@ -427,7 +307,7 @@ body[data-screen="service"] .shop { max-width: 1040px; grid-template-rows: auto 
 .bubble-happy { background: #dff5e2; }
 .bubble-angry { background: #ffd9d4; }
 .table-cat { margin-top: auto; }
-.table-cat .cat { --size: clamp(44px, 9dvh, 72px) !important; }
+.table-cat .cat { --size: clamp(53px, 10.8dvh, 86px) !important; }
 /* Le nom est gravé sur le bord de la table, posée devant le chat. */
 .table-name { position: relative; z-index: 4; width: 92%; margin-top: -10px; border: 2px solid #6b4226; border-radius: 10px; background: linear-gradient(#a8693f, #8b5330); padding: 4px 3px; color: #fff3d6; font-size: 12px; font-weight: 800; line-height: 1.1; }
 .table-line { font-size: 11px; color: var(--ink); line-height: 1.15; display: none; }
@@ -480,8 +360,8 @@ body[data-screen="service"] .shop { max-width: 1040px; grid-template-rows: auto 
   gap: 8px;
 }
 .kitchen-top { position: relative; display: flex; gap: 8px; align-items: flex-end; min-height: 86px; }
-.chef { flex: none; }
-.chef.is-cooking .cat { animation: stir .5s ease-in-out infinite; }
+.chef { display: flex; flex: none; align-items: flex-end; }
+.chef .cat + .cat { margin-left: -14px; }
 .burners { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 6px; }
 .burner {
   background: #4a3b36;
@@ -550,7 +430,6 @@ body[data-screen="service"] .shop { max-width: 1040px; grid-template-rows: auto 
   padding: 1px 7px;
 }
 
-@keyframes stir { 50% { transform: rotate(-6deg) translateY(-2px); } }
 @keyframes boil { to { transform: translateY(-3px) scale(1.05); } }
 @keyframes steam { from { transform: translate(-50%, 0); opacity: .9; } to { transform: translate(-50%, -14px); opacity: 0; } }
 @keyframes scurry { to { transform: translateX(12px) rotate(6deg); } }
@@ -660,3 +539,5 @@ body[data-screen="service"] .shop { max-width: 1040px; grid-template-rows: auto 
   .recipe-row { grid-template-columns: 44px minmax(0, 1fr); }
   .recipe-action { grid-column: 2; align-items: flex-start; text-align: left; }
 }
+/* Sur téléphone, les feux ont besoin de la place de Minette. */
+@media (max-width: 480px) { .chef .cat + .cat { display: none; } }

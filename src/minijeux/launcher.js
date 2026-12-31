@@ -8,6 +8,7 @@
   // perProfile: la page garde une partie par profil, dont l'identifiant passe après le # de l'adresse,
   // avec le nom de l'hôte (hote=) quand elle s'ouvre depuis une taverne.
   // versusMerchant: le commerçant de la boutique devient l'adversaire (son nom est passé après le # de l'adresse).
+  // showsKitten: la page dessine le chaton de l'enfant ; son apparence passe après le # (chaton=, voir KittenCatalog.encode).
   // music: morceau de src/sound/soundtracks/ joué par le jeu tant que la page est ouverte.
   const GAMES = [
     {
@@ -16,13 +17,13 @@
     },
     {
       id: "taverne", name: "La Taverne des Moustaches", icon: "🍲", page: "src/minijeux/taverne/index.html", music: "taverne",
-      shopIds: [], label: "Aider {merchant} en cuisine", perProfile: true,
+      shopIds: [], label: "Aider {merchant} en cuisine", perProfile: true, showsKitten: true,
       // Une seule partie par profil : la même taverne progresse dans chaque village, seul l'hôte change.
       villages: { chatons: "find-yarn", port: "port-crab", collines: "collines-mulots", bibliotheque: "bibliotheque-secret" }
     },
     {
       id: "patrouille", name: "La Patrouille du Chaton", icon: "🛡️", page: "src/minijeux/patrouille/index.html", music: "combat",
-      shopIds: [], label: "Patrouiller pour {merchant}", perProfile: true,
+      shopIds: [], label: "Patrouiller pour {merchant}", perProfile: true, showsKitten: true,
       // L'équipement est commun à toutes les routes ; l'hôte choisit la route (ROUTES dans patrouille/rules.js).
       villages: { chatons: null, "grand-thon": null, foret: null, montagnes: null }
     }
@@ -54,10 +55,11 @@
     return game.label.replace("{merchant}", shop.merchant);
   }
 
-  function pageUrl(game, shop, profileId) {
+  function pageUrl(game, shop, profileId, kitten) {
     if (game.versusMerchant) return game.page + "#" + encodeURIComponent(shop.merchant);
     if (game.perProfile && profileId) {
-      return game.page + "#profil=" + encodeURIComponent(profileId) + (shop && shop.merchant ? "&hote=" + encodeURIComponent(shop.merchant) : "");
+      return game.page + "#profil=" + encodeURIComponent(profileId) + (shop && shop.merchant ? "&hote=" + encodeURIComponent(shop.merchant) : "") +
+        (game.showsKitten && kitten ? "&chaton=" + encodeURIComponent(kitten) : "");
     }
     return game.page;
   }
@@ -161,7 +163,7 @@
     else requestClose();
   }
 
-  function open(gameId, shop, profileId) {
+  function open(gameId, shop, profileId, kitten) {
     const game = GAMES.find(function (entry) { return entry.id === gameId; });
     if (!game || !shop) return;
     close();
@@ -178,7 +180,7 @@
     frame = document.createElement("iframe");
     frame.className = "minigame-frame";
     frame.title = game.name;
-    frame.src = pageUrl(game, shop, profileId);
+    frame.src = pageUrl(game, shop, profileId, kitten);
     openGame = game;
     window.addEventListener("message", receive);
     overlay.appendChild(frame);

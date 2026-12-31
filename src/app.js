@@ -18,6 +18,10 @@
   const miniFx = window.GameFx;
   const miniGames = window.GameMiniGames;
   const views = window.GameViews;
+  const kittenCatalog = window.KittenCatalog;
+  const kittenDrawing = window.KittenDrawing;
+  const kittenSprites = window.KittenSprites;
+  const wardrobeRules = window.KittenWardrobe;
   const app = document.getElementById("app");
   const announcer = document.getElementById("announcer");
   const toastStack = document.getElementById("toasts");
@@ -76,6 +80,8 @@
   let delivery = null;
   let deliveryFrame = null;
   let deliveryFullscreen = false;
+  // Pictures of the child's kitten running, or null for the usual courier.
+  let deliveryKitten = null;
   // Card match against the merchant of the open shop: not saved, leaving the shop drops it.
   let cards = null;
   let cardsTimer = null;
@@ -83,6 +89,8 @@
   let cardsMenu = null;
   // Page opened from the kitten page (bag, quests, cards, games, notebook), or null for its tiles.
   let catPage = null;
+  // Wardrobe page: piece family shown, direction and movement of the preview, and piece tried on before buying it.
+  let wardrobe = newWardrobePage();
   // Deck shown on the kitten page. view: deck, all or links; filter: family, village or team, or null.
   let cardsDeck = newDeckPage();
   // Riddle open at the Salon des Énigmes: not saved, leaving the salon drops it. Its hints and its best result are saved.
@@ -96,7 +104,7 @@
   let parrot = null;
   let parrotFrame = null;
   // Pluie de Croquettes: the game in progress is kept by src/minijeux/croquettes/play.js and not saved.
-  const croquettes = window.GameCroquettesPlay.create({ app: app, render: render, playEffect: playEffect, onEnd: endCroquettes });
+  const croquettes = window.GameCroquettesPlay.create({ app: app, render: render, playEffect: playEffect, react: reactHero, kittenLook: function () { return currentPlayer().look; }, onEnd: endCroquettes });
 
   function syncTimer() {
     if (timerInterval) window.clearInterval(timerInterval);
@@ -408,6 +416,7 @@
   function newGame() {
     const label = document.getElementById("player-name").value.trim().slice(0, 18);
     state = rules.createProfile(createProfileId(), setup.character, label, document.getElementById("timed-mode").checked, setup.gender);
+    state.player.look = kittenCatalog.jobLook(setup.character.jobId);
     openProfile(state);
     announce("L'aventure de " + state.player.name + " commence au village.");
   }
@@ -645,6 +654,7 @@
       cardsMenu: cardsMenu,
       cardsDeck: cardsDeck,
       catPage: catPage,
+      wardrobe: wardrobe,
       salon: salon,
       riddle: riddle,
       riddleTab: riddleTab,
@@ -1424,6 +1434,10 @@
     render();
   }
 
+  function reactHero(animation, duration) {
+    views.common.reactHero(app, currentPlayer(), animation, duration);
+  }
+
   function pauseMosaic() {
     if (mosaicTimer) window.clearInterval(mosaicTimer);
     mosaicTimer = null;
@@ -1476,6 +1490,7 @@
     playEffect("souris-envoyee");
     if (mosaic.notice === "waiting") resumeMosaic();
     else if (!mosaic.running || !refreshMosaic()) render();
+    reactHero("cheer", 600);
     views.mosaic.flyMouse(app.querySelector("[data-mosaic-board]"), mosaic.run.mice[id], from);
   }
 
@@ -1528,6 +1543,7 @@
   // One sound per turn, not per mouse, so that four mice eating together stay pleasant.
   function playMosaicTurn(result) {
     if (result.cleared.length) {
+      reactHero("cheer", 1600);
       playEffect("couleur-finie");
       const names = result.cleared.map(function (color) { return mosaicRules.COLORS[color].pixels; });
       if (!result.finished) notify("Pixels " + names.join(" et ") + " terminés !", { icon: "🎨" });
@@ -1744,6 +1760,8 @@
     const level = deliveryRules.LEVELS.find(function (entry) { return entry.id === levelId; });
     if (!onPost() || !placeOffers("post", deliveryRules.LEVELS, level) || !deliveryRules.levelUnlocked(level, currentPlayer())) return;
     closeDelivery();
+    const look = currentPlayer().look;
+    deliveryKitten = look ? kittenSprites.runFrames(look, "dos", 8) : null;
     delivery = { levelId: level.id, phase: "start", run: deliveryRules.createRun(level), running: false, reward: null };
     render();
     window.scrollTo(0, 0);
@@ -1790,7 +1808,7 @@
   function drawDelivery() {
     const canvas = app.querySelector("[data-delivery-canvas]");
     if (!delivery || delivery.phase !== "play" || !canvas) return;
-    window.GameDeliveryRoad.drawRoad(canvas, delivery.run, deliveryRules);
+    window.GameDeliveryRoad.drawRoad(canvas, delivery.run, deliveryRules, deliveryKitten);
     const hud = app.querySelector("[data-delivery-hud]");
     if (hud) views.delivery.patchHud(hud, app.querySelector("[data-delivery-turbo]"), createViewContext());
   }
@@ -2145,8 +2163,67 @@
     questDetailId = null;
     selectedItemId = null;
     cardsDeck = newDeckPage();
+    wardrobe = newWardrobePage();
     render();
     window.scrollTo(0, 0);
+  }
+
+  function newWardrobePage() {
+    return { fieldId: "fur", view: "droite", motion: null, trial: null };
+  }
+
+  function onWardrobe() {
+    return Boolean(state) && mobileView === "cat" && catPage === "wardrobe";
+  }
+
+  // The row of piece families keeps its scroll position, and the keyboard its place.
+  function renderWardrobe(focusSelector) {
+    const tabs = app.querySelector(".wardrobe-tabs");
+    const scroll = tabs ? tabs.scrollLeft : 0;
+    render();
+    const newTabs = app.querySelector(".wardrobe-tabs");
+    if (newTabs) newTabs.scrollLeft = scroll;
+    const target = focusSelector && app.querySelector(focusSelector);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function wardrobeAction(action, data) {
+    if (!onWardrobe()) return;
+    const player = currentPlayer();
+    const trial = wardrobe.trial;
+    let focus = `[data-action="${action}"]`;
+    if (action === "wardrobe-field") {
+      if (!kittenCatalog.field(data.field)) return;
+      wardrobe.fieldId = data.field;
+      wardrobe.trial = null;
+      focus += `[data-field="${data.field}"]`;
+    } else if (action === "wardrobe-turn") {
+      const turns = kittenDrawing.VIEWS;
+      wardrobe.view = turns[(turns.indexOf(wardrobe.view) + Number(data.step) + turns.length) % turns.length];
+      focus += `[data-step="${data.step}"]`;
+    } else if (action === "wardrobe-motion") {
+      // Attacking plays once: touching it again replays it. The others stop.
+      wardrobe.motion = wardrobe.motion === data.motion && data.motion !== "attack" ? null : data.motion;
+      focus += `[data-motion="${data.motion}"]`;
+    } else if (action === "wardrobe-pick") {
+      if (!wardrobeRules.pieceOf(data.field, data.choice)) return;
+      wardrobe.trial = wardrobeRules.wear(player, data.field, data.choice) ? null : { fieldId: data.field, choiceId: data.choice };
+      playEffect("mini-pose");
+      focus += `[data-field="${data.field}"][data-choice="${data.choice}"]`;
+    } else if (action === "wardrobe-buy") {
+      if (!trial || !wardrobeRules.buy(player, trial.fieldId, trial.choiceId)) return;
+      wardrobe.trial = null;
+      playEffect("mini-etoile");
+      announce("Acheté : " + wardrobeRules.pieceOf(trial.fieldId, trial.choiceId).name + ". " + player.name + " le porte déjà.");
+      focus = `[data-action="wardrobe-pick"][data-field="${trial.fieldId}"][data-choice="${trial.choiceId}"]`;
+    } else if (action === "wardrobe-cancel") {
+      wardrobe.trial = null;
+      focus = `[data-action="wardrobe-pick"][data-field="${trial.fieldId}"][aria-pressed="true"]`;
+    } else if (action === "wardrobe-adopt") {
+      player.look = wardrobeRules.currentLook(player);
+      focus = "[data-action=\"wardrobe-field\"]";
+    }
+    renderWardrobe(focus);
   }
 
   function newDeckPage() {
@@ -2682,6 +2759,8 @@
         openCatPage(actionButton.dataset.page);
       } else if (action === "cat-home") {
         openCatPage(null);
+      } else if (action.indexOf("wardrobe-") === 0) {
+        wardrobeAction(action, actionButton.dataset);
       } else if (action === "bag-tab") {
         bagTab = actionButton.dataset.tab;
         selectedItemId = null;
@@ -2957,7 +3036,7 @@
         cardsAction("end");
       } else if (action === "minigame-open") {
         const tavernVillage = actionButton.dataset.villageId && villageById(actionButton.dataset.villageId);
-        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }), state && state.profileId);
+        miniGames.open(actionButton.dataset.gameId, tavernVillage ? miniGames.tavernPlace(tavernVillage) : shops.find(function (shop) { return shop.id === actionButton.dataset.shopId; }), state && state.profileId, state && state.player.look && kittenCatalog.encode(state.player.look));
       } else if (action === "cargo-open") {
         openCargo(actionButton.dataset.levelId);
       } else if (action === "cargo-close") {
@@ -3095,7 +3174,7 @@
     const nameInput = form.querySelector("#player-name");
     nameInput.placeholder = agreeWithPlayer(character.name);
     const jobImage = form.querySelector("[data-job-image]");
-    jobImage.src = character.jobImage;
+    jobImage.src = views.common.jobPortrait(character);
     jobImage.alt = agreeWithPlayer("Costume de " + character.jobName);
     form.querySelector("[data-job-name]").textContent = agreeWithPlayer(character.jobName);
     form.querySelector("[data-job-description]").textContent = agreeWithPlayer(character.jobDescription);

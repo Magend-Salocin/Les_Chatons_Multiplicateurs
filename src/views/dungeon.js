@@ -184,6 +184,8 @@
   // Where each door sits in the room image, as a percentage of its width and height.
   const DOOR_POSITIONS = { north: [50, 11], east: [91, 50], south: [50, 91], west: [9, 50] };
   const CAT_SPOT = [30, 68];
+  // The kitten faces the way it walks: from the north door it comes towards us.
+  const WALK_VIEWS = { north: "face", east: "gauche", south: "dos", west: "droite" };
 
   function entryDoor(ctx, player, room) {
     const previous = ctx.roomById(player.previousRoomId);
@@ -208,7 +210,7 @@
     const mood = catMood(ctx, player, room);
     const classes = ["room-cat", door ? "room-cat--walk-in" : "", mood ? "room-cat--" + mood : "", ctx.catTalk ? "room-cat--poked" : ""].filter(Boolean).join(" ");
     return `<button class="${classes}" type="button" data-action="talk-cat" style="--from-x:${from[0] - CAT_SPOT[0]}cqw;--from-y:${from[1] - CAT_SPOT[1]}cqw" aria-label="Parler à ${escapeHtml(player.name)}">
-      <img src="${escapeHtml(player.jobImage || player.image)}" alt="">
+      <img src="${escapeHtml(common.heroPortrait(player, door ? { view: WALK_VIEWS[door], animation: "walk", shadow: false } : { shadow: false }))}" alt="">
     </button>`;
   }
 

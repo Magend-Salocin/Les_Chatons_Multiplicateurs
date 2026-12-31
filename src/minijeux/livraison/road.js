@@ -252,6 +252,18 @@
     }
   };
 
+  // The kitten dressed by the child, seen from behind. frames: one stride (KittenSprites.runFrames).
+  function drawOwnCat(g, x, y, time, lean, turbo, frames) {
+    const strides = time * (turbo ? 26 : 17) / (Math.PI * 2);
+    const height = 104;
+    g.save();
+    g.translate(x, y + 33);
+    shadow(g, -3, 26);
+    g.rotate(lean);
+    g.drawImage(frames[Math.floor(strides * frames.length) % frames.length], -height * 0.387, -height * 0.96, height * 0.806, height);
+    g.restore();
+  }
+
   // The courier, seen from behind: legs that run, a tail, a bag with a parcel, a cap and a scarf in the wind.
   function drawCat(g, x, y, time, lean, turbo) {
     const stride = Math.sin(time * (turbo ? 26 : 17));
@@ -375,7 +387,8 @@
     g.stroke();
   }
 
-  function drawRoad(canvas, run, rules) {
+  // kittenFrames: pictures of the child's own kitten, or null for the usual courier.
+  function drawRoad(canvas, run, rules, kittenFrames) {
     const size = fitCanvas(canvas);
     const g = size.g;
     const roadWidth = Math.min(size.W, size.H * ROAD_RATIO);
@@ -400,7 +413,8 @@
     });
     if (run.turbo > 0 && !still) drawSpeedLines(g, W, H, time);
     if (run.turbo > 0) circle(g, laneX(W, run.x), rules.PLAYER_Y * H - 2, 42, "rgba(255,220,112,.45)", 0);
-    drawCat(g, laneX(W, run.x), rules.PLAYER_Y * H, still ? 0 : time, still ? 0 : (run.lane - run.x) * 0.45, run.turbo > 0);
+    const own = kittenFrames && kittenFrames.every(function (frame) { return frame.isReady; });
+    (own ? drawOwnCat : drawCat)(g, laneX(W, run.x), rules.PLAYER_Y * H, still ? 0 : time, still ? 0 : (run.lane - run.x) * 0.45, run.turbo > 0, kittenFrames);
     if (!still) drawEffects(g, W, H, fx);
     g.restore();
   }

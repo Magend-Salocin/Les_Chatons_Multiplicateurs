@@ -24,6 +24,7 @@ SITE_FILES = [
     "manifest.webmanifest",
     "sw.js",
     "src/**/*.js",
+    "src/chaton/*.css",
     "src/minijeux/**/*.css",
     "src/minijeux/*/index.html",
     "build/icon.svg",

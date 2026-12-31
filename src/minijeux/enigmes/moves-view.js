@@ -76,6 +76,17 @@
       ${tools.renderPad("riddle-move", "move", function (direction) { return ctx.riddleMoves.canPlay(level, run, direction); }, "Faire glisser")}` + renderFoot(ctx, level, run);
   }
 
+  // Le chaton de l'enfant, tourné vers la case où il vient d'aller.
+  function renderPushCat(ctx, run) {
+    const player = ctx.currentPlayer && ctx.currentPlayer();
+    if (!player || !player.look) return "🐱";
+    const before = run.past.length ? run.past[run.past.length - 1].cat : run.state.cat;
+    const across = run.state.cat[0] - before[0];
+    const down = run.state.cat[1] - before[1];
+    const view = across > 0 ? "droite" : across < 0 ? "gauche" : down < 0 ? "dos" : "face";
+    return `<img src="${root.GameViews.common.heroPortrait(player, { view: view, paper: false })}" alt="">`;
+  }
+
   function renderPush(ctx, level, run) {
     const has = function (cells, column, row) { return cells.some(function (cell) { return cell[0] === column && cell[1] === row; }); };
     const marks = ctx.riddleMoves.cellsWith(level, "x*");
@@ -85,7 +96,7 @@
         const mark = has(marks, column, row);
         const cushion = has(run.state.cushions, column, row);
         const cat = has([run.state.cat], column, row);
-        return `<span class="riddle-room ${mark ? "is-mark" : ""} ${cushion ? "has-cushion" : ""} ${cat ? "is-here" : ""}">${cat ? "🐱" : cushion ? "<i></i>" : ""}</span>`;
+        return `<span class="riddle-room ${mark ? "is-mark" : ""} ${cushion ? "has-cushion" : ""} ${cat ? "is-here" : ""}">${cat ? renderPushCat(ctx, run) : cushion ? "<i></i>" : ""}</span>`;
       }).join("");
     }).join("");
     const cell = function (at) { return "ligne " + (at[1] + 1) + " colonne " + (at[0] + 1); };

@@ -12,7 +12,7 @@
     const shop = ctx.cards.shop;
     const player = ctx.currentPlayer();
     return [
-      { name: player.name, short: player.name, icon: PLAYER_ICON, image: player.jobImage || player.image },
+      { name: player.name, short: player.name, icon: PLAYER_ICON, image: common.heroPortrait(player) },
       { name: shop.merchant, short: shop.merchant.split(" ")[0], icon: shop.icon, image: shop.portrait }
     ];
   }

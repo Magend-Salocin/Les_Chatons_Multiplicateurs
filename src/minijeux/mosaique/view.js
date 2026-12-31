@@ -223,22 +223,26 @@
       <div class="mosaic-reserve">${groups}</div>`;
   }
 
-  function renderNotice(ctx, mosaic) {
-    if (mosaic.notice !== "waiting") return "";
-    return `<p class="mosaic-feedback is-wrong">Aucune souris ne peut avancer. Envoie une souris dans le terrier libre : elles repartiront toutes seules.</p>`;
+  // The kitten follows the work and says what to do next.
+  function renderCoach(ctx, player, mosaic) {
+    const waiting = mosaic.notice === "waiting";
+    const line = waiting ? "Aucune souris ne peut avancer. Envoie une souris dans le terrier libre : elles repartiront toutes seules."
+      : mosaic.running ? "Allez, les souris !"
+        : ctx.mosaicRules.boardMice(mosaic.run).length ? "Tout le monde est prêt ? On y va !" : "Choisis une souris de la réserve pour commencer.";
+    return `<div class="mosaic-coach">${common.renderHero(player, waiting ? "sad" : "idle")}<p class="mosaic-feedback ${waiting ? "is-wrong" : ""}">${line}</p></div>`;
   }
 
-  function renderPlay(ctx, mosaic) {
+  function renderPlay(ctx, player, mosaic) {
     const hasMice = ctx.mosaicRules.boardMice(mosaic.run).length > 0;
     const label = mosaic.running ? "Pause" : mosaic.run.turns ? "Reprendre" : "Lancer les souris";
-    return `${renderNotice(ctx, mosaic)}
+    return `${renderCoach(ctx, player, mosaic)}
       <div data-mosaic-progress>${renderRunProgress(ctx, mosaic)}</div>
       <button class="btn ${mosaic.running ? "btn-cream" : "btn-green"} btn-large" type="button" data-action="mosaic-toggle" ${!mosaic.running && !hasMice ? "disabled" : ""}>${label}</button>
       <div data-mosaic-reserve>${renderReserve(ctx, mosaic)}</div>
       <p class="hint">Une souris qui attend (« ? ») garde son terrier. Si les 4 terriers sont pris par des souris coincées, la mosaïque est perdue.</p>`;
   }
 
-  function renderResult(ctx, mosaic) {
+  function renderResult(ctx, player, mosaic) {
     const rules = ctx.mosaicRules;
     const reward = mosaic.reward;
     const level = levelById(ctx, mosaic.levelId);
@@ -248,7 +252,8 @@
       exact.length ? "Croquettes pile pour les pixels " + exact.join(", ") + " : +" + reward.precision : "Des croquettes gaspillées partout : pas de bonus"
     ];
     if (reward.replay) lines.push("Mosaïque déjà terminée : gain divisé par deux");
-    return `<p class="mosaic-feedback is-correct mosaic-appear">Bravo ! Tu as découvert le portrait de ${escapeHtml(level.picture.name)} en ${mosaic.run.turns} tours.</p>
+    return `${common.renderHero(player, "cheer")}
+      <p class="mosaic-feedback is-correct mosaic-appear">Bravo ! Tu as découvert le portrait de ${escapeHtml(level.picture.name)} en ${mosaic.run.turns} tours.</p>
       <ul class="mosaic-reward mosaic-appear">${lines.map(function (line) { return `<li>${escapeHtml(line)}</li>`; }).join("")}</ul>
       <p class="mosaic-total mosaic-appear">${common.coin()} <b>+${reward.gold}</b> pièces d'or</p>
       <div class="button-row">
@@ -257,26 +262,27 @@
       </div>`;
   }
 
-  function renderLost(ctx, mosaic) {
-    return `<p class="mosaic-feedback is-wrong mosaic-appear">Perdu ! Les 4 terriers sont pris par des souris coincées : aucune ne peut atteindre ses pixels. Réfléchis à l'ordre des couleurs et réessaie.</p>
+  function renderLost(ctx, player, mosaic) {
+    return `${common.renderHero(player, "sad")}
+      <p class="mosaic-feedback is-wrong mosaic-appear">Perdu ! Les 4 terriers sont pris par des souris coincées : aucune ne peut atteindre ses pixels. Réfléchis à l'ordre des couleurs et réessaie.</p>
       <div class="button-row">
         <button class="btn btn-cream" type="button" data-action="mosaic-close">Autres mosaïques</button>
         <button class="btn btn-green" type="button" data-action="mosaic-open" data-level-id="${mosaic.levelId}">Réessayer</button>
       </div>`;
   }
 
-  function renderLive(ctx) {
+  function renderLive(ctx, player) {
     const mosaic = ctx.mosaic;
     const level = levelById(ctx, mosaic.levelId);
     return `<h2 class="mosaic-heading">${level.icon} ${escapeHtml(level.name)}</h2>
       ${renderBoard(ctx, mosaic)}
-      ${mosaic.phase === "result" ? renderResult(ctx, mosaic) : mosaic.phase === "lost" ? renderLost(ctx, mosaic) : renderPlay(ctx, mosaic)}`;
+      ${mosaic.phase === "result" ? renderResult(ctx, player, mosaic) : mosaic.phase === "lost" ? renderLost(ctx, player, mosaic) : renderPlay(ctx, player, mosaic)}`;
   }
 
   views.mosaic = {
     renderWorkshop: function (ctx, player) {
       if (!ctx.mosaic) return renderLevelList(ctx, player);
-      return `<section class="panel-card mosaic-card" data-mosaic-live aria-label="Mosaïque en cours">${renderLive(ctx)}</section>`;
+      return `<section class="panel-card mosaic-card" data-mosaic-live aria-label="Mosaïque en cours">${renderLive(ctx, player)}</section>`;
     },
     patchBoard: patchBoard,
     flyMouse: flyMouse,

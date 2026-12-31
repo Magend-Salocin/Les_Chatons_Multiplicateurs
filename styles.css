@@ -873,6 +873,7 @@ button.chevron-button { width: 44px; height: 44px; }
 .cat-tile strong { font: 800 1.1rem/1.15 var(--font-title); }
 .cat-tile small { color: var(--ink-soft); font-size: .82rem; font-weight: 700; }
 .cat-tile .count-badge { position: absolute; top: -6px; right: -4px; }
+.cat-tile--wardrobe { --tile: #fbdbe4; }
 .cat-tile--bag { --tile: #ffe3bd; }
 .cat-tile--quests { --tile: #fdeeb0; }
 .cat-tile--cards { --tile: #d9ecfb; }

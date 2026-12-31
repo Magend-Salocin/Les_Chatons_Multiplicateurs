@@ -39,3 +39,6 @@
 .minigame-leave { display: grid; gap: 12px; text-align: center; }
 .minigame-leave .button-row { justify-content: center; }
 .minigame-frame { flex: 1; width: 100%; border: 0; border-radius: 16px; background: #fff; }
+
+/* Le chaton du joueur dans un mini-jeu (GameViews.common.renderHero). */
+.mini-hero { display: block; height: 124px; margin: 0 auto; object-fit: contain; }

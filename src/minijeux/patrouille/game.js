@@ -25,6 +25,10 @@
   const saveKey = rules.saveKey(hashValue("profil"));
   const route = rules.routeForHost(hashValue("hote"));
   const save = loadSave();
+  // Apparence du chaton de l'enfant, ou null : le chaton lancier habituel.
+  const kittenLook = window.KittenCatalog.decode(hashValue("chaton"));
+
+  const kittenUnit = kittenLook ? 1 / drawings.KITTEN_SCALE : 1;
 
   let screen = "ready";      // ready | play | question | answer | paused | ending | result
   let difficulty = Math.min(save.wins[route.id] || 0, rules.DIFFICULTIES.length - 1);
@@ -81,7 +85,7 @@
 
   function buildScene() {
     parts.scene.innerHTML = drawings.sceneSvg(route.id);
-    byId("hero").innerHTML = drawings.heroSvg(save.gear);
+    byId("hero").innerHTML = drawings.heroSvg(save.gear, kittenLook);
     byId("foes").innerHTML = run.foes.map(function (foe) {
       const top = -drawings.foeHeight(foe.type) - 12;
       return `<g class="foe" style="display:none"><g class="foe-body">${drawings.foeSvg(foe.type, route.id)}</g>
@@ -95,8 +99,9 @@
     drawScene();
   }
 
-  function swingLegs(legs, moving, rate) {
-    const swing = moving ? Math.sin(run.time * rate) * 5 : 0;
+  // unit : taille d'un point de la route dans le repère des pattes.
+  function swingLegs(legs, moving, rate, unit) {
+    const swing = moving ? Math.sin(run.time * rate) * 5 * (unit || 1) : 0;
     legs[0].setAttribute("transform", `translate(${swing} ${-Math.max(0, swing) * 0.6})`);
     legs[1].setAttribute("transform", `translate(${-swing} ${-Math.max(0, -swing) * 0.6})`);
   }
@@ -116,7 +121,7 @@
     const lean = run.status === "lost" ? -80 : run.hero.knock > 0 ? -12 : run.hero.charge > 0 ? 10 : 0;
     hero.setAttribute("transform", `translate(${screenX(run.hero.x)} ${drawings.GROUND + 8 - hop}) scale(${run.hero.way} 1) rotate(${lean})`);
     byId("speed").style.display = moving && run.hero.charge > 0 ? "" : "none";
-    swingLegs(hero.querySelectorAll(".leg"), moving, 14);
+    swingLegs(hero.querySelectorAll(".leg, .kitten-leg"), moving, 14, kittenUnit);
     run.foes.forEach(function (foe, index) {
       const view = foeNodes[index];
       const visible = foe.x - camera < drawings.WIDTH + 40 && foe.x - camera > -HERO_SCREEN_X - 80;
@@ -248,7 +253,7 @@
       const point = pointAt(event.foe.x, drawings.foeHeight(event.foe.type));
       fx.floatText(point, (event.charged ? "Charge ! " : "") + "−" + event.damage, event.charged ? "gold" : "side-1");
       fx.burst(pointAt(event.foe.x - 22, 34), event.charged ? "#ffd34d" : "#fff4dc", { count: event.charged ? 16 : 7, spread: event.charged ? 52 : 26 });
-      animate(byId("hero").querySelector(".lance"), [{ transform: "translateX(-6px)" }, { transform: "translateX(18px)" }, { transform: "none" }], 220);
+      animate(byId("hero").querySelector(".lance, .kitten-arm--held"), [{ transform: `translateX(${-6 * kittenUnit}px)` }, { transform: `translateX(${18 * kittenUnit}px)` }, { transform: "none" }], 220);
       animate(foeNodes[event.foe.id].body, [{ filter: "brightness(1.8)" }, { filter: "none" }], 200);
       if (event.charged) fx.shake(parts.scene);
       sound(event.charged ? "coup" : "coup-faible");
