@@ -1291,6 +1291,9 @@ test("the game is installable and its service worker matches the site build", fu
   assert.match(homePage, /src="src\/pwa\.js"/);
   const serviceWorker = read("sw.js");
   const buildScript = read("tools/build_site.py");
+  assert.match(homePage, /class="loading-screen"[\s\S]*Chargement en cours/, "something shows while the scripts load");
+  assert.match(serviceWorker, /type: "update-progress"/);
+  assert.match(read("src/pwa.js"), /"update-progress"/, "the update screen listens to the service worker");
   ['const SITE_VERSION = "dev";', "const SITE_FILES = [];"].forEach(function (placeholder) {
     assert.ok(serviceWorker.includes(placeholder), "sw.js keeps " + placeholder);
     assert.ok(buildScript.includes(placeholder), "build_site.py replaces " + placeholder);

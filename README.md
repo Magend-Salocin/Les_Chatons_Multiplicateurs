@@ -25,7 +25,7 @@ Le chronomètre est facultatif et désactivé par défaut. Musique et sons se co
 
 ## Installer et sauvegarder
 
-Le jeu s'installe comme une application et fonctionne hors ligne après une première visite.
+Le jeu s'installe comme une application et fonctionne hors ligne après une première visite. Quand une nouvelle version est publiée, l'écran « Mise à jour des chatons » la télécharge au lancement puis relance le jeu ; si l'enfant joue déjà, elle sert au lancement suivant.
 
 | Appareil | Installation |
 |---|---|

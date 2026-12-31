@@ -9,18 +9,31 @@ const SITE_FILES = [];
 const CACHE_PREFIX = "chatons-";
 const CACHE_NAME = CACHE_PREFIX + SITE_VERSION;
 
+// Annonce l'avancement aux pages ouvertes : src/pwa.js l'affiche sur l'écran de mise à jour.
+function tellProgress(done) {
+  return self.clients.matchAll({ includeUncontrolled: true }).then(function (pages) {
+    pages.forEach(function (page) { page.postMessage({ type: "update-progress", done: done, total: SITE_FILES.length }); });
+  });
+}
+
 // Télécharge tous les fichiers du jeu, sans passer par le cache HTTP pour ne pas garder d'ancienne version.
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(function (cache) {
-        return cache.addAll(SITE_FILES.map(function (file) { return new Request(file, { cache: "reload" }); }));
+        let done = 0;
+        return Promise.all(SITE_FILES.map(function (file) {
+          return cache.add(new Request(file, { cache: "reload" })).then(function () {
+            done += 1;
+            tellProgress(done);
+          });
+        }));
       })
       .then(function () { return self.skipWaiting(); })
   );
 });
 
-// Supprime les caches des versions précédentes. La nouvelle version sert les prochains lancements.
+// Supprime les caches des versions précédentes. La page se relance si elle montrait l'écran de mise à jour ; sinon, la nouvelle version sert au prochain lancement.
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys()

@@ -3226,6 +3226,9 @@
     return lastId ? loadProfiles().find(function (profile) { return profile.profileId === lastId; }) : null;
   }
 
+  // Le chaton qui court sur l'écran de mise à jour (src/pwa.js).
+  window.GameHeroLook = function () { return state && state.player.look; };
+
   const resumedProfile = lastProfile();
   if (resumedProfile) openProfile(resumedProfile);
   else render();
